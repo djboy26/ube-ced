@@ -7,6 +7,10 @@ The core tool of the Universal Basic Energy (UBE) project. UBE 101.
 [![tests](https://github.com/djboy26/ube-ced/actions/workflows/tests.yml/badge.svg)](https://github.com/djboy26/ube-ced/actions)
 Code MIT · data and documents CC-BY-4.0 · results derived from EXIOBASE CC-BY-SA-4.0
 
+The public site, [ube-calculator.vercel.app](https://ube-calculator.vercel.app/), is built from the branch
+[`calculator-site`](https://github.com/djboy26/ube-ced/tree/calculator-site) (see its README); since 10 Dec 2026 it shows the
+whole-chain figures of v0.3.0.
+
 ![core block diagram](docs/core_block_diagram.svg)
 
 ## The one equation
