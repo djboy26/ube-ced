@@ -1,0 +1,44 @@
+central                                                      12151.4      +0.0  ( +0.0 %)   health  1854.9  food  2754.7  transport  2593.6  home  1393.7
+capital left out everywhere                                  10577.8   -1573.6  (-12.9 %)   health  1380.9  food  2462.6  transport  2319.9  home  1264.5
+capital counted in Denmark only, not abroad                  11462.6    -688.8  ( -5.7 %)   health  1721.0  food  2566.3  transport  2480.2  home  1286.8
+Danish capital consumption x0.75                             11797.9    -353.5  ( -2.9 %)   health  1729.2  food  2698.3  transport  2534.2  home  1370.1
+Danish capital consumption x1.25                             12518.5    +367.2  ( +3.0 %)   health  1986.1  food  2813.5  transport  2655.0  home  1418.2
+no efficiency gain abroad since 2011                         12736.0    +584.6  ( +4.8 %)   health  2115.5  food  2858.9  transport  2713.6  home  1370.1
+efficiency gain abroad twice as large                        11681.1    -470.3  ( -3.9 %)   health  1642.1  food  2666.3  transport  2495.8  home  1420.0
+imports made the Danish way (model v5's rule)                10808.1   -1343.2  (-11.1 %)   health  1069.6  food  2439.3  transport  2262.2  home  1633.4
+imported medicines at the world chemicals figure             13309.4   +1158.0  ( +9.5 %)   health  2953.3  food  2771.5  transport  2604.3  home  1401.6
+import prices: one deflator 1.246 for goods and services     12105.5     -45.9  ( -0.4 %)   health  1828.1  food  2744.5  transport  2573.6  home  1413.1
+import prices: goods deflator 1.10                           12277.8    +126.5  ( +1.0 %)   health  1913.7  food  2778.3  transport  2623.7  home  1381.6
+import prices: goods deflator 1.30                           11964.1    -187.2  ( -1.5 %)   health  1766.6  food  2718.8  transport  2548.2  home  1414.3
+fuel supply tail left out                                    12108.4     -42.9  ( -0.4 %)   health  1851.8  food  2744.6  transport  2570.0  home  1389.6
+fuel supply tail doubled                                     12194.3     +42.9  ( +0.4 %)   health  1858.0  food  2764.9  transport  2617.1  home  1397.8
+services by the ratio rule only                              12652.5    +501.2  ( +4.1 %)   health  1854.9  food  3020.3  transport  2593.6  home  1393.7
+trade margins on non-food goods left out                     11845.0    -306.4  ( -2.5 %)   health  1854.9  food  2754.7  transport  2586.5  home  1313.3
+clothing trade by embodied energy, not by kilograms          12273.1    +121.8  ( +1.0 %)   health  1854.9  food  2754.7  transport  2593.6  home  1393.7
+bus and rail keep the industry's sea-freight purchases       13011.6    +860.2  ( +7.1 %)   health  1854.9  food  2754.7  transport  3453.8  home  1393.7
+pump fuel upstream at the world table's 1.187                12223.3     +71.9  ( +0.6 %)   health  1854.9  food  2754.7  transport  2665.5  home  1393.7
+healthcare with residential care added                       13558.2   +1406.8  (+11.6 %)   health  3261.8  food  2754.7  transport  2593.6  home  1393.7
+bus and rail tail by cost of the pass, 2.5 DKK per passenger-km (assumed)   12070.1     -81.2  ( -0.7 %)   health  1854.9  food  2754.7  transport  2512.3  home  1393.7
+home: site energy of house building at half the construction average   12065.0     -86.3  ( -0.7 %)   health  1854.9  food  2754.7  transport  2593.6  home  1307.4
+A off: capital inside the sources not taken off              12208.9     +57.5  ( +0.5 %)   health  1854.9  food  2782.7  transport  2597.6  home  1393.7
+A at its bound: no capital at all on life-cycle sourced steps   12063.8     -87.6  ( -0.7 %)   health  1854.9  food  2692.4  transport  2597.6  home  1393.7
+B off: freight to the border left out                        12077.6     -73.8  ( -0.6 %)   health  1809.9  food  2745.3  transport  2571.4  home  1410.6
+B high: freight 8 % of the value of imported goods           12191.9     +40.5  ( +0.3 %)   health  1879.0  food  2759.8  transport  2605.4  home  1385.3
+C off: v5's assumed 60 % food share of retail's energy kept (as on 3 Dec)   12237.2     +85.9  ( +0.7 %)   health  1854.9  food  2840.6  transport  2593.6  home  1393.7
+C low: none of the hypermarkets' energy is food              12103.2     -48.1  ( -0.4 %)   health  1854.9  food  2706.6  transport  2593.6  home  1393.7
+C high: all of the hypermarkets' energy is food              12199.5     +48.1  ( +0.4 %)   health  1854.9  food  2802.9  transport  2593.6  home  1393.7
+C_04 off: making of household appliances left out            11952.1    -199.2  ( -1.6 %)   health  1854.9  food  2754.7  transport  2593.6  home  1194.5
+C_04 by the money route of 4 Dec: half of what Danes buy in appliances (ASSUMED share)   12075.2     -76.1  ( -0.6 %)   health  1854.9  food  2754.7  transport  2593.6  home  1317.5
+C_04 money route, the full Danish purchase                   12198.3     +46.9  ( +0.4 %)   health  1854.9  food  2754.7  transport  2593.6  home  1440.6
+other household electronics back inside the floor (ruled out 8 Dec)   12214.8     +63.4  ( +0.5 %)   health  1854.9  food  2754.7  transport  2593.6  home  1393.7
+healthcare: services only, medical goods bought outside the health industry left out (before ruling R3)   11831.2    -320.1  ( -2.6 %)   health  1534.8  food  2754.7  transport  2593.6  home  1393.7
+grid case: every kWh from fossil plants at 40 %              14004.3   +1852.9  (+15.2 %)   health  2131.3  food  3108.1  transport  2836.3  home  1402.1
+grid case: every kWh from wind and sun                       11588.0    -563.4  ( -4.6 %)   health  1771.6  food  2648.6  transport  2520.4  home  1391.2
+clean-up undone: the six double counts of the audit kept     12120.5     -30.9  ( -0.3 %)   health  1886.5  food  2650.2  transport  2596.7  home  1401.3
+ruling B undone: packaging polyethylene with its feedstock   12238.0     +86.6  ( +0.7 %)   health  1854.9  food  2839.7  transport  2593.6  home  1393.7
+re-sourcing undone: vehicles, phone, laptop and bicycle at model v5's figures, appliance making left out   11641.7    -509.6  ( -4.2 %)   health  1854.9  food  2754.7  transport  2454.1  home  1194.5
+ruling A instead of B: waste-fired heat and power carry no waste fuel, plastics keep feedstock   12023.7    -127.6  ( -1.1 %)   health  1822.8  food  2820.4  transport  2579.3  home  1391.6
+all low choices together 10726.8 | all high choices together 15780.0 | central 12151.4 | recipes 7738.4
+Danes' actual consumption 2023, whole chain with capital, kWh per person: {'household_direct_energy': 13507, 'household_purchases': 20736, 'non_profits': 427, 'government_individual': 4288, 'government_collective': 2486, 'all_consumption': 41444}
+household purchases by spending group: {'food and drink': 4141, 'clothing and footwear': 1276, 'housing, water, upkeep': 3311, 'furnishings and household goods': 1193, 'health': 435, 'vehicles and transport': 3300, 'communication': 1037, 'recreation and culture': 2089, 'education': 93, 'restaurants and hotels': 1307, 'insurance, finance, other': 1831, 'energy bought (chain of ACP0450 purchases)': 723}
+government consumption by industry: {'86000': 1355, '87880': 1186, '85202': 1181, '84202': 1996}

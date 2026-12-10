@@ -1,0 +1,37 @@
+20000 model runs in 65 s
+central 12151.4 | recipes 7738.4
+   recipes_and_chain                      p05    11507  median    12695  p95    14024  mean    12722
+   recipes_only                           p05    11683  median    12423  p95    13135  mean    12417
+   chain_only                             p05    11468  median    12427  p95    13540  mean    12457
+   recipes_and_chain_status_correlated    p05    11124  median    12649  p95    14424  mean    12696
+   recipe_energy_itself                   p05     7376  median     7944  p95     8469  mean     7933
+halves: [[11510, 12710, 14037, 12734], [11503, 12681, 14012, 12711]]
+by need (central | p05, median, p95):
+   Food                      2755 |    2275    2833    3306 | recipes only   2327-  3240 | chain only   2564-  2968
+   Transport                 2594 |    2372    2661    2983 | recipes only   2399-  2820 | chain only   2453-  2882
+   Healthcare                1855 |    1649    2062    2643 | recipes only   1855-  1855 | chain only   1649-  2643
+   Home                      1394 |    1087    1423    1849 | recipes only   1129-  1828 | chain only   1233-  1533
+   Heat                      1185 |    1037    1238    1486 | recipes only   1039-  1480 | chain only   1152-  1220
+   Clothing and bedding       685 |     504     700     931 | recipes only    511-   920 | chain only    624-   749
+   Communication              656 |     583     684     805 | recipes only    625-   734 | chain only    577-   770
+   Home electricity           414 |     387     440     503 | recipes only    388-   502 | chain only    406-   423
+   Hygiene and waste          398 |     305     408     537 | recipes only    311-   507 | chain only    349-   464
+   Water                      217 |     167     222     293 | recipes only    178-   264 | chain only    180-   270
+drivers (share of the total's variance, first order):
+   0.372  chain: one shared draw on every tail and ratio: error of the proportional-tail method itself
+   0.128  recipe: food-loss regime (all food lines together)
+   0.091  chain: energy per unit of output abroad, 2023 against 2011
+   0.075  recipe: C_01 the home's structure and envelope
+   0.054  chain: fit of industry 86000's tail to the basket line
+   0.054  chain: share of imported medicines at the world chemicals figure
+   0.032  chain: Danish capital consumption and its product mix
+   0.029  recipe: TR_01L passenger_propulsion_liquid_fuel_component
+   0.027  recipe: heating calibration factor (H_01, H_03 together)
+   0.023  recipe: T_01 clothing
+   0.015  chain: capital abroad (open 2011 matrix)
+   0.013  chain: level of the world figures, all 69 classes together
+   0.008  chain: bus and rail: fit of land transport's average tail
+   0.007  chain: price rise of goods imports 2011 to 2023
+   0.006  chain: home: fit of the construction ratio (on the part above 1)
+   0.006  recipe: HY_07 waste_collection_and_treatment_service
+   sum over all inputs 1.008

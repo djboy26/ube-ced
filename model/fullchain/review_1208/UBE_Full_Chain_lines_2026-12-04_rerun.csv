@@ -1,0 +1,62 @@
+line,need,name,rule,recipe_kWh,frozen_4_Dec_kWh,rerun_kWh,change_kWh,p05_kWh,median_kWh,p95_kWh
+TR_01L,Transport,passenger_propulsion_liquid_fuel_component,T,1309.51,1935.53,1934.05,-1.48,1734.7,1985.0,2272.5
+HC_02,Healthcare,"healthcare, PROVISIONAL",H,817.85,1565.79,1534.81,-30.98,1277.8,1603.2,2032.2
+C_01,Home,the home's structure and envelope,M,465.92,1000.31,999.27,-1.04,704.4,1025.6,1430.3
+T_01,Clothing and bedding,clothing,G,540.81,753.80,744.12,-9.67,534.2,760.1,1026.7
+F_25,Food,food_retail_and_cold_chain,S,343.46,597.85,704.46,+106.61,556.9,686.4,835.7
+H_01,Heat,space_heating,E,579.71,618.51,613.75,-4.76,475.6,641.7,849.9
+H_02,Heat,domestic_hot_water,E,455.58,486.07,482.33,-3.74,451.4,498.9,572.1
+CM_01,Communication,telecommunications_network_share,S,45.36,335.62,334.03,-1.59,265.4,342.9,441.5
+TR_01E,Transport,passenger_propulsion_electric_component,T,206.69,315.73,314.07,-1.65,279.6,320.5,367.7
+TR_02,Transport,vehicle_manufacture,G,226.42,168.29,303.25,+134.96,252.2,305.2,368.1
+F_01,Food,grains_and_cereals,G,222.70,288.17,287.88,-0.30,206.4,292.6,396.6
+F_03,Food,vegetables_excluding_fresh_tomato,G,196.12,285.16,263.18,-21.98,163.4,258.8,385.7
+F_18,Food,crustaceans_and_shellfish,G,203.32,245.25,241.22,-4.03,198.7,284.1,413.9
+F_05,Food,fruits_and_berries,G,166.31,248.17,224.63,-23.54,138.2,220.6,331.5
+HY_07,Hygiene and waste,waste_collection_and_treatment_service,S,49.17,215.56,214.94,-0.62,128.2,220.2,338.3
+W_02,Water,wastewater_collection_and_treatment,S,36.74,162.52,161.88,-0.64,114.1,164.1,230.5
+A_03,Home electricity,cold_storage,E,148.18,156.44,155.43,-1.01,126.9,155.0,182.8
+F_07,Food,drinking_milk,G,115.90,146.58,146.37,-0.21,90.9,141.3,206.1
+CM_06,Communication,laptop_embodied,GH,95.85,43.13,142.26,+99.14,108.2,147.7,199.7
+F_13,Food,poultry,G,110.88,147.01,138.17,-8.83,82.7,135.4,206.6
+C_02,Home,fittings and furnishings,G,70.00,142.63,138.08,-4.55,87.5,141.1,203.2
+A_01,Home electricity,cooking,E,128.52,135.69,134.81,-0.88,124.1,199.8,382.8
+A_04,Home electricity,laundry,E,125.50,132.50,131.64,-0.86,98.7,127.0,148.3
+C_04,Home,"household appliances, making (share of the Danish purchase, ASSUMED)",D,0.00,124.26,123.08,-1.18,80.0,131.8,203.9
+A_02,Home electricity,artificial_lighting,E,113.40,119.73,118.95,-0.78,87.9,118.9,150.0
+F_16,Food,demersal_fish,G,87.43,106.19,103.73,-2.46,61.2,99.8,149.9
+HY_01,Hygiene and waste,toilet paper,G,71.63,99.57,97.25,-2.32,67.1,98.4,130.8
+F_23,Food,nuts_and_seeds,G,67.72,97.47,91.54,-5.93,64.7,92.1,124.5
+H_03,Heat,vulnerable_group_plus_2K_uplift,E,83.69,89.29,88.60,-0.69,57.8,91.8,138.3
+F_04,Food,fresh tomato,G,67.73,82.66,82.55,-0.11,67.7,82.0,97.8
+CM_04,Communication,smartphone_embodied,G,47.99,10.52,81.73,+71.21,58.2,84.1,117.6
+V_01,Home electricity,ventilation_fan_electricity,E,72.98,77.06,76.56,-0.50,58.7,76.4,94.4
+C_03,Home,envelope extras of the reference dwelling,M,32.96,70.76,70.69,-0.07,36.5,69.2,103.8
+F_11,Food,pork,G,55.16,71.68,68.51,-3.17,42.6,66.1,96.6
+A_05,Home electricity,other_household_electronics,E,60.48,63.85,63.44,-0.41,44.0,64.7,87.1
+F_09,Food,cheese,G,47.48,61.22,59.66,-1.56,31.7,56.4,87.2
+T_02,Clothing and bedding,bedding,G,29.27,60.47,58.22,-2.25,21.4,58.0,96.3
+W_01,Water,water_supply_and_distribution,S,13.83,55.92,55.59,-0.32,44.6,56.7,71.6
+F_17,Food,pelagic_fish,G,46.38,60.19,55.03,-5.16,26.0,54.1,90.0
+F_21,Food,fats_and_oils,G,40.20,53.66,50.47,-3.18,34.8,50.9,69.6
+CM_02,Communication,customer_premises_router,E,43.85,46.29,45.99,-0.30,33.0,49.7,72.5
+F_02,Food,potatoes,G,33.79,45.31,45.23,-0.08,29.9,45.3,66.4
+F_08,Food,yoghurt_and_fermented_milk,G,33.85,42.77,42.71,-0.06,25.5,40.8,60.8
+F_12,Food,beef,G,31.25,39.86,38.66,-1.20,23.6,36.8,53.6
+TR_04,Transport,bicycle,G,24.48,37.73,37.71,-0.02,24.6,41.2,64.4
+F_20,Food,eggs,G,25.34,33.98,33.92,-0.06,22.5,33.2,47.0
+CM_05,Communication,laptop_in_use,E,31.75,33.52,33.31,-0.22,23.0,33.4,43.7
+HY_05,Hygiene and waste,laundry_detergent,G,15.61,34.01,33.23,-0.77,22.3,34.0,48.8
+F_10,Food,butter_and_cream,G,23.17,30.09,30.05,-0.04,15.8,31.8,55.7
+F_06,Food,legumes_and_pulses,G,22.20,29.78,29.72,-0.05,20.6,30.3,42.3
+F_15,Food,farmed_salmon_and_trout,G,22.08,26.21,26.19,-0.02,16.9,26.0,38.0
+F_22,Food,sugar_and_sweeteners,G,19.15,24.87,24.84,-0.04,17.7,25.1,34.0
+F_19,Food,other_and_processed_fish,G,16.30,21.17,21.14,-0.03,12.1,20.6,31.8
+HY_06,Hygiene and waste,dish_detergent,G,6.83,14.88,14.54,-0.34,9.2,14.8,21.6
+HY_02,Hygiene and waste,soap_and_body_wash,G,7.80,10.85,10.73,-0.11,7.4,10.9,14.9
+CM_03,Communication,smartphone_in_use,E,5.90,6.23,6.19,-0.04,4.7,6.7,9.5
+HY_03,Hygiene and waste,shampoo,G,3.41,4.74,4.69,-0.05,3.0,4.9,7.2
+F_14,Food,other_meat_and_offal,G,3.30,4.28,4.28,-0.01,2.6,4.1,5.9
+HY_04,Hygiene and waste,toothpaste,G,1.37,1.90,1.89,-0.02,1.2,2.0,3.0
+F_24,Food,salt_and_condiments,G,1.19,1.55,1.55,-0.00,1.1,1.6,2.3
+TOTAL,,,,7971.46,11920.83,12176.81,+255.99,11445.5,12640.2,13913.5

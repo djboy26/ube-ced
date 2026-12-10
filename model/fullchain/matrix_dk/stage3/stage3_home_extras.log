@@ -1,0 +1,3 @@
+envelope extras, kWh per person-year: {'third pane': 12.4, 'heat-recovery units, flats': 3.0, 'ducts': 4.7, 'shading': 12.8} | window per floor m2: 0.2166
+C_01 structure 465.9 (first build 404.2, replacements 61.7; v5 520.5) | C_03 extras 33.0 (v5 76.5) | C_02 70.0 (v5 70.0) | home goods 568.9 (v5 667.0)
+whole system: 5191.9 kWh; gap 2.5e-10

@@ -1,0 +1,1085 @@
+name: 'Denmark 2023 matrix model, stage 1 :: ambient'
+declaration:
+  functional_unit:
+    process: PersonYear
+    quantity: 1
+    unit: person-year
+  place: Denmark
+  instant: calendar year 2023, annual mean
+  boundary_notes: 'Stage 1 of the Denmark matrix model. Inside: electricity, district heat, home heat pumps, fuel at the pump, shop heat, the 18 basket lines that are metered energy, and healthcare. Energy enters at the power
+    and heat plants (fuel, wind, sun, hydro), at the border (imported electricity) and at the pump. Plant fuels carry the EN 52000-1 default mark-ups for their supply; traced chains are not inside yet. Not inside yet: capital
+    goods (plants, grids, vehicles), electricity used by the energy sector itself, and all other goods. Healthcare is inside as one provisional process (stage 2).'
+  conventions:
+  - name: variant
+    value: Heat that heat pumps take from air and ground counted
+    reason: one file per convention set; the page switch reads these
+  - name: aggregation_over_time
+    value: annual mean
+    reason: a stated simplification; the core's reference condition is an instant
+  - name: attribution_frame
+    value: average
+    reason: national averages from the energy statistic
+  - name: external_energy_tagging
+    value: 'source_class: stock | flow | import; carrier by fuel'
+    reason: so the result splits by source
+  - name: wind_sun_hydro
+    value: 1 for 1
+    reason: 1 for 1 is the statistic's own counting; 2.5 is the fossil-equivalent counting
+  - name: imported_electricity
+    value: 1 for 1
+    reason: the statistic's counting; the exporting countries' plants are not traced
+  - name: chp_fuel_split
+    value: 125 % heat rule
+    reason: the split this edition of the statistic uses for combined heat and power, applied to power and heat alike so the national fuel total is kept
+  - name: statistic_edition
+    value: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    reason: Energistatistik 2024 revised the 2023 column and moved from the 200 % to the 125 % rule
+  - name: ambient_heat
+    value: counted
+    reason: heat a heat pump takes from air or ground; model v5 does not count it
+  - name: fuel_upstream_basis
+    value: local pump mix
+    reason: DJ rulings of 26 Oct 2026 (Danish pump mix) and 28 Nov 2026 (supply by the EN ISO 52000-1 defaults, 1.125 for 1; the v5 check keeps 1.18)
+  - name: losses
+    value: grid and pipe losses inside as loops; food losses only in the shop line (x1.25)
+    reason: as model v5, but measured
+  - name: capital_goods
+    value: excluded in stage 1
+    reason: open convention; enters with stage 3
+  - name: food_energy_content
+    value: not applicable in stage 1
+    reason: no food goods in this stage
+processes:
+- name: PersonYear
+  unit: person-year
+- name: Electricity
+  unit: kWh
+- name: DistrictHeat
+  unit: kWh_th
+- name: HeatPumpHeat
+  unit: kWh_th
+- name: HomeHeat
+  unit: kWh_th
+- name: PumpFuel
+  unit: kWh_fuel
+- name: ShopHeat
+  unit: kWh_heat
+- name: ChainFuels
+  unit: kWh_fuel
+- name: L_H_01
+  unit: line-year
+- name: L_H_02
+  unit: line-year
+- name: L_H_03
+  unit: line-year
+- name: L_A_01
+  unit: line-year
+- name: L_A_02
+  unit: line-year
+- name: L_A_03
+  unit: line-year
+- name: L_A_04
+  unit: line-year
+- name: L_A_05
+  unit: line-year
+- name: L_CM_01
+  unit: line-year
+- name: L_CM_02
+  unit: line-year
+- name: L_CM_03
+  unit: line-year
+- name: L_CM_05
+  unit: line-year
+- name: L_TR_01E
+  unit: line-year
+- name: L_V_01
+  unit: line-year
+- name: L_W_01
+  unit: line-year
+- name: L_W_02
+  unit: line-year
+- name: L_TR_01L
+  unit: line-year
+- name: L_F_25
+  unit: line-year
+- name: L_HC_02
+  unit: line-year
+coefficients:
+- input: Electricity
+  output: Electricity
+  unit: kWh/kWh
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 21, Tabel 4, Distributionstab m.m.
+    accessed: '2026-11-28'
+  note: 'grid losses: 9,229 TJ lost of 130,909 TJ supplied (7.05 %); band +/-2 % assumed'
+  value: 0.07049935
+  low: 0.06908937
+  high: 0.07190934
+- input: DistrictHeat
+  output: DistrictHeat
+  unit: kWh_th/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 25, Tabel 7, Distributionstab
+    accessed: '2026-11-28'
+  note: 'pipe losses: 26,607 TJ lost of 133,035 TJ supplied (20.00 %); band +/-2 % assumed'
+  value: 0.2
+  low: 0.196
+  high: 0.204
+- input: Electricity
+  output: DistrictHeat
+  unit: kWh/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 27, Tabel 8, El (elpatroner, varmepumper, overskudsvarme, solvarmeanlaeg)
+    accessed: '2026-11-28'
+  note: 'electricity used to make district heat (electric boilers, large heat pumps): 7,735 TJ over 132,921 TJ net production; band +/-2 % assumed'
+  value: 0.05819246
+  low: 0.05702861
+  high: 0.05935631
+- input: Electricity
+  output: HeatPumpHeat
+  unit: kWh/kWh_th
+  status: ASSUMED
+  note: 1 / COP 3.5 (model v5 heat_carrier); band COP 4.0 to 3.0
+  value: 0.28571429
+  low: 0.25
+  high: 0.33333333
+- input: DistrictHeat
+  output: HomeHeat
+  unit: kWh_th/kWh_th
+  status: ASSUMED
+  distribution: fixed
+  note: 70 % of the floor's home heat from district heat (model v5 heat_carrier); a share, held fixed so the two add to one
+  value: 0.7
+- input: HeatPumpHeat
+  output: HomeHeat
+  unit: kWh_th/kWh_th
+  status: ASSUMED
+  distribution: fixed
+  note: 30 % from heat pumps (model v5 heat_carrier); a share, held fixed
+  value: 0.3
+- input: L_H_01
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'space_heating: once per person-year'
+- input: HomeHeat
+  output: L_H_01
+  unit: kWh_th/line-year
+  status: DERIVED
+  value: 585.3362
+  low: 390.224133
+  high: 975.560333
+  note: model v5 line H_01 (space_heating), v5 status DERIVED. Band is the R-48 calibration range (1.0, 1.5, 2.5), shared with H_03.
+  source:
+    citation: 'UBE model v5, basket_denmark_v5.csv, line H_01: v5 (R-32, R-33, R-34, R-48, R-49): monthly balance-point method (EN ISO 13790 family), TABULA 2007-2011 geometries (SBi 2012:01) in the new-build mix 21/24/55
+      (R-49), envelope solved to meet the BR18 '
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: L_H_02
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'domestic_hot_water: once per person-year'
+- input: HomeHeat
+  output: L_H_02
+  unit: kWh_th/line-year
+  status: DERIVED
+  value: 460.0
+  low: 419.98
+  high: 620.08
+  note: model v5 line H_02 (domestic_hot_water), v5 status DERIVED.
+  source:
+    citation: 'UBE model v5, basket_denmark_v5.csv, line H_02: CED Framework Spec v3 sec 6.3: 20 L/day, dT 45 K, +20% system losses; band 420-620'
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: L_H_03
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'vulnerable_group_plus_2K_uplift: once per person-year'
+- input: HomeHeat
+  output: L_H_03
+  unit: kWh_th/line-year
+  status: ASSUMED
+  value: 84.4992
+  low: 42.2496
+  high: 176.04
+  note: model v5 line H_03 (vulnerable_group_plus_2K_uplift), v5 status ILLUSTRATIVE. Band is the share of qualifying dwellings (0.3 to 0.5) times the R-48 calibration range.
+- input: L_A_01
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'cooking: once per person-year'
+- input: Electricity
+  output: L_A_01
+  unit: kWh/line-year
+  status: ASSUMED
+  value: 85.0
+  low: 74.99975
+  high: 350.00025
+  note: model v5 line A_01 (cooking), v5 status ESTIMATED.
+- input: L_A_02
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'artificial_lighting: once per person-year'
+- input: Electricity
+  output: L_A_02
+  unit: kWh/line-year
+  status: ASSUMED
+  value: 75.0
+  low: 50.025
+  high: 99.975
+  note: model v5 line A_02 (artificial_lighting), v5 status ESTIMATED.
+- input: L_A_03
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'cold_storage: once per person-year'
+- input: Electricity
+  output: L_A_03
+  unit: kWh/line-year
+  status: ASSUMED
+  value: 98.0
+  low: 74.97
+  high: 119.952
+  note: model v5 line A_03 (cold_storage), v5 status ESTIMATED.
+- input: L_A_04
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'laundry: once per person-year'
+- input: Electricity
+  output: L_A_04
+  unit: kWh/line-year
+  status: ASSUMED
+  value: 83.0
+  low: 53.037
+  high: 95.035
+  note: model v5 line A_04 (laundry), v5 status ESTIMATED.
+- input: L_A_05
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'other_household_electronics: once per person-year'
+- input: Electricity
+  output: L_A_05
+  unit: kWh/line-year
+  status: ASSUMED
+  value: 40.0
+  low: 25.0
+  high: 60.0
+  note: model v5 line A_05 (other_household_electronics), v5 status ESTIMATED.
+- input: L_CM_01
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'telecommunications_network_share: once per person-year'
+- input: Electricity
+  output: L_CM_01
+  unit: kWh/line-year
+  status: DERIVED
+  value: 30.0
+  low: 27.0
+  high: 39.99
+  note: model v5 line CM_01 (telecommunications_network_share), v5 status ACCEPTABLE.
+  source:
+    citation: 'UBE model v5, basket_denmark_v5.csv, line CM_01: Two independent routes: DST national energy account for telecommunications 30.2 kWh/cap/yr and a Swedish operator LCA inventory 30.0 kWh/subscriber. Agree to
+      1%'
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: L_CM_02
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'customer_premises_router: once per person-year'
+- input: Electricity
+  output: L_CM_02
+  unit: kWh/line-year
+  status: ASSUMED
+  value: 29.0
+  low: 20.996
+  high: 49.01
+  note: model v5 line CM_02 (customer_premises_router), v5 status PROVISIONAL.
+- input: L_CM_03
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'smartphone_in_use: once per person-year'
+- input: Electricity
+  output: L_CM_03
+  unit: kWh/line-year
+  status: DERIVED
+  value: 3.9
+  low: 2.6013
+  high: 7.6986
+  note: model v5 line CM_03 (smartphone_in_use), v5 status VERIFIED.
+  source:
+    citation: 'UBE model v5, basket_denmark_v5.csv, line CM_03: Ercan et al. 2016 Table III, device electricity for a representative user'
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: L_CM_05
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'laptop_in_use: once per person-year'
+- input: Electricity
+  output: L_CM_05
+  unit: kWh/line-year
+  status: ASSUMED
+  value: 21.0
+  low: 14.007
+  high: 27.993
+  note: model v5 line CM_05 (laptop_in_use), v5 status ASSUMED.
+- input: L_TR_01E
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'passenger_propulsion_electric_component: once per person-year'
+- input: Electricity
+  output: L_TR_01E
+  unit: kWh/line-year
+  status: DERIVED
+  value: 136.7
+  low: 115.1014
+  high: 160.7592
+  note: model v5 line TR_01E (passenger_propulsion_electric_component), v5 status DERIVED.
+  source:
+    citation: 'UBE model v5, basket_denmark_v5.csv, line TR_01E: Supply Chain Traces sec 2 and 4.1: 5000 pkm at the DLS public-transport modal split, decomposed from the traced triple 1715/1592/1510'
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: L_V_01
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'ventilation_fan_electricity: once per person-year'
+- input: Electricity
+  output: L_V_01
+  unit: kWh/line-year
+  status: ASSUMED
+  value: 48.270053
+  low: 36.20254
+  high: 60.337566
+  note: model v5 line V_01 (ventilation_fan_electricity), v5 status ASSUMED. 22.96 m2 x 2.10 kWh/m2 of fan electricity.
+- input: L_W_01
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'water_supply_and_distribution: once per person-year'
+- input: Electricity
+  output: L_W_01
+  unit: kWh/line-year
+  status: DERIVED
+  value: 9.15
+  low: 6.405
+  high: 12.81
+  note: model v5 line W_01 (water_supply_and_distribution), v5 status ACCEPTABLE. 18.3 m3 x 0.5 kWh/m3.
+  source:
+    citation: 'UBE model v5, basket_denmark_v5.csv, line W_01: DANVA 2023 via taxonomy; not verified by retrieval (Sourcing Register)'
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: L_W_02
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'wastewater_collection_and_treatment: once per person-year'
+- input: Electricity
+  output: L_W_02
+  unit: kWh/line-year
+  status: DERIVED
+  value: 24.3
+  low: 16.2
+  high: 34.2
+  note: model v5 line W_02 (wastewater_collection_and_treatment), v5 status ACCEPTABLE. 18 m3 x 1.35 kWh/m3.
+  source:
+    citation: 'UBE model v5, basket_denmark_v5.csv, line W_02: DANVA 2023 via taxonomy; not verified by retrieval'
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: L_TR_01L
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'passenger_propulsion_liquid_fuel_component: once per person-year'
+- input: PumpFuel
+  output: L_TR_01L
+  unit: kWh_fuel/line-year
+  status: DERIVED
+  value: 1163.8
+  low: 979.9196
+  high: 1368.6288
+  note: model v5 line TR_01L (passenger_propulsion_liquid_fuel_component), v5 status DERIVED.
+  source:
+    citation: 'UBE model v5, basket_denmark_v5.csv, line TR_01L: Supply Chain Traces sec 2.7: well-to-tank 1.18 (band 1.12-1.25), ASSUMED and not re-sourced'
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: L_F_25
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'food_retail_and_cold_chain: once per person-year'
+- input: Electricity
+  output: L_F_25
+  unit: kWh/line-year
+  status: DERIVED
+  value: 152.967723
+  low: 109.263221
+  high: 185.745116
+  note: model v5 line F_25 (food_retail_and_cold_chain), v5 status DERIVED. Food eaten 524.5 kg x 1.25 shelf loss x 0.389 kWh/kg, 60 % electric (assumed in v5).
+  source:
+    citation: 'UBE model v5, basket_denmark_v5.csv, line F_25: INTENSITY 1.4 MJ/kg (band 1.0-1.7) is DERIVED: DST ENE2HA industry 47 Retail sale 2023, 10,033,399 GJ, retrieved independently by this task and by the Supply Chain
+      Analyst. ELECTRIC SHARE 0.60 is ASSU'
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: ShopHeat
+  output: L_F_25
+  unit: kWh_heat/line-year
+  status: DERIVED
+  value: 101.978482
+  low: 72.842148
+  high: 123.830078
+  note: model v5 line F_25 (food_retail_and_cold_chain), v5 status DERIVED. The other 40 %.
+  source:
+    citation: 'UBE model v5, basket_denmark_v5.csv, line F_25: INTENSITY 1.4 MJ/kg (band 1.0-1.7) is DERIVED: DST ENE2HA industry 47 Retail sale 2023, 10,033,399 GJ, retrieved independently by this task and by the Supply Chain
+      Analyst. ELECTRIC SHARE 0.60 is ASSU'
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: L_HC_02
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source: &id001
+    citation: UBE model v5, io_findings_v5.json, carrier_composition C, industry 86000 (Danmarks Statistik NAIO1F + ENE2HA 2023, domestic-technology closure)
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'healthcare, PROVISIONAL: once per person-year'
+- input: Electricity
+  output: L_HC_02
+  unit: kWh/line-year
+  status: DERIVED
+  source: *id001
+  value: 195.913887
+  low: 141.44604
+  high: 421.808273
+  note: PROVISIONAL. electricity delivered along healthcare's whole chain; band is v5's low (domestic-only closure) to high (with residential care)
+- input: DistrictHeat
+  output: L_HC_02
+  unit: kWh_th/line-year
+  status: DERIVED
+  source: *id001
+  value: 145.422885
+  low: 104.992512
+  high: 313.099683
+  note: PROVISIONAL. district heat delivered along the chain; band is v5's low (domestic-only closure) to high (with residential care)
+- input: ChainFuels
+  output: L_HC_02
+  unit: kWh_fuel/line-year
+  status: DERIVED
+  source: *id001
+  value: 311.634965
+  low: 224.994422
+  high: 670.959105
+  note: PROVISIONAL. fuels burned along the chain, by all industries; band is v5's low (domestic-only closure) to high (with residential care)
+external:
+- process: Electricity
+  unit: kWh/kWh
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 23, Tabel 5
+    accessed: '2026-11-28'
+  tags:
+    source_class: stock
+    carrier: coal
+  note: 'coal: 17,700 TJ over 130,909 TJ supplied; fuel split between power and heat by the statistic''s 125 % heat rule; times 1.100 for the fuel''s supply chain (EN 52000-1 B.16); band +/-2 % assumed'
+  value: 0.14872927
+  low: 0.14575468
+  high: 0.15170386
+- process: Electricity
+  unit: kWh/kWh
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 23, Tabel 5
+    accessed: '2026-11-28'
+  tags:
+    source_class: stock
+    carrier: gas
+  note: 'natural_gas: 3,602 TJ over 130,909 TJ supplied; fuel split between power and heat by the statistic''s 125 % heat rule; times 1.100 for the fuel''s supply chain (EN 52000-1 B.16); band +/-2 % assumed'
+  value: 0.03026683
+  low: 0.02966149
+  high: 0.03087216
+- process: Electricity
+  unit: kWh/kWh
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 23, Tabel 5
+    accessed: '2026-11-28'
+  tags:
+    source_class: stock
+    carrier: oil
+  note: 'oil: 2,185 TJ over 130,909 TJ supplied; fuel split between power and heat by the statistic''s 125 % heat rule; times 1.100 for the fuel''s supply chain (EN 52000-1 B.16); band +/-2 % assumed'
+  value: 0.01836008
+  low: 0.01799288
+  high: 0.01872728
+- process: Electricity
+  unit: kWh/kWh
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 23, Tabel 5
+    accessed: '2026-11-28'
+  tags:
+    source_class: stock
+    carrier: waste
+  note: 'waste_non_bio: 8,816 TJ over 130,909 TJ supplied; fuel split between power and heat by the statistic''s 125 % heat rule; times 1.000 for the fuel''s supply chain (EN 52000-1 B.16); band +/-2 % assumed'
+  value: 0.06734449
+  low: 0.0659976
+  high: 0.06869138
+- process: Electricity
+  unit: kWh/kWh
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 23, Tabel 5
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: biomass
+  note: 'biomass: 40,526 TJ over 130,909 TJ supplied; fuel split between power and heat by the statistic''s 125 % heat rule; times 1.175 for the fuel''s supply chain (EN 52000-1 B.16); band +/-2 % assumed'
+  value: 0.3637432
+  low: 0.35646834
+  high: 0.37101806
+- process: Electricity
+  unit: kWh/kWh
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 23, Tabel 5
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: biogas
+  note: 'biogas: 2,958 TJ over 130,909 TJ supplied; fuel split between power and heat by the statistic''s 125 % heat rule; times 1.400 for the fuel''s supply chain (EN 52000-1 B.16); band +/-2 % assumed'
+  value: 0.03163419
+  low: 0.0310015
+  high: 0.03226687
+- process: Electricity
+  unit: kWh/kWh
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 23, Tabel 5
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: biogas
+  note: 'bionaturgas: 2,205 TJ over 130,909 TJ supplied; fuel split between power and heat by the statistic''s 125 % heat rule; times 1.400 for the fuel''s supply chain (EN 52000-1 B.16); band +/-2 % assumed'
+  value: 0.02358127
+  low: 0.02310964
+  high: 0.02405289
+- process: Electricity
+  unit: kWh/kWh
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 23, Tabel 5
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: wind
+  note: 'wind: 69,963 TJ over 130,909 TJ supplied; counted 1 for 1; band +/-2 % assumed'
+  value: 0.53443995
+  low: 0.52375116
+  high: 0.54512875
+- process: Electricity
+  unit: kWh/kWh
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 23, Tabel 5
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: sun
+  note: 'solar: 13,169 TJ over 130,909 TJ supplied; counted 1 for 1; band +/-2 % assumed'
+  value: 0.1005966
+  low: 0.09858467
+  high: 0.10260853
+- process: Electricity
+  unit: kWh/kWh
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 23, Tabel 5
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: hydro
+  note: 'hydro: 71 TJ over 130,909 TJ supplied; counted 1 for 1; band +/-2 % assumed'
+  value: 0.00054236
+  low: 0.00053151
+  high: 0.00055321
+- process: Electricity
+  unit: kWh/kWh
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 21, Tabel 4, Nettoelimport
+    accessed: '2026-11-28'
+  tags:
+    source_class: import
+    carrier: imported_electricity
+  note: net imports 11,280 TJ over 130,909 TJ supplied, counted 1 for 1 as the statistic does; band +/-2 % assumed
+  value: 0.08616673
+  low: 0.08444339
+  high: 0.08789006
+- process: DistrictHeat
+  unit: kWh/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 27, Tabel 8
+    accessed: '2026-11-28'
+  tags:
+    source_class: stock
+    carrier: oil
+  note: 'oil: 1,274 TJ over 132,921 TJ net production; fuel split between power and heat by the statistic''s 125 % heat rule; surplus heat carries no fuel; times 1.10 for the fuel''s supply chain (EN 52000-1 B.16); band +/-2
+    % assumed'
+  value: 0.0105431
+  low: 0.01033224
+  high: 0.01075397
+- process: DistrictHeat
+  unit: kWh/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 27, Tabel 8
+    accessed: '2026-11-28'
+  tags:
+    source_class: stock
+    carrier: gas
+  note: 'natural_gas: 6,251 TJ over 132,921 TJ net production; fuel split between power and heat by the statistic''s 125 % heat rule; surplus heat carries no fuel; times 1.10 for the fuel''s supply chain (EN 52000-1 B.16);
+    band +/-2 % assumed'
+  value: 0.05173073
+  low: 0.05069611
+  high: 0.05276534
+- process: DistrictHeat
+  unit: kWh/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 27, Tabel 8
+    accessed: '2026-11-28'
+  tags:
+    source_class: stock
+    carrier: coal
+  note: 'coal: 6,655 TJ over 132,921 TJ net production; fuel split between power and heat by the statistic''s 125 % heat rule; surplus heat carries no fuel; times 1.10 for the fuel''s supply chain (EN 52000-1 B.16); band +/-2
+    % assumed'
+  value: 0.05507407
+  low: 0.05397259
+  high: 0.05617555
+- process: DistrictHeat
+  unit: kWh/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 27, Tabel 8
+    accessed: '2026-11-28'
+  tags:
+    source_class: stock
+    carrier: waste
+  note: 'waste_non_bio: 13,488 TJ over 132,921 TJ net production; fuel split between power and heat by the statistic''s 125 % heat rule; surplus heat carries no fuel; times 1.00 for the fuel''s supply chain (EN 52000-1 B.16);
+    band +/-2 % assumed'
+  value: 0.10147381
+  low: 0.09944433
+  high: 0.10350328
+- process: DistrictHeat
+  unit: kWh/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 27, Tabel 8
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: biomass
+  note: 'straw: 12,381 TJ over 132,921 TJ net production; fuel split between power and heat by the statistic''s 125 % heat rule; surplus heat carries no fuel; times 1.20 for the fuel''s supply chain (EN 52000-1 B.16); band
+    +/-2 % assumed'
+  value: 0.11177466
+  low: 0.10953917
+  high: 0.11401016
+- process: DistrictHeat
+  unit: kWh/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 27, Tabel 8
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: biomass
+  note: 'wood: 45,936 TJ over 132,921 TJ net production; fuel split between power and heat by the statistic''s 125 % heat rule; surplus heat carries no fuel; times 1.20 for the fuel''s supply chain (EN 52000-1 B.16); band
+    +/-2 % assumed'
+  value: 0.41470648
+  low: 0.40641235
+  high: 0.42300061
+- process: DistrictHeat
+  unit: kWh/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 27, Tabel 8
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: biomass
+  note: 'bio_oil: 159 TJ over 132,921 TJ net production; fuel split between power and heat by the statistic''s 125 % heat rule; surplus heat carries no fuel; times 1.50 for the fuel''s supply chain (EN 52000-1 B.16); band
+    +/-2 % assumed'
+  value: 0.0017943
+  low: 0.00175841
+  high: 0.00183018
+- process: DistrictHeat
+  unit: kWh/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 27, Tabel 8
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: biomass
+  note: 'waste_bio: 9,767 TJ over 132,921 TJ net production; fuel split between power and heat by the statistic''s 125 % heat rule; surplus heat carries no fuel; times 1.00 for the fuel''s supply chain (EN 52000-1 B.16); band
+    +/-2 % assumed'
+  value: 0.07347974
+  low: 0.07201014
+  high: 0.07494933
+- process: DistrictHeat
+  unit: kWh/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 27, Tabel 8
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: biogas
+  note: 'biogas: 1,389 TJ over 132,921 TJ net production; fuel split between power and heat by the statistic''s 125 % heat rule; surplus heat carries no fuel; times 1.40 for the fuel''s supply chain (EN 52000-1 B.16); band
+    +/-2 % assumed'
+  value: 0.01462974
+  low: 0.01433715
+  high: 0.01492234
+- process: DistrictHeat
+  unit: kWh/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 27, Tabel 8
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: biogas
+  note: 'bionaturgas: 3,826 TJ over 132,921 TJ net production; fuel split between power and heat by the statistic''s 125 % heat rule; surplus heat carries no fuel; times 1.40 for the fuel''s supply chain (EN 52000-1 B.16);
+    band +/-2 % assumed'
+  value: 0.04029762
+  low: 0.03949167
+  high: 0.04110357
+- process: DistrictHeat
+  unit: kWh/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 27, Tabel 8
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: sun
+  note: 'solar_heat: 2,623 TJ over 132,921 TJ net production; fuel split between power and heat by the statistic''s 125 % heat rule; surplus heat carries no fuel; times 1.00 for the fuel''s supply chain (EN 52000-1 B.16);
+    band +/-2 % assumed'
+  value: 0.01973353
+  low: 0.01933886
+  high: 0.0201282
+- process: DistrictHeat
+  unit: kWh/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 27, Tabel 8
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: geothermal
+  note: 'geothermal: 70 TJ over 132,921 TJ net production; fuel split between power and heat by the statistic''s 125 % heat rule; surplus heat carries no fuel; times 1.00 for the fuel''s supply chain (EN 52000-1 B.16); band
+    +/-2 % assumed'
+  value: 0.00052663
+  low: 0.0005161
+  high: 0.00053716
+- process: DistrictHeat
+  unit: kWh/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 27, Tabel 8, Omgivelsesvarme (varmepumper)
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: ambient_heat
+  note: heat taken from the surroundings by large heat pumps, 2,309 TJ; band +/-2 % assumed
+  value: 0.01737122
+  low: 0.0170238
+  high: 0.01771864
+- process: HeatPumpHeat
+  unit: kWh/kWh_th
+  status: ASSUMED
+  tags:
+    source_class: flow
+    carrier: ambient_heat
+  note: '1 - 1/COP: the heat a home heat pump takes from air or ground'
+  value: 0.71428571
+  low: 0.66666667
+  high: 0.75
+- process: PumpFuel
+  unit: kWh/kWh_fuel
+  status: ASSUMED
+  tags:
+    source_class: stock
+    carrier: oil
+  note: fossil part of the fuel's own energy. Blend 6.8 % biofuel by volume is the tax-table category (Energistatistik 2023, p. 59), 6.3 % by energy with the statistic's heating values; not a measured 2023 share; a share,
+    held fixed
+  distribution: fixed
+  value: 0.937
+- process: PumpFuel
+  unit: kWh/kWh_fuel
+  status: ASSUMED
+  tags:
+    source_class: flow
+    carrier: biofuel
+  note: biofuel part of the fuel's own energy; same caveat; a share, held fixed
+  distribution: fixed
+  value: 0.063
+- process: PumpFuel
+  unit: kWh/kWh_fuel
+  status: DATABASE
+  tags:
+    source_class: stock
+    carrier: oil_upstream
+  source:
+    citation: 'DS/EN ISO 52000-1, Table B.16, default factors for the supply of fuels, as used by Energistyrelsen in ''Bilag 6: 2050-maal'' (2025)'
+    year: 2025
+    locator: fossil fuel 1.1 for 1, liquid biofuel 1.5 for 1
+    accessed: '2026-11-28'
+  note: 'supply of the fuel (extraction, refining, delivery): European standard defaults on the pump blend, 0.937 x 0.1 + 0.063 x 0.5 = 0.1252, so 1.125 for 1 at the pump. DJ ruling of 28 Nov 2026; replaces model v5''s assumed
+    1.18. High end 0.21 is the EU refinery figure in the project''s tomato route note'
+  value: 0.1252
+  low: 0.1
+  high: 0.21
+- process: ShopHeat
+  unit: kWh/kWh_heat
+  status: ASSUMED
+  tags:
+    source_class: stock
+    carrier: gas_and_heat
+  note: model v5 non_electric_delivered_to_primary_factor 1.1 (1.05 to 1.2)
+  value: 1.1
+  low: 1.05
+  high: 1.2
+- process: ChainFuels
+  unit: kWh/kWh_fuel
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source: *id001
+  tags:
+    source_class: stock
+    carrier: chain_fuels
+  note: fuels as burned, counted at their own energy; the fuel mix is not split here
+- process: ChainFuels
+  unit: kWh/kWh_fuel
+  status: ASSUMED
+  value: 0.1
+  low: 0.0
+  high: 0.2
+  tags:
+    source_class: stock
+    carrier: chain_fuel_supply
+  note: 'supply of those fuels: EN 52000-1 fossil default 1.1 applied to the whole mix, because the mix is not split; model v5 counts 1.0'
+correlation_groups:
+  space_heat_calibration_R48:
+  - HomeHeat->L_H_01
+  - HomeHeat->L_H_03
+  healthcare_scope:
+  - Electricity->L_HC_02
+  - DistrictHeat->L_HC_02
+  - ChainFuels->L_HC_02

@@ -1,0 +1,269 @@
+<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>CED report</title><style>
+    :root{--bg:#fbfbfd;--fg:#1a1f2b;--mut:#4a6b8a;--acc:#c8541b;--line:#d9dee7;--card:#fff}
+    body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 ui-sans-serif,system-ui,Segoe UI,Helvetica,Arial;padding:16px}
+    main{max-width:980px;margin:0 auto} h1{font-size:22px;margin:0 0 4px} h2{font-size:16px;margin:28px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+    .mut{color:var(--mut)} .acc{color:var(--acc)} .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
+    .big{font-size:30px;font-weight:700} table{border-collapse:collapse;width:100%;font-size:13px} th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+    th{color:var(--mut);font-weight:600} code{background:#eef2f7;padding:1px 4px;border-radius:3px} .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:700px){.grid{grid-template-columns:1fr}}
+    </style></head><body><main>
+<h1>Denmark 2023 matrix model, stage 1 :: base</h1><div class='mut'>Functional unit: 1 person-year of PersonYear · Denmark · calendar year 2023, annual mean · core 0.2.0 · seed 20260907 · 2026-11-28T04:20:26+00:00</div>
+<h2>2 · Headline</h2><div class='card'>
+<div class='mut'>kWh external energy per functional unit</div><div class='big'>4,678 – 5,763</div><div>median 5,170 · mean 5,189 · <span class='acc'>central (deterministic) 4,687</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 90" width="100%" style="font-family:ui-sans-serif,system-ui,Segoe UI,Helvetica,Arial;font-size:12px;max-width:640px">
+<text x="0" y="16" fill="#1a1f2b" font-weight="600">Interval (5th – 95th percentile) with median; the central deterministic value marked.</text>
+<line x1="121.5" y1="50" x2="499.6" y2="50" stroke="#4a6b8a" stroke-width="10" stroke-linecap="round" opacity="0.5"/>
+<line x1="292.9" y1="38" x2="292.9" y2="62" stroke="#1a1f2b" stroke-width="2"/>
+<circle cx="124.6" cy="50" r="5" fill="#c8541b"/>
+<text x="121.5" y="80" fill="#4a6b8a" text-anchor="middle">p05 4,678</text>
+<text x="292.9" y="30" fill="#1a1f2b" text-anchor="middle">median 5,170</text>
+<text x="499.6" y="80" fill="#4a6b8a" text-anchor="middle">p95 5,763</text>
+<text x="124.6" y="30" fill="#c8541b" text-anchor="middle">central 4,687</text>
+</svg></div>
+<h2>The chain, two ways</h2><div class='card'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1290 520" width="100%" style="font-family:ui-sans-serif,system-ui,Segoe UI,Helvetica,Arial;font-size:12px;max-width:1290px">
+<text x="30" y="20" fill="#1a1f2b" font-weight="600">Backward-opening chain: start at the finished good, open each input one tier back. Edge = kWh external energy flowing through that input, per functional unit.</text>
+<path d="M230,255.0 C295.0,255.0 295.0,57.0 360,57.0" fill="none" stroke="#8a94a6" stroke-width="6.6" opacity="0.75"/>
+<text x="352" y="51.0" fill="#c8541b" text-anchor="end" font-size="11">1,373 kWh</text>
+<path d="M560,57.0 C625.0,57.0 625.0,57.0 690,57.0" fill="none" stroke="#8a94a6" stroke-width="6.6" opacity="0.75"/>
+<text x="682" y="51.0" fill="#c8541b" text-anchor="end" font-size="11">1,373 kWh</text>
+<path d="M230,255.0 C295.0,255.0 295.0,156.0 360,156.0" fill="none" stroke="#8a94a6" stroke-width="4.4" opacity="0.75"/>
+<text x="352" y="150.0" fill="#c8541b" text-anchor="end" font-size="11">818 kWh</text>
+<path d="M560,156.0 C625.0,156.0 625.0,101.0 690,101.0" fill="none" stroke="#8a94a6" stroke-width="2.4" opacity="0.75"/>
+<text x="682" y="95.0" fill="#c8541b" text-anchor="end" font-size="11">343 kWh</text>
+<path d="M560,156.0 C625.0,156.0 625.0,145.0 690,145.0" fill="none" stroke="#8a94a6" stroke-width="2.2" opacity="0.75"/>
+<text x="682" y="139.0" fill="#c8541b" text-anchor="end" font-size="11">296 kWh</text>
+<path d="M890,145.0 C955.0,145.0 955.0,145.0 1020,145.0" fill="none" stroke="#8a94a6" stroke-width="1.1" opacity="0.75"/>
+<text x="1012" y="139.0" fill="#c8541b" text-anchor="end" font-size="11">20.9 kWh</text>
+<path d="M560,156.0 C625.0,156.0 625.0,211.0 690,211.0" fill="none" stroke="#8a94a6" stroke-width="1.7" opacity="0.75"/>
+<text x="682" y="205.0" fill="#c8541b" text-anchor="end" font-size="11">179 kWh</text>
+<path d="M890,211.0 C955.0,211.0 955.0,189.0 1020,189.0" fill="none" stroke="#8a94a6" stroke-width="1.1" opacity="0.75"/>
+<text x="1012" y="183.0" fill="#c8541b" text-anchor="end" font-size="11">35.8 kWh</text>
+<path d="M890,211.0 C955.0,211.0 955.0,233.0 1020,233.0" fill="none" stroke="#8a94a6" stroke-width="1.1" opacity="0.75"/>
+<text x="1012" y="227.0" fill="#c8541b" text-anchor="end" font-size="11">12.8 kWh</text>
+<path d="M230,255.0 C295.0,255.0 295.0,299.0 360,299.0" fill="none" stroke="#8a94a6" stroke-width="3.4" opacity="0.75"/>
+<text x="352" y="293.0" fill="#c8541b" text-anchor="end" font-size="11">580 kWh</text>
+<path d="M560,299.0 C625.0,299.0 625.0,299.0 690,299.0" fill="none" stroke="#8a94a6" stroke-width="3.4" opacity="0.75"/>
+<text x="682" y="293.0" fill="#c8541b" text-anchor="end" font-size="11">580 kWh</text>
+<path d="M890,299.0 C955.0,299.0 955.0,277.0 1020,277.0" fill="none" stroke="#8a94a6" stroke-width="3.1" opacity="0.75"/>
+<text x="1012" y="271.0" fill="#c8541b" text-anchor="end" font-size="11">504 kWh</text>
+<path d="M890,299.0 C955.0,299.0 955.0,321.0 1020,321.0" fill="none" stroke="#8a94a6" stroke-width="1.3" opacity="0.75"/>
+<text x="1012" y="315.0" fill="#c8541b" text-anchor="end" font-size="11">75.9 kWh</text>
+<path d="M230,255.0 C295.0,255.0 295.0,387.0 360,387.0" fill="none" stroke="#8a94a6" stroke-width="2.9" opacity="0.75"/>
+<text x="352" y="381.0" fill="#c8541b" text-anchor="end" font-size="11">456 kWh</text>
+<path d="M560,387.0 C625.0,387.0 625.0,387.0 690,387.0" fill="none" stroke="#8a94a6" stroke-width="2.9" opacity="0.75"/>
+<text x="682" y="381.0" fill="#c8541b" text-anchor="end" font-size="11">456 kWh</text>
+<path d="M890,387.0 C955.0,387.0 955.0,365.0 1020,365.0" fill="none" stroke="#8a94a6" stroke-width="2.6" opacity="0.75"/>
+<text x="1012" y="359.0" fill="#c8541b" text-anchor="end" font-size="11">396 kWh</text>
+<path d="M890,387.0 C955.0,387.0 955.0,409.0 1020,409.0" fill="none" stroke="#8a94a6" stroke-width="1.2" opacity="0.75"/>
+<text x="1012" y="403.0" fill="#c8541b" text-anchor="end" font-size="11">59.6 kWh</text>
+<path d="M230,255.0 C295.0,255.0 295.0,453.0 360,453.0" fill="none" stroke="#8a94a6" stroke-width="7.0" opacity="0.75"/>
+<text x="352" y="447.0" fill="#c8541b" text-anchor="end" font-size="11">1,460 kWh</text>
+<rect x="30" y="238.0" width="200" height="34" rx="6" fill="#fde8dc" stroke="#8a94a6"/>
+<text x="38" y="252.0" fill="#1a1f2b" font-weight="600">PersonYear</text>
+<text x="38" y="266.0" fill="#4a6b8a" font-size="10.5">tier 0</text>
+<rect x="360" y="40.0" width="200" height="34" rx="6" fill="#eef2f7" stroke="#8a94a6"/>
+<text x="368" y="54.0" fill="#1a1f2b" font-weight="600">L_TR_01L</text>
+<text x="368" y="68.0" fill="#4a6b8a" font-size="10.5">tier 1</text>
+<rect x="690" y="40" width="200" height="34" rx="6" fill="#eef2f7" stroke="#8a94a6"/>
+<text x="698" y="54" fill="#1a1f2b" font-weight="600">PumpFuel</text>
+<text x="698" y="68" fill="#4a6b8a" font-size="10.5">tier 2 · external in: 1,373 kWh</text>
+<rect x="360" y="139.0" width="200" height="34" rx="6" fill="#eef2f7" stroke="#8a94a6"/>
+<text x="368" y="153.0" fill="#1a1f2b" font-weight="600">L_HC_02</text>
+<text x="368" y="167.0" fill="#4a6b8a" font-size="10.5">tier 1</text>
+<rect x="690" y="84" width="200" height="34" rx="6" fill="#eef2f7" stroke="#8a94a6"/>
+<text x="698" y="98" fill="#1a1f2b" font-weight="600">ChainFuels</text>
+<text x="698" y="112" fill="#4a6b8a" font-size="10.5">tier 2 · external in: 343 kWh</text>
+<rect x="690" y="128.0" width="200" height="34" rx="6" fill="#eef2f7" stroke="#8a94a6"/>
+<text x="698" y="142.0" fill="#1a1f2b" font-weight="600">Electricity</text>
+<text x="698" y="156.0" fill="#4a6b8a" font-size="10.5">tier 2 · external in: 275 kWh</text>
+<rect x="1020" y="128" width="200" height="34" rx="6" fill="#eef2f7" stroke="#8a94a6"/>
+<text x="1028" y="142" fill="#1a1f2b" font-weight="600">Electricity</text>
+<text x="1028" y="156" fill="#4a6b8a" font-size="10.5">tier 3 · external in: 19.4 kWh</text>
+<rect x="690" y="194.0" width="200" height="34" rx="6" fill="#eef2f7" stroke="#8a94a6"/>
+<text x="698" y="208.0" fill="#1a1f2b" font-weight="600">DistrictHeat</text>
+<text x="698" y="222.0" fill="#4a6b8a" font-size="10.5">tier 2 · external in: 130 kWh</text>
+<rect x="1020" y="172" width="200" height="34" rx="6" fill="#eef2f7" stroke="#8a94a6"/>
+<text x="1028" y="186" fill="#1a1f2b" font-weight="600">DistrictHeat</text>
+<text x="1028" y="200" fill="#4a6b8a" font-size="10.5">tier 3 · external in: 26.1 kWh</text>
+<rect x="1020" y="216" width="200" height="34" rx="6" fill="#eef2f7" stroke="#8a94a6"/>
+<text x="1028" y="230" fill="#1a1f2b" font-weight="600">Electricity</text>
+<text x="1028" y="244" fill="#4a6b8a" font-size="10.5">tier 3 · external in: 11.9 kWh</text>
+<rect x="360" y="282.0" width="200" height="34" rx="6" fill="#eef2f7" stroke="#8a94a6"/>
+<text x="368" y="296.0" fill="#1a1f2b" font-weight="600">L_H_01</text>
+<text x="368" y="310.0" fill="#4a6b8a" font-size="10.5">tier 1</text>
+<rect x="690" y="282.0" width="200" height="34" rx="6" fill="#eef2f7" stroke="#8a94a6"/>
+<text x="698" y="296.0" fill="#1a1f2b" font-weight="600">HomeHeat</text>
+<text x="698" y="310.0" fill="#4a6b8a" font-size="10.5">tier 2</text>
+<rect x="1020" y="260" width="200" height="34" rx="6" fill="#eef2f7" stroke="#8a94a6"/>
+<text x="1028" y="274" fill="#1a1f2b" font-weight="600">DistrictHeat</text>
+<text x="1028" y="288" fill="#4a6b8a" font-size="10.5">tier 3 · external in: 367 kWh</text>
+<rect x="1020" y="304" width="200" height="34" rx="6" fill="#eef2f7" stroke="#8a94a6"/>
+<text x="1028" y="318" fill="#1a1f2b" font-weight="600">HeatPumpHeat</text>
+<text x="1028" y="332" fill="#4a6b8a" font-size="10.5">tier 3</text>
+<rect x="360" y="370.0" width="200" height="34" rx="6" fill="#eef2f7" stroke="#8a94a6"/>
+<text x="368" y="384.0" fill="#1a1f2b" font-weight="600">L_H_02</text>
+<text x="368" y="398.0" fill="#4a6b8a" font-size="10.5">tier 1</text>
+<rect x="690" y="370.0" width="200" height="34" rx="6" fill="#eef2f7" stroke="#8a94a6"/>
+<text x="698" y="384.0" fill="#1a1f2b" font-weight="600">HomeHeat</text>
+<text x="698" y="398.0" fill="#4a6b8a" font-size="10.5">tier 2</text>
+<rect x="1020" y="348" width="200" height="34" rx="6" fill="#eef2f7" stroke="#8a94a6"/>
+<text x="1028" y="362" fill="#1a1f2b" font-weight="600">DistrictHeat</text>
+<text x="1028" y="376" fill="#4a6b8a" font-size="10.5">tier 3 · external in: 288 kWh</text>
+<rect x="1020" y="392" width="200" height="34" rx="6" fill="#eef2f7" stroke="#8a94a6"/>
+<text x="1028" y="406" fill="#1a1f2b" font-weight="600">HeatPumpHeat</text>
+<text x="1028" y="420" fill="#4a6b8a" font-size="10.5">tier 3</text>
+<rect x="360" y="436" width="200" height="34" rx="6" fill="#eef2f7" stroke="#8a94a6"/>
+<text x="368" y="450" fill="#1a1f2b" font-weight="600">15 other inputs</text>
+<text x="368" y="464" fill="#4a6b8a" font-size="10.5">tier 1</text>
+</svg></div><div class='card'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" width="100%" style="font-family:ui-sans-serif,system-ui,Segoe UI,Helvetica,Arial;font-size:12px;max-width:820px">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c8541b"/></marker></defs>
+<text x="20" y="22" fill="#1a1f2b" font-weight="600">The interdependent loop a tree cannot draw. Arrow = "supplies". A cycle means the inverse, not addition.</text>
+<path d="M218.0,74.0 C260.0,30.0 260.0,120.0 218.0,88.0" fill="none" stroke="#c8541b" stroke-width="1.6" marker-end="url(#arr)"/>
+<circle cx="200.0" cy="80.0" r="24" fill="#eef2f7" stroke="#8a94a6"/>
+<text x="200.0" y="84.0" fill="#1a1f2b" text-anchor="middle" font-size="11" font-weight="600">DistrictHeat</text>
+<text x="380" y="70" fill="#1a1f2b" font-weight="600">Loop members: 1 of 27 processes</text>
+<text x="380" y="92" fill="#4a6b8a">ρ(A) = 0.2000  (converges because &lt; 1)</text>
+<text x="380" y="114" fill="#4a6b8a">Tier 1 (plain addition) = 0 kWh</text>
+<text x="380" y="136" fill="#4a6b8a">All tiers (the inverse)  = 4,687 kWh</text>
+<text x="380" y="158" fill="#c8541b" font-weight="600">Addition misses 4,687 kWh (100.0 %)</text>
+<text x="380" y="190" fill="#4a6b8a">99 % of the total is reached by tier 5; 99.9 % by tier 6.</text>
+<text x="380" y="212" fill="#4a6b8a">1 further smaller cycle(s) not drawn.</text>
+</svg></div>
+<h2>3 · Decomposition</h2><div class='grid'>
+<div class='card'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 392" width="100%" style="font-family:ui-sans-serif,system-ui,Segoe UI,Helvetica,Arial;font-size:12px;max-width:640px">
+<text x="0" y="16" fill="#1a1f2b" font-weight="600">By tag &#x27;carrier&#x27;</text>
+<text x="0" y="44" fill="#1a1f2b">biomass</text>
+<rect x="210" y="33" width="340.0" height="14" fill="#4a6b8a" rx="2"/>
+<text x="556.0" y="44" fill="#4a6b8a">1,173 kWh · 25.0 %</text>
+<text x="0" y="66" fill="#1a1f2b">oil</text>
+<rect x="210" y="55" width="326.6" height="14" fill="#4a6b8a" rx="2"/>
+<text x="542.6" y="66" fill="#4a6b8a">1,126 kWh · 24.0 %</text>
+<text x="0" y="88" fill="#1a1f2b">wind</text>
+<rect x="210" y="77" width="199.6" height="14" fill="#4a6b8a" rx="2"/>
+<text x="415.6" y="88" fill="#4a6b8a">688 kWh · 14.7 %</text>
+<text x="0" y="110" fill="#1a1f2b">chain_fuels</text>
+<rect x="210" y="99" width="90.3" height="14" fill="#4a6b8a" rx="2"/>
+<text x="306.3" y="110" fill="#4a6b8a">312 kWh · 6.6 %</text>
+<text x="0" y="132" fill="#1a1f2b">coal</text>
+<rect x="210" y="121" width="74.2" height="14" fill="#4a6b8a" rx="2"/>
+<text x="290.2" y="132" fill="#4a6b8a">256 kWh · 5.5 %</text>
+<text x="0" y="154" fill="#1a1f2b">oil_upstream</text>
+<rect x="210" y="143" width="60.7" height="14" fill="#4a6b8a" rx="2"/>
+<text x="276.7" y="154" fill="#4a6b8a">209 kWh · 4.5 %</text>
+<text x="0" y="176" fill="#1a1f2b">waste</text>
+<rect x="210" y="165" width="59.6" height="14" fill="#4a6b8a" rx="2"/>
+<text x="275.6" y="176" fill="#4a6b8a">205 kWh · 4.4 %</text>
+<text x="0" y="198" fill="#1a1f2b">sun</text>
+<rect x="210" y="187" width="44.3" height="14" fill="#4a6b8a" rx="2"/>
+<text x="260.3" y="198" fill="#4a6b8a">153 kWh · 3.3 %</text>
+<text x="0" y="220" fill="#1a1f2b">biogas</text>
+<rect x="210" y="209" width="39.3" height="14" fill="#4a6b8a" rx="2"/>
+<text x="255.3" y="220" fill="#4a6b8a">135 kWh · 2.9 %</text>
+<text x="0" y="242" fill="#1a1f2b">gas_and_heat</text>
+<rect x="210" y="231" width="32.5" height="14" fill="#4a6b8a" rx="2"/>
+<text x="248.5" y="242" fill="#4a6b8a">112 kWh · 2.4 %</text>
+<text x="0" y="264" fill="#1a1f2b">imported_electricity</text>
+<rect x="210" y="253" width="32.2" height="14" fill="#4a6b8a" rx="2"/>
+<text x="248.2" y="264" fill="#4a6b8a">111 kWh · 2.4 %</text>
+<text x="0" y="286" fill="#1a1f2b">gas</text>
+<rect x="210" y="275" width="28.9" height="14" fill="#4a6b8a" rx="2"/>
+<text x="244.9" y="286" fill="#4a6b8a">99.5 kWh · 2.1 %</text>
+<text x="0" y="308" fill="#1a1f2b">biofuel</text>
+<rect x="210" y="297" width="21.3" height="14" fill="#4a6b8a" rx="2"/>
+<text x="237.3" y="308" fill="#4a6b8a">73.3 kWh · 1.6 %</text>
+<text x="0" y="330" fill="#1a1f2b">chain_fuel_supply</text>
+<rect x="210" y="319" width="9.0" height="14" fill="#4a6b8a" rx="2"/>
+<text x="225.0" y="330" fill="#4a6b8a">31.2 kWh · 0.7 %</text>
+<text x="0" y="352" fill="#1a1f2b">hydro</text>
+<rect x="210" y="341" width="0.2" height="14" fill="#4a6b8a" rx="2"/>
+<text x="216.2" y="352" fill="#4a6b8a">0.699 kWh · 0.0 %</text>
+<text x="0" y="374" fill="#1a1f2b">geothermal</text>
+<rect x="210" y="363" width="0.2" height="14" fill="#4a6b8a" rx="2"/>
+<text x="216.2" y="374" fill="#4a6b8a">0.616 kWh · 0.0 %</text>
+</svg></div>
+<div class='card'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 106" width="100%" style="font-family:ui-sans-serif,system-ui,Segoe UI,Helvetica,Arial;font-size:12px;max-width:640px">
+<text x="0" y="16" fill="#1a1f2b" font-weight="600">By tag &#x27;source_class&#x27;</text>
+<text x="0" y="44" fill="#1a1f2b">stock</text>
+<rect x="210" y="33" width="340.0" height="14" fill="#4a6b8a" rx="2"/>
+<text x="556.0" y="44" fill="#4a6b8a">2,352 kWh · 50.2 %</text>
+<text x="0" y="66" fill="#1a1f2b">flow</text>
+<rect x="210" y="55" width="321.5" height="14" fill="#4a6b8a" rx="2"/>
+<text x="537.5" y="66" fill="#4a6b8a">2,224 kWh · 47.4 %</text>
+<text x="0" y="88" fill="#1a1f2b">import</text>
+<rect x="210" y="77" width="16.0" height="14" fill="#4a6b8a" rx="2"/>
+<text x="232.0" y="88" fill="#4a6b8a">111 kWh · 2.4 %</text>
+</svg></div>
+<div class='card'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 370" width="100%" style="font-family:ui-sans-serif,system-ui,Segoe UI,Helvetica,Arial;font-size:12px;max-width:640px">
+<text x="0" y="16" fill="#1a1f2b" font-weight="600">By upstream tier (e·Aᵏ·f)</text>
+<text x="0" y="44" fill="#1a1f2b">tier 2</text>
+<rect x="210" y="33" width="340.0" height="14" fill="#4a6b8a" rx="2"/>
+<text x="556.0" y="44" fill="#4a6b8a">3,409 kWh · 72.7 %</text>
+<text x="0" y="66" fill="#1a1f2b">tier 3</text>
+<rect x="210" y="55" width="84.6" height="14" fill="#4a6b8a" rx="2"/>
+<text x="300.6" y="66" fill="#4a6b8a">849 kWh · 18.1 %</text>
+<text x="0" y="88" fill="#1a1f2b">tier 4</text>
+<rect x="210" y="77" width="35.7" height="14" fill="#4a6b8a" rx="2"/>
+<text x="251.7" y="88" fill="#4a6b8a">358 kWh · 7.6 %</text>
+<text x="0" y="110" fill="#1a1f2b">tier 5</text>
+<rect x="210" y="99" width="5.8" height="14" fill="#4a6b8a" rx="2"/>
+<text x="221.8" y="110" fill="#4a6b8a">57.7 kWh · 1.2 %</text>
+<text x="0" y="132" fill="#1a1f2b">tier 6</text>
+<rect x="210" y="121" width="1.1" height="14" fill="#4a6b8a" rx="2"/>
+<text x="217.1" y="132" fill="#4a6b8a">10.6 kWh · 0.2 %</text>
+<text x="0" y="154" fill="#1a1f2b">tier 7</text>
+<rect x="210" y="143" width="0.2" height="14" fill="#4a6b8a" rx="2"/>
+<text x="216.2" y="154" fill="#4a6b8a">2.04 kWh · 0.0 %</text>
+<text x="0" y="176" fill="#1a1f2b">tier 8</text>
+<rect x="210" y="165" width="0.0" height="14" fill="#4a6b8a" rx="2"/>
+<text x="216.0" y="176" fill="#4a6b8a">0.403 kWh · 0.0 %</text>
+<text x="0" y="198" fill="#1a1f2b">tier 9</text>
+<rect x="210" y="187" width="0.0" height="14" fill="#4a6b8a" rx="2"/>
+<text x="216.0" y="198" fill="#4a6b8a">0.0803 kWh · 0.0 %</text>
+<text x="0" y="220" fill="#1a1f2b">tier 10</text>
+<rect x="210" y="209" width="0.0" height="14" fill="#4a6b8a" rx="2"/>
+<text x="216.0" y="220" fill="#4a6b8a">0.016 kWh · 0.0 %</text>
+<text x="0" y="242" fill="#1a1f2b">tier 11</text>
+<rect x="210" y="231" width="0.0" height="14" fill="#4a6b8a" rx="2"/>
+<text x="216.0" y="242" fill="#4a6b8a">0.00321 kWh · 0.0 %</text>
+<text x="0" y="264" fill="#1a1f2b">tier 12</text>
+<rect x="210" y="253" width="0.0" height="14" fill="#4a6b8a" rx="2"/>
+<text x="216.0" y="264" fill="#4a6b8a">0.000641 kWh · 0.0 %</text>
+<text x="0" y="286" fill="#1a1f2b">tier 13</text>
+<rect x="210" y="275" width="0.0" height="14" fill="#4a6b8a" rx="2"/>
+<text x="216.0" y="286" fill="#4a6b8a">0.000128 kWh · 0.0 %</text>
+<text x="0" y="308" fill="#1a1f2b">tier 14</text>
+<rect x="210" y="297" width="0.0" height="14" fill="#4a6b8a" rx="2"/>
+<text x="216.0" y="308" fill="#4a6b8a">2.56e-05 kWh · 0.0 %</text>
+<text x="0" y="330" fill="#1a1f2b">tier 15</text>
+<rect x="210" y="319" width="0.0" height="14" fill="#4a6b8a" rx="2"/>
+<text x="216.0" y="330" fill="#4a6b8a">5.13e-06 kWh · 0.0 %</text>
+<text x="0" y="352" fill="#1a1f2b">tier 16</text>
+<rect x="210" y="341" width="0.0" height="14" fill="#4a6b8a" rx="2"/>
+<text x="216.0" y="352" fill="#4a6b8a">1.03e-06 kWh · 0.0 %</text>
+</svg></div><div class='card'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 150" width="100%" style="font-family:ui-sans-serif,system-ui,Segoe UI,Helvetica,Arial;font-size:12px;max-width:640px">
+<text x="0" y="16" fill="#1a1f2b" font-weight="600">By originating process (e_i · (L f)_i)</text>
+<text x="0" y="44" fill="#1a1f2b">Electricity</text>
+<rect x="210" y="33" width="340.0" height="14" fill="#4a6b8a" rx="2"/>
+<text x="556.0" y="44" fill="#4a6b8a">1,810 kWh · 38.6 %</text>
+<text x="0" y="66" fill="#1a1f2b">PumpFuel</text>
+<rect x="210" y="55" width="258.0" height="14" fill="#4a6b8a" rx="2"/>
+<text x="474.0" y="66" fill="#4a6b8a">1,373 kWh · 29.3 %</text>
+<text x="0" y="88" fill="#1a1f2b">DistrictHeat</text>
+<rect x="210" y="77" width="196.9" height="14" fill="#4a6b8a" rx="2"/>
+<text x="412.9" y="88" fill="#4a6b8a">1,048 kWh · 22.4 %</text>
+<text x="0" y="110" fill="#1a1f2b">ChainFuels</text>
+<rect x="210" y="99" width="64.4" height="14" fill="#4a6b8a" rx="2"/>
+<text x="280.4" y="110" fill="#4a6b8a">343 kWh · 7.3 %</text>
+<text x="0" y="132" fill="#1a1f2b">ShopHeat</text>
+<rect x="210" y="121" width="21.1" height="14" fill="#4a6b8a" rx="2"/>
+<text x="237.1" y="132" fill="#4a6b8a">112 kWh · 2.4 %</text>
+</svg></div></div>
+<div class='card'><b>ε per unit of each process</b><table><thead><tr><th>process</th><th>kWh per unit</th></tr></thead><tbody><tr><td>PersonYear</td><td>4,687</td></tr><tr><td>Electricity</td><td>1.51</td></tr><tr><td>DistrictHeat</td><td>1.23</td></tr><tr><td>HeatPumpHeat</td><td>0.432</td></tr><tr><td>HomeHeat</td><td>0.99</td></tr><tr><td>PumpFuel</td><td>1.18</td></tr><tr><td>ShopHeat</td><td>1.10</td></tr><tr><td>ChainFuels</td><td>1.10</td></tr><tr><td>L_H_01</td><td>580</td></tr><tr><td>L_H_02</td><td>456</td></tr><tr><td>L_H_03</td><td>83.7</td></tr><tr><td>L_A_01</td><td>129</td></tr><tr><td>L_A_02</td><td>113</td></tr><tr><td>L_A_03</td><td>148</td></tr><tr><td>L_A_04</td><td>125</td></tr><tr><td>L_A_05</td><td>60.5</td></tr><tr><td>L_CM_01</td><td>45.4</td></tr><tr><td>L_CM_02</td><td>43.8</td></tr><tr><td>L_CM_03</td><td>5.90</td></tr><tr><td>L_CM_05</td><td>31.8</td></tr><tr><td>L_TR_01E</td><td>207</td></tr><tr><td>L_V_01</td><td>73.0</td></tr><tr><td>L_W_01</td><td>13.8</td></tr><tr><td>L_W_02</td><td>36.7</td></tr><tr><td>L_TR_01L</td><td>1,373</td></tr><tr><td>L_F_25</td><td>343</td></tr><tr><td>L_HC_02</td><td>818</td></tr></tbody></table></div>
+<h2>4 · Assumptions (ASSUMED records, ×0.5 / ×2 swing, largest first)</h2><div class='card'>
+<table><thead><tr><th>kind</th><th>key</th><th>value</th><th>unit</th><th>x0.5</th><th>x2</th><th>swing</th><th>swing_pct</th></tr></thead><tbody><tr><td>external</td><td>EXTERNAL -&gt; PumpFuel {&#x27;source_class&#x27;: &#x27;stock&#x27;, &#x27;carrier&#x27;: &#x27;oil&#x27;}</td><td>0.937</td><td>kWh/kWh_fuel</td><td>4,142</td><td>5,777</td><td>1,090</td><td>23.3</td></tr><tr><td>coefficient</td><td>DistrictHeat -&gt; HomeHeat</td><td>0.7</td><td>kWh_th/kWh_th</td><td>4,200</td><td>5,659</td><td>973</td><td>20.8</td></tr><tr><td>external</td><td>EXTERNAL -&gt; PumpFuel {&#x27;source_class&#x27;: &#x27;stock&#x27;, &#x27;carrier&#x27;: &#x27;oil_upstream&#x27;}</td><td>0.18</td><td>kWh/kWh_fuel</td><td>4,582</td><td>4,896</td><td>209</td><td>4.47</td></tr><tr><td>coefficient</td><td>Electricity -&gt; L_A_03</td><td>98.0</td><td>kWh/line-year</td><td>4,613</td><td>4,835</td><td>148</td><td>3.16</td></tr><tr><td>coefficient</td><td>Electricity -&gt; HeatPumpHeat</td><td>0.286</td><td>kWh/kWh_th</td><td>4,614</td><td>4,833</td><td>146</td><td>3.12</td></tr><tr><td>coefficient</td><td>HeatPumpHeat -&gt; HomeHeat</td><td>0.3</td><td>kWh_th/kWh_th</td><td>4,614</td><td>4,833</td><td>146</td><td>3.12</td></tr><tr><td>coefficient</td><td>Electricity -&gt; L_A_01</td><td>85.0</td><td>kWh/line-year</td><td>4,622</td><td>4,815</td><td>129</td><td>2.74</td></tr><tr><td>coefficient</td><td>Electricity -&gt; L_A_04</td><td>83.0</td><td>kWh/line-year</td><td>4,624</td><td>4,812</td><td>125</td><td>2.68</td></tr><tr><td>coefficient</td><td>Electricity -&gt; L_A_02</td><td>75.0</td><td>kWh/line-year</td><td>4,630</td><td>4,800</td><td>113</td><td>2.42</td></tr><tr><td>external</td><td>EXTERNAL -&gt; ShopHeat {&#x27;source_class&#x27;: &#x27;stock&#x27;, &#x27;carrier&#x27;: &#x27;gas_and_heat&#x27;}</td><td>1.10</td><td>kWh/kWh_heat</td><td>4,631</td><td>4,799</td><td>112</td><td>2.39</td></tr><tr><td>coefficient</td><td>HomeHeat -&gt; L_H_03</td><td>84.5</td><td>kWh_th/line-year</td><td>4,645</td><td>4,770</td><td>83.7</td><td>1.79</td></tr><tr><td>external</td><td>EXTERNAL -&gt; PumpFuel {&#x27;source_class&#x27;: &#x27;flow&#x27;, &#x27;carrier&#x27;: &#x27;biofuel&#x27;}</td><td>0.063</td><td>kWh/kWh_fuel</td><td>4,650</td><td>4,760</td><td>73.3</td><td>1.56</td></tr><tr><td>coefficient</td><td>Electricity -&gt; L_V_01</td><td>48.3</td><td>kWh/line-year</td><td>4,650</td><td>4,760</td><td>73.0</td><td>1.56</td></tr><tr><td>coefficient</td><td>Electricity -&gt; L_A_05</td><td>40.0</td><td>kWh/line-year</td><td>4,657</td><td>4,747</td><td>60.5</td><td>1.29</td></tr><tr><td>coefficient</td><td>Electricity -&gt; L_CM_02</td><td>29.0</td><td>kWh/line-year</td><td>4,665</td><td>4,731</td><td>43.8</td><td>0.936</td></tr><tr><td>coefficient</td><td>Electricity -&gt; L_CM_05</td><td>21.0</td><td>kWh/line-year</td><td>4,671</td><td>4,718</td><td>31.8</td><td>0.677</td></tr><tr><td>external</td><td>EXTERNAL -&gt; ChainFuels {&#x27;source_class&#x27;: &#x27;stock&#x27;, &#x27;carrier&#x27;: &#x27;chain_fuel_supply&#x27;}</td><td>0.1</td><td>kWh/kWh_fuel</td><td>4,671</td><td>4,718</td><td>31.2</td><td>0.665</td></tr></tbody></table></div>
+<h2>5 · Sources (MEASURED / DATABASE / DERIVED records)</h2><div class='card'><table><thead><tr><th>kind</th><th>key</th><th>value</th><th>unit</th><th>status</th><th>source</th></tr></thead><tbody><tr><td>coefficient</td><td>Electricity -&gt; Electricity</td><td>0.0705</td><td>kWh/kWh</td><td>DATABASE</td><td>citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download); year: 2023; locator: p. 21, Tabel 4, Distributionstab m.m.; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>DistrictHeat -&gt; DistrictHeat</td><td>0.2</td><td>kWh_th/kWh_th</td><td>DATABASE</td><td>citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download); year: 2023; locator: p. 25, Tabel 7, Distributionstab; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>Electricity -&gt; DistrictHeat</td><td>0.0582</td><td>kWh/kWh_th</td><td>DATABASE</td><td>citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download); year: 2023; locator: p. 27, Tabel 8, El (elpatroner, varmepumper, overskudsvarme, solvarmeanlaeg); accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>L_H_01 -&gt; PersonYear</td><td>1.00</td><td>line-year/person-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv; year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>HomeHeat -&gt; L_H_01</td><td>585</td><td>kWh_th/line-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv, line H_01: v5 (R-32, R-33, R-34, R-48, R-49): monthly balance-point method (EN ISO 13790 family), TABULA 2007-2011 geometries (SBi 2012:01) in the new-build mix 21/24/55 (R-49), envelope solved to meet the BR18 ; year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>L_H_02 -&gt; PersonYear</td><td>1.00</td><td>line-year/person-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv; year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>HomeHeat -&gt; L_H_02</td><td>460</td><td>kWh_th/line-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv, line H_02: CED Framework Spec v3 sec 6.3: 20 L/day, dT 45 K, +20% system losses; band 420-620; year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>L_H_03 -&gt; PersonYear</td><td>1.00</td><td>line-year/person-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv; year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>L_A_01 -&gt; PersonYear</td><td>1.00</td><td>line-year/person-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv; year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>L_A_02 -&gt; PersonYear</td><td>1.00</td><td>line-year/person-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv; year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>L_A_03 -&gt; PersonYear</td><td>1.00</td><td>line-year/person-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv; year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>L_A_04 -&gt; PersonYear</td><td>1.00</td><td>line-year/person-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv; year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>L_A_05 -&gt; PersonYear</td><td>1.00</td><td>line-year/person-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv; year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>L_CM_01 -&gt; PersonYear</td><td>1.00</td><td>line-year/person-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv; year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>Electricity -&gt; L_CM_01</td><td>30.0</td><td>kWh/line-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv, line CM_01: Two independent routes: DST national energy account for telecommunications 30.2 kWh/cap/yr and a Swedish operator LCA inventory 30.0 kWh/subscriber. Agree to 1%; year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>L_CM_02 -&gt; PersonYear</td><td>1.00</td><td>line-year/person-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv; year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>L_CM_03 -&gt; PersonYear</td><td>1.00</td><td>line-year/person-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv; year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>Electricity -&gt; L_CM_03</td><td>3.90</td><td>kWh/line-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv, line CM_03: Ercan et al. 2016 Table III, device electricity for a representative user; year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>L_CM_05 -&gt; PersonYear</td><td>1.00</td><td>line-year/person-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv; year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>L_TR_01E -&gt; PersonYear</td><td>1.00</td><td>line-year/person-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv; year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>Electricity -&gt; L_TR_01E</td><td>137</td><td>kWh/line-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv, line TR_01E: Supply Chain Traces sec 2 and 4.1: 5000 pkm at the DLS public-transport modal split, decomposed from the traced triple 1715/1592/1510; year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>L_V_01 -&gt; PersonYear</td><td>1.00</td><td>line-year/person-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv; year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>L_W_01 -&gt; PersonYear</td><td>1.00</td><td>line-year/person-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv; year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>Electricity -&gt; L_W_01</td><td>9.15</td><td>kWh/line-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv, line W_01: DANVA 2023 via taxonomy; not verified by retrieval (Sourcing Register); year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>L_W_02 -&gt; PersonYear</td><td>1.00</td><td>line-year/person-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv; year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>Electricity -&gt; L_W_02</td><td>24.3</td><td>kWh/line-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv, line W_02: DANVA 2023 via taxonomy; not verified by retrieval; year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>L_TR_01L -&gt; PersonYear</td><td>1.00</td><td>line-year/person-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv; year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>PumpFuel -&gt; L_TR_01L</td><td>1,164</td><td>kWh_fuel/line-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv, line TR_01L: Supply Chain Traces sec 2.7: well-to-tank 1.18 (band 1.12-1.25), ASSUMED and not re-sourced; year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>L_F_25 -&gt; PersonYear</td><td>1.00</td><td>line-year/person-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv; year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>Electricity -&gt; L_F_25</td><td>153</td><td>kWh/line-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv, line F_25: INTENSITY 1.4 MJ/kg (band 1.0-1.7) is DERIVED: DST ENE2HA industry 47 Retail sale 2023, 10,033,399 GJ, retrieved independently by this task and by the Supply Chain Analyst. ELECTRIC SHARE 0.60 is ASSU; year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>ShopHeat -&gt; L_F_25</td><td>102</td><td>kWh_heat/line-year</td><td>DERIVED</td><td>citation: UBE model v5, basket_denmark_v5.csv, line F_25: INTENSITY 1.4 MJ/kg (band 1.0-1.7) is DERIVED: DST ENE2HA industry 47 Retail sale 2023, 10,033,399 GJ, retrieved independently by this task and by the Supply Chain Analyst. ELECTRIC SHARE 0.60 is ASSU; year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>L_HC_02 -&gt; PersonYear</td><td>1.00</td><td>line-year/person-year</td><td>DERIVED</td><td>citation: UBE model v5, io_findings_v5.json, carrier_composition C, industry 86000 (Danmarks Statistik NAIO1F + ENE2HA 2023, domestic-technology closure); year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>Electricity -&gt; L_HC_02</td><td>196</td><td>kWh/line-year</td><td>DERIVED</td><td>citation: UBE model v5, io_findings_v5.json, carrier_composition C, industry 86000 (Danmarks Statistik NAIO1F + ENE2HA 2023, domestic-technology closure); year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>DistrictHeat -&gt; L_HC_02</td><td>145</td><td>kWh_th/line-year</td><td>DERIVED</td><td>citation: UBE model v5, io_findings_v5.json, carrier_composition C, industry 86000 (Danmarks Statistik NAIO1F + ENE2HA 2023, domestic-technology closure); year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>coefficient</td><td>ChainFuels -&gt; L_HC_02</td><td>312</td><td>kWh_fuel/line-year</td><td>DERIVED</td><td>citation: UBE model v5, io_findings_v5.json, carrier_composition C, industry 86000 (Danmarks Statistik NAIO1F + ENE2HA 2023, domestic-technology closure); year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr><tr><td>external</td><td>EXTERNAL -&gt; Electricity</td><td>0.149</td><td>kWh/kWh</td><td>DATABASE</td><td>citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download); year: 2023; locator: p. 23, Tabel 5; accessed: 2026-11-28</td></tr><tr><td>external</td><td>EXTERNAL -&gt; Electricity</td><td>0.0303</td><td>kWh/kWh</td><td>DATABASE</td><td>citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download); year: 2023; locator: p. 23, Tabel 5; accessed: 2026-11-28</td></tr><tr><td>external</td><td>EXTERNAL -&gt; Electricity</td><td>0.0184</td><td>kWh/kWh</td><td>DATABASE</td><td>citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download); year: 2023; locator: p. 23, Tabel 5; accessed: 2026-11-28</td></tr><tr><td>external</td><td>EXTERNAL -&gt; Electricity</td><td>0.0673</td><td>kWh/kWh</td><td>DATABASE</td><td>citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download); year: 2023; locator: p. 23, Tabel 5; accessed: 2026-11-28</td></tr><tr><td>external</td><td>EXTERNAL -&gt; Electricity</td><td>0.364</td><td>kWh/kWh</td><td>DATABASE</td><td>citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download); year: 2023; locator: p. 23, Tabel 5; accessed: 2026-11-28</td></tr><tr><td>external</td><td>EXTERNAL -&gt; Electricity</td><td>0.0316</td><td>kWh/kWh</td><td>DATABASE</td><td>citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download); year: 2023; locator: p. 23, Tabel 5; accessed: 2026-11-28</td></tr><tr><td>external</td><td>EXTERNAL -&gt; Electricity</td><td>0.0236</td><td>kWh/kWh</td><td>DATABASE</td><td>citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download); year: 2023; locator: p. 23, Tabel 5; accessed: 2026-11-28</td></tr><tr><td>external</td><td>EXTERNAL -&gt; Electricity</td><td>0.534</td><td>kWh/kWh</td><td>DATABASE</td><td>citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download); year: 2023; locator: p. 23, Tabel 5; accessed: 2026-11-28</td></tr><tr><td>external</td><td>EXTERNAL -&gt; Electricity</td><td>0.101</td><td>kWh/kWh</td><td>DATABASE</td><td>citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download); year: 2023; locator: p. 23, Tabel 5; accessed: 2026-11-28</td></tr><tr><td>external</td><td>EXTERNAL -&gt; Electricity</td><td>0.000542</td><td>kWh/kWh</td><td>DATABASE</td><td>citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download); year: 2023; locator: p. 23, Tabel 5; accessed: 2026-11-28</td></tr><tr><td>external</td><td>EXTERNAL -&gt; Electricity</td><td>0.0862</td><td>kWh/kWh</td><td>DATABASE</td><td>citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download); year: 2023; locator: p. 21, Tabel 4, Nettoelimport; accessed: 2026-11-28</td></tr><tr><td>external</td><td>EXTERNAL -&gt; DistrictHeat</td><td>0.0105</td><td>kWh/kWh_th</td><td>DATABASE</td><td>citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download); year: 2023; locator: p. 27, Tabel 8; accessed: 2026-11-28</td></tr><tr><td>external</td><td>EXTERNAL -&gt; DistrictHeat</td><td>0.0517</td><td>kWh/kWh_th</td><td>DATABASE</td><td>citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download); year: 2023; locator: p. 27, Tabel 8; accessed: 2026-11-28</td></tr><tr><td>external</td><td>EXTERNAL -&gt; DistrictHeat</td><td>0.0551</td><td>kWh/kWh_th</td><td>DATABASE</td><td>citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download); year: 2023; locator: p. 27, Tabel 8; accessed: 2026-11-28</td></tr><tr><td>external</td><td>EXTERNAL -&gt; DistrictHeat</td><td>0.101</td><td>kWh/kWh_th</td><td>DATABASE</td><td>citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download); year: 2023; locator: p. 27, Tabel 8; accessed: 2026-11-28</td></tr><tr><td>external</td><td>EXTERNAL -&gt; DistrictHeat</td><td>0.112</td><td>kWh/kWh_th</td><td>DATABASE</td><td>citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download); year: 2023; locator: p. 27, Tabel 8; accessed: 2026-11-28</td></tr><tr><td>external</td><td>EXTERNAL -&gt; DistrictHeat</td><td>0.415</td><td>kWh/kWh_th</td><td>DATABASE</td><td>citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download); year: 2023; locator: p. 27, Tabel 8; accessed: 2026-11-28</td></tr><tr><td>external</td><td>EXTERNAL -&gt; DistrictHeat</td><td>0.00179</td><td>kWh/kWh_th</td><td>DATABASE</td><td>citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download); year: 2023; locator: p. 27, Tabel 8; accessed: 2026-11-28</td></tr><tr><td>external</td><td>EXTERNAL -&gt; DistrictHeat</td><td>0.0735</td><td>kWh/kWh_th</td><td>DATABASE</td><td>citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download); year: 2023; locator: p. 27, Tabel 8; accessed: 2026-11-28</td></tr><tr><td>external</td><td>EXTERNAL -&gt; DistrictHeat</td><td>0.0146</td><td>kWh/kWh_th</td><td>DATABASE</td><td>citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download); year: 2023; locator: p. 27, Tabel 8; accessed: 2026-11-28</td></tr><tr><td>external</td><td>EXTERNAL -&gt; DistrictHeat</td><td>0.0403</td><td>kWh/kWh_th</td><td>DATABASE</td><td>citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download); year: 2023; locator: p. 27, Tabel 8; accessed: 2026-11-28</td></tr><tr><td>external</td><td>EXTERNAL -&gt; DistrictHeat</td><td>0.0197</td><td>kWh/kWh_th</td><td>DATABASE</td><td>citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download); year: 2023; locator: p. 27, Tabel 8; accessed: 2026-11-28</td></tr><tr><td>external</td><td>EXTERNAL -&gt; DistrictHeat</td><td>0.000527</td><td>kWh/kWh_th</td><td>DATABASE</td><td>citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download); year: 2023; locator: p. 27, Tabel 8; accessed: 2026-11-28</td></tr><tr><td>external</td><td>EXTERNAL -&gt; ChainFuels</td><td>1.00</td><td>kWh/kWh_fuel</td><td>DERIVED</td><td>citation: UBE model v5, io_findings_v5.json, carrier_composition C, industry 86000 (Danmarks Statistik NAIO1F + ENE2HA 2023, domestic-technology closure); year: 2026; locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5; accessed: 2026-11-28</td></tr></tbody></table></div>
+<h2>6 · Status summary</h2><div class='card'><table><thead><tr><th>status</th><th>external kWh attributed</th><th>records</th></tr></thead><tbody><tr><td>MEASURED</td><td>0</td><td>0</td></tr><tr><td>DATABASE</td><td>2,858</td><td>26</td></tr><tr><td>DERIVED</td><td>312</td><td>33</td></tr><tr><td>ASSUMED</td><td>1,517</td><td>17</td></tr></tbody></table></div>
+<h2>7 · Convergence and reconciliation</h2><div class='card'><table><thead><tr><th>item</th><th>value</th></tr></thead><tbody><tr><td>ρ(A)</td><td>0.2</td></tr><tr><td>tier reaching 99 %</td><td>5</td></tr><tr><td>tier reaching 99.9 %</td><td>6</td></tr><tr><td>tiers computed</td><td>17</td></tr><tr><td>inversion vs series gap (relative)</td><td>5.47e-11</td></tr><tr><td>Monte Carlo draws</td><td>100000 (floor 10000)</td></tr><tr><td>rejected draws (non-productive)</td><td>0</td></tr><tr><td>correlation groups</td><td>healthcare_scope, space_heat_calibration_R48</td></tr><tr><td>zero coefficients in A</td><td>682</td></tr></tbody></table><p class='mut'>10,000 draws is the floor because the 5th and 95th percentiles of a sum of ~10-100 triangular variables move by less than 1% of the interval width between independent runs at that size; below it they do not.</p></div>
+<h2>8 · Declared conventions (verbatim from the specific model)</h2><div class='card'><table><thead><tr><th>name</th><th>value</th><th>reason</th></tr></thead><tbody><tr><td>variant</td><td>Denmark 2023, current statistic (125 % rule), wind and sun 1 for 1, fuel supply counted</td><td>one file per convention set; the page switch reads these</td></tr><tr><td>aggregation_over_time</td><td>annual mean</td><td>a stated simplification; the core&#x27;s reference condition is an instant</td></tr><tr><td>attribution_frame</td><td>average</td><td>national averages from the energy statistic</td></tr><tr><td>external_energy_tagging</td><td>source_class: stock | flow | import; carrier by fuel</td><td>so the result splits by source</td></tr><tr><td>wind_sun_hydro</td><td>1 for 1</td><td>1 for 1 is the statistic&#x27;s own counting; 2.5 is the fossil-equivalent counting</td></tr><tr><td>imported_electricity</td><td>1 for 1</td><td>the statistic&#x27;s counting; the exporting countries&#x27; plants are not traced</td></tr><tr><td>chp_fuel_split</td><td>125 % heat rule</td><td>the split this edition of the statistic uses for combined heat and power, applied to power and heat alike so the national fuel total is kept</td></tr><tr><td>statistic_edition</td><td>Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)</td><td>Energistatistik 2024 revised the 2023 column and moved from the 200 % to the 125 % rule</td></tr><tr><td>ambient_heat</td><td>not counted</td><td>heat a heat pump takes from air or ground; model v5 does not count it</td></tr><tr><td>fuel_upstream_basis</td><td>local pump mix</td><td>DJ ruling of 26 Oct 2026; values still assumed</td></tr><tr><td>losses</td><td>grid and pipe losses inside as loops; food losses only in the shop line (x1.25)</td><td>as model v5, but measured</td></tr><tr><td>capital_goods</td><td>excluded in stage 1</td><td>open convention; enters with stage 3</td></tr><tr><td>food_energy_content</td><td>not applicable in stage 1</td><td>no food goods in this stage</td></tr></tbody></table><p class='mut'><b>Boundary notes:</b> Stage 1 of the Denmark matrix model. Inside: electricity, district heat, home heat pumps, fuel at the pump, shop heat, the 18 basket lines that are metered energy, and healthcare. Energy enters at the power and heat plants (fuel, wind, sun, hydro), at the border (imported electricity) and at the pump. Plant fuels carry the EN 52000-1 default mark-ups for their supply; traced chains are not inside yet. Not inside yet: capital goods (plants, grids, vehicles), electricity used by the energy sector itself, and all other goods. Healthcare is inside as one provisional process (stage 2).</p></div>
+<h2>9 · What could not be obtained</h2><div class='card'>Traced supply chains of plant fuels (standard mark-ups stand in); capital goods; a measured biofuel share at the pump; a sourced well-to-tank value; the fuel mix inside healthcare&#x27;s chain; the agency&#x27;s own splitting rule.</div>
+<h2>1 · Identity</h2><div class='card'><table><thead><tr><th>file</th><th>sha256</th></tr></thead><tbody><tr><td>system_base.yaml</td><td>e76a202571420e39d9e4c94fc3dbd63c1a69428f09a76bcee3120c6e4a72c357</td></tr></tbody></table></div>
+</main></body></html>

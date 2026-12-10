@@ -1,0 +1,7 @@
+building     kg/m2  kWh/m2/yr@50  of which first build  assumed-coefficient share  kWh/m2/yr@120  report@120
+Detached      1138      18.63          15.36               32.6 %          10.61       None   top: eps 3.5, pe 2.0, concrete 1.9, brick 1.7, minwool 1.3, claytile 1.2
+Flats         1052      23.75          21.15               10.3 %          11.88       13.9   top: steel 11.6, concrete 4.5, minwool 1.7, paint 1.1, glass 1.0, brick 1.0
+Terraced       483      13.82          11.46               27.6 %           7.89       20.8   top: timber 4.2, concrete 1.6, bitumen 1.6, glass 1.1, plywood 1.0, laminate 0.9
+reference mix (21 % detached, 24 % terraced, 55 % flats): 20.29 kWh/m2/yr; model v5 uses 22.67
+line C_01: matrix 465.9 kWh per person-year (v5 520.5); per m2-year 20.29; detached 18.63, terraced 13.82, flats 23.75
+whole system now: 5088.9 kWh; interval 5110 to 6208; gap 5.0e-11

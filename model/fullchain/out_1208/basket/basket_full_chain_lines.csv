@@ -1,0 +1,60 @@
+line,need,name,recipe_kWh,full_chain_kWh,added_kWh,factor,rule,basis
+TR_01L,Transport,passenger_propulsion_liquid_fuel_component,1309.51,1934.05,624.54,1.4769,T,carrier's chain + land transport's purchases and capital per unit of its direct energy
+HC_02,Healthcare,"healthcare, PROVISIONAL",817.85,1854.92,1037.07,2.2680,H,"whole chain of the health industry per krone, times all final demand for it, plus medical goods bought outside it (PROVISIONAL)"
+C_01,Home,the home's structure and envelope,462.32,991.55,529.23,2.1447,M,construction industry's whole chain over the materials it buys
+F_25,Food,food_retail_and_cold_chain,343.46,704.46,361.00,2.0511,S,"industry 47000: purchases and capital per krone delivered, times household spending"
+T_01,Clothing and bedding,clothing,455.42,626.63,171.21,1.3759,G,class 13150 made abroad: whole chain over physical chain; Danish clothing trade per kg bought
+H_01,Heat,space_heating,579.71,613.75,34.04,1.0587,E,energy carrier's own chain added
+H_02,Heat,domestic_hot_water,455.58,482.33,26.75,1.0587,E,energy carrier's own chain added
+CM_01,Communication,telecommunications_network_share,45.36,334.03,288.67,7.3640,S,"industry 61000: purchases and capital per krone delivered, times household spending"
+TR_01E,Transport,passenger_propulsion_electric_component,206.69,314.07,107.38,1.5195,T,carrier's chain + land transport's purchases and capital per unit of its direct energy
+TR_02,Transport,vehicle_manufacture,226.42,303.25,76.84,1.3394,G,class 29000 made abroad: whole chain over physical chain
+F_01,Food,grains_and_cereals,210.38,271.89,61.51,1.2924,G,"class 10120: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25"
+F_03,Food,vegetables_excluding_fresh_tomato,189.49,254.30,64.81,1.3420,G,"class 01000: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25"
+F_18,Food,crustaceans_and_shellfish,191.66,227.38,35.73,1.1864,G,"class 03000: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25"
+F_05,Food,fruits_and_berries,159.14,215.02,55.89,1.3512,G,"class 01000: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25"
+HY_07,Hygiene and waste,waste_collection_and_treatment_service,49.17,214.94,165.77,4.3713,S,industry 37390: purchases and capital per unit of direct energy
+C_04,Home,"household appliances, making (cooker, fridge-freezer, washing machine)",131.10,199.22,68.12,1.5196,G,class 27000 made abroad: whole chain over physical chain; trade margin of ACP0530
+W_02,Water,wastewater_collection_and_treatment,36.74,161.88,125.14,4.4061,S,industry 37390: purchases and capital per unit of direct energy
+F_07,Food,drinking_milk,115.90,146.37,30.47,1.2629,G,"class 10120: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25"
+CM_06,Communication,laptop_embodied,95.85,142.26,46.41,1.4842,GH,hybrid life-cycle figure (supply chain inside); capital part of class 26000 made abroad; trade margin of ACP0810
+C_02,Home,fittings and furnishings,70.00,138.08,68.08,1.9726,G,class 31320 made abroad: whole chain over physical chain; trade margin of ACP0510
+A_01,Home electricity,cooking,128.52,134.81,6.29,1.0490,E,energy carrier's own chain added
+F_13,Food,poultry,108.16,134.64,26.48,1.2448,G,"class 10120: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25"
+HY_01,Hygiene and waste,toilet paper,86.60,117.58,30.97,1.3576,G,class 17000 made abroad: whole chain over physical chain; trade margin of ACP1310
+F_16,Food,demersal_fish,86.61,102.75,16.14,1.1864,G,"class 03000: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25"
+A_03,Home electricity,cold_storage,86.76,91.01,4.25,1.0490,E,energy carrier's own chain added
+F_23,Food,nuts_and_seeds,65.91,89.12,23.21,1.3521,G,"class 01000: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25"
+H_03,Heat,vulnerable_group_plus_2K_uplift,83.69,88.60,4.91,1.0587,E,energy carrier's own chain added
+A_04,Home electricity,laundry,80.64,84.59,3.95,1.0490,E,energy carrier's own chain added
+F_04,Food,fresh tomato,67.73,82.55,14.82,1.2188,G,"class 01000: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25"
+CM_04,Communication,smartphone_embodied,47.99,81.73,33.74,1.7030,G,class 26000 made abroad: whole chain over physical chain; trade margin of ACP0810
+V_01,Home electricity,ventilation_fan_electricity,72.98,76.56,3.58,1.0490,E,energy carrier's own chain added
+F_11,Food,pork,54.20,67.25,13.05,1.2408,G,"class 10120: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25"
+C_03,Home,envelope extras of the reference dwelling,30.23,64.83,34.60,2.1447,M,construction industry's whole chain over the materials it buys
+F_09,Food,cheese,47.02,59.05,12.04,1.2560,G,"class 10120: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25"
+T_02,Clothing and bedding,bedding,29.27,58.22,28.95,1.9891,G,class 13150 made abroad: whole chain over physical chain; trade margin of ACP0520
+W_01,Water,water_supply_and_distribution,13.83,55.59,41.76,4.0198,S,water industry's purchases and capital per cubic metre sold
+F_17,Food,pelagic_fish,44.61,52.93,8.32,1.1865,G,"class 03000: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25"
+F_21,Food,fats_and_oils,39.22,49.20,9.98,1.2545,G,"class 10120: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25"
+CM_02,Communication,customer_premises_router,43.85,45.99,2.14,1.0489,E,energy carrier's own chain added
+CM_05,Communication,laptop_in_use,43.38,45.50,2.12,1.0490,E,energy carrier's own chain added
+F_02,Food,potatoes,33.79,45.23,11.44,1.3386,G,"class 01000: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25"
+F_08,Food,yoghurt_and_fermented_milk,33.85,42.71,8.86,1.2616,G,"class 10120: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25"
+TR_04,Transport,bicycle,27.38,42.18,14.80,1.5404,G,class 30000 made abroad: whole chain over physical chain; trade margin of ACP0710
+F_12,Food,beef,30.89,38.20,7.30,1.2365,G,"class 10120: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25"
+F_20,Food,eggs,25.34,33.92,8.58,1.3388,G,"class 01000: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25"
+HY_05,Hygiene and waste,laundry_detergent,15.61,33.23,17.62,2.1291,G,class 20000 made abroad: whole chain over physical chain; trade margin of ACP0560
+F_10,Food,butter_and_cream,23.17,30.05,6.88,1.2968,G,"class 10120: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25"
+F_06,Food,legumes_and_pulses,22.20,29.72,7.52,1.3389,G,"class 01000: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25"
+A_02,Home electricity,artificial_lighting,25.91,27.18,1.27,1.0490,E,energy carrier's own chain added
+F_15,Food,farmed_salmon_and_trout,22.08,26.19,4.11,1.1862,G,"class 03000: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25"
+F_22,Food,sugar_and_sweeteners,19.15,24.84,5.69,1.2969,G,"class 10120: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25"
+F_19,Food,other_and_processed_fish,16.30,21.14,4.84,1.2969,G,"class 10120: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25"
+HY_06,Hygiene and waste,dish_detergent,6.83,14.54,7.71,2.1291,G,class 20000 made abroad: whole chain over physical chain; trade margin of ACP0560
+HY_02,Hygiene and waste,soap_and_body_wash,7.80,10.73,2.93,1.3762,G,class 20000 made abroad: whole chain over physical chain; trade margin of ACP1310
+CM_03,Communication,smartphone_in_use,5.90,6.19,0.29,1.0484,E,energy carrier's own chain added
+HY_03,Hygiene and waste,shampoo,3.41,4.69,1.28,1.3762,G,class 20000 made abroad: whole chain over physical chain; trade margin of ACP1310
+F_14,Food,other_meat_and_offal,3.30,4.28,0.98,1.2961,G,"class 10120: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25"
+HY_04,Hygiene and waste,toothpaste,1.37,1.89,0.52,1.3762,G,class 20000 made abroad: whole chain over physical chain; trade margin of ACP1310
+F_24,Food,salt_and_condiments,1.19,1.55,0.36,1.3002,G,"class 10120: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25"

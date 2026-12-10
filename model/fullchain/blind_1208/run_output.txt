@@ -1,0 +1,54 @@
+group                 central      low     high
+Food                     2509     1290     4770
+Home                     1429      867     2866
+Heat                     1092      836     1410
+Home electricity          386      302      485
+Water and waste           162       88      322
+Hygiene                   251      131      481
+Clothing                  717      438     1026
+Transport                2435     1878     3360
+Communication             431      235      734
+Healthcare               2473     1722     3812
+TOTAL                   11885     8100    18822   RSS range 10187-15079
+total by allocation, central: 200% 11855  energy 11916
+
+--- detail (central) ---
+  F_01 grains/bread        245.8
+  F_02 potatoes             95.3
+  F_03 vegetables          211.5
+  F_05 fruit/berries       171.6
+  F_06 legumes              47.8
+  F_07 milk                204.8
+  F_08 yoghurt              63.2
+  F_09 cheese               74.3
+  F_10 butter/cream         13.4
+  F_11 pork                 57.1
+  F_12 beef                 19.7
+  F_13 poultry             181.6
+  F_14 other meat            1.7
+  F_15 farmed fish          29.7
+  F_16 demersal fish        54.6
+  F_17 pelagic fish         47.0
+  F_18 crustaceans         221.9
+  F_19 other fish           24.6
+  F_20 eggs                 42.6
+  F_21 fats/oils            59.4
+  F_22 sugar                21.8
+  F_23 nuts/seeds           87.9
+  F_24 salt/condim.         10.2
+  F_04 tomato               71.1
+  F_25 retail+wholesale 450.5
+  C_01+C_03 building 712.7  C_02 B4 173.0  C_02 goods 379.2  C_04 164.0
+  heat DH/HP-el/HP-cap [923.5, 143.3, 25.4]
+  home el 386.4
+  water DW/WW [30.4, 79.4]  waste 51.7
+  hygiene 250.7  clothing 717.1  clothing MJ/kg 425.4
+  TR_01 bus/rail/car [1315.9, 435.3, 421.1]
+  TR_02 car/bus/rail veh [100.1, 104.8, 30]  TR_04 bike 27.8
+  CM net/el/phone/laptop [207.2, 91.2, 62.5, 70.2]
+  HC route1/route2 [2638.8, 2307.5]
+  bus occ 7.48  ebus 0.262  rail el share 0.378  rail nontraction 1.107  car fossil MJ/vkm 2.09
+  PEF mid el 1.48  DH 1.168
+Region H cross-check: direct share 0.13, kWh/cap 2477 (ci_dir 0.08, ci_purch 0.27)
+Region H cross-check: direct share 0.19, kWh/cap 2243 (ci_dir 0.06, ci_purch 0.32)
+Region H cross-check: direct share 0.09, kWh/cap 2906 (ci_dir 0.10, ci_purch 0.22)

@@ -1,0 +1,11 @@
+# Inputs fetched from Zenodo, and everything the run rebuilds
+worldtable/data/exio382/
+worldtable/data/capital/
+worldtable/npy_m/
+worldtable/dk/
+worldtable/out_basket/
+worldtable/out_intervals/
+matrix_dk/rerun_stage1/
+matrix_dk/rerun_stage3/
+out_run/
+__pycache__/

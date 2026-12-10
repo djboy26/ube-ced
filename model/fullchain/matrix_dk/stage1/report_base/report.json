@@ -1,0 +1,1363 @@
+{
+  "identity": {
+    "system": "Denmark 2023 matrix model, stage 1 :: base",
+    "declaration": {
+      "functional_unit": {
+        "process": "PersonYear",
+        "quantity": 1,
+        "unit": "person-year"
+      },
+      "place": "Denmark",
+      "instant": "calendar year 2023, annual mean",
+      "boundary_notes": "Stage 1 of the Denmark matrix model. Inside: electricity, district heat, home heat pumps, fuel at the pump, shop heat, the 18 basket lines that are metered energy, and healthcare. Energy enters at the power and heat plants (fuel, wind, sun, hydro), at the border (imported electricity) and at the pump. Plant fuels carry the EN 52000-1 default mark-ups for their supply; traced chains are not inside yet. Not inside yet: capital goods (plants, grids, vehicles), electricity used by the energy sector itself, and all other goods. Healthcare is inside as one provisional process (stage 2).",
+      "conventions": [
+        {
+          "name": "variant",
+          "value": "Denmark 2023, current statistic (125 % rule), wind and sun 1 for 1, fuel supply counted",
+          "reason": "one file per convention set; the page switch reads these"
+        },
+        {
+          "name": "aggregation_over_time",
+          "value": "annual mean",
+          "reason": "a stated simplification; the core's reference condition is an instant"
+        },
+        {
+          "name": "attribution_frame",
+          "value": "average",
+          "reason": "national averages from the energy statistic"
+        },
+        {
+          "name": "external_energy_tagging",
+          "value": "source_class: stock | flow | import; carrier by fuel",
+          "reason": "so the result splits by source"
+        },
+        {
+          "name": "wind_sun_hydro",
+          "value": "1 for 1",
+          "reason": "1 for 1 is the statistic's own counting; 2.5 is the fossil-equivalent counting"
+        },
+        {
+          "name": "imported_electricity",
+          "value": "1 for 1",
+          "reason": "the statistic's counting; the exporting countries' plants are not traced"
+        },
+        {
+          "name": "chp_fuel_split",
+          "value": "125 % heat rule",
+          "reason": "the split this edition of the statistic uses for combined heat and power, applied to power and heat alike so the national fuel total is kept"
+        },
+        {
+          "name": "statistic_edition",
+          "value": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+          "reason": "Energistatistik 2024 revised the 2023 column and moved from the 200 % to the 125 % rule"
+        },
+        {
+          "name": "ambient_heat",
+          "value": "not counted",
+          "reason": "heat a heat pump takes from air or ground; model v5 does not count it"
+        },
+        {
+          "name": "fuel_upstream_basis",
+          "value": "local pump mix",
+          "reason": "DJ ruling of 26 Oct 2026; values still assumed"
+        },
+        {
+          "name": "losses",
+          "value": "grid and pipe losses inside as loops; food losses only in the shop line (x1.25)",
+          "reason": "as model v5, but measured"
+        },
+        {
+          "name": "capital_goods",
+          "value": "excluded in stage 1",
+          "reason": "open convention; enters with stage 3"
+        },
+        {
+          "name": "food_energy_content",
+          "value": "not applicable in stage 1",
+          "reason": "no food goods in this stage"
+        }
+      ]
+    },
+    "input_hashes": {
+      "system_base.yaml": "e76a202571420e39d9e4c94fc3dbd63c1a69428f09a76bcee3120c6e4a72c357"
+    },
+    "core_version": "0.2.0",
+    "seed": 20260907,
+    "generated_utc": "2026-11-28T04:20:26+00:00"
+  },
+  "headline": {
+    "unit": "kWh external energy per functional unit",
+    "interval": {
+      "p05": 4677.804512639126,
+      "median": 5169.926554264859,
+      "p95": 5763.087053656541,
+      "mean": 5188.663254893832
+    },
+    "central": 4686.741841191775
+  },
+  "basket": [
+    {
+      "process": "PersonYear",
+      "quantity": 1.0,
+      "unit": "person-year",
+      "status": "n/a (functional unit)"
+    }
+  ],
+  "per_item": [],
+  "decomposition": {
+    "by_tag": {
+      "carrier": {
+        "coal": 256.01400878984396,
+        "gas": 99.52707415688755,
+        "oil": 1126.466984135927,
+        "waste": 205.49985578112603,
+        "biomass": 1172.7687801774377,
+        "biogas": 135.40099947942207,
+        "wind": 688.3330228932005,
+        "sun": 152.6594152507199,
+        "hydro": 0.6985336674332752,
+        "imported_electricity": 110.97861552775429,
+        "geothermal": 0.6163596320236875,
+        "biofuel": 73.3194,
+        "oil_upstream": 209.48399999999998,
+        "gas_and_heat": 112.17633020000001,
+        "chain_fuels": 311.634965,
+        "chain_fuel_supply": 31.163496500000004
+      },
+      "source_class": {
+        "stock": 2351.9667145637845,
+        "flow": 2223.7965111002377,
+        "import": 110.97861552775429
+      }
+    },
+    "by_tier": [
+      0.0,
+      0.0,
+      3409.1847837049877,
+      848.6633105682795,
+      358.1123923334496,
+      57.68239025304503,
+      10.553710892604379,
+      2.0414577326802026,
+      0.40340703813916284,
+      0.08033705296078315,
+      0.01604313381196018,
+      0.003206915265168094,
+      0.0006412623935918041,
+      0.00012824397230614152,
+      2.564819476469601e-05,
+      5.129596674723479e-06,
+      1.0259163543579682e-06
+    ],
+    "by_sector": {
+      "PersonYear": 0.0,
+      "Electricity": 1810.0941955952726,
+      "DistrictHeat": 1048.3888538965032,
+      "HeatPumpHeat": 0.0,
+      "HomeHeat": 0.0,
+      "PumpFuel": 1373.2839999999999,
+      "ShopHeat": 112.17633020000001,
+      "ChainFuels": 342.79846150000003,
+      "L_H_01": 0.0,
+      "L_H_02": 0.0,
+      "L_H_03": 0.0,
+      "L_A_01": 0.0,
+      "L_A_02": 0.0,
+      "L_A_03": 0.0,
+      "L_A_04": 0.0,
+      "L_A_05": 0.0,
+      "L_CM_01": 0.0,
+      "L_CM_02": 0.0,
+      "L_CM_03": 0.0,
+      "L_CM_05": 0.0,
+      "L_TR_01E": 0.0,
+      "L_V_01": 0.0,
+      "L_W_01": 0.0,
+      "L_W_02": 0.0,
+      "L_TR_01L": 0.0,
+      "L_F_25": 0.0,
+      "L_HC_02": 0.0
+    },
+    "epsilon": {
+      "PersonYear": 4686.741841191775,
+      "Electricity": 1.5119999862291649,
+      "DistrictHeat": 1.2296892608983014,
+      "HeatPumpHeat": 0.4320000025454756,
+      "HomeHeat": 0.9903824833924537,
+      "PumpFuel": 1.18,
+      "ShopHeat": 1.1,
+      "ChainFuels": 1.1,
+      "L_H_01": 579.706719375502,
+      "L_H_02": 455.5759423605287,
+      "L_H_03": 83.68652754067563,
+      "L_A_01": 128.51999882947902,
+      "L_A_02": 113.39999896718736,
+      "L_A_03": 148.17599865045818,
+      "L_A_04": 125.4959988570207,
+      "L_A_05": 60.4799994491666,
+      "L_CM_01": 45.35999958687495,
+      "L_CM_02": 43.847999600645785,
+      "L_CM_03": 5.8967999462937435,
+      "L_CM_05": 31.751999710812466,
+      "L_TR_01E": 206.69039811752685,
+      "L_V_01": 72.98431947128105,
+      "L_W_01": 13.83479987399686,
+      "L_W_02": 36.74159966536871,
+      "L_TR_01L": 1373.2839999999999,
+      "L_F_25": 343.46352526950676,
+      "L_HC_02": 817.8452159194509
+    }
+  },
+  "assumptions": [
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> PumpFuel {'source_class': 'stock', 'carrier': 'oil'}",
+      "value": 0.937,
+      "unit": "kWh/kWh_fuel",
+      "x0.5": 4141.501541191776,
+      "x2": 5777.222441191776,
+      "base": 4686.741841191775,
+      "swing": 1090.4806000000008,
+      "swing_pct": 23.267349407124723
+    },
+    {
+      "kind": "coefficient",
+      "key": "DistrictHeat -> HomeHeat",
+      "value": 0.7,
+      "unit": "kWh_th/kWh_th",
+      "x0.5": 4200.470580904818,
+      "x2": 5659.284361765692,
+      "base": 4686.741841191775,
+      "swing": 972.5425205739166,
+      "swing_pct": 20.750930038992976
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> PumpFuel {'source_class': 'stock', 'carrier': 'oil_upstream'}",
+      "value": 0.18,
+      "unit": "kWh/kWh_fuel",
+      "x0.5": 4581.999841191776,
+      "x2": 4896.2258411917755,
+      "base": 4686.741841191775,
+      "swing": 209.48400000000038,
+      "swing_pct": 4.469714934132822
+    },
+    {
+      "kind": "coefficient",
+      "key": "Electricity -> L_A_03",
+      "value": 98.0,
+      "unit": "kWh/line-year",
+      "x0.5": 4612.653841866547,
+      "x2": 4834.917839842234,
+      "base": 4686.741841191775,
+      "swing": 148.1759986504585,
+      "swing_pct": 3.161599330010875
+    },
+    {
+      "kind": "coefficient",
+      "key": "Electricity -> HeatPumpHeat",
+      "value": 0.28571429,
+      "unit": "kWh/kWh_th",
+      "x0.5": 4613.52850684038,
+      "x2": 4833.168509894566,
+      "base": 4686.741841191775,
+      "swing": 146.42666870279118,
+      "swing_pct": 3.124274254149165
+    },
+    {
+      "kind": "coefficient",
+      "key": "HeatPumpHeat -> HomeHeat",
+      "value": 0.3,
+      "unit": "kWh_th/kWh_th",
+      "x0.5": 4613.52850684038,
+      "x2": 4833.168509894566,
+      "base": 4686.741841191775,
+      "swing": 146.42666870279118,
+      "swing_pct": 3.124274254149165
+    },
+    {
+      "kind": "coefficient",
+      "key": "Electricity -> L_A_01",
+      "value": 85.0,
+      "unit": "kWh/line-year",
+      "x0.5": 4622.481841777037,
+      "x2": 4815.261840021255,
+      "base": 4686.741841191775,
+      "swing": 128.51999882947985,
+      "swing_pct": 2.742203500519648
+    },
+    {
+      "kind": "coefficient",
+      "key": "Electricity -> L_A_04",
+      "value": 83.0,
+      "unit": "kWh/line-year",
+      "x0.5": 4623.993841763265,
+      "x2": 4812.237840048797,
+      "base": 4686.741841191775,
+      "swing": 125.49599885702173,
+      "swing_pct": 2.677681065213308
+    },
+    {
+      "kind": "coefficient",
+      "key": "Electricity -> L_A_02",
+      "value": 75.0,
+      "unit": "kWh/line-year",
+      "x0.5": 4630.041841708182,
+      "x2": 4800.1418401589635,
+      "base": 4686.741841191775,
+      "swing": 113.39999896718837,
+      "swing_pct": 2.4195913239879303
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> ShopHeat {'source_class': 'stock', 'carrier': 'gas_and_heat'}",
+      "value": 1.1,
+      "unit": "kWh/kWh_heat",
+      "x0.5": 4630.653676091775,
+      "x2": 4798.918171391775,
+      "base": 4686.741841191775,
+      "swing": 112.17633019999994,
+      "swing_pct": 2.393482167378671
+    },
+    {
+      "kind": "coefficient",
+      "key": "HomeHeat -> L_H_03",
+      "value": 84.4992,
+      "unit": "kWh_th/line-year",
+      "x0.5": 4644.898577421438,
+      "x2": 4770.428368732451,
+      "base": 4686.741841191775,
+      "swing": 83.68652754067625,
+      "swing_pct": 1.785601391678017
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> PumpFuel {'source_class': 'flow', 'carrier': 'biofuel'}",
+      "value": 0.063,
+      "unit": "kWh/kWh_fuel",
+      "x0.5": 4650.082141191775,
+      "x2": 4760.0612411917755,
+      "base": 4686.741841191775,
+      "swing": 73.31940000000031,
+      "swing_pct": 1.5644002269464916
+    },
+    {
+      "kind": "coefficient",
+      "key": "Electricity -> L_V_01",
+      "value": 48.270053,
+      "unit": "kWh/line-year",
+      "x0.5": 4650.249681456135,
+      "x2": 4759.726160663056,
+      "base": 4686.741841191775,
+      "swing": 72.9843194712812,
+      "swing_pct": 1.5572506859631567
+    },
+    {
+      "kind": "coefficient",
+      "key": "Electricity -> L_A_05",
+      "value": 40.0,
+      "unit": "kWh/line-year",
+      "x0.5": 4656.501841467192,
+      "x2": 4747.221840640942,
+      "base": 4686.741841191775,
+      "swing": 60.479999449166826,
+      "swing_pct": 1.2904487061268897
+    },
+    {
+      "kind": "coefficient",
+      "key": "Electricity -> L_CM_02",
+      "value": 29.0,
+      "unit": "kWh/line-year",
+      "x0.5": 4664.817841391453,
+      "x2": 4730.5898407924215,
+      "base": 4686.741841191775,
+      "swing": 43.84799960064629,
+      "swing_pct": 0.9355753119420023
+    },
+    {
+      "kind": "coefficient",
+      "key": "Electricity -> L_CM_05",
+      "value": 21.0,
+      "unit": "kWh/line-year",
+      "x0.5": 4670.865841336369,
+      "x2": 4718.493840902588,
+      "base": 4686.741841191775,
+      "swing": 31.751999710812925,
+      "swing_pct": 0.6774855707166243
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> ChainFuels {'source_class': 'stock', 'carrier': 'chain_fuel_supply'}",
+      "value": 0.1,
+      "unit": "kWh/kWh_fuel",
+      "x0.5": 4671.1600929417755,
+      "x2": 4717.9053376917755,
+      "base": 4686.741841191775,
+      "swing": 31.163496500000292,
+      "swing_pct": 0.6649288046144192
+    }
+  ],
+  "sources": [
+    {
+      "kind": "coefficient",
+      "key": "Electricity -> Electricity",
+      "value": 0.07049935,
+      "unit": "kWh/kWh",
+      "status": "DATABASE",
+      "source": {
+        "citation": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+        "year": 2023,
+        "locator": "p. 21, Tabel 4, Distributionstab m.m.",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "DistrictHeat -> DistrictHeat",
+      "value": 0.2,
+      "unit": "kWh_th/kWh_th",
+      "status": "DATABASE",
+      "source": {
+        "citation": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+        "year": 2023,
+        "locator": "p. 25, Tabel 7, Distributionstab",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "Electricity -> DistrictHeat",
+      "value": 0.05819246,
+      "unit": "kWh/kWh_th",
+      "status": "DATABASE",
+      "source": {
+        "citation": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+        "year": 2023,
+        "locator": "p. 27, Tabel 8, El (elpatroner, varmepumper, overskudsvarme, solvarmeanlaeg)",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "L_H_01 -> PersonYear",
+      "value": 1.0,
+      "unit": "line-year/person-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "HomeHeat -> L_H_01",
+      "value": 585.3362,
+      "unit": "kWh_th/line-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv, line H_01: v5 (R-32, R-33, R-34, R-48, R-49): monthly balance-point method (EN ISO 13790 family), TABULA 2007-2011 geometries (SBi 2012:01) in the new-build mix 21/24/55 (R-49), envelope solved to meet the BR18 ",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "L_H_02 -> PersonYear",
+      "value": 1.0,
+      "unit": "line-year/person-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "HomeHeat -> L_H_02",
+      "value": 460.0,
+      "unit": "kWh_th/line-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv, line H_02: CED Framework Spec v3 sec 6.3: 20 L/day, dT 45 K, +20% system losses; band 420-620",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "L_H_03 -> PersonYear",
+      "value": 1.0,
+      "unit": "line-year/person-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "L_A_01 -> PersonYear",
+      "value": 1.0,
+      "unit": "line-year/person-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "L_A_02 -> PersonYear",
+      "value": 1.0,
+      "unit": "line-year/person-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "L_A_03 -> PersonYear",
+      "value": 1.0,
+      "unit": "line-year/person-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "L_A_04 -> PersonYear",
+      "value": 1.0,
+      "unit": "line-year/person-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "L_A_05 -> PersonYear",
+      "value": 1.0,
+      "unit": "line-year/person-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "L_CM_01 -> PersonYear",
+      "value": 1.0,
+      "unit": "line-year/person-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "Electricity -> L_CM_01",
+      "value": 30.0,
+      "unit": "kWh/line-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv, line CM_01: Two independent routes: DST national energy account for telecommunications 30.2 kWh/cap/yr and a Swedish operator LCA inventory 30.0 kWh/subscriber. Agree to 1%",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "L_CM_02 -> PersonYear",
+      "value": 1.0,
+      "unit": "line-year/person-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "L_CM_03 -> PersonYear",
+      "value": 1.0,
+      "unit": "line-year/person-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "Electricity -> L_CM_03",
+      "value": 3.9,
+      "unit": "kWh/line-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv, line CM_03: Ercan et al. 2016 Table III, device electricity for a representative user",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "L_CM_05 -> PersonYear",
+      "value": 1.0,
+      "unit": "line-year/person-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "L_TR_01E -> PersonYear",
+      "value": 1.0,
+      "unit": "line-year/person-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "Electricity -> L_TR_01E",
+      "value": 136.7,
+      "unit": "kWh/line-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv, line TR_01E: Supply Chain Traces sec 2 and 4.1: 5000 pkm at the DLS public-transport modal split, decomposed from the traced triple 1715/1592/1510",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "L_V_01 -> PersonYear",
+      "value": 1.0,
+      "unit": "line-year/person-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "L_W_01 -> PersonYear",
+      "value": 1.0,
+      "unit": "line-year/person-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "Electricity -> L_W_01",
+      "value": 9.15,
+      "unit": "kWh/line-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv, line W_01: DANVA 2023 via taxonomy; not verified by retrieval (Sourcing Register)",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "L_W_02 -> PersonYear",
+      "value": 1.0,
+      "unit": "line-year/person-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "Electricity -> L_W_02",
+      "value": 24.3,
+      "unit": "kWh/line-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv, line W_02: DANVA 2023 via taxonomy; not verified by retrieval",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "L_TR_01L -> PersonYear",
+      "value": 1.0,
+      "unit": "line-year/person-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "PumpFuel -> L_TR_01L",
+      "value": 1163.8,
+      "unit": "kWh_fuel/line-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv, line TR_01L: Supply Chain Traces sec 2.7: well-to-tank 1.18 (band 1.12-1.25), ASSUMED and not re-sourced",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "L_F_25 -> PersonYear",
+      "value": 1.0,
+      "unit": "line-year/person-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "Electricity -> L_F_25",
+      "value": 152.967723,
+      "unit": "kWh/line-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv, line F_25: INTENSITY 1.4 MJ/kg (band 1.0-1.7) is DERIVED: DST ENE2HA industry 47 Retail sale 2023, 10,033,399 GJ, retrieved independently by this task and by the Supply Chain Analyst. ELECTRIC SHARE 0.60 is ASSU",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "ShopHeat -> L_F_25",
+      "value": 101.978482,
+      "unit": "kWh_heat/line-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, basket_denmark_v5.csv, line F_25: INTENSITY 1.4 MJ/kg (band 1.0-1.7) is DERIVED: DST ENE2HA industry 47 Retail sale 2023, 10,033,399 GJ, retrieved independently by this task and by the Supply Chain Analyst. ELECTRIC SHARE 0.60 is ASSU",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "L_HC_02 -> PersonYear",
+      "value": 1.0,
+      "unit": "line-year/person-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, io_findings_v5.json, carrier_composition C, industry 86000 (Danmarks Statistik NAIO1F + ENE2HA 2023, domestic-technology closure)",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "Electricity -> L_HC_02",
+      "value": 195.913887,
+      "unit": "kWh/line-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, io_findings_v5.json, carrier_composition C, industry 86000 (Danmarks Statistik NAIO1F + ENE2HA 2023, domestic-technology closure)",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "DistrictHeat -> L_HC_02",
+      "value": 145.422885,
+      "unit": "kWh_th/line-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, io_findings_v5.json, carrier_composition C, industry 86000 (Danmarks Statistik NAIO1F + ENE2HA 2023, domestic-technology closure)",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "coefficient",
+      "key": "ChainFuels -> L_HC_02",
+      "value": 311.634965,
+      "unit": "kWh_fuel/line-year",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, io_findings_v5.json, carrier_composition C, industry 86000 (Danmarks Statistik NAIO1F + ENE2HA 2023, domestic-technology closure)",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> Electricity",
+      "tags": {
+        "source_class": "stock",
+        "carrier": "coal"
+      },
+      "value": 0.14872927,
+      "unit": "kWh/kWh",
+      "status": "DATABASE",
+      "source": {
+        "citation": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+        "year": 2023,
+        "locator": "p. 23, Tabel 5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> Electricity",
+      "tags": {
+        "source_class": "stock",
+        "carrier": "gas"
+      },
+      "value": 0.03026683,
+      "unit": "kWh/kWh",
+      "status": "DATABASE",
+      "source": {
+        "citation": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+        "year": 2023,
+        "locator": "p. 23, Tabel 5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> Electricity",
+      "tags": {
+        "source_class": "stock",
+        "carrier": "oil"
+      },
+      "value": 0.01836008,
+      "unit": "kWh/kWh",
+      "status": "DATABASE",
+      "source": {
+        "citation": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+        "year": 2023,
+        "locator": "p. 23, Tabel 5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> Electricity",
+      "tags": {
+        "source_class": "stock",
+        "carrier": "waste"
+      },
+      "value": 0.06734449,
+      "unit": "kWh/kWh",
+      "status": "DATABASE",
+      "source": {
+        "citation": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+        "year": 2023,
+        "locator": "p. 23, Tabel 5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> Electricity",
+      "tags": {
+        "source_class": "flow",
+        "carrier": "biomass"
+      },
+      "value": 0.3637432,
+      "unit": "kWh/kWh",
+      "status": "DATABASE",
+      "source": {
+        "citation": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+        "year": 2023,
+        "locator": "p. 23, Tabel 5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> Electricity",
+      "tags": {
+        "source_class": "flow",
+        "carrier": "biogas"
+      },
+      "value": 0.03163419,
+      "unit": "kWh/kWh",
+      "status": "DATABASE",
+      "source": {
+        "citation": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+        "year": 2023,
+        "locator": "p. 23, Tabel 5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> Electricity",
+      "tags": {
+        "source_class": "flow",
+        "carrier": "biogas"
+      },
+      "value": 0.02358127,
+      "unit": "kWh/kWh",
+      "status": "DATABASE",
+      "source": {
+        "citation": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+        "year": 2023,
+        "locator": "p. 23, Tabel 5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> Electricity",
+      "tags": {
+        "source_class": "flow",
+        "carrier": "wind"
+      },
+      "value": 0.53443995,
+      "unit": "kWh/kWh",
+      "status": "DATABASE",
+      "source": {
+        "citation": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+        "year": 2023,
+        "locator": "p. 23, Tabel 5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> Electricity",
+      "tags": {
+        "source_class": "flow",
+        "carrier": "sun"
+      },
+      "value": 0.1005966,
+      "unit": "kWh/kWh",
+      "status": "DATABASE",
+      "source": {
+        "citation": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+        "year": 2023,
+        "locator": "p. 23, Tabel 5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> Electricity",
+      "tags": {
+        "source_class": "flow",
+        "carrier": "hydro"
+      },
+      "value": 0.00054236,
+      "unit": "kWh/kWh",
+      "status": "DATABASE",
+      "source": {
+        "citation": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+        "year": 2023,
+        "locator": "p. 23, Tabel 5",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> Electricity",
+      "tags": {
+        "source_class": "import",
+        "carrier": "imported_electricity"
+      },
+      "value": 0.08616673,
+      "unit": "kWh/kWh",
+      "status": "DATABASE",
+      "source": {
+        "citation": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+        "year": 2023,
+        "locator": "p. 21, Tabel 4, Nettoelimport",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> DistrictHeat",
+      "tags": {
+        "source_class": "stock",
+        "carrier": "oil"
+      },
+      "value": 0.0105431,
+      "unit": "kWh/kWh_th",
+      "status": "DATABASE",
+      "source": {
+        "citation": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+        "year": 2023,
+        "locator": "p. 27, Tabel 8",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> DistrictHeat",
+      "tags": {
+        "source_class": "stock",
+        "carrier": "gas"
+      },
+      "value": 0.05173073,
+      "unit": "kWh/kWh_th",
+      "status": "DATABASE",
+      "source": {
+        "citation": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+        "year": 2023,
+        "locator": "p. 27, Tabel 8",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> DistrictHeat",
+      "tags": {
+        "source_class": "stock",
+        "carrier": "coal"
+      },
+      "value": 0.05507407,
+      "unit": "kWh/kWh_th",
+      "status": "DATABASE",
+      "source": {
+        "citation": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+        "year": 2023,
+        "locator": "p. 27, Tabel 8",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> DistrictHeat",
+      "tags": {
+        "source_class": "stock",
+        "carrier": "waste"
+      },
+      "value": 0.10147381,
+      "unit": "kWh/kWh_th",
+      "status": "DATABASE",
+      "source": {
+        "citation": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+        "year": 2023,
+        "locator": "p. 27, Tabel 8",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> DistrictHeat",
+      "tags": {
+        "source_class": "flow",
+        "carrier": "biomass"
+      },
+      "value": 0.11177466,
+      "unit": "kWh/kWh_th",
+      "status": "DATABASE",
+      "source": {
+        "citation": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+        "year": 2023,
+        "locator": "p. 27, Tabel 8",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> DistrictHeat",
+      "tags": {
+        "source_class": "flow",
+        "carrier": "biomass"
+      },
+      "value": 0.41470648,
+      "unit": "kWh/kWh_th",
+      "status": "DATABASE",
+      "source": {
+        "citation": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+        "year": 2023,
+        "locator": "p. 27, Tabel 8",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> DistrictHeat",
+      "tags": {
+        "source_class": "flow",
+        "carrier": "biomass"
+      },
+      "value": 0.0017943,
+      "unit": "kWh/kWh_th",
+      "status": "DATABASE",
+      "source": {
+        "citation": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+        "year": 2023,
+        "locator": "p. 27, Tabel 8",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> DistrictHeat",
+      "tags": {
+        "source_class": "flow",
+        "carrier": "biomass"
+      },
+      "value": 0.07347974,
+      "unit": "kWh/kWh_th",
+      "status": "DATABASE",
+      "source": {
+        "citation": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+        "year": 2023,
+        "locator": "p. 27, Tabel 8",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> DistrictHeat",
+      "tags": {
+        "source_class": "flow",
+        "carrier": "biogas"
+      },
+      "value": 0.01462974,
+      "unit": "kWh/kWh_th",
+      "status": "DATABASE",
+      "source": {
+        "citation": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+        "year": 2023,
+        "locator": "p. 27, Tabel 8",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> DistrictHeat",
+      "tags": {
+        "source_class": "flow",
+        "carrier": "biogas"
+      },
+      "value": 0.04029762,
+      "unit": "kWh/kWh_th",
+      "status": "DATABASE",
+      "source": {
+        "citation": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+        "year": 2023,
+        "locator": "p. 27, Tabel 8",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> DistrictHeat",
+      "tags": {
+        "source_class": "flow",
+        "carrier": "sun"
+      },
+      "value": 0.01973353,
+      "unit": "kWh/kWh_th",
+      "status": "DATABASE",
+      "source": {
+        "citation": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+        "year": 2023,
+        "locator": "p. 27, Tabel 8",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> DistrictHeat",
+      "tags": {
+        "source_class": "flow",
+        "carrier": "geothermal"
+      },
+      "value": 0.00052663,
+      "unit": "kWh/kWh_th",
+      "status": "DATABASE",
+      "source": {
+        "citation": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+        "year": 2023,
+        "locator": "p. 27, Tabel 8",
+        "accessed": "2026-11-28"
+      }
+    },
+    {
+      "kind": "external",
+      "key": "EXTERNAL -> ChainFuels",
+      "tags": {
+        "source_class": "stock",
+        "carrier": "chain_fuels"
+      },
+      "value": 1.0,
+      "unit": "kWh/kWh_fuel",
+      "status": "DERIVED",
+      "source": {
+        "citation": "UBE model v5, io_findings_v5.json, carrier_composition C, industry 86000 (Danmarks Statistik NAIO1F + ENE2HA 2023, domestic-technology closure)",
+        "year": 2026,
+        "locator": "github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5",
+        "accessed": "2026-11-28"
+      }
+    }
+  ],
+  "status_summary": {
+    "external_kwh_by_status": {
+      "MEASURED": 0.0,
+      "DATABASE": 2858.4830494917755,
+      "DERIVED": 311.634965,
+      "ASSUMED": 1516.6238267
+    },
+    "record_counts": {
+      "MEASURED": 0,
+      "DATABASE": 26,
+      "DERIVED": 33,
+      "ASSUMED": 17
+    }
+  },
+  "convergence": {
+    "rho": 0.2,
+    "tier_99": 5,
+    "tier_999": 6,
+    "tiers_computed": 17,
+    "reconciliation_gap": 5.47242464136767e-11,
+    "rejected_draws": 0,
+    "draws": 100000,
+    "draw_floor": 10000,
+    "draw_floor_reason": "10,000 draws is the floor because the 5th and 95th percentiles of a sum of ~10-100 triangular variables move by less than 1% of the interval width between independent runs at that size; below it they do not.",
+    "correlation_groups": [
+      "healthcare_scope",
+      "space_heat_calibration_R48"
+    ],
+    "zero_coefficients": 682
+  },
+  "conventions": [
+    {
+      "name": "variant",
+      "value": "Denmark 2023, current statistic (125 % rule), wind and sun 1 for 1, fuel supply counted",
+      "reason": "one file per convention set; the page switch reads these"
+    },
+    {
+      "name": "aggregation_over_time",
+      "value": "annual mean",
+      "reason": "a stated simplification; the core's reference condition is an instant"
+    },
+    {
+      "name": "attribution_frame",
+      "value": "average",
+      "reason": "national averages from the energy statistic"
+    },
+    {
+      "name": "external_energy_tagging",
+      "value": "source_class: stock | flow | import; carrier by fuel",
+      "reason": "so the result splits by source"
+    },
+    {
+      "name": "wind_sun_hydro",
+      "value": "1 for 1",
+      "reason": "1 for 1 is the statistic's own counting; 2.5 is the fossil-equivalent counting"
+    },
+    {
+      "name": "imported_electricity",
+      "value": "1 for 1",
+      "reason": "the statistic's counting; the exporting countries' plants are not traced"
+    },
+    {
+      "name": "chp_fuel_split",
+      "value": "125 % heat rule",
+      "reason": "the split this edition of the statistic uses for combined heat and power, applied to power and heat alike so the national fuel total is kept"
+    },
+    {
+      "name": "statistic_edition",
+      "value": "Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)",
+      "reason": "Energistatistik 2024 revised the 2023 column and moved from the 200 % to the 125 % rule"
+    },
+    {
+      "name": "ambient_heat",
+      "value": "not counted",
+      "reason": "heat a heat pump takes from air or ground; model v5 does not count it"
+    },
+    {
+      "name": "fuel_upstream_basis",
+      "value": "local pump mix",
+      "reason": "DJ ruling of 26 Oct 2026; values still assumed"
+    },
+    {
+      "name": "losses",
+      "value": "grid and pipe losses inside as loops; food losses only in the shop line (x1.25)",
+      "reason": "as model v5, but measured"
+    },
+    {
+      "name": "capital_goods",
+      "value": "excluded in stage 1",
+      "reason": "open convention; enters with stage 3"
+    },
+    {
+      "name": "food_energy_content",
+      "value": "not applicable in stage 1",
+      "reason": "no food goods in this stage"
+    }
+  ],
+  "could_not_obtain": "Traced supply chains of plant fuels (standard mark-ups stand in); capital goods; a measured biofuel share at the pump; a sourced well-to-tank value; the fuel mix inside healthcare's chain; the agency's own splitting rule."
+}

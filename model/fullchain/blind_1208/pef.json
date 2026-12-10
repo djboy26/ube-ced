@@ -1,0 +1,34 @@
+{
+ "no_upstream|200": {
+  "pef_el": 1.601,
+  "pef_dh": 0.789
+ },
+ "no_upstream|energy": {
+  "pef_el": 1.144,
+  "pef_dh": 1.316
+ },
+ "central|200": {
+  "pef_el": 1.735,
+  "pef_dh": 0.874
+ },
+ "central|energy": {
+  "pef_el": 1.225,
+  "pef_dh": 1.462
+ },
+ "low|200": {
+  "pef_el": 1.645,
+  "pef_dh": 0.84
+ },
+ "low|energy": {
+  "pef_el": 1.155,
+  "pef_dh": 1.405
+ },
+ "high|200": {
+  "pef_el": 1.857,
+  "pef_dh": 0.93
+ },
+ "high|energy": {
+  "pef_el": 1.316,
+  "pef_dh": 1.553
+ }
+}
