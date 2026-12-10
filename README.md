@@ -76,8 +76,11 @@ process of its own, as the example does with `PersonDay`, and the tree opens fro
 `model/wave4/ube_model_v5/` is the project's Danish survival-floor model, frozen as published in Sept 2026
 (63 lines, Statistics Denmark IO tables, dwelling heat balance). It is the first conformance target: the core
 is complete when `conform()` reproduces its 189 result cells with no edit to v5. That adapter is the next
-stage. Its figures (6,761 kWh/person/yr on the DK-2023 grid, PROVISIONAL) are specific-model outputs,
-not core outputs. See `docs/CANONICAL_FIGURES.md` for the project's figures and withdrawals.
+stage. Its figures (6,761 kWh/person/yr on the DK-2023 grid) are specific-model outputs, not core outputs,
+and are **superseded**: the project's current figure comes from a whole-supply-chain (Leontief) model of
+8 Dec 2026, not yet released in this repository, which gives 12,151 kWh/person/yr for a decent life in
+Denmark (5–95 %: 11,507 to 14,024), of which 8,902 is the survival floor. Healthcare is provisional.
+See `docs/CANONICAL_FIGURES.md` for the project's figures and withdrawals.
 
 ## Repository map
 
