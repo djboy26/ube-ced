@@ -1,6 +1,6 @@
 # Universal Basic Energy
 
-> Universal Basic Energy (UBE) proposes that every person owns enough wind and sun generation to run the whole supply chain of a decent life. For one person in Denmark that is about 12,151 kWh of primary energy a year (11,449 to 13,688 in nine of ten model draws). The count has two levels. The survival floor, 8,902 kWh (8,343 to 10,171), covers food, water, heat, the home, kitchen, light and laundry, clothes, hygiene and healthcare. Decent living, 12,151 kWh, adds getting around and phone and internet, and the share each person owns is sized to it. Both are counted with Leontief's input-output method over every supply chain, capital goods included, on 2023 data. The kWh measure a cost in energy; they make no claim about what anything is worth. Healthcare is a first estimate, and no one outside the project has checked the numbers yet.
+> Universal Basic Energy (UBE) proposes that every person owns enough wind and sun generation to run the whole supply chain of a decent life. For one person in Denmark that is 11,449 to 13,688 kWh of primary energy a year in nine of ten model draws (middle estimate 12,151). The count has two levels. The survival floor, 8,343 to 10,171 kWh (middle 8,902), covers food, water, heat, the home, kitchen, light and laundry, clothes, hygiene and healthcare. Decent living adds getting around and phone and internet, and the share each person owns is sized to it. Both are counted with Leontief's input-output method over every supply chain, capital goods included, on 2023 data. The kWh measure a cost in energy; they make no claim about what anything is worth. Healthcare is a first estimate, and no one outside the project has checked the numbers yet.
 
 ## Pages
 
@@ -17,5 +17,5 @@
 
 ## Code
 
-- [Whole-chain model, v0.3.0](https://github.com/djboy26/ube-ced): the model behind 12,151 kWh, DOI 10.5281/zenodo.25060686. Code under the MIT licence; results derived from EXIOBASE under CC BY-SA 4.0.
+- [Whole-chain model, v0.3.0](https://github.com/djboy26/ube-ced): the model behind these figures, DOI 10.5281/zenodo.25060686. Code under the MIT licence; results derived from EXIOBASE under CC BY-SA 4.0.
 - [Earlier model, v5](https://doi.org/10.5281/zenodo.23651855): the count of 7,543 kWh, kept for the record.

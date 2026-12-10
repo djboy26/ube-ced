@@ -115,8 +115,8 @@ input[type=range]{width:100%;accent-color:var(--gold);height:44px}
 .read .num{font-size:clamp(60px,7vw,100px);font-variant-numeric:lining-nums;letter-spacing:-.03em;margin-top:4px}
 .read .two{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px clamp(18px,2.4vw,36px)}
 .read .two .own{border-left:2px solid var(--gold);padding-left:clamp(14px,1.6vw,22px)}
-.read .two .num{font-size:clamp(46px,5.2vw,76px)}
-.read .two .num.sv{font-size:clamp(34px,3.6vw,52px);color:rgba(255,244,214,.9)}
+.read .two .num{font-size:clamp(34px,3.9vw,56px)}
+.read .two .num.sv{font-size:clamp(28px,3vw,42px);color:rgba(255,244,214,.9)}
 .needs .hd{padding:.2em 0 .5em;font-size:14px;color:var(--dim)}
 .needs .hd::before{display:none}
 .needs .g2{margin-top:1.2em}
@@ -219,6 +219,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:44px}
     </div>
     <div class="u" id="unit">kWh of primary energy a week</div>
     <p class="rng" id="rng"></p>
+    <p class="rng mid" id="mid"></p>
     <div class="ruler" aria-hidden="true"><b id="rbar"></b></div>
     <div class="rul"><span>0</span><span id="rpct"></span><span>What Danes use today: <span id="dk">–</span></span></div>
     <ul class="needs" id="needs"></ul>
@@ -240,6 +241,7 @@ const MORE = ["Transport","Communication"];                                     
 const EXTRA = "Other electronics";                                                                                   // the ticked add-on, counted with decent living
 const rowsOf = r => NEEDS.concat(r.need[EXTRA] ? [EXTRA] : []);
 const survOf = nr => Math.round(SURV.reduce((a, n) => a + nr[n], 0) * 10) / 10;
+const FLR = [8342.987072319613 / 8902.099901183803, 10171.112634744932 / 8902.099901183803];   // survival floor 5 and 95 % over its middle estimate, v0.3.1
 const DANES = 41444;                       // what Danes use today, same method, 2023 (model output)
 const F = Object.fromEntries(M.fields.map(f => [f.id, f]));
 const FOOD = Object.keys(M.food_kg);
@@ -315,10 +317,15 @@ function needRound(r) {
 function renderReading() {
   const r = compute(), c = M.cases[S.grid];
   const nr = needRound(r), surv = survOf(nr), T = nr.__T, more = rowsOf(r).filter(n => !SURV.includes(n));
-  $("tot").textContent = fk(T); $("ftot").textContent = fk(T); $("surv").textContent = fk(surv); $("fsurv").textContent = fk(surv);
+  const rr = (x) => S.per === 'year' ? Math.round(x / 100) * 100 : S.per === 'month' ? Math.round(x / 10) * 10 : Math.round(x);
+  const pr = (a, b) => fmt(rr(a)) + "–" + fmt(rr(b));
+  const tR = pr(r.total * D() * M.range.p05 / M.central, r.total * D() * M.range.p95 / M.central), sR = pr(surv * FLR[0], surv * FLR[1]);
+  $("tot").textContent = tR; $("ftot").textContent = tR; $("surv").textContent = sR; $("fsurv").textContent = sR;
+  $("mid").textContent = `Middle estimates: survival floor ${fk(surv)}, decent living ${fk(T)}. Nine in ten model runs fall inside each range.`;
   $("unit").textContent = "kWh of primary energy a " + S.per; $("funit").textContent = "kWh a " + S.per + " · see why";
-  const yr = `${fmt(r.total)} kWh a year`, rg = `likely between ${fmt(r.total * M.range.p05 / M.central)} and ${fmt(r.total * M.range.p95 / M.central)}`;
-  $("rng").textContent = S.per === "year" ? `Decent living is ${(r.total / 365).toFixed(1)} kWh a day, and ${rg} a year.` : `Over a year, decent living comes to ${yr}, ${rg}. That is ${(r.total / 365).toFixed(1)} kWh a day.`;
+  const lo = r.total * M.range.p05 / M.central, hi = r.total * M.range.p95 / M.central, dy = (x) => Math.round(x / 365);
+  const yrs = `${fmt(Math.round(lo / 100) * 100)} to ${fmt(Math.round(hi / 100) * 100)}`;
+  $("rng").textContent = S.per === "year" ? `Decent living is ${dy(lo)} to ${dy(hi)} kWh a day.` : `Over a year, decent living comes to ${yrs} kWh, ${dy(lo)} to ${dy(hi)} kWh a day.`;
   const pct = Math.min(100, 100 * r.total / DANES); $("rbar").style.width = pct + "%"; $("rpct").textContent = Math.round(pct) + " % of today"; $("dk").textContent = fk(DANES * D());
   drawPer();
   const mx = Math.max(...rowsOf(r).map(n => nr[n]));

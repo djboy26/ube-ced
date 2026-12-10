@@ -2,7 +2,7 @@
  "archive/2026-11-28/index.html": "0a53347d720df4c4fb23731d4fc4afed31d9f86b6c98ac69f8b7917950fdb0a5",
  "archive/2026-11-28/ube-vs-ubi.html": "501b3bd41c2a4ae3c0bd3ec8a037c0b904c98b2d6266f81b207236200c4ac013",
  "bar.js": "32251c27f3d871e5783284377d94a94b3e8a4d3f3d2f522aca4dd894cc79deda",
- "calculator/index.html": "0da1c788c4a028e3cbe4ab2dcbcb9ca10f1de815a915253490d2fb64bf15ad19",
+ "calculator/index.html": "7d828a66f38dcc73edc89f55afc6518043279cb57f65c830fc6c715f01a81127",
  "earth/clouds_2048.jpg": "0dd5b96c9a92222bcd9c628197182b007a0b0829b8dafafc3d1e27b9a99e3b08",
  "earth/earth_4096.jpg": "c546e4275e8d76ee1a5cf51f104d484fba444bb931f898599965386a60b32d1b",
  "favicon.svg": "663c2b2273a87e58d842ea58a6a84f6d3ce4730eaa6ff027b2bde5ee281696ed",
@@ -13,10 +13,10 @@
  "fonts/intertight-400.woff2": "6f32da94d4f26e98cb6ccd97034d306aa38945322c816f54a93c7d15dc0905b8",
  "fonts/intertight-500.woff2": "6c0019f88d5bc179f2c972998ed8c14e779254566da9081c5e29f364a0a0aeb6",
  "fonts/intertight-600.woff2": "db1a039d03ed646ef6a899f9ff92bf2f6fe382a49f1b0992066e85caf88b5be9",
- "index.html": "866fb3ae72aad3fe7505e781d544d520b22a39c3ea7d7595a84ac1ac3d918099",
- "llms.txt": "c4f94a2aa592c2db8cb21b7a659b7c63f4226a57b9ba5d18482c83e36546b291",
+ "index.html": "d9b5c57ee26cf8d8bf646d582aead54fcfb03f7565e116987c092a2510421a34",
+ "llms.txt": "be318cb299b7d2d3307f9f0d6543c8bbead8fe283c09e8f2f305bcec8cb907d5",
  "og.jpg": "45f8e69c5a383fbd083401253fa546fbf59a9680074ea4fce25a7ae8788ae357",
- "paper/index.html": "1d152261291fcccc1e5371ffedd547bd5b69b6eda994ad130bf01efc72c30b8c",
+ "paper/index.html": "067a1c4902b8709423dc9d310609436fd2fc1d260976bc48885c74164cbf2faf",
  "paper/ube-white-paper-v1.pdf": "c431e2a18f3c5de0c42aaf691c5205cc978ab70948978c0350640ee88c2ba8c2",
  "paper/ube-white-paper-v2-draft.pdf": "0aa3815bd40ac2805fc38d273cfb628fbcea943562c9823d492d5d38374f275b",
  "robots.txt": "f76f5a61c627cb0543f924ed1188f0ab435ea881987adf90eff21c64e7e072f5",
@@ -37,6 +37,6 @@
  "sun/1080/seg_008.mp4": "4b344f355b005cca384235f0559977c2dbb9971731d8c50f68c7711d351337ff",
  "sun/poster_1080.jpg": "a7d8c4ebe8e5fdbdd9114a8ec3ccba459106a05705f9b876b2d17aa0ed3a60da",
  "sun/sun.json": "5eeefc19ce887b3f022bfce95e2b2288efa3b31b13920c05ed8c063fb1a5a424",
- "tomato/index.html": "745e4d656e27c3cc87a02879c9542564b36de1e26a0f1939d19fa4d9827cd24a",
- "ube-vs-ubi/index.html": "f72312ab77834c10365deffa53e19f273deb1080821ef18c591a048f051cff42"
+ "tomato/index.html": "e4379f1bee216902a12e08c64f710bd2cbd3df8c93e748dd7e433cd02192586f",
+ "ube-vs-ubi/index.html": "efec11b693893823fd5568ab7f66af16bc0feac4ec2616179322942c0fcd59fa"
 }
