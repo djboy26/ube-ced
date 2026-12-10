@@ -17,6 +17,7 @@ numpy 2.5.3, scipy 1.18.1, pandas 3.0.5, pyyaml 6.0.3) with `bash model/fullchai
 | Survival floor (49 lines), central and 5–95 % | 8,902.1; 8,336.2 to 10,469.1 | the same |
 | 59-line table | | identical byte for byte |
 | Basket, sensitivity and interval files | | equal to 1e-9 relative (`tools/check_release.py`: PASSED) |
+| Matrix stages 1 to 4 rebuilt from source (`run.sh … --with-matrix`, 100,000 draws) | | every stage table identical byte for byte; stage-4 system equal to `stage3/system_full_stage4.yaml` |
 | Matrix stage 5 overlay and line breakdown (`matrix_dk/stage3/`) | | identical byte for byte (also run in CI, `tests/test_fullchain.py`) |
 
 What this shows: the published code turns the published inputs into the published figures. It does not show
