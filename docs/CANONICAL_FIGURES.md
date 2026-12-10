@@ -4,11 +4,13 @@
 
 ## The figures, in one place
 
+**State the range first.** DJ's ruling of 10 Dec 2026: public statements lead with the 5–95 % range, not a single number. The central point (every input at its most likely value) is given beside it and is the figure the reproduction check uses.
+
 | Quantity | Value | Basis |
 |---|---|---|
-| Danish decent living | 12,151 kWh per person per year (5–95 %: 11,449 to 13,688), 33.3 kWh a day | Primary energy, whole supply chain, Danish 2023 technology. The UBE share is sized to this figure |
-| Danish survival floor | 8,902 kWh per person per year (5–95 %: 8,343 to 10,171) | Eight needs: food, water, heat and hot water, the home, kitchen/light/laundry, clothes and bedding, hygiene and waste, healthcare |
-| Decent living adds | 3,249 kWh (5–95 %: 2,980 to 3,660; getting around 2,593; phone and internet 656) | Same model |
+| Danish decent living | **11,449 to 13,688 kWh per person per year** (5–95 %); central point 12,151, 33.3 kWh a day | Primary energy, whole supply chain, Danish 2023 technology. The UBE share is sized to this figure |
+| Danish survival floor | **8,343 to 10,171 kWh per person per year** (5–95 %); central point 8,902 | Eight needs: food, water, heat and hot water, the home, kitchen/light/laundry, clothes and bedding, hygiene and waste, healthcare |
+| Decent living adds | 2,980 to 3,660 kWh (5–95 %; central point 3,249; getting around 2,593; phone and internet 656) | Same model |
 | Stated conventions, as scenarios | imported medicines at the world chemicals figure 13,309; bus and rail keep all sea freight 13,012; food loss household-only 11,735 or cascade high 12,374 | Held at central and kept out of the range (ruling of 10 Dec 2026) |
 | Largest needs | food 2,755 (22.7 %), getting around 2,593 (21.3 %), healthcare 1,855 (15.3 %, provisional) | Share of 12,151 |
 | Space heating and hot water | 1,185 kWh (9.8 % of 12,151) | Same model |
