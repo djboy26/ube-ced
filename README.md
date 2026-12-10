@@ -5,7 +5,7 @@ The core tool of the Universal Basic Energy (UBE) project. UBE 101.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23651855.svg)](https://doi.org/10.5281/zenodo.23651855)
 [![tests](https://github.com/djboy26/ube-ced/actions/workflows/tests.yml/badge.svg)](https://github.com/djboy26/ube-ced/actions)
-Code MIT · data and documents CC-BY-4.0
+Code MIT · data and documents CC-BY-4.0 · results derived from EXIOBASE CC-BY-SA-4.0
 
 ![core block diagram](docs/core_block_diagram.svg)
 
@@ -76,8 +76,22 @@ process of its own, as the example does with `PersonDay`, and the tree opens fro
 `model/wave4/ube_model_v5/` is the project's Danish survival-floor model, frozen as published in Sept 2026
 (63 lines, Statistics Denmark IO tables, dwelling heat balance). It is the first conformance target: the core
 is complete when `conform()` reproduces its 189 result cells with no edit to v5. That adapter is the next
-stage. Its figures (6,761 kWh/person/yr on the DK-2023 grid, PROVISIONAL) are specific-model outputs,
-not core outputs. See `docs/CANONICAL_FIGURES.md` for the project's figures and withdrawals.
+stage. Its figures (6,761 kWh/person/yr on the DK-2023 grid) are specific-model outputs, not core outputs,
+and are **superseded** by the whole-chain model below.
+
+`model/fullchain/` is the **whole-chain model, Denmark 2023** (state of 8 Dec 2026, released in v0.3.0): the
+59-line basket solved with this core, then carried through every supply chain behind it with a Danish 2023
+input-output block linked to EXIOBASE 3.8.2 and its capital-use matrix. It is the source of the project's
+figures:
+
+| kWh primary energy per person per year | Central | 5–95 % (20,000 draws) |
+|---|---:|---|
+| Decent living | **12,151** | 11,507 to 14,024 |
+| Survival floor (8 of the 10 needs) | 8,902 | 8,336 to 10,469 |
+
+Healthcare (1,855 kWh) is provisional. `bash model/fullchain/run.sh` rebuilds every figure from the raw
+inputs and checks it against the stored outputs; see `model/fullchain/README.md`.
+See `docs/CANONICAL_FIGURES.md` for the project's figures and withdrawals.
 
 ## Repository map
 
@@ -86,7 +100,8 @@ not core outputs. See `docs/CANONICAL_FIGURES.md` for the project's figures and 
 | `ube_ced/` | the core: `records`, `system`, `solve`, `stress`, `propagate`, `scenario`, `report`, `diagrams`, `battery`, `conform`, `cli` |
 | `examples/reference_condition/` | the fictional worked example and its own conformance file |
 | `examples/legacy_v01/` | the v0.1 six-sector toy, kept for `docs/ERRATA.md` |
-| `model/` | the Danish v5 model and the reference files its regression battery reads |
+| `model/fullchain/` | the whole-chain model of 8 Dec 2026 (current figures), its stored outputs, reviews and notes |
+| `model/wave4/` | the Danish v5 model and the reference files its regression battery reads |
 | `docs/` | `CORE.md`, `SPEC_v2_core.md`, `CANONICAL_FIGURES.md`, `ERRATA.md`, `OPEN_QUESTIONS.md`, `METHOD.md` |
 | `tests/` | core tests; v5 regression wrapper |
 

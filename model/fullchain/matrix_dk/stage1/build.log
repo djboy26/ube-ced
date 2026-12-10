@@ -1,0 +1,8 @@
+base processes 27 coefficients 47 external 29
+chp200 processes 27 coefficients 47 external 27
+sub25 processes 27 coefficients 47 external 29
+ambient processes 27 coefficients 47 external 31
+grid_fossil processes 27 coefficients 47 external 19
+grid_renew processes 27 coefficients 47 external 19
+plant_gate processes 27 coefficients 47 external 28
+v5_factors processes 27 coefficients 44 external 7

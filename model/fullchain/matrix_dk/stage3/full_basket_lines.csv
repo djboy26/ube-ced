@@ -1,0 +1,60 @@
+line_id,name,v5_kWh,matrix_kWh,diff_kWh,how
+F_01,grains_and_cereals,186.30,222.70,36.40,recipe
+F_02,potatoes,34.20,33.79,-0.41,carried from v5
+F_03,vegetables_excluding_fresh_tomato,189.72,212.31,22.59,recipe
+F_04,fresh_tomato,89.51,67.73,-21.78,recipe
+F_05,fruits_and_berries,278.49,183.82,-94.67,recipe
+F_06,legumes_and_pulses,22.47,22.20,-0.27,carried from v5
+F_07,drinking_milk,136.46,115.90,-20.56,recipe
+F_08,yoghurt_and_fermented_milk,51.81,33.85,-17.96,recipe
+F_09,cheese,85.89,48.62,-37.27,recipe
+F_10,butter_and_cream,23.45,23.17,-0.28,carried from v5
+F_11,pork,66.04,57.53,-8.50,recipe
+F_12,beef,54.05,32.13,-21.92,recipe
+F_13,poultry,111.40,117.53,6.14,recipe
+F_14,other_meat_and_offal,3.34,3.30,-0.04,carried from v5
+F_15,farmed_salmon_and_trout,22.35,22.08,-0.27,carried from v5
+F_16,demersal_fish,78.43,89.44,11.01,recipe
+F_17,pelagic_fish,36.11,50.69,14.59,recipe
+F_18,crustaceans_and_shellfish,108.59,206.56,97.97,recipe
+F_19,other_and_processed_fish,16.50,16.30,-0.20,carried from v5
+F_20,eggs,25.65,25.34,-0.31,carried from v5
+F_21,fats_and_oils,62.71,42.60,-20.11,recipe
+F_22,sugar_and_sweeteners,19.38,19.15,-0.23,carried from v5
+F_23,nuts_and_seeds,77.54,72.13,-5.41,recipe
+F_24,salt_and_condiments,1.21,1.19,-0.01,carried from v5
+F_25,food_retail_and_cold_chain,356.92,343.46,-13.46,measured energy route
+W_01,water_supply_and_distribution,14.64,13.83,-0.81,measured energy route
+W_02,wastewater_collection_and_treatment,38.88,36.74,-2.14,measured energy route
+H_01,space_heating,522.79,579.71,56.92,measured energy route
+H_02,domestic_hot_water,410.85,455.58,44.73,measured energy route
+A_01,cooking,136.00,128.52,-7.48,measured energy route
+A_02,artificial_lighting,120.00,113.40,-6.60,measured energy route
+A_03,cold_storage,156.80,148.18,-8.62,measured energy route
+A_04,laundry,132.80,125.50,-7.30,measured energy route
+A_05,other_household_electronics,64.00,60.48,-3.52,measured energy route
+C_01,dwelling_structure_and_envelope,520.49,465.92,-54.57,recipe
+C_02,maintenance_fittings_and_furnishings,70.00,70.00,0.00,"kept sum behind a tick (DJ ruling A, 28 Nov)"
+T_01,clothing,132.05,540.81,408.76,recipe
+T_02,bedding,30.00,29.27,-0.73,carried from v5
+HY_01,toilet_paper,49.00,72.59,23.59,recipe
+HY_02,soap_and_body_wash,8.00,7.80,-0.20,carried from v5
+HY_03,shampoo,3.50,3.41,-0.09,carried from v5
+HY_04,toothpaste,1.40,1.37,-0.03,carried from v5
+HY_05,laundry_detergent,16.00,15.61,-0.39,carried from v5
+HY_06,dish_detergent,7.00,6.83,-0.17,carried from v5
+HY_07,waste_collection_and_treatment_service,50.00,49.17,-0.83,carried from v5
+TR_01E,passenger_propulsion_electric_component,218.72,206.69,-12.03,measured energy route
+TR_01L,passenger_propulsion_liquid_fuel_component,1373.28,1309.51,-63.78,measured energy route
+TR_02,vehicle_manufacture,127.00,123.98,-3.02,carried from v5
+TR_04,bicycle,25.00,24.48,-0.52,carried from v5
+CM_01,telecommunications_network_share,48.00,45.36,-2.64,measured energy route
+CM_02,customer_premises_router,46.40,43.85,-2.55,measured energy route
+CM_03,smartphone_in_use,6.24,5.90,-0.34,measured energy route
+CM_04,smartphone_embodied,6.10,5.97,-0.13,carried from v5
+CM_05,laptop_in_use,33.60,31.75,-1.85,measured energy route
+CM_06,laptop_embodied,25.00,24.48,-0.52,carried from v5
+H_03,vulnerable_group_plus_2K_uplift,75.47,83.69,8.22,measured energy route
+V_01,ventilation_fan_electricity,77.23,72.98,-4.25,measured energy route
+C_03,reference_envelope_embodied_uplift,76.53,32.96,-43.57,recipe
+HC_02,healthcare_service_footprint,782.15,817.85,35.69,"input-output, provisional"

@@ -1,0 +1,228 @@
+line,parent,step,kWh,mark,assumed_note
+TR_01L,L_TR_01L,diesel or petrol,1309.508,statistic,
+HC_02,L_HC_02,factory fuel,342.798,statistic,
+HC_02,L_HC_02,"electricity, Danish grid",296.222,statistic,
+HC_02,L_HC_02,district heat,178.825,statistic,
+H_01,HomeHeat,district heat,503.847,assumed qty,"70 % of the floor's home heat from district heat (model v5 heat_carrier); a share, held fixed so the two add to one"
+H_01,HeatPumpHeat,"electricity, Danish grid",75.86,assumed qty,"30 % from heat pumps (model v5 heat_carrier); a share, held fixed"
+C_01,DwellingFlats,M_steel,147.055,assumed qty,"share of flats homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-tung: heavy block, 3 storeys and basement, 1,400 m2"
+C_01,DwellingFlats,M_concrete,56.741,assumed qty,"share of flats homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-tung: heavy block, 3 storeys and basement, 1,400 m2"
+C_01,DwellingTerraced,M_timber,23.012,assumed qty,"share of terraced homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-trae: six timber terraces with 40 dwellings, built, 4,"
+C_01,DwellingFlats,M_minwool,21.425,assumed qty,"share of flats homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-tung: heavy block, 3 storeys and basement, 1,400 m2"
+C_01,DwellingDetached,M_eps,16.895,assumed qty,"share of detached homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Parcel mur: typical new one-storey brick house, 150 m2"
+C_01,DwellingFlats,M_paint,13.933,assumed kWh,"share of flats homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-tung: heavy block, 3 storeys and basement, 1,400 m2"
+C_01,DwellingFlats,M_glass,13.167,assumed qty,"share of flats homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-tung: heavy block, 3 storeys and basement, 1,400 m2"
+C_01,DwellingFlats,M_brick,11.997,assumed qty,"share of flats homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-tung: heavy block, 3 storeys and basement, 1,400 m2"
+C_01,DwellingDetached,M_concrete,9.283,assumed qty,"share of detached homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Parcel mur: typical new one-storey brick house, 150 m2"
+C_01,DwellingTerraced,M_concrete,8.774,assumed qty,"share of terraced homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-trae: six timber terraces with 40 dwellings, built, 4,"
+C_01,DwellingTerraced,M_bitumen,8.77,assumed kWh,"share of terraced homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-trae: six timber terraces with 40 dwellings, built, 4,"
+C_01,DwellingFlats,M_eps,8.444,assumed qty,"share of flats homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-tung: heavy block, 3 storeys and basement, 1,400 m2"
+C_01,DwellingDetached,M_brick,8.071,assumed qty,"share of detached homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Parcel mur: typical new one-storey brick house, 150 m2"
+C_01,DwellingDetached,M_pe,7.728,assumed qty,"share of detached homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Parcel mur: typical new one-storey brick house, 150 m2"
+C_01,DwellingFlats,M_laminate,6.994,assumed kWh,"share of flats homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-tung: heavy block, 3 storeys and basement, 1,400 m2"
+C_01,DwellingDetached,M_minwool,6.176,assumed qty,"share of detached homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Parcel mur: typical new one-storey brick house, 150 m2"
+C_01,DwellingDetached,M_claytile,5.92,assumed kWh,"share of detached homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Parcel mur: typical new one-storey brick house, 150 m2"
+C_01,DwellingTerraced,M_glass,5.917,assumed qty,"share of terraced homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-trae: six timber terraces with 40 dwellings, built, 4,"
+C_01,DwellingDetached,M_glass,5.786,assumed qty,"share of detached homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Parcel mur: typical new one-storey brick house, 150 m2"
+C_01,DwellingFlats,M_gypsum,5.35,assumed qty,"share of flats homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-tung: heavy block, 3 storeys and basement, 1,400 m2"
+C_01,DwellingTerraced,M_plywood,5.336,assumed qty,"share of terraced homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-trae: six timber terraces with 40 dwellings, built, 4,"
+C_01,DwellingDetached,M_aac,4.809,assumed qty,"share of detached homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Parcel mur: typical new one-storey brick house, 150 m2"
+C_01,DwellingTerraced,M_laminate,4.704,assumed kWh,"share of terraced homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-trae: six timber terraces with 40 dwellings, built, 4,"
+C_01,DwellingDetached,M_paint,4.5,assumed kWh,"share of detached homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Parcel mur: typical new one-storey brick house, 150 m2"
+C_01,DwellingFlats,M_alu,4.465,assumed qty,"share of flats homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-tung: heavy block, 3 storeys and basement, 1,400 m2"
+C_01,DwellingTerraced,M_eps,4.448,assumed qty,"share of terraced homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-trae: six timber terraces with 40 dwellings, built, 4,"
+C_01,DwellingFlats,M_ceramic,3.913,assumed kWh,"share of flats homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-tung: heavy block, 3 storeys and basement, 1,400 m2"
+C_01,DwellingDetached,M_timber,3.887,assumed qty,"share of detached homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Parcel mur: typical new one-storey brick house, 150 m2"
+C_01,DwellingFlats,M_timber,3.78,assumed qty,"share of flats homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-tung: heavy block, 3 storeys and basement, 1,400 m2"
+C_01,DwellingTerraced,M_cembonded,3.46,assumed kWh,"share of terraced homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-trae: six timber terraces with 40 dwellings, built, 4,"
+C_01,DwellingTerraced,M_minwool,3.166,assumed qty,"share of terraced homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-trae: six timber terraces with 40 dwellings, built, 4,"
+C_01,DwellingDetached,M_laminate,2.554,assumed kWh,"share of detached homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Parcel mur: typical new one-storey brick house, 150 m2"
+C_01,DwellingDetached,M_gypsum,2.459,assumed qty,"share of detached homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Parcel mur: typical new one-storey brick house, 150 m2"
+C_01,DwellingDetached,M_steel,2.388,assumed qty,"share of detached homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Parcel mur: typical new one-storey brick house, 150 m2"
+C_01,DwellingTerraced,M_ceramic,2.2,assumed kWh,"share of terraced homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-trae: six timber terraces with 40 dwellings, built, 4,"
+C_01,DwellingTerraced,M_steel,2.131,assumed qty,"share of terraced homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-trae: six timber terraces with 40 dwellings, built, 4,"
+C_01,DwellingDetached,M_alu,1.962,assumed qty,"share of detached homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Parcel mur: typical new one-storey brick house, 150 m2"
+C_01,DwellingDetached,M_ceramic,1.5,assumed kWh,"share of detached homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Parcel mur: typical new one-storey brick house, 150 m2"
+C_01,DwellingTerraced,M_aac,1.373,assumed qty,"share of terraced homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-trae: six timber terraces with 40 dwellings, built, 4,"
+C_01,DwellingDetached,M_equip,1.181,assumed kWh,"share of detached homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Parcel mur: typical new one-storey brick house, 150 m2"
+C_01,DwellingFlats,M_mortar,1.106,assumed qty,"share of flats homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-tung: heavy block, 3 storeys and basement, 1,400 m2"
+C_01,DwellingDetached,M_gravel,1.097,assumed kWh,"share of detached homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Parcel mur: typical new one-storey brick house, 150 m2"
+C_01,DwellingTerraced,M_gypsum,0.953,assumed qty,"share of terraced homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-trae: six timber terraces with 40 dwellings, built, 4,"
+C_01,DwellingDetached,M_mortar,0.792,assumed qty,"share of detached homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Parcel mur: typical new one-storey brick house, 150 m2"
+C_01,DwellingTerraced,M_equip,0.679,assumed kWh,"share of terraced homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-trae: six timber terraces with 40 dwellings, built, 4,"
+C_01,DwellingDetached,M_rubber,0.553,assumed kWh,"share of detached homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Parcel mur: typical new one-storey brick house, 150 m2"
+C_01,DwellingTerraced,M_pe,0.391,assumed qty,"share of terraced homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-trae: six timber terraces with 40 dwellings, built, 4,"
+C_01,DwellingTerraced,M_cellulose,0.382,assumed kWh,"share of terraced homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-trae: six timber terraces with 40 dwellings, built, 4,"
+C_01,DwellingTerraced,M_alu,0.26,assumed qty,"share of terraced homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-trae: six timber terraces with 40 dwellings, built, 4,"
+C_01,DwellingFlats,M_adhesive,0.16,assumed kWh,"share of flats homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-tung: heavy block, 3 storeys and basement, 1,400 m2"
+C_01,DwellingFlats,M_pe,0.152,assumed qty,"share of flats homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-tung: heavy block, 3 storeys and basement, 1,400 m2"
+C_01,DwellingDetached,M_adhesive,0.061,assumed kWh,"share of detached homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Parcel mur: typical new one-storey brick house, 150 m2"
+C_01,DwellingTerraced,M_adhesive,0.049,assumed kWh,"share of terraced homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-trae: six timber terraces with 40 dwellings, built, 4,"
+C_01,DwellingFlats,M_claytile,0.037,assumed kWh,"share of flats homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-tung: heavy block, 3 storeys and basement, 1,400 m2"
+H_02,HomeHeat,district heat,395.96,assumed qty,"70 % of the floor's home heat from district heat (model v5 heat_carrier); a share, held fixed so the two add to one"
+H_02,HeatPumpHeat,"electricity, Danish grid",59.616,assumed qty,"30 % from heat pumps (model v5 heat_carrier); a share, held fixed"
+T_01,P_Clothing,clothing_production_abroad,455.42,published,
+F_25,L_F_25,"electricity, Danish grid",231.287,statistic,
+F_25,L_F_25,shop heating fuel,112.176,assumed kWh,
+F_01,P_Grains,factory fuel,70.955,published,
+F_01,P_Grains,"electricity, Danish grid",52.858,published,
+F_01,G_Wheat,food_delivered_to_scandinavia,25.3,assumed qty,"share of the mix, held fixed: by dry grain. Built from bread 145 g/day (survey 2021-2024), rye and wheat bread about equal and rice 16, pasta 15 g/day"
+F_01,G_Rye,food_delivered_to_scandinavia,23.546,assumed qty,"share of the mix, held fixed: by dry grain. Built from bread 145 g/day (survey 2021-2024), rye and wheat bread about equal and rice 16, pasta 15 g/day"
+F_01,G_Rice,food_delivered_to_scandinavia,10.638,assumed qty,"share of the mix, held fixed: by dry grain. Built from bread 145 g/day (survey 2021-2024), rye and wheat bread about equal and rice 16, pasta 15 g/day"
+F_01,G_Oats,food_delivered_to_scandinavia,10.005,assumed qty,"share of the mix, held fixed: by dry grain. Built from bread 145 g/day (survey 2021-2024), rye and wheat bread about equal and rice 16, pasta 15 g/day"
+F_01,P_Grains,M_board,9.775,assumed kWh,"packaging, ASSUMED: 20 g of bag or carton per kg"
+F_01,P_Grains,diesel or petrol,7.299,assumed qty,"lorry to the shop: 300 km ASSUMED, 0.75 MJ of diesel per tonne-km (project tomato route note)"
+F_03,CucumberHeated,heated_greenhouse,85.865,assumed qty,"share of the mix, held fixed: about 35 % of cucumbers eaten are Danish, all from heated greenhouses (production 14,962 t against 7.0 kg per person in "
+F_03,TomatoProcessed,food_delivered_to_scandinavia,33.645,published,
+F_03,P_Vegetables,M_pe,25.697,assumed qty,"packaging, ASSUMED: 10 g of plastic per kg"
+F_03,TomatoProcessed,food_processing_abroad,16.823,assumed kWh,"canning and concentrating, 1.5 MJ per kg of fresh tomato (0.5 to 3), ASSUMED"
+F_03,P_Vegetables,diesel or petrol,9.556,assumed qty,"lorry to the shop: 300 km ASSUMED, 0.75 MJ of diesel per tonne-km (project tomato route note)"
+F_03,G_Carrot,food_delivered_to_scandinavia,5.943,published,
+F_03,G_Broccoli,food_delivered_to_scandinavia,5.607,published,
+F_03,G_Lettuce,food_delivered_to_scandinavia,5.467,published,
+F_03,G_Onion,food_delivered_to_scandinavia,4.881,published,
+F_03,G_Cabbage,food_delivered_to_scandinavia,4.512,published,
+F_03,CucumberSpain,unheated_greenhouse,3.544,assumed kWh,"share of the mix, held fixed: about 35 % of cucumbers eaten are Danish, all from heated greenhouses (production 14,962 t against 7.0 kg per person in "
+F_03,CucumberSpain,diesel or petrol,2.901,assumed qty,"share of the mix, held fixed: about 35 % of cucumbers eaten are Danish, all from heated greenhouses (production 14,962 t against 7.0 kg per person in "
+F_03,G_RootLeek,food_delivered_to_scandinavia,2.285,published,
+TR_01E,L_TR_01E,"electricity, Danish grid",206.69,statistic,
+F_18,LandedCrustacean,diesel or petrol,181.034,assumed qty,"kg landed per kg eaten: 80 % shrimp and prawn by eaten weight (50 to 100 %, ASSUMED), peeled yield 0.35 (0.30 to 0.40), Torry Advisory Note 17: brown "
+F_18,P_Shellfish,"electricity, Danish grid",6.841,assumed qty,"filleting, chilling and freezing, ASSUMED 0.5 kWh per kg (0.2 to 1.0); the fish industry's statistic mixes in fishmeal plants and is not used"
+F_18,P_Shellfish,M_pe,5.148,assumed qty,"packaging, ASSUMED: 30 g of plastic per kg"
+F_18,LandedMussel,diesel or petrol,1.451,assumed qty,"kg landed per kg eaten: 20 % mussels by eaten weight (0 to 50 %, ASSUMED), meat yield 0.14 (0.08 to 0.20), Torry Advisory Note 17. Was 0.25, assumed"
+F_18,P_Shellfish,diesel or petrol,0.638,assumed qty,"lorry to the shop: 300 km ASSUMED (100 to 600), 0.75 MJ of diesel per tonne-km incl. cooling and empty running (project tomato route note)"
+F_05,G_Banana,food_delivered_to_scandinavia,40.715,assumed kWh,"share of the mix, held fixed: ASSUMED: neither dietary survey report splits fruit by type"
+F_05,G_BerryOther,food_delivered_to_scandinavia,40.715,assumed qty,"share of the mix, held fixed: ASSUMED: neither dietary survey report splits fruit by type"
+F_05,G_Citrus,food_delivered_to_scandinavia,30.129,assumed qty,"share of the mix, held fixed: ASSUMED: neither dietary survey report splits fruit by type"
+F_05,G_ApplePear,food_delivered_to_scandinavia,28.093,assumed qty,"share of the mix, held fixed: ASSUMED: neither dietary survey report splits fruit by type"
+F_05,P_Fruit,M_pe,27.794,assumed qty,"packaging, ASSUMED: 10 g of plastic per kg"
+F_05,P_Fruit,diesel or petrol,10.336,assumed qty,"lorry to the shop: 300 km ASSUMED, 0.75 MJ of diesel per tonne-km (project tomato route note)"
+A_01,L_A_01,"electricity, Danish grid",128.52,published,
+TR_02,L_TR_02,carried_from_v5,72.175,carried,"CARRIED from model v5 line TR_02 (v5 status ASSUMED): everything except its electricity, as one sum"
+TR_02,L_TR_02,"electricity, Danish grid",51.81,carried,CARRIED from model v5 line TR_02 (v5 status ASSUMED): electricity at the socket implied by v5's grid columns
+F_07,MilkAtDairy,farm_gate_primary_energy,57.677,published,
+F_07,MilkAtDairy,factory fuel,20.107,published,
+F_07,MilkAtDairy,"electricity, Danish grid",15.525,published,
+F_07,P_Milk,M_board,14.87,assumed kWh,"packaging, ASSUMED: 30 g of carton per kg"
+F_07,P_Milk,diesel or petrol,7.402,assumed qty,"lorry to the shop: 300 km ASSUMED (100 to 600), 0.75 MJ of diesel per tonne-km incl. cooling and empty running (project tomato route note)"
+F_07,MilkAtDairy,district heat,0.315,published,
+F_13,CarcassPoultry,farm_gate_primary_energy,82.516,assumed qty,"kg of carcass per kg of meat sold, ASSUMED: yield 0.75 with bones, fat and offal carrying nothing; low end 1.0 shares by weight"
+F_13,CarcassPoultry,"electricity, Danish grid",11.173,assumed qty,"kg of carcass per kg of meat sold, ASSUMED: yield 0.75 with bones, fat and offal carrying nothing; low end 1.0 shares by weight"
+F_13,P_Poultry,M_pe,10.562,assumed qty,"packaging, ASSUMED: 30 g of plastic tray and film per kg"
+F_13,CarcassPoultry,factory fuel,9.173,assumed qty,"kg of carcass per kg of meat sold, ASSUMED: yield 0.75 with bones, fat and offal carrying nothing; low end 1.0 shares by weight"
+F_13,P_Poultry,diesel or petrol,1.309,assumed qty,"lorry to the shop: 300 km ASSUMED (100 to 600), 0.75 MJ of diesel per tonne-km incl. cooling and empty running (project tomato route note)"
+F_13,CarcassPoultry,district heat,0.506,assumed qty,"kg of carcass per kg of meat sold, ASSUMED: yield 0.75 with bones, fat and offal carrying nothing; low end 1.0 shares by weight"
+F_16,LandedDemersal,diesel or petrol,80.932,assumed qty,"kg landed per kg eaten: fillet yield 0.40 of the landed fish (0.325 to 0.50), ASSUMED; 0.325 is the source's own figure for flatfish"
+F_16,P_Demersal,"electricity, Danish grid",4.235,assumed qty,"filleting, chilling and freezing, ASSUMED 0.5 kWh per kg (0.2 to 1.0); the fish industry's statistic mixes in fishmeal plants and is not used"
+F_16,P_Demersal,M_pe,3.187,assumed qty,"packaging, ASSUMED: 30 g of plastic per kg"
+F_16,P_Demersal,diesel or petrol,0.395,assumed qty,"lorry to the shop: 300 km ASSUMED (100 to 600), 0.75 MJ of diesel per tonne-km incl. cooling and empty running (project tomato route note)"
+HY_01,P_Tissue,mill_fuel_incl_wood_liquor,52.753,published,
+HY_01,P_Tissue,electricity_abroad,31.87,published,
+HY_01,P_Tissue,M_pe,1.844,assumed qty,"packaging, ASSUMED: 10 g of plastic wrap per kg"
+HY_01,P_Tissue,diesel or petrol,1.371,assumed qty,"lorry to the shop: 600 km ASSUMED, 0.75 MJ of diesel per tonne-km (project tomato route note)"
+A_03,L_A_03,"electricity, Danish grid",86.761,published,
+H_03,HomeHeat,district heat,72.735,assumed qty,"model v5 line H_03 (vulnerable_group_plus_2K_uplift), v5 status ILLUSTRATIVE. Band is the share of qualifying dwellings (0.3 to 0.5) times the R-48 ca"
+H_03,HeatPumpHeat,"electricity, Danish grid",10.951,assumed qty,"model v5 line H_03 (vulnerable_group_plus_2K_uplift), v5 status ILLUSTRATIVE. Band is the share of qualifying dwellings (0.3 to 0.5) times the R-48 ca"
+A_04,L_A_04,"electricity, Danish grid",80.64,published,
+V_01,L_V_01,"electricity, Danish grid",72.984,assumed qty,"model v5 line V_01 (ventilation_fan_electricity), v5 status ASSUMED. 22.96 m2 x 2.10 kWh/m2 of fan electricity."
+F_23,G_TreeNut,food_farm_gate_plus_freight,44.871,assumed qty,"share of the mix, held fixed: half tree nuts, half seeds and peanuts, ASSUMED: no Danish split was found"
+F_23,G_SeedPeanut,food_delivered_to_scandinavia,17.436,assumed kWh,"share of the mix, held fixed: half tree nuts, half seeds and peanuts, ASSUMED: no Danish split was found"
+F_23,P_Nuts,M_pe,7.001,assumed qty,"packaging, ASSUMED: 20 g of plastic per kg"
+F_23,P_Nuts,diesel or petrol,1.302,assumed qty,"lorry to the shop: 300 km ASSUMED, 0.75 MJ of diesel per tonne-km (project tomato route note)"
+C_02,L_C_02,fittings_and_furnishings,70.0,assumed kWh,"model v5's sum for 'maintenance, fittings and furnishings', no list behind it. Building upkeep is now inside line C_01, so this stands for fittings an"
+F_04,TomatoFarmHeated,heated_greenhouse,56.354,assumed qty,"share of the mix, held fixed: market mix, 59% heated: Danish growers 8,636 t (2025) over 47.1 kt eaten is 18 %; half of the imports ASSUMED heated (Du"
+F_04,TomatoFarmAlmeria,unheated_greenhouse,3.763,assumed qty,"share of the mix, held fixed: market mix, 59% heated: Danish growers 8,636 t (2025) over 47.1 kt eaten is 18 %; half of the imports ASSUMED heated (Du"
+F_04,P_TomatoAlmeria,diesel or petrol,3.0,assumed qty,"share of the mix, held fixed: market mix, 59% heated: Danish growers 8,636 t (2025) over 47.1 kt eaten is 18 %; half of the imports ASSUMED heated (Du"
+F_04,P_TomatoHeated,M_board,2.005,assumed kWh,"share of the mix, held fixed: market mix, 59% heated: Danish growers 8,636 t (2025) over 47.1 kt eaten is 18 %; half of the imports ASSUMED heated (Du"
+F_04,P_TomatoAlmeria,M_board,1.384,assumed kWh,"share of the mix, held fixed: market mix, 59% heated: Danish growers 8,636 t (2025) over 47.1 kt eaten is 18 %; half of the imports ASSUMED heated (Du"
+F_04,P_TomatoHeated,"electricity, Danish grid",0.564,assumed qty,"share of the mix, held fixed: market mix, 59% heated: Danish growers 8,636 t (2025) over 47.1 kt eaten is 18 %; half of the imports ASSUMED heated (Du"
+F_04,P_TomatoAlmeria,electricity_abroad,0.245,assumed kWh,"share of the mix, held fixed: market mix, 59% heated: Danish growers 8,636 t (2025) over 47.1 kt eaten is 18 %; half of the imports ASSUMED heated (Du"
+F_04,P_TomatoHeated,diesel or petrol,0.219,assumed qty,"share of the mix, held fixed: market mix, 59% heated: Danish growers 8,636 t (2025) over 47.1 kt eaten is 18 %; half of the imports ASSUMED heated (Du"
+F_04,P_TomatoAlmeria,"electricity, Danish grid",0.195,assumed qty,"share of the mix, held fixed: market mix, 59% heated: Danish growers 8,636 t (2025) over 47.1 kt eaten is 18 %; half of the imports ASSUMED heated (Du"
+A_05,L_A_05,"electricity, Danish grid",60.48,assumed qty,"model v5 line A_05 (other_household_electronics), v5 status ESTIMATED."
+F_11,CarcassPig,farm_gate_primary_energy,44.548,assumed qty,"kg of carcass per kg of meat sold, ASSUMED: yield 0.70 with bones, fat and offal carrying nothing; low end 1.0 shares by weight"
+F_11,CarcassPig,"electricity, Danish grid",4.258,assumed qty,"kg of carcass per kg of meat sold, ASSUMED: yield 0.70 with bones, fat and offal carrying nothing; low end 1.0 shares by weight"
+F_11,P_Pork,M_pe,3.757,assumed qty,"packaging, ASSUMED: 30 g of plastic tray and film per kg"
+F_11,CarcassPig,factory fuel,3.496,assumed qty,"kg of carcass per kg of meat sold, ASSUMED: yield 0.70 with bones, fat and offal carrying nothing; low end 1.0 shares by weight"
+F_11,P_Pork,diesel or petrol,0.466,assumed qty,"lorry to the shop: 300 km ASSUMED (100 to 600), 0.75 MJ of diesel per tonne-km incl. cooling and empty running (project tomato route note)"
+F_11,CarcassPig,district heat,0.193,assumed qty,"kg of carcass per kg of meat sold, ASSUMED: yield 0.70 with bones, fat and offal carrying nothing; low end 1.0 shares by weight"
+F_17,LandedPelagic,diesel or petrol,32.411,assumed qty,"kg landed per kg eaten: fillet yield 0.50 (0.45 to 0.65), ASSUMED"
+F_17,P_Pelagic,"electricity, Danish grid",9.099,assumed qty,"filleting, chilling and freezing, ASSUMED 0.5 kWh per kg (0.2 to 1.0); the fish industry's statistic mixes in fishmeal plants and is not used"
+F_17,P_Pelagic,M_pe,6.847,assumed qty,"packaging, ASSUMED: 30 g of plastic per kg"
+F_17,P_Pelagic,diesel or petrol,0.849,assumed qty,"lorry to the shop: 300 km ASSUMED (100 to 600), 0.75 MJ of diesel per tonne-km incl. cooling and empty running (project tomato route note)"
+HY_07,L_HY_07,carried_from_v5,35.0,carried,"CARRIED from model v5 line HY_07 (v5 status PROVISIONAL): everything except its electricity, as one sum"
+HY_07,L_HY_07,"electricity, Danish grid",14.175,carried,CARRIED from model v5 line HY_07 (v5 status PROVISIONAL): electricity at the socket implied by v5's grid columns
+F_09,MilkAtDairy,farm_gate_primary_energy,28.182,published,
+F_09,MilkAtDairy,factory fuel,9.825,published,
+F_09,MilkAtDairy,"electricity, Danish grid",7.586,published,
+F_09,P_Cheese,M_pe,1.81,assumed qty,"packaging, ASSUMED: 10 g of plastic film per kg"
+F_09,P_Cheese,diesel or petrol,0.673,assumed qty,"lorry to the shop: 300 km ASSUMED (100 to 600), 0.75 MJ of diesel per tonne-km incl. cooling and empty running (project tomato route note)"
+F_09,MilkAtDairy,district heat,0.154,published,
+CM_01,L_CM_01,"electricity, Danish grid",45.36,statistic,
+CM_02,L_CM_02,"electricity, Danish grid",43.848,assumed qty,"home broadband router: 29 kWh a person (one box a household at about 7 W, always on; Supply Chain Traces sec 3.4), kept by DJ's ruling of 8 Dec 2026. "
+CM_05,L_CM_05,"electricity, Danish grid",43.38,published,
+F_21,MilkAtDairy,farm_gate_primary_energy,14.57,published,
+F_21,G_RapeSeed,farm_gate_primary_energy,9.885,assumed qty,"kg of seed charged per kg of oil, ASSUMED: shared by weight with the meal (1.0); the high end charges all the seed to the oil at a 42 % yield"
+F_21,MilkAtDairy,factory fuel,5.079,published,
+F_21,MilkAtDairy,"electricity, Danish grid",3.922,published,
+F_21,P_Fats,M_pe,3.805,assumed qty,"packaging, ASSUMED: 20 g of plastic per kg"
+F_21,P_VegOil,factory fuel,2.207,assumed qty,"pressing and refining heat, ASSUMED"
+F_21,P_VegOil,"electricity, Danish grid",1.517,assumed qty,"pressing and refining, ASSUMED"
+F_21,P_Fats,diesel or petrol,0.708,assumed qty,"lorry to the shop: 300 km ASSUMED, 0.75 MJ of diesel per tonne-km (project tomato route note)"
+F_21,MilkAtDairy,district heat,0.08,published,
+W_02,L_W_02,"electricity, Danish grid",36.742,statistic,
+F_08,MilkAtDairy,farm_gate_primary_energy,17.465,published,
+F_08,MilkAtDairy,factory fuel,6.088,published,
+F_08,MilkAtDairy,"electricity, Danish grid",4.701,published,
+F_08,P_Yoghurt,M_board,3.67,assumed kWh,"packaging, ASSUMED: 30 g of carton per kg"
+F_08,P_Yoghurt,diesel or petrol,1.827,assumed qty,"lorry to the shop: 300 km ASSUMED (100 to 600), 0.75 MJ of diesel per tonne-km incl. cooling and empty running (project tomato route note)"
+F_08,MilkAtDairy,district heat,0.096,published,
+F_02,L_F_02,carried_from_v5,26.676,carried,"CARRIED from model v5 line F_02 (v5 status ESTIMATED): everything except its electricity, as one sum"
+F_02,L_F_02,"electricity, Danish grid",7.11,carried,CARRIED from model v5 line F_02 (v5 status ESTIMATED): electricity at the socket implied by v5's grid columns
+F_12,CarcassCattle,farm_gate_primary_energy,27.298,assumed qty,"kg of carcass per kg of meat sold, ASSUMED: yield 0.70 with bones, fat and offal carrying nothing; low end 1.0 shares by weight"
+F_12,CarcassCattle,"electricity, Danish grid",1.584,assumed qty,"kg of carcass per kg of meat sold, ASSUMED: yield 0.70 with bones, fat and offal carrying nothing; low end 1.0 shares by weight"
+F_12,P_Beef,M_pe,1.398,assumed qty,"packaging, ASSUMED: 30 g of plastic tray and film per kg"
+F_12,CarcassCattle,factory fuel,1.301,assumed qty,"kg of carcass per kg of meat sold, ASSUMED: yield 0.70 with bones, fat and offal carrying nothing; low end 1.0 shares by weight"
+F_12,P_Beef,diesel or petrol,0.173,assumed qty,"lorry to the shop: 300 km ASSUMED (100 to 600), 0.75 MJ of diesel per tonne-km incl. cooling and empty running (project tomato route note)"
+F_12,CarcassCattle,district heat,0.072,assumed qty,"kg of carcass per kg of meat sold, ASSUMED: yield 0.70 with bones, fat and offal carrying nothing; low end 1.0 shares by weight"
+C_03,EnvelopeExtras,M_glass,12.435,published,
+C_03,EnvelopeExtras,M_alu,10.12,assumed qty,"solar shading, 1.5 kg of aluminium per m2 of window, no source; 25-year life"
+C_03,EnvelopeExtras,M_steel,4.668,assumed qty,"ventilation ducts, 1.5 kg of galvanised steel per m2 of floor (0.8 to 3), no source; 50-year life"
+C_03,EnvelopeExtras,M_equip,3.01,assumed kWh,"heat-recovery unit for the flats only (the other two homes have one in line C_01): 43 kg, one per dwelling of 2.13 people, 25-year life"
+T_02,L_T_02,carried_from_v5,16.659,carried,"CARRIED from model v5 line T_02 (v5 status ILLUSTRATIVE): everything except its electricity, as one sum"
+T_02,L_T_02,"electricity, Danish grid",12.607,carried,CARRIED from model v5 line T_02 (v5 status ILLUSTRATIVE): electricity at the socket implied by v5's grid columns
+A_02,L_A_02,"electricity, Danish grid",25.91,published,
+F_20,L_F_20,carried_from_v5,20.007,carried,"CARRIED from model v5 line F_20 (v5 status ESTIMATED): everything except its electricity, as one sum"
+F_20,L_F_20,"electricity, Danish grid",5.333,carried,CARRIED from model v5 line F_20 (v5 status ESTIMATED): electricity at the socket implied by v5's grid columns
+CM_06,L_CM_06,carried_from_v5,15.531,carried,"CARRIED from model v5 line CM_06 (v5 status ASSUMED): everything except its electricity, as one sum"
+CM_06,L_CM_06,"electricity, Danish grid",8.948,carried,CARRIED from model v5 line CM_06 (v5 status ASSUMED): electricity at the socket implied by v5's grid columns
+TR_04,L_TR_04,carried_from_v5,15.518,carried,"CARRIED from model v5 line TR_04 (v5 status ESTIMATED): everything except its electricity, as one sum"
+TR_04,L_TR_04,"electricity, Danish grid",8.96,carried,CARRIED from model v5 line TR_04 (v5 status ESTIMATED): electricity at the socket implied by v5's grid columns
+F_10,L_F_10,carried_from_v5,18.292,carried,"CARRIED from model v5 line F_10 (v5 status ASSUMED): everything except its electricity, as one sum"
+F_10,L_F_10,"electricity, Danish grid",4.876,carried,CARRIED from model v5 line F_10 (v5 status ASSUMED): electricity at the socket implied by v5's grid columns
+F_06,L_F_06,carried_from_v5,17.53,carried,"CARRIED from model v5 line F_06 (v5 status ESTIMATED): everything except its electricity, as one sum"
+F_06,L_F_06,"electricity, Danish grid",4.672,carried,CARRIED from model v5 line F_06 (v5 status ESTIMATED): electricity at the socket implied by v5's grid columns
+F_15,L_F_15,carried_from_v5,17.431,carried,"CARRIED from model v5 line F_15 (v5 status ASSUMED): everything except its electricity, as one sum"
+F_15,L_F_15,"electricity, Danish grid",4.646,carried,CARRIED from model v5 line F_15 (v5 status ASSUMED): electricity at the socket implied by v5's grid columns
+F_22,L_F_22,carried_from_v5,15.12,carried,"CARRIED from model v5 line F_22 (v5 status ESTIMATED): everything except its electricity, as one sum"
+F_22,L_F_22,"electricity, Danish grid",4.03,carried,CARRIED from model v5 line F_22 (v5 status ESTIMATED): electricity at the socket implied by v5's grid columns
+F_19,L_F_19,carried_from_v5,12.869,carried,"CARRIED from model v5 line F_19 (v5 status ASSUMED): everything except its electricity, as one sum"
+F_19,L_F_19,"electricity, Danish grid",3.43,carried,CARRIED from model v5 line F_19 (v5 status ASSUMED): electricity at the socket implied by v5's grid columns
+HY_05,L_HY_05,carried_from_v5,8.863,carried,"CARRIED from model v5 line HY_05 (v5 status ESTIMATED): everything except its electricity, as one sum"
+HY_05,L_HY_05,"electricity, Danish grid",6.744,carried,CARRIED from model v5 line HY_05 (v5 status ESTIMATED): electricity at the socket implied by v5's grid columns
+W_01,L_W_01,"electricity, Danish grid",13.835,statistic,
+HY_02,L_HY_02,carried_from_v5,4.431,carried,"CARRIED from model v5 line HY_02 (v5 status ESTIMATED): everything except its electricity, as one sum"
+HY_02,L_HY_02,"electricity, Danish grid",3.372,carried,CARRIED from model v5 line HY_02 (v5 status ESTIMATED): electricity at the socket implied by v5's grid columns
+HY_06,L_HY_06,carried_from_v5,3.878,carried,"CARRIED from model v5 line HY_06 (v5 status ESTIMATED): everything except its electricity, as one sum"
+HY_06,L_HY_06,"electricity, Danish grid",2.951,carried,CARRIED from model v5 line HY_06 (v5 status ESTIMATED): electricity at the socket implied by v5's grid columns
+CM_04,L_CM_04,carried_from_v5,3.79,carried,"CARRIED from model v5 line CM_04 (v5 status PROVISIONAL): everything except its electricity, as one sum"
+CM_04,L_CM_04,"electricity, Danish grid",2.183,carried,CARRIED from model v5 line CM_04 (v5 status PROVISIONAL): electricity at the socket implied by v5's grid columns
+CM_03,L_CM_03,"electricity, Danish grid",5.897,statistic,
+HY_03,L_HY_03,carried_from_v5,1.939,carried,"CARRIED from model v5 line HY_03 (v5 status ESTIMATED): everything except its electricity, as one sum"
+HY_03,L_HY_03,"electricity, Danish grid",1.475,carried,CARRIED from model v5 line HY_03 (v5 status ESTIMATED): electricity at the socket implied by v5's grid columns
+F_14,L_F_14,carried_from_v5,2.604,carried,"CARRIED from model v5 line F_14 (v5 status ASSUMED): everything except its electricity, as one sum"
+F_14,L_F_14,"electricity, Danish grid",0.694,carried,CARRIED from model v5 line F_14 (v5 status ASSUMED): electricity at the socket implied by v5's grid columns
+HY_04,L_HY_04,carried_from_v5,0.775,carried,"CARRIED from model v5 line HY_04 (v5 status ESTIMATED): everything except its electricity, as one sum"
+HY_04,L_HY_04,"electricity, Danish grid",0.59,carried,CARRIED from model v5 line HY_04 (v5 status ESTIMATED): electricity at the socket implied by v5's grid columns
+F_24,L_F_24,carried_from_v5,0.942,carried,"CARRIED from model v5 line F_24 (v5 status ESTIMATED): everything except its electricity, as one sum"
+F_24,L_F_24,"electricity, Danish grid",0.251,carried,CARRIED from model v5 line F_24 (v5 status ESTIMATED): electricity at the socket implied by v5's grid columns

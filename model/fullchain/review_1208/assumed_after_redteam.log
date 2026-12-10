@@ -1,0 +1,64 @@
+whole-chain basket from recipes (replaced lines excluded): 11209.3; assumed inputs with a band: 113; assumed and fixed: 21
+   98.4    -97.3   +98.4  P_Shellfish            LandedCrustacean kg landed per kg eaten: 80 % shrimp and prawn by eaten weight (50 to 100 %, ASSUMED), peeled yield 0.35 (0.30 
+   96.0    -44.3   +96.0  L_H_03                 HomeHeat         model v5 line H_03 (vulnerable_group_plus_2K_uplift), v5 status ILLUSTRATIVE. Band is the share of qualifying 
+   78.9    -59.2   +78.9  L_C_02                 fittings_and_fur model v5's sum for 'maintenance, fittings and furnishings', no list behind it. Building upkeep is now inside l
+   76.5    -61.2   +76.5  L_HY_07                carried_from_v5  CARRIED from model v5 line HY_07 (v5 status PROVISIONAL): everything except its electricity, as one sum
+   73.4    -73.4   +73.4  ChainFuels             chain_fuel_suppl supply of those fuels: EN 52000-1 fossil default 1.1 applied to the whole mix, because the mix is not split; m
+   37.6    -18.8   +37.6  P_Fruit                M_pe             packaging, ASSUMED: 10 g of plastic per kg
+   36.7     +0.0   +36.7  L_CM_02                Electricity      home broadband router: 29 kWh a person (one box a household at about 7 W, always on; Supply Chain Traces sec 3
+   34.5    -17.2   +34.5  P_Vegetables           M_pe             packaging, ASSUMED: 10 g of plastic per kg
+   32.2    -32.2   +32.2  P_Poultry              CarcassPoultry   kg of carcass per kg of meat sold, ASSUMED: yield 0.75 with bones, fat and offal carrying nothing; low end 1.0
+   31.0    -24.8   +31.0  L_HY_07                Electricity      CARRIED from model v5 line HY_07 (v5 status PROVISIONAL): electricity at the socket implied by v5's grid colum
+   30.2    -22.7   +30.2  L_A_05                 Electricity      model v5 line A_05 (other_household_electronics), v5 status ESTIMATED.
+   27.5    -13.8   +27.5  G_Banana               food_delivered_t 4 MJ per kg (3 to 6): bananas are not in the source table: farm, cooled sea freight of about 9,000 km and ripe
+   25.8    -19.4   +25.8  HeatPumpHeat           Electricity      1 / COP 3.5 (model v5 heat_carrier); band COP 4.0 to 3.0
+   23.7     -9.9   +23.7  L_F_10                 carried_from_v5  CARRIED from model v5 line F_10 (v5 status ASSUMED): everything except its electricity, as one sum
+   22.6    -15.1   +22.6  TomatoProcessed        food_processing_ canning and concentrating, 1.5 MJ per kg of fresh tomato (0.5 to 3), ASSUMED
+   22.2    -19.2   +22.2  P_Demersal             LandedDemersal   kg landed per kg eaten: fillet yield 0.40 of the landed fish (0.325 to 0.50), ASSUMED; 0.325 is the source's o
+   21.7    -21.7   +21.7  EnvelopeExtras         M_alu            solar shading, 1.5 kg of aluminium per m2 of window, no source; 25-year life
+   20.9    -10.5   +20.9  ShopHeat               gas_and_heat     model v5 non_electric_delivered_to_primary_factor 1.1 (1.05 to 1.2)
+   20.4    -10.2   +20.4  L_F_02                 carried_from_v5  CARRIED from model v5 line F_02 (v5 status ESTIMATED): everything except its electricity, as one sum
+   19.5    -19.5   +10.9  P_Pork                 CarcassPig       kg of carcass per kg of meat sold, ASSUMED: yield 0.70 with bones, fat and offal carrying nothing; low end 1.0
+   19.1    -19.1   +19.1  L_V_01                 Electricity      model v5 line V_01 (ventilation_fan_electricity), v5 status ASSUMED. 22.96 m2 x 2.10 kWh/m2 of fan electricity
+   18.9    -11.8   +18.9  M_board                material_board   carton and corrugated board, 17 MJ/kg (12 recycled to 25 virgin): the project's tomato route value, original s
+   18.8     -9.4   +18.8  P_Milk                 M_board          packaging, ASSUMED: 30 g of carton per kg
+   18.0     -9.7   +18.0  G_SeedPeanut           food_delivered_t 6.8 MJ per kg (4 to 12): seeds and peanuts: an oilseed farm value (5.3) plus 1.5 for freight, ASSUMED
+   17.1     +0.0   +17.1  P_VegOil               G_RapeSeed       kg of seed charged per kg of oil, ASSUMED: shared by weight with the meal (1.0); the high end charges all the 
+   16.9    -11.3   +16.9  M_paint                material_paint   70.0 MJ/kg: ICE paint general as recalled, not read back
+   16.6    -16.6   +16.6  L_T_02                 carried_from_v5  CARRIED from model v5 line T_02 (v5 status ILLUSTRATIVE): everything except its electricity, as one sum
+   15.2     -6.4   +15.2  M_equip                material_equip   24.4 MJ/kg: pumps, tanks, ventilation units by weight; steel value used as a stand-in
+   14.0     -9.3   +14.0  P_Fruit                PumpFuel         lorry to the shop: 300 km ASSUMED, 0.75 MJ of diesel per tonne-km (project tomato route note)
+   13.1     -6.6   +13.1  P_Poultry              M_pe             packaging, ASSUMED: 30 g of plastic tray and film per kg
+   12.8     -8.5   +12.8  P_Vegetables           PumpFuel         lorry to the shop: 300 km ASSUMED, 0.75 MJ of diesel per tonne-km (project tomato route note)
+   12.6     -6.3   +12.6  P_Grains               M_board          packaging, ASSUMED: 20 g of bag or carton per kg
+   12.5    -12.5   +12.5  L_T_02                 Electricity      CARRIED from model v5 line T_02 (v5 status ILLUSTRATIVE): electricity at the socket implied by v5's grid colum
+   11.7     -8.4   +11.7  L_F_06                 carried_from_v5  CARRIED from model v5 line F_06 (v5 status ESTIMATED): everything except its electricity, as one sum
+   11.5     -7.7   +11.5  L_F_20                 carried_from_v5  CARRIED from model v5 line F_20 (v5 status ESTIMATED): everything except its electricity, as one sum
+   11.2    -11.2    +6.2  P_Beef                 CarcassCattle    kg of carcass per kg of meat sold, ASSUMED: yield 0.70 with bones, fat and offal carrying nothing; low end 1.0
+   11.1     -4.2   +11.1  M_laminate             material_laminat 11.0 MJ/kg: laminate floor; MDF value (Hammond & Jones Table 2) used as a stand-in
+   10.8     -6.5   +10.8  P_Pelagic              Electricity      filleting, chilling and freezing, ASSUMED 0.5 kWh per kg (0.2 to 1.0); the fish industry's statistic mixes in 
+   10.6     -7.1   +10.6  L_HY_05                carried_from_v5  CARRIED from model v5 line HY_05 (v5 status ESTIMATED): everything except its electricity, as one sum
+   10.0     -5.0   +10.0  EnvelopeExtras         M_steel          ventilation ducts, 1.5 kg of galvanised steel per m2 of floor (0.8 to 3), no source; 50-year life
+records marked DERIVED or DATABASE that hold an ASSUMED part: 18
+fixed (no band):
+    HomeHeat DistrictHeat 70 % of the floor's home heat from district heat (model v5 heat_carrier); a share, held fixed so the two add to one
+    HomeHeat HeatPumpHeat 30 % from heat pumps (model v5 heat_carrier); a share, held fixed
+    Dwelling DwellingDetached share of detached homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Parcel mur: typical new one-st
+    Dwelling DwellingFlats share of flats homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-tung: heavy block, 3 storey
+    Dwelling DwellingTerraced share of terraced homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-trae: six timber terrace
+    P_Grains G_Wheat share of the mix, held fixed: by dry grain. Built from bread 145 g/day (survey 2021-2024), rye and wheat bread about equ
+    P_Grains G_Rye share of the mix, held fixed: by dry grain. Built from bread 145 g/day (survey 2021-2024), rye and wheat bread about equ
+    P_Grains G_Oats share of the mix, held fixed: by dry grain. Built from bread 145 g/day (survey 2021-2024), rye and wheat bread about equ
+    P_Grains G_Rice share of the mix, held fixed: by dry grain. Built from bread 145 g/day (survey 2021-2024), rye and wheat bread about equ
+    Cucumber CucumberHeated share of the mix, held fixed: about 35 % of cucumbers eaten are Danish, all from heated greenhouses (production 14,962 t
+    Cucumber CucumberSpain share of the mix, held fixed: about 35 % of cucumbers eaten are Danish, all from heated greenhouses (production 14,962 t
+    P_Fruit G_ApplePear share of the mix, held fixed: ASSUMED: neither dietary survey report splits fruit by type
+    P_Fruit G_Banana share of the mix, held fixed: ASSUMED: neither dietary survey report splits fruit by type
+    P_Fruit G_Citrus share of the mix, held fixed: ASSUMED: neither dietary survey report splits fruit by type
+    P_Fruit G_BerryOther share of the mix, held fixed: ASSUMED: neither dietary survey report splits fruit by type
+    P_Nuts G_TreeNut share of the mix, held fixed: half tree nuts, half seeds and peanuts, ASSUMED: no Danish split was found
+    P_Nuts G_SeedPeanut share of the mix, held fixed: half tree nuts, half seeds and peanuts, ASSUMED: no Danish split was found
+    P_Tomato P_TomatoHeated share of the mix, held fixed: market mix, 59% heated: Danish growers 8,636 t (2025) over 47.1 kt eaten is 18 %; half of
+    P_Tomato P_TomatoAlmeria share of the mix, held fixed: market mix, 59% heated: Danish growers 8,636 t (2025) over 47.1 kt eaten is 18 %; half of
+    PumpFuel  fossil part of the fuel's own energy. Blend 6.8 % biofuel by volume is the tax-table category (Energistatistik 2023, p.
+    PumpFuel  biofuel part of the fuel's own energy; same caveat; a share, held fixed

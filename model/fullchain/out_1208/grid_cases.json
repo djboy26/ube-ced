@@ -1,0 +1,20 @@
+{
+ "fossil": {
+  "label": "every kWh from fossil plants at 40 %",
+  "fE": 2.958577812721271,
+  "fH": 1.3349141637795876,
+  "total_kWh": 14004.273412797818
+ },
+ "dk2023": {
+  "label": "Denmark 2023 as measured (the headline)",
+  "fE": 1.512,
+  "fH": 1.2297,
+  "total_kWh": 12151.355384986997
+ },
+ "wind_sun": {
+  "label": "every kWh from wind and sun",
+  "fE": 1.0758464773531895,
+  "fH": 1.1979632038743955,
+  "total_kWh": 11587.987090264907
+ }
+}

@@ -1,0 +1,5 @@
+lines: 59 (carried 20) | v5 7543.4 | matrix 7817.7 | diff +274.3 (+3.64 %) | solve 7817.7 | gap 1.7e-10
+range p05 7915  median 8472  p95 9113  (100,000 draws)
+by need:   food: v5 2139 -> 2064 | transport: v5 1744 -> 1665 | heat: v5 1009 -> 1119 | healthcare: v5 782 -> 818 | home electricity: v5 687 -> 649 | clothing and bedding: v5 162 -> 570 | home: v5 667 -> 569 | communication: v5 165 -> 157 | hygiene and waste: v5 135 -> 157 | water: v5 54 -> 51
+by route:  measured energy route: 18 lines, v5 3833 -> 3805 (49 %) | recipe: 19 lines, v5 2391 -> 2666 (34 %) | input-output, provisional: 1 lines, v5 782 -> 818 (10 %) | carried from v5: 20 lines, v5 468 -> 459 (6 %) | kept sum behind a tick (DJ ruling A, 28 Nov): 1 lines, v5 70 -> 70 (1 %)
+carried electricity kWh: 98.5 | el factor 1.512

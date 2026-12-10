@@ -1,21 +1,32 @@
 # Universal Basic Energy: canonical figures and corrections
 
-**The authoritative reference for every number this programme publishes.** Supersedes any figure appearing in earlier UBE documents. Current to Wave 2. Internal, behind the outreach freeze.
+**The authoritative reference for every number this programme publishes.** Supersedes any figure appearing in earlier UBE documents. Updated 10 Dec 2026 to the whole-supply-chain model of 8 Dec 2026 (59 lines, Leontief input-output with capital, 20,000 Monte Carlo draws). The model is released in this repository at `model/fullchain/` (v0.3.0); `bash model/fullchain/run.sh` rebuilds every figure below from the raw inputs except where a row says otherwise.
 
 ## The figures, in one place
 
 | Quantity | Value | Basis |
 |---|---|---|
-| Danish survival floor | 6,500 to 9,400 kWh per person per year | Primary energy, lower heating value, Danish 2023 grid |
-| Tamil Nadu floor | about 60 per cent of Denmark's | Same method, grid factors derived rather than inherited |
-| Danish winter tomato | about 11 kWh per kilogram | Traced to the recipient, including a 1.4 loss multiplier |
-| Largest term in the floor | mobility and communication, 31.8 per cent | Space and water heating is 13.2 per cent, not the 47 previously published |
-| Housing retrofit implied | 127 to 286 billion euros | Between a third and three quarters of one year's Danish output |
+| Danish decent living | 12,151 kWh per person per year (5–95 %: 11,507 to 14,024), 33.3 kWh a day | Primary energy, whole supply chain, Danish 2023 technology. The UBE share is sized to this figure |
+| Danish survival floor | 8,902 kWh per person per year (5–95 %: 8,336 to 10,469) | Eight needs: food, water, heat and hot water, the home, kitchen/light/laundry, clothes and bedding, hygiene and waste, healthcare |
+| Decent living adds | 3,249 kWh (getting around 2,593; phone and internet 656) | Same model |
+| Largest needs | food 2,755 (22.7 %), getting around 2,593 (21.3 %), healthcare 1,855 (15.3 %, provisional) | Share of 12,151 |
+| Space heating and hot water | 1,185 kWh (9.8 % of 12,151) | Same model |
+| Danish tomato, average kilo eaten in Denmark | about 10.4 kWh per kilogram (8.6 to 12.4) | Whole chain of line F_04 (82.5 kWh a person a year, band 67.7 to 98.1) over the fresh tomato eaten per person (about 7.9 kg); per route 3.40 (Almería) and 15.31 (heated Danish glasshouse). The division and the per-route figures are not scripted in `model/fullchain/` |
 | Danish households unable to heat, 2023 | 6.9 per cent overall, 14.1 per cent of the poorest | Eurostat EU-SILC |
+
+Healthcare is a provisional figure and must be caveated wherever it is cited.
+
+Not recomputed on the whole-chain model, and so not current: the Tamil Nadu comparison (about 60 per cent of Denmark's, model v5) and the implied housing retrofit (127 to 286 billion euros).
 
 ## Corrections to previously circulated figures
 
 This programme has published figures that were wrong. They are stated here rather than quietly replaced.
+
+**Headline floor: 6,500 to 9,400 kWh, and model v5's 6,761 and 7,543 kWh, are superseded.** The whole-chain model of 8 Dec 2026 gives 12,151 kWh for decent living and 8,902 for the survival floor. The 10,700 to 12,000 range used in outreach in November 2026 is superseded by the same figures.
+
+**Tomato: about 11 kWh/kg is superseded by about 10.4 kWh/kg** for the average kilo eaten in Denmark, on the whole-chain model.
+
+**Largest term: "mobility and communication, 31.8 per cent" is superseded.** On the current model, getting around and phone and internet together are 3,249 kWh, 26.7 per cent of 12,151.
 
 **Tomato: 4.77 kWh/kg and 18 kWh/kg are both withdrawn.** The first was delivered energy for open-field production; the second was greenhouse heating alone at the farm gate, which is the same error pointing the other way. The traced figure, delivered to a person in Denmark, is about 11 kWh/kg.
 

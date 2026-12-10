@@ -1,0 +1,50 @@
+CHECK v5 reproduction: {"v5_total": 4614.7791, "matrix_with_v5_factors": 4614.779091381375, "gap": -8.618624860901036e-06, "healthcare_gap": 0.0, "max_line_gap": 4.7261263034670264e-05}
+CHECK national balance TJ: {"plant_gate": {"model": 276293.9994288405, "statistic": 276294.0, "gap_pct": -2.0672162870383204e-07}, "base": {"model": 303046.0594291727, "statistic": 303046.0584765625, "gap_pct": 3.14345038887609e-07}, "chp200": {"model": 299477.01109804993, "statistic": 299477.01103545434, "gap_pct": 2.0901635977566002e-08}}
+v5 factor pair vs statistic TJ: {"plant_gate": {"v5_pair": 297245.6, "statistic": 276294.0}, "base": {"v5_pair": 297245.6, "statistic": 303046.0584765625}, "chp200": {"v5_pair": 298215.44, "statistic": 299477.01103545434}}
+
+variant           metered  health   elec   distheat  homeheat  pumpfuel  gap
+ambient           4064.40  821.00 1.5120   1.2514   1.2199   1.1252 5.3e-11
+base              3805.12  817.85 1.5120   1.2297   0.9904   1.1252 5.5e-11
+chp200            3787.06  818.82 1.6884   0.9987   0.8438   1.1252 5.2e-11
+grid_fossil       5238.19 1116.55 2.9586   1.3349   1.1880   1.1252 5.6e-11
+grid_renew        3373.04  727.78 1.0758   1.1980   0.9308   1.1252 5.5e-11
+plant_gate        3598.05  746.31 1.4174   1.0794   0.8771   1.1252 5.3e-11
+sub25             4821.22 1029.64 2.5377   1.3043   1.1305   1.1252 5.6e-11
+v5_factors        3832.63  782.15 1.6000   1.0800   0.8931   1.1800 0.0e+00
+
+line     v5       matrix   diff    %
+H_01      522.79   579.71   56.92  10.89
+H_02      410.85   455.58   44.73  10.89
+H_03       75.47    83.69    8.22  10.89
+A_01      136.00   128.52   -7.48  -5.50
+A_02      120.00   113.40   -6.60  -5.50
+A_03      156.80   148.18   -8.62  -5.50
+A_04      132.80   125.50   -7.30  -5.50
+A_05       64.00    60.48   -3.52  -5.50
+V_01       77.23    72.98   -4.25  -5.50
+CM_01      48.00    45.36   -2.64  -5.50
+CM_02      46.40    43.85   -2.55  -5.50
+CM_03       6.24     5.90   -0.34  -5.50
+CM_05      33.60    31.75   -1.85  -5.50
+W_01       14.64    13.83   -0.81  -5.50
+W_02       38.88    36.74   -2.14  -5.50
+TR_01E    218.72   206.69  -12.03  -5.50
+TR_01L   1373.28  1309.51  -63.78  -4.64
+F_25      356.92   343.46  -13.46  -3.77
+totals {"v5_metered": 3832.6252, "v5_healthcare": 782.1539, "matrix_metered": 3805.120385272325, "matrix_healthcare": 817.8452159194509, "matrix_base": 4622.965601191776, "v5_fossil": 4672.4428, "v5_renew": 3272.7468}
+base by source class {"stock": 2288.1904745637844, "flow": 2223.7965111002377, "import": 110.97861552775429}
+base by carrier {"coal": 256.01400878984396, "gas": 99.52707415688755, "oil": 1126.466984135927, "waste": 205.49985578112603, "biomass": 1172.7687801774377, "biogas": 135.40099947942207, "wind": 688.3330228932005, "sun": 152.6594152507199, "hydro": 0.6985336674332752, "imported_electricity": 110.97861552775429, "geothermal": 0.6163596320236875, "biofuel": 73.3194, "oil_upstream": 145.70776, "gas_and_heat": 112.17633020000001, "chain_fuels": 311.634965, "chain_fuel_supply": 31.163496500000004}
+interval {"p05": 4635.227239083883, "median": 5124.694494056908, "p95": 5716.315262284807, "mean": 5143.839492329911, "draws": 100000, "rejected": 0, "seed": 20260907}
+by status {"DATABASE": 3004.1908094917753, "ASSUMED": 1307.1398267000002, "DERIVED": 311.634965} {"MEASURED": 0, "DATABASE": 27, "DERIVED": 33, "ASSUMED": 16}
+  EXTERNAL -> PumpFuel {'source_class': 'stock', 'carrier': 'oil'}           0.9370 swing   1090.5 (23.6 %)
+  DistrictHeat -> HomeHeat                                                   0.7000 swing    972.5 (21.0 %)
+  Electricity -> L_A_03                                                     98.0000 swing    148.2 (3.2 %)
+  Electricity -> HeatPumpHeat                                                0.2857 swing    146.4 (3.2 %)
+  HeatPumpHeat -> HomeHeat                                                   0.3000 swing    146.4 (3.2 %)
+  Electricity -> L_A_01                                                     85.0000 swing    128.5 (2.8 %)
+  Electricity -> L_A_04                                                     83.0000 swing    125.5 (2.7 %)
+  Electricity -> L_A_02                                                     75.0000 swing    113.4 (2.5 %)
+  EXTERNAL -> ShopHeat {'source_class': 'stock', 'carrier': 'gas_and_hea     1.1000 swing    112.2 (2.4 %)
+  HomeHeat -> L_H_03                                                        84.4992 swing     83.7 (1.8 %)
+  EXTERNAL -> PumpFuel {'source_class': 'flow', 'carrier': 'biofuel'}        0.0630 swing     73.3 (1.6 %)
+  Electricity -> L_V_01                                                     48.2701 swing     73.0 (1.6 %)

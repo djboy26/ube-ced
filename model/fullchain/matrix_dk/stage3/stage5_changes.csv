@@ -1,0 +1,20 @@
+record,old_value,old_low,old_high,old_status,new_value,new_low,new_high,new_status,why
+Electricity -> L_A_02,75.0,50.025,99.975,ASSUMED,17.13615,12.852113,25.704225,DERIVED,DJ ruling 28 Nov: lighting to the published reference
+Electricity -> L_A_04,83.0,53.037,95.035,ASSUMED,53.333333,16.8,83.0,DERIVED,DJ ruling 28 Nov: laundry to the published reference
+P_Clothing -> L_T_01,4.75,,,DERIVED,4.0,,,DERIVED,DJ ruling 28 Nov: clothing without the unsourced Nordic premium
+Electricity -> L_A_01,85.0,74.99975,350.00025,ASSUMED,85.0,75.0,174.388889,DERIVED,band top from the published intensity instead of the withdrawn 350 (needs DJ's yes)
+Electricity -> L_A_03,98.0,74.97,119.952,ASSUMED,57.381325,57.381325,84.976526,DERIVED,published reference replaces the taxonomy value (needs DJ's yes)
+Electricity -> L_CM_05,21.0,14.007,27.993,ASSUMED,28.690662,20.083464,37.297861,DERIVED,published reference replaces the assumed value (needs DJ's yes)
+M_alu,43.055556,8.333333,61.111111,ASSUMED,33.91,25.541667,40.472222,DATABASE,recalled ICE value replaced by the European Aluminium figures (needs DJ's yes)
+M_pe,23.083333,15.277778,27.777778,ASSUMED,18.9625,17.06625,20.85875,DATABASE,recalled ICE value replaced by a published resin inventory (needs DJ's yes)
+LandedCrustacean -> P_Shellfish,2.424242,1.25,4.0,ASSUMED,2.285714,1.25,3.333333,ASSUMED,yield from the Torry/FAO table; species mix still assumed
+LandedMussel -> P_Shellfish,0.8,0.0,2.777778,ASSUMED,1.428571,0.0,6.25,ASSUMED,yield from the Torry/FAO table; species mix still assumed
+P_Tissue -> L_HY_01,8.0,5.0,12.0,ASSUMED,9.724,5.0,12.0,DERIVED,producer's published European average replaces an assumed 8 kg (weak source; needs DJ's yes)
+Electricity -> L_CM_02,29.0,20.996,49.01,ASSUMED,29.0,29.0,52.112676,ASSUMED,DJ ruling 8 Dec: router kept at 29; published 10 W and 111 kWh set the top of the band
+Electricity -> P_Grains,0.452523,0.289077,0.769415,ASSUMED,0.337766,0.286129,0.443115,DERIVED,bakery electricity from measured plants (DJ: estimate it)
+ChainFuels -> P_Grains,0.573785,0.358615,1.004123,ASSUMED,0.623233,0.549597,0.79861,DERIVED,bakery fuel from measured plants (DJ: estimate it)
+MilkAtDairy -> P_Milk,0.815,0.8,1.0,ASSUMED,0.815,0.8,1.0,DERIVED,dairy allocation by dry matter is the IDF 2022 standard's recommendation; value unchanged
+MilkAtDairy -> P_Yoghurt,1.0,0.95,1.2,ASSUMED,1.0,0.95,1.2,DERIVED,dairy allocation by dry matter is the IDF 2022 standard's recommendation; value unchanged
+MilkAtDairy -> P_Cheese,4.38,4.38,10.0,ASSUMED,4.38,4.38,10.0,DERIVED,dairy allocation by dry matter is the IDF 2022 standard's recommendation; value unchanged
+MilkAtDairy -> P_Butter,6.461538,6.461538,20.0,ASSUMED,6.461538,6.461538,20.0,DERIVED,dairy allocation by dry matter is the IDF 2022 standard's recommendation; value unchanged
+L_A_05 -> PersonYear,1.0,,,DERIVED,0.0,,,DERIVED,"DJ ruling 8 Dec: out of the floor, an add-on on the page"

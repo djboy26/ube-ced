@@ -1,0 +1,2746 @@
+name: 'Denmark 2023 matrix model :: stage 3c (home, dairy, meat, fish as recipes)'
+declaration:
+  functional_unit:
+    process: PersonYear
+    quantity: 1
+    unit: person-year
+  place: Denmark
+  instant: calendar year 2023, annual mean
+  boundary_notes: 'Stage 1 of the Denmark matrix model. Inside: electricity, district heat, home heat pumps, fuel at the pump, shop heat, the 18 basket lines that are metered energy, and healthcare. Energy enters at the power
+    and heat plants (fuel, wind, sun, hydro), at the border (imported electricity) and at the pump. Plant fuels carry the EN 52000-1 default mark-ups for their supply; traced chains are not inside yet. Not inside yet: capital
+    goods (plants, grids, vehicles), electricity used by the energy sector itself, and all other goods. Healthcare is inside as one provisional process (stage 2).'
+  conventions:
+  - name: variant
+    value: Denmark 2023, current statistic (125 % rule), wind and sun 1 for 1, fuel supply counted
+    reason: one file per convention set; the page switch reads these
+  - name: aggregation_over_time
+    value: annual mean
+    reason: a stated simplification; the core's reference condition is an instant
+  - name: attribution_frame
+    value: average
+    reason: national averages from the energy statistic
+  - name: external_energy_tagging
+    value: 'source_class: stock | flow | import; carrier by fuel'
+    reason: so the result splits by source
+  - name: wind_sun_hydro
+    value: 1 for 1
+    reason: 1 for 1 is the statistic's own counting; 2.5 is the fossil-equivalent counting
+  - name: imported_electricity
+    value: 1 for 1
+    reason: the statistic's counting; the exporting countries' plants are not traced
+  - name: chp_fuel_split
+    value: 125 % heat rule
+    reason: the split this edition of the statistic uses for combined heat and power, applied to power and heat alike so the national fuel total is kept
+  - name: statistic_edition
+    value: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    reason: Energistatistik 2024 revised the 2023 column and moved from the 200 % to the 125 % rule
+  - name: ambient_heat
+    value: not counted
+    reason: heat a heat pump takes from air or ground; model v5 does not count it
+  - name: fuel_upstream_basis
+    value: local pump mix
+    reason: DJ rulings of 26 Oct 2026 (Danish pump mix) and 28 Nov 2026 (supply by the EN ISO 52000-1 defaults, 1.125 for 1; the v5 check keeps 1.18)
+  - name: losses
+    value: grid and pipe losses inside as loops; food losses only in the shop line (x1.25)
+    reason: as model v5, but measured
+  - name: capital_goods
+    value: excluded in stage 1
+    reason: open convention; enters with stage 3
+  - name: food_energy_content
+    value: not applicable in stage 1
+    reason: no food goods in this stage
+  - name: dwelling_reference_period
+    value: 50 years
+    reason: model v5's choice and the Danish building regulation's; the source report used 120 years
+  - name: timber_heat_value
+    value: not counted
+    reason: the wood's own stored energy is left out, as the materials database does
+  - name: dwelling_boundary
+    value: materials to factory gate or site, with replacements
+    reason: site work, transport, demolition and waste are not inside yet
+processes:
+- name: PersonYear
+  unit: person-year
+- name: Electricity
+  unit: kWh
+- name: DistrictHeat
+  unit: kWh_th
+- name: HeatPumpHeat
+  unit: kWh_th
+- name: HomeHeat
+  unit: kWh_th
+- name: PumpFuel
+  unit: kWh_fuel
+- name: ShopHeat
+  unit: kWh_heat
+- name: ChainFuels
+  unit: kWh_fuel
+- name: L_H_01
+  unit: line-year
+- name: L_H_02
+  unit: line-year
+- name: L_H_03
+  unit: line-year
+- name: L_A_01
+  unit: line-year
+- name: L_A_02
+  unit: line-year
+- name: L_A_03
+  unit: line-year
+- name: L_A_04
+  unit: line-year
+- name: L_A_05
+  unit: line-year
+- name: L_CM_01
+  unit: line-year
+- name: L_CM_02
+  unit: line-year
+- name: L_CM_03
+  unit: line-year
+- name: L_CM_05
+  unit: line-year
+- name: L_TR_01E
+  unit: line-year
+- name: L_V_01
+  unit: line-year
+- name: L_W_01
+  unit: line-year
+- name: L_W_02
+  unit: line-year
+- name: L_TR_01L
+  unit: line-year
+- name: L_F_25
+  unit: line-year
+- name: L_HC_02
+  unit: line-year
+- name: M_concrete
+  unit: kg
+- name: M_steel
+  unit: kg
+- name: M_brick
+  unit: kg
+- name: M_mortar
+  unit: kg
+- name: M_aac
+  unit: kg
+- name: M_glass
+  unit: kg
+- name: M_timber
+  unit: kg
+- name: M_plywood
+  unit: kg
+- name: M_minwool
+  unit: kg
+- name: M_eps
+  unit: kg
+- name: M_gypsum
+  unit: kg
+- name: M_laminate
+  unit: kg
+- name: M_cembonded
+  unit: kg
+- name: M_gravel
+  unit: kg
+- name: M_claytile
+  unit: kg
+- name: M_ceramic
+  unit: kg
+- name: M_adhesive
+  unit: kg
+- name: M_alu
+  unit: kg
+- name: M_paint
+  unit: kg
+- name: M_pe
+  unit: kg
+- name: M_bitumen
+  unit: kg
+- name: M_rubber
+  unit: kg
+- name: M_cellulose
+  unit: kg
+- name: M_equip
+  unit: kg
+- name: Dwelling
+  unit: m2-year
+- name: DwellingDetached
+  unit: m2-year
+- name: DwellingFlats
+  unit: m2-year
+- name: DwellingTerraced
+  unit: m2-year
+- name: L_C_01
+  unit: line-year
+- name: EnvelopeExtras
+  unit: m2-year
+- name: L_C_03
+  unit: line-year
+- name: L_C_02
+  unit: line-year
+- name: M_board
+  unit: kg
+- name: MilkAtDairy
+  unit: kg
+- name: P_Milk
+  unit: kg
+- name: L_F_07
+  unit: line-year
+- name: P_Yoghurt
+  unit: kg
+- name: L_F_08
+  unit: line-year
+- name: P_Cheese
+  unit: kg
+- name: L_F_09
+  unit: line-year
+- name: CarcassPig
+  unit: kg
+- name: P_Pork
+  unit: kg
+- name: L_F_11
+  unit: line-year
+- name: CarcassCattle
+  unit: kg
+- name: P_Beef
+  unit: kg
+- name: L_F_12
+  unit: line-year
+- name: CarcassPoultry
+  unit: kg
+- name: P_Poultry
+  unit: kg
+- name: L_F_13
+  unit: line-year
+- name: LandedDemersal
+  unit: kg
+- name: LandedPelagic
+  unit: kg
+- name: LandedCrustacean
+  unit: kg
+- name: LandedMussel
+  unit: kg
+- name: P_Demersal
+  unit: kg
+- name: L_F_16
+  unit: line-year
+- name: P_Pelagic
+  unit: kg
+- name: L_F_17
+  unit: line-year
+- name: P_Shellfish
+  unit: kg
+- name: L_F_18
+  unit: line-year
+coefficients:
+- input: Electricity
+  output: Electricity
+  unit: kWh/kWh
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 21, Tabel 4, Distributionstab m.m.
+    accessed: '2026-11-28'
+  note: 'grid losses: 9,229 TJ lost of 130,909 TJ supplied (7.05 %); band +/-2 % assumed'
+  value: 0.07049935
+  low: 0.06908937
+  high: 0.07190934
+- input: DistrictHeat
+  output: DistrictHeat
+  unit: kWh_th/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 25, Tabel 7, Distributionstab
+    accessed: '2026-11-28'
+  note: 'pipe losses: 26,607 TJ lost of 133,035 TJ supplied (20.00 %); band +/-2 % assumed'
+  value: 0.2
+  low: 0.196
+  high: 0.204
+- input: Electricity
+  output: DistrictHeat
+  unit: kWh/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 27, Tabel 8, El (elpatroner, varmepumper, overskudsvarme, solvarmeanlaeg)
+    accessed: '2026-11-28'
+  note: 'electricity used to make district heat (electric boilers, large heat pumps): 7,735 TJ over 132,921 TJ net production; band +/-2 % assumed'
+  value: 0.05819246
+  low: 0.05702861
+  high: 0.05935631
+- input: Electricity
+  output: HeatPumpHeat
+  unit: kWh/kWh_th
+  status: ASSUMED
+  note: 1 / COP 3.5 (model v5 heat_carrier); band COP 4.0 to 3.0
+  value: 0.28571429
+  low: 0.25
+  high: 0.33333333
+- input: DistrictHeat
+  output: HomeHeat
+  unit: kWh_th/kWh_th
+  status: ASSUMED
+  distribution: fixed
+  note: 70 % of the floor's home heat from district heat (model v5 heat_carrier); a share, held fixed so the two add to one
+  value: 0.7
+- input: HeatPumpHeat
+  output: HomeHeat
+  unit: kWh_th/kWh_th
+  status: ASSUMED
+  distribution: fixed
+  note: 30 % from heat pumps (model v5 heat_carrier); a share, held fixed
+  value: 0.3
+- input: L_H_01
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'space_heating: once per person-year'
+- input: HomeHeat
+  output: L_H_01
+  unit: kWh_th/line-year
+  status: DERIVED
+  value: 585.3362
+  low: 390.224133
+  high: 975.560333
+  note: model v5 line H_01 (space_heating), v5 status DERIVED. Band is the R-48 calibration range (1.0, 1.5, 2.5), shared with H_03.
+  source:
+    citation: 'UBE model v5, basket_denmark_v5.csv, line H_01: v5 (R-32, R-33, R-34, R-48, R-49): monthly balance-point method (EN ISO 13790 family), TABULA 2007-2011 geometries (SBi 2012:01) in the new-build mix 21/24/55
+      (R-49), envelope solved to meet the BR18 '
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: L_H_02
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'domestic_hot_water: once per person-year'
+- input: HomeHeat
+  output: L_H_02
+  unit: kWh_th/line-year
+  status: DERIVED
+  value: 460.0
+  low: 419.98
+  high: 620.08
+  note: model v5 line H_02 (domestic_hot_water), v5 status DERIVED.
+  source:
+    citation: 'UBE model v5, basket_denmark_v5.csv, line H_02: CED Framework Spec v3 sec 6.3: 20 L/day, dT 45 K, +20% system losses; band 420-620'
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: L_H_03
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'vulnerable_group_plus_2K_uplift: once per person-year'
+- input: HomeHeat
+  output: L_H_03
+  unit: kWh_th/line-year
+  status: ASSUMED
+  value: 84.4992
+  low: 42.2496
+  high: 176.04
+  note: model v5 line H_03 (vulnerable_group_plus_2K_uplift), v5 status ILLUSTRATIVE. Band is the share of qualifying dwellings (0.3 to 0.5) times the R-48 calibration range.
+- input: L_A_01
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'cooking: once per person-year'
+- input: Electricity
+  output: L_A_01
+  unit: kWh/line-year
+  status: ASSUMED
+  value: 85.0
+  low: 74.99975
+  high: 350.00025
+  note: model v5 line A_01 (cooking), v5 status ESTIMATED.
+- input: L_A_02
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'artificial_lighting: once per person-year'
+- input: Electricity
+  output: L_A_02
+  unit: kWh/line-year
+  status: ASSUMED
+  value: 75.0
+  low: 50.025
+  high: 99.975
+  note: model v5 line A_02 (artificial_lighting), v5 status ESTIMATED.
+- input: L_A_03
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'cold_storage: once per person-year'
+- input: Electricity
+  output: L_A_03
+  unit: kWh/line-year
+  status: ASSUMED
+  value: 98.0
+  low: 74.97
+  high: 119.952
+  note: model v5 line A_03 (cold_storage), v5 status ESTIMATED.
+- input: L_A_04
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'laundry: once per person-year'
+- input: Electricity
+  output: L_A_04
+  unit: kWh/line-year
+  status: ASSUMED
+  value: 83.0
+  low: 53.037
+  high: 95.035
+  note: model v5 line A_04 (laundry), v5 status ESTIMATED.
+- input: L_A_05
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'other_household_electronics: once per person-year'
+- input: Electricity
+  output: L_A_05
+  unit: kWh/line-year
+  status: ASSUMED
+  value: 40.0
+  low: 25.0
+  high: 60.0
+  note: model v5 line A_05 (other_household_electronics), v5 status ESTIMATED.
+- input: L_CM_01
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'telecommunications_network_share: once per person-year'
+- input: Electricity
+  output: L_CM_01
+  unit: kWh/line-year
+  status: DERIVED
+  value: 30.0
+  low: 27.0
+  high: 39.99
+  note: model v5 line CM_01 (telecommunications_network_share), v5 status ACCEPTABLE.
+  source:
+    citation: 'UBE model v5, basket_denmark_v5.csv, line CM_01: Two independent routes: DST national energy account for telecommunications 30.2 kWh/cap/yr and a Swedish operator LCA inventory 30.0 kWh/subscriber. Agree to
+      1%'
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: L_CM_02
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'customer_premises_router: once per person-year'
+- input: Electricity
+  output: L_CM_02
+  unit: kWh/line-year
+  status: ASSUMED
+  value: 29.0
+  low: 20.996
+  high: 49.01
+  note: model v5 line CM_02 (customer_premises_router), v5 status PROVISIONAL.
+- input: L_CM_03
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'smartphone_in_use: once per person-year'
+- input: Electricity
+  output: L_CM_03
+  unit: kWh/line-year
+  status: DERIVED
+  value: 3.9
+  low: 2.6013
+  high: 7.6986
+  note: model v5 line CM_03 (smartphone_in_use), v5 status VERIFIED.
+  source:
+    citation: 'UBE model v5, basket_denmark_v5.csv, line CM_03: Ercan et al. 2016 Table III, device electricity for a representative user'
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: L_CM_05
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'laptop_in_use: once per person-year'
+- input: Electricity
+  output: L_CM_05
+  unit: kWh/line-year
+  status: ASSUMED
+  value: 21.0
+  low: 14.007
+  high: 27.993
+  note: model v5 line CM_05 (laptop_in_use), v5 status ASSUMED.
+- input: L_TR_01E
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'passenger_propulsion_electric_component: once per person-year'
+- input: Electricity
+  output: L_TR_01E
+  unit: kWh/line-year
+  status: DERIVED
+  value: 136.7
+  low: 115.1014
+  high: 160.7592
+  note: model v5 line TR_01E (passenger_propulsion_electric_component), v5 status DERIVED.
+  source:
+    citation: 'UBE model v5, basket_denmark_v5.csv, line TR_01E: Supply Chain Traces sec 2 and 4.1: 5000 pkm at the DLS public-transport modal split, decomposed from the traced triple 1715/1592/1510'
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: L_V_01
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'ventilation_fan_electricity: once per person-year'
+- input: Electricity
+  output: L_V_01
+  unit: kWh/line-year
+  status: ASSUMED
+  value: 48.270053
+  low: 36.20254
+  high: 60.337566
+  note: model v5 line V_01 (ventilation_fan_electricity), v5 status ASSUMED. 22.96 m2 x 2.10 kWh/m2 of fan electricity.
+- input: L_W_01
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'water_supply_and_distribution: once per person-year'
+- input: Electricity
+  output: L_W_01
+  unit: kWh/line-year
+  status: DERIVED
+  value: 9.15
+  low: 6.405
+  high: 12.81
+  note: model v5 line W_01 (water_supply_and_distribution), v5 status ACCEPTABLE. 18.3 m3 x 0.5 kWh/m3.
+  source:
+    citation: 'UBE model v5, basket_denmark_v5.csv, line W_01: DANVA 2023 via taxonomy; not verified by retrieval (Sourcing Register)'
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: L_W_02
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'wastewater_collection_and_treatment: once per person-year'
+- input: Electricity
+  output: L_W_02
+  unit: kWh/line-year
+  status: DERIVED
+  value: 24.3
+  low: 16.2
+  high: 34.2
+  note: model v5 line W_02 (wastewater_collection_and_treatment), v5 status ACCEPTABLE. 18 m3 x 1.35 kWh/m3.
+  source:
+    citation: 'UBE model v5, basket_denmark_v5.csv, line W_02: DANVA 2023 via taxonomy; not verified by retrieval'
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: L_TR_01L
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'passenger_propulsion_liquid_fuel_component: once per person-year'
+- input: PumpFuel
+  output: L_TR_01L
+  unit: kWh_fuel/line-year
+  status: DERIVED
+  value: 1163.8
+  low: 979.9196
+  high: 1368.6288
+  note: model v5 line TR_01L (passenger_propulsion_liquid_fuel_component), v5 status DERIVED.
+  source:
+    citation: 'UBE model v5, basket_denmark_v5.csv, line TR_01L: Supply Chain Traces sec 2.7: well-to-tank 1.18 (band 1.12-1.25), ASSUMED and not re-sourced'
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: L_F_25
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'food_retail_and_cold_chain: once per person-year'
+- input: Electricity
+  output: L_F_25
+  unit: kWh/line-year
+  status: DERIVED
+  value: 152.967723
+  low: 109.263221
+  high: 185.745116
+  note: model v5 line F_25 (food_retail_and_cold_chain), v5 status DERIVED. Food eaten 524.5 kg x 1.25 shelf loss x 0.389 kWh/kg, 60 % electric (assumed in v5).
+  source:
+    citation: 'UBE model v5, basket_denmark_v5.csv, line F_25: INTENSITY 1.4 MJ/kg (band 1.0-1.7) is DERIVED: DST ENE2HA industry 47 Retail sale 2023, 10,033,399 GJ, retrieved independently by this task and by the Supply Chain
+      Analyst. ELECTRIC SHARE 0.60 is ASSU'
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: ShopHeat
+  output: L_F_25
+  unit: kWh_heat/line-year
+  status: DERIVED
+  value: 101.978482
+  low: 72.842148
+  high: 123.830078
+  note: model v5 line F_25 (food_retail_and_cold_chain), v5 status DERIVED. The other 40 %.
+  source:
+    citation: 'UBE model v5, basket_denmark_v5.csv, line F_25: INTENSITY 1.4 MJ/kg (band 1.0-1.7) is DERIVED: DST ENE2HA industry 47 Retail sale 2023, 10,033,399 GJ, retrieved independently by this task and by the Supply Chain
+      Analyst. ELECTRIC SHARE 0.60 is ASSU'
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: L_HC_02
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source: &id001
+    citation: UBE model v5, io_findings_v5.json, carrier_composition C, industry 86000 (Danmarks Statistik NAIO1F + ENE2HA 2023, domestic-technology closure)
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+  note: 'healthcare, PROVISIONAL: once per person-year'
+- input: Electricity
+  output: L_HC_02
+  unit: kWh/line-year
+  status: DERIVED
+  source: *id001
+  value: 195.913887
+  low: 141.44604
+  high: 421.808273
+  note: PROVISIONAL. electricity delivered along healthcare's whole chain; band is v5's low (domestic-only closure) to high (with residential care)
+- input: DistrictHeat
+  output: L_HC_02
+  unit: kWh_th/line-year
+  status: DERIVED
+  source: *id001
+  value: 145.422885
+  low: 104.992512
+  high: 313.099683
+  note: PROVISIONAL. district heat delivered along the chain; band is v5's low (domestic-only closure) to high (with residential care)
+- input: ChainFuels
+  output: L_HC_02
+  unit: kWh_fuel/line-year
+  status: DERIVED
+  source: *id001
+  value: 311.634965
+  low: 224.994422
+  high: 670.959105
+  note: PROVISIONAL. fuels burned along the chain, by all industries; band is v5's low (domestic-only closure) to high (with residential care)
+- input: DwellingDetached
+  output: Dwelling
+  unit: m2-year/m2-year
+  status: ASSUMED
+  distribution: fixed
+  value: 0.21
+  note: 'share of detached homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Parcel mur: typical new one-storey brick house, 150 m2'
+- input: M_concrete
+  output: DwellingDetached
+  unit: kg/m2-year
+  status: DATABASE
+  source: &id002
+    citation: Birgisdottir & Madsen (2017) Bygningers indlejrede energi og miljoepaavirkninger, SBi 2017:08, Bilag 1 (https://vbn.aau.dk/ws/portalfiles/portal/682589838/SBi_2017-08.pdf)
+    year: 2017
+    locator: pp. 47-53, material tables
+    accessed: '2026-11-28'
+  value: 7.296
+  low: 6.2016
+  high: 8.3904
+  note: concrete per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_aac
+  output: DwellingDetached
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 1.02580267
+  low: 0.87193227
+  high: 1.17967307
+  note: aac per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_eps
+  output: DwellingDetached
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.14237467
+  low: 0.12101847
+  high: 0.16373087
+  note: eps per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_steel
+  output: DwellingDetached
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.07306667
+  low: 0.06210667
+  high: 0.08402667
+  note: steel per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_gravel
+  output: DwellingDetached
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 9.864
+  low: 8.3844
+  high: 11.3436
+  note: gravel per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_minwool
+  output: DwellingDetached
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.27777467
+  low: 0.23610847
+  high: 0.31944087
+  note: minwool per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_brick
+  output: DwellingDetached
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 2.0088
+  low: 1.70748
+  high: 2.31012
+  note: brick per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_mortar
+  output: DwellingDetached
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.4224
+  low: 0.35904
+  high: 0.48576
+  note: mortar per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_paint
+  output: DwellingDetached
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.048
+  low: 0.0408
+  high: 0.0552
+  note: paint per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_gypsum
+  output: DwellingDetached
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.272
+  low: 0.2312
+  high: 0.3128
+  note: gypsum per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_timber
+  output: DwellingDetached
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.392212
+  low: 0.3333802
+  high: 0.4510438
+  note: timber per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_claytile
+  output: DwellingDetached
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.68
+  low: 0.578
+  high: 0.782
+  note: claytile per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_pe
+  output: DwellingDetached
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.08452267
+  low: 0.07184427
+  high: 0.09720107
+  note: pe per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_rubber
+  output: DwellingDetached
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.00453333
+  low: 0.00385333
+  high: 0.00521333
+  note: rubber per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_alu
+  output: DwellingDetached
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.012
+  low: 0.0102
+  high: 0.0138
+  note: alu per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_glass
+  output: DwellingDetached
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.288
+  low: 0.2448
+  high: 0.3312
+  note: glass per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_ceramic
+  output: DwellingDetached
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.09333333
+  low: 0.07933333
+  high: 0.10733333
+  note: ceramic per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_adhesive
+  output: DwellingDetached
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.03266667
+  low: 0.02776667
+  high: 0.03756667
+  note: adhesive per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_laminate
+  output: DwellingDetached
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.17333333
+  low: 0.14733333
+  high: 0.19933333
+  note: laminate per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_equip
+  output: DwellingDetached
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.03612533
+  low: 0.03070653
+  high: 0.04154413
+  note: equip per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: DwellingFlats
+  output: Dwelling
+  unit: m2-year/m2-year
+  status: ASSUMED
+  distribution: fixed
+  value: 0.55
+  note: 'share of flats homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-tung: heavy block, 3 storeys and basement, 1,400 m2'
+- input: M_concrete
+  output: DwellingFlats
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 17.02754743
+  low: 14.47341531
+  high: 19.58167954
+  note: concrete per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_steel
+  output: DwellingFlats
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 1.71817671
+  low: 1.46045021
+  high: 1.97590322
+  note: steel per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_pe
+  output: DwellingFlats
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.00063543
+  low: 0.00054011
+  high: 0.00073074
+  note: pe per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_eps
+  output: DwellingFlats
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.02717114
+  low: 0.02309547
+  high: 0.03124681
+  note: eps per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_minwool
+  output: DwellingFlats
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.36794471
+  low: 0.31275301
+  high: 0.42313642
+  note: minwool per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_brick
+  output: DwellingFlats
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 1.14001714
+  low: 0.96901457
+  high: 1.31101971
+  note: brick per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_mortar
+  output: DwellingFlats
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.22518857
+  low: 0.19141029
+  high: 0.25896686
+  note: mortar per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_paint
+  output: DwellingFlats
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.05674286
+  low: 0.04823143
+  high: 0.06525429
+  note: paint per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_gypsum
+  output: DwellingFlats
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.22595429
+  low: 0.19206114
+  high: 0.25984743
+  note: gypsum per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_timber
+  output: DwellingFlats
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.14563629
+  low: 0.12379084
+  high: 0.16748173
+  note: timber per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_claytile
+  output: DwellingFlats
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.00163686
+  low: 0.00139133
+  high: 0.00188239
+  note: claytile per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_alu
+  output: DwellingFlats
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.01042714
+  low: 0.00886307
+  high: 0.01199121
+  note: alu per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_glass
+  output: DwellingFlats
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.25025143
+  low: 0.21271371
+  high: 0.28778914
+  note: glass per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_laminate
+  output: DwellingFlats
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.18127571
+  low: 0.15408436
+  high: 0.20846707
+  note: laminate per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_ceramic
+  output: DwellingFlats
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.09297143
+  low: 0.07902571
+  high: 0.10691714
+  note: ceramic per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_adhesive
+  output: DwellingFlats
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.03254
+  low: 0.027659
+  high: 0.037421
+  note: adhesive per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: DwellingTerraced
+  output: Dwelling
+  unit: m2-year/m2-year
+  status: ASSUMED
+  distribution: fixed
+  value: 0.24
+  note: 'share of terraced homes in the reference mix (DJ ruling R-49); a share, held fixed. Case: Etage-trae: six timber terraces with 40 dwellings, built, 4,000 m2'
+- input: M_concrete
+  output: DwellingTerraced
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 6.0336876
+  low: 5.12863446
+  high: 6.93874074
+  note: concrete per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_aac
+  output: DwellingTerraced
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.25631
+  low: 0.2178635
+  high: 0.2947565
+  note: aac per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_pe
+  output: DwellingTerraced
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.0037426
+  low: 0.00318121
+  high: 0.00430399
+  note: pe per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_plywood
+  output: DwellingTerraced
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.2323923
+  low: 0.19753345
+  high: 0.26725114
+  note: plywood per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_timber
+  output: DwellingTerraced
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 2.0316765
+  low: 1.72692502
+  high: 2.33642797
+  note: timber per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_eps
+  output: DwellingTerraced
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.0328005
+  low: 0.02788043
+  high: 0.03772057
+  note: eps per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_cellulose
+  output: DwellingTerraced
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.11895525
+  low: 0.10111196
+  high: 0.13679854
+  note: cellulose per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_alu
+  output: DwellingTerraced
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.0013922
+  low: 0.00118337
+  high: 0.00160103
+  note: alu per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_gypsum
+  output: DwellingTerraced
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.0922
+  low: 0.07837
+  high: 0.10603
+  note: gypsum per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_ceramic
+  output: DwellingTerraced
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.11976
+  low: 0.101796
+  high: 0.137724
+  note: ceramic per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_adhesive
+  output: DwellingTerraced
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.0227544
+  low: 0.01934124
+  high: 0.02616756
+  note: adhesive per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_laminate
+  output: DwellingTerraced
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.2794025
+  low: 0.23749212
+  high: 0.32131287
+  note: laminate per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_minwool
+  output: DwellingTerraced
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.1245891
+  low: 0.10590073
+  high: 0.14327746
+  note: minwool per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_cembonded
+  output: DwellingTerraced
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.4110467
+  low: 0.3493897
+  high: 0.4727037
+  note: cembonded per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_steel
+  output: DwellingTerraced
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.057055
+  low: 0.04849675
+  high: 0.06561325
+  note: steel per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_bitumen
+  output: DwellingTerraced
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.112344
+  low: 0.0954924
+  high: 0.1291956
+  note: bitumen per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_glass
+  output: DwellingTerraced
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.2577
+  low: 0.219045
+  high: 0.296355
+  note: glass per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: M_equip
+  output: DwellingTerraced
+  unit: kg/m2-year
+  status: DATABASE
+  source: *id002
+  value: 0.018188
+  low: 0.0154598
+  high: 0.0209162
+  note: equip per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+- input: L_C_01
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: line C_01
+    accessed: '2026-11-28'
+  note: 'the home''s structure and envelope: once per person-year'
+- input: Dwelling
+  output: L_C_01
+  unit: m2-year/line-year
+  status: DERIVED
+  value: 22.9595
+  low: 21.490092
+  high: 24.428908
+  source:
+    citation: 'UBE model v5, basket_denmark_v5.csv, line C_01: gross floor area per person (R-32 schedule x net-to-gross 1.175)'
+    year: 2026
+    locator: line C_01
+    accessed: '2026-11-28'
+  note: m2 of gross floor area per person; band = net-to-gross 1.10 to 1.25
+- input: M_glass
+  output: EnvelopeExtras
+  unit: kg/m2-year
+  status: DATABASE
+  source:
+    citation: Birgisdottir & Madsen (2017) Bygningers indlejrede energi og miljoepaavirkninger, SBi 2017:08, Bilag 1 (https://vbn.aau.dk/ws/portalfiles/portal/682589838/SBi_2017-08.pdf)
+    year: 2017
+    locator: pp. 47-53, material tables
+    accessed: '2026-11-28'
+  value: 0.12998314
+  low: 0.10398651
+  high: 0.16897809
+  note: 'third pane: 0.217 m2 of window per m2 of floor (reference mix) x 10 kg x 3 panes in 50 years; heavier frames not counted'
+- input: M_equip
+  output: EnvelopeExtras
+  unit: kg/m2-year
+  status: ASSUMED
+  value: 0.01934413
+  low: 0.00967206
+  high: 0.03868825
+  note: 'heat-recovery unit for the flats only (the other two homes have one in line C_01): 43 kg, one per dwelling of 2.13 people, 25-year life'
+- input: M_steel
+  output: EnvelopeExtras
+  unit: kg/m2-year
+  status: ASSUMED
+  value: 0.03
+  low: 0.015
+  high: 0.06
+  note: ventilation ducts, 1.5 kg of galvanised steel per m2 of floor (0.8 to 3), no source; 50-year life
+- input: M_alu
+  output: EnvelopeExtras
+  unit: kg/m2-year
+  status: ASSUMED
+  value: 0.01299831
+  low: 0.0
+  high: 0.02599663
+  note: solar shading, 1.5 kg of aluminium per m2 of window, no source; 25-year life
+- input: L_C_03
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: line C_03
+    accessed: '2026-11-28'
+  note: 'envelope extras of the reference dwelling: once per person-year'
+- input: EnvelopeExtras
+  output: L_C_03
+  unit: m2-year/line-year
+  status: DERIVED
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: line C_03
+    accessed: '2026-11-28'
+  value: 22.9595
+  low: 21.490092
+  high: 24.428908
+  note: m2 of gross floor area per person
+- input: L_C_02
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source:
+    citation: UBE model v5, basket_denmark_v5.csv
+    year: 2026
+    locator: line C_02
+    accessed: '2026-11-28'
+  note: 'fittings and furnishings: once per person-year'
+- input: Electricity
+  output: MilkAtDairy
+  unit: kWh/kg
+  status: DERIVED
+  value: 0.120029
+  note: 'Danish dairies 2023: 2,456 TJ over 5,683 thousand tonnes of raw milk weighed in (Danmarks Statistik quarterly releases read for three quarters, 4,241.5; the year as used earlier in the project)'
+  low: 0.118841
+  high: 0.121241
+  source: &id003
+    citation: Danmarks Statistik, energy accounts ENE2HA 2023 (as cached in model v5, _dsdata/ene2ha_2023.csv)
+    year: 2023
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: DistrictHeat
+  output: MilkAtDairy
+  unit: kWh_th/kg
+  status: DERIVED
+  value: 0.002999
+  note: 'Danish dairies 2023: 61 TJ over 5,683 thousand tonnes of raw milk weighed in (Danmarks Statistik quarterly releases read for three quarters, 4,241.5; the year as used earlier in the project)'
+  low: 0.00297
+  high: 0.00303
+  source: *id003
+- input: ChainFuels
+  output: MilkAtDairy
+  unit: kWh_fuel/kg
+  status: DERIVED
+  value: 0.213671
+  note: 'Danish dairies 2023: 4,371 TJ over 5,683 thousand tonnes of raw milk weighed in (Danmarks Statistik quarterly releases read for three quarters, 4,241.5; the year as used earlier in the project)'
+  low: 0.211556
+  high: 0.21583
+  source: *id003
+- input: MilkAtDairy
+  output: P_Milk
+  unit: kg/kg
+  status: ASSUMED
+  value: 0.815
+  note: 'kg of raw milk charged per kg of product, ASSUMED: shared by dry matter (raw milk 13.0 %, semi-skimmed milk 10.6 %, cheese 57 %), the dairy sector''s own rule; the high end charges all the milk that goes in (cheese:
+    10 kg) and gives whey and cream nothing'
+  low: 0.8
+  high: 1.0
+- input: M_board
+  output: P_Milk
+  unit: kg/kg
+  status: ASSUMED
+  value: 0.03
+  note: 'packaging, ASSUMED: 30 g of carton per kg'
+  low: 0.015
+  high: 0.06
+- input: PumpFuel
+  output: P_Milk
+  unit: kWh_fuel/kg
+  status: ASSUMED
+  value: 0.062672
+  note: 'lorry to the shop: 300 km ASSUMED (100 to 600), 0.75 MJ of diesel per tonne-km incl. cooling and empty running (project tomato route note)'
+  low: 0.020891
+  high: 0.125344
+- input: L_F_07
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  value: 1.0
+  note: 'drinking_milk: once per person-year'
+  distribution: fixed
+  source: &id004
+    citation: 'UBE model v5, basket_denmark_v5.csv, line F_07: quantity eaten (ruling R-64) and the perishable loss factor'
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: P_Milk
+  output: L_F_07
+  unit: kg/line-year
+  status: DERIVED
+  value: 104.96584
+  note: 74.98 kg eaten x loss factor 1.4 (v5 regimes 1.1 to 1.55)
+  low: 82.47316
+  high: 116.21218
+  source: *id004
+- input: MilkAtDairy
+  output: P_Yoghurt
+  unit: kg/kg
+  status: ASSUMED
+  value: 1.0
+  note: 'kg of raw milk charged per kg of product, ASSUMED: shared by dry matter (raw milk 13.0 %, semi-skimmed milk 10.6 %, cheese 57 %), the dairy sector''s own rule; the high end charges all the milk that goes in (cheese:
+    10 kg) and gives whey and cream nothing'
+  low: 0.95
+  high: 1.2
+- input: M_board
+  output: P_Yoghurt
+  unit: kg/kg
+  status: ASSUMED
+  value: 0.03
+  note: 'packaging, ASSUMED: 30 g of carton per kg'
+  low: 0.015
+  high: 0.06
+- input: PumpFuel
+  output: P_Yoghurt
+  unit: kWh_fuel/kg
+  status: ASSUMED
+  value: 0.062672
+  note: 'lorry to the shop: 300 km ASSUMED (100 to 600), 0.75 MJ of diesel per tonne-km incl. cooling and empty running (project tomato route note)'
+  low: 0.020891
+  high: 0.125344
+- input: L_F_08
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  value: 1.0
+  note: 'yoghurt_and_fermented_milk: once per person-year'
+  distribution: fixed
+  source: &id005
+    citation: 'UBE model v5, basket_denmark_v5.csv, line F_08: quantity eaten (ruling R-64) and the perishable loss factor'
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: P_Yoghurt
+  output: L_F_08
+  unit: kg/line-year
+  status: DERIVED
+  value: 25.90364
+  note: 18.50 kg eaten x loss factor 1.4 (v5 regimes 1.1 to 1.55)
+  low: 20.35286
+  high: 28.67903
+  source: *id005
+- input: MilkAtDairy
+  output: P_Cheese
+  unit: kg/kg
+  status: ASSUMED
+  value: 4.38
+  note: 'kg of raw milk charged per kg of product, ASSUMED: shared by dry matter (raw milk 13.0 %, semi-skimmed milk 10.6 %, cheese 57 %), the dairy sector''s own rule; the high end charges all the milk that goes in (cheese:
+    10 kg) and gives whey and cream nothing'
+  low: 4.38
+  high: 10.0
+- input: M_pe
+  output: P_Cheese
+  unit: kg/kg
+  status: ASSUMED
+  value: 0.01
+  note: 'packaging, ASSUMED: 10 g of plastic film per kg'
+  low: 0.005
+  high: 0.02
+- input: PumpFuel
+  output: P_Cheese
+  unit: kWh_fuel/kg
+  status: ASSUMED
+  value: 0.062672
+  note: 'lorry to the shop: 300 km ASSUMED (100 to 600), 0.75 MJ of diesel per tonne-km incl. cooling and empty running (project tomato route note)'
+  low: 0.020891
+  high: 0.125344
+- input: L_F_09
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  value: 1.0
+  note: 'cheese: once per person-year'
+  distribution: fixed
+  source: &id006
+    citation: 'UBE model v5, basket_denmark_v5.csv, line F_09: quantity eaten (ruling R-64) and the perishable loss factor'
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: P_Cheese
+  output: L_F_09
+  unit: kg/line-year
+  status: DERIVED
+  value: 9.54338
+  note: 6.82 kg eaten x loss factor 1.4 (v5 regimes 1.1 to 1.55)
+  low: 7.49837
+  high: 10.565885
+  source: *id006
+- input: Electricity
+  output: CarcassPig
+  unit: kWh/kg
+  status: DERIVED
+  value: 0.298497
+  note: 'Danish meat industry 2023: 1,753 TJ over 1,631 thousand tonnes of carcass (the tonnage as used earlier in the project, not read back on 28 Nov; one average for all species)'
+  low: 0.284283
+  high: 0.314208
+  source: *id003
+- input: DistrictHeat
+  output: CarcassPig
+  unit: kWh_th/kg
+  status: DERIVED
+  value: 0.016625
+  note: 'Danish meat industry 2023: 98 TJ over 1,631 thousand tonnes of carcass (the tonnage as used earlier in the project, not read back on 28 Nov; one average for all species)'
+  low: 0.015833
+  high: 0.0175
+  source: *id003
+- input: ChainFuels
+  output: CarcassPig
+  unit: kWh_fuel/kg
+  status: DERIVED
+  value: 0.336856
+  note: 'Danish meat industry 2023: 1,978 TJ over 1,631 thousand tonnes of carcass (the tonnage as used earlier in the project, not read back on 28 Nov; one average for all species)'
+  low: 0.320815
+  high: 0.354585
+  source: *id003
+- input: CarcassPig
+  output: P_Pork
+  unit: kg/kg
+  status: ASSUMED
+  value: 1.428571
+  note: 'kg of carcass per kg of meat sold, ASSUMED: yield 0.70 with bones, fat and offal carrying nothing; low end 1.0 shares by weight'
+  low: 1.0
+  high: 1.666667
+- input: M_pe
+  output: P_Pork
+  unit: kg/kg
+  status: ASSUMED
+  value: 0.03
+  note: 'packaging, ASSUMED: 30 g of plastic tray and film per kg'
+  low: 0.015
+  high: 0.06
+- input: PumpFuel
+  output: P_Pork
+  unit: kWh_fuel/kg
+  status: ASSUMED
+  value: 0.062672
+  note: 'lorry to the shop: 300 km ASSUMED (100 to 600), 0.75 MJ of diesel per tonne-km incl. cooling and empty running (project tomato route note)'
+  low: 0.020891
+  high: 0.125344
+- input: L_F_11
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  value: 1.0
+  note: 'pork: once per person-year'
+  distribution: fixed
+  source: &id007
+    citation: 'UBE model v5, basket_denmark_v5.csv, line F_11: quantity eaten (ruling R-64) and the perishable loss factor'
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: P_Pork
+  output: L_F_11
+  unit: kg/line-year
+  status: DERIVED
+  value: 6.60366
+  note: 4.72 kg eaten x loss factor 1.4 (v5 regimes 1.1 to 1.55)
+  low: 5.18859
+  high: 7.311195
+  source: *id007
+- input: Electricity
+  output: CarcassCattle
+  unit: kWh/kg
+  status: DERIVED
+  value: 0.298497
+  note: 'Danish meat industry 2023: 1,753 TJ over 1,631 thousand tonnes of carcass (the tonnage as used earlier in the project, not read back on 28 Nov; one average for all species)'
+  low: 0.284283
+  high: 0.314208
+  source: *id003
+- input: DistrictHeat
+  output: CarcassCattle
+  unit: kWh_th/kg
+  status: DERIVED
+  value: 0.016625
+  note: 'Danish meat industry 2023: 98 TJ over 1,631 thousand tonnes of carcass (the tonnage as used earlier in the project, not read back on 28 Nov; one average for all species)'
+  low: 0.015833
+  high: 0.0175
+  source: *id003
+- input: ChainFuels
+  output: CarcassCattle
+  unit: kWh_fuel/kg
+  status: DERIVED
+  value: 0.336856
+  note: 'Danish meat industry 2023: 1,978 TJ over 1,631 thousand tonnes of carcass (the tonnage as used earlier in the project, not read back on 28 Nov; one average for all species)'
+  low: 0.320815
+  high: 0.354585
+  source: *id003
+- input: CarcassCattle
+  output: P_Beef
+  unit: kg/kg
+  status: ASSUMED
+  value: 1.428571
+  note: 'kg of carcass per kg of meat sold, ASSUMED: yield 0.70 with bones, fat and offal carrying nothing; low end 1.0 shares by weight'
+  low: 1.0
+  high: 1.666667
+- input: M_pe
+  output: P_Beef
+  unit: kg/kg
+  status: ASSUMED
+  value: 0.03
+  note: 'packaging, ASSUMED: 30 g of plastic tray and film per kg'
+  low: 0.015
+  high: 0.06
+- input: PumpFuel
+  output: P_Beef
+  unit: kWh_fuel/kg
+  status: ASSUMED
+  value: 0.062672
+  note: 'lorry to the shop: 300 km ASSUMED (100 to 600), 0.75 MJ of diesel per tonne-km incl. cooling and empty running (project tomato route note)'
+  low: 0.020891
+  high: 0.125344
+- input: L_F_12
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  value: 1.0
+  note: 'beef: once per person-year'
+  distribution: fixed
+  source: &id008
+    citation: 'UBE model v5, basket_denmark_v5.csv, line F_12: quantity eaten (ruling R-64) and the perishable loss factor'
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: P_Beef
+  output: L_F_12
+  unit: kg/line-year
+  status: DERIVED
+  value: 2.45686
+  note: 1.75 kg eaten x loss factor 1.4 (v5 regimes 1.1 to 1.55)
+  low: 1.93039
+  high: 2.720095
+  source: *id008
+- input: Electricity
+  output: CarcassPoultry
+  unit: kWh/kg
+  status: DERIVED
+  value: 0.298497
+  note: 'Danish meat industry 2023: 1,753 TJ over 1,631 thousand tonnes of carcass (the tonnage as used earlier in the project, not read back on 28 Nov; one average for all species)'
+  low: 0.284283
+  high: 0.314208
+  source: *id003
+- input: DistrictHeat
+  output: CarcassPoultry
+  unit: kWh_th/kg
+  status: DERIVED
+  value: 0.016625
+  note: 'Danish meat industry 2023: 98 TJ over 1,631 thousand tonnes of carcass (the tonnage as used earlier in the project, not read back on 28 Nov; one average for all species)'
+  low: 0.015833
+  high: 0.0175
+  source: *id003
+- input: ChainFuels
+  output: CarcassPoultry
+  unit: kWh_fuel/kg
+  status: DERIVED
+  value: 0.336856
+  note: 'Danish meat industry 2023: 1,978 TJ over 1,631 thousand tonnes of carcass (the tonnage as used earlier in the project, not read back on 28 Nov; one average for all species)'
+  low: 0.320815
+  high: 0.354585
+  source: *id003
+- input: CarcassPoultry
+  output: P_Poultry
+  unit: kg/kg
+  status: ASSUMED
+  value: 1.333333
+  note: 'kg of carcass per kg of meat sold, ASSUMED: yield 0.75 with bones, fat and offal carrying nothing; low end 1.0 shares by weight'
+  low: 1.0
+  high: 1.666667
+- input: M_pe
+  output: P_Poultry
+  unit: kg/kg
+  status: ASSUMED
+  value: 0.03
+  note: 'packaging, ASSUMED: 30 g of plastic tray and film per kg'
+  low: 0.015
+  high: 0.06
+- input: PumpFuel
+  output: P_Poultry
+  unit: kWh_fuel/kg
+  status: ASSUMED
+  value: 0.062672
+  note: 'lorry to the shop: 300 km ASSUMED (100 to 600), 0.75 MJ of diesel per tonne-km incl. cooling and empty running (project tomato route note)'
+  low: 0.020891
+  high: 0.125344
+- input: L_F_13
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  value: 1.0
+  note: 'poultry: once per person-year'
+  distribution: fixed
+  source: &id009
+    citation: 'UBE model v5, basket_denmark_v5.csv, line F_13: quantity eaten (ruling R-64) and the perishable loss factor'
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: P_Poultry
+  output: L_F_13
+  unit: kg/line-year
+  status: DERIVED
+  value: 18.5661
+  note: 13.26 kg eaten x loss factor 1.4 (v5 regimes 1.1 to 1.55)
+  low: 14.58765
+  high: 20.555325
+  source: *id009
+- input: PumpFuel
+  output: LandedDemersal
+  unit: kWh_fuel/kg
+  status: DERIVED
+  value: 5.135694
+  note: 'vessel fuel, Danish fishery, year 2000: cod 0.47 and flatfish 0.56 litres per kg caught, half and half (the half and half is ASSUMED); band = the other two allocation rules. 35.9 MJ per litre. Fuel supply as for road
+    diesel'
+  low: 3.59
+  high: 9.673056
+  source: &id010
+    citation: Thrane 2004, Energy consumption in the Danish fishery, J. Industrial Ecology 8:223, as tabulated in FAO Fisheries and Aquaculture Circular 1080 (2015)
+    year: 2004
+    accessed: '2026-11-28'
+    locator: https://www.fao.org/3/i5092e/i5092e.pdf Table 12 and text, p. 17; litres per kg caught, year 2000, mass allocation; the automated reader reported the table layout as garbled
+- input: PumpFuel
+  output: LandedPelagic
+  unit: kWh_fuel/kg
+  status: DERIVED
+  value: 1.196667
+  note: 'vessel fuel, Danish fishery, year 2000: herring 0.18 and mackerel 0.06 litres per kg caught, half and half (ASSUMED). 35.9 MJ per litre. Fuel supply as for road diesel'
+  low: 0.598333
+  high: 1.795
+  source: *id010
+- input: PumpFuel
+  output: LandedCrustacean
+  unit: kWh_fuel/kg
+  status: DERIVED
+  value: 7.778333
+  note: 'vessel fuel, Danish fishery, year 2000: shrimp 1.02 and deep-water prawn 0.54 litres per kg caught, half and half (ASSUMED); Norway lobster (1.16 to 6.05) left out. 35.9 MJ per litre. Fuel supply as for road diesel'
+  low: 5.385
+  high: 12.166111
+  source: *id010
+- input: PumpFuel
+  output: LandedMussel
+  unit: kWh_fuel/kg
+  status: DERIVED
+  value: 0.099722
+  note: 'vessel fuel, Danish fishery, year 2000: mussels 0.01 litres per kg caught, shells included. 35.9 MJ per litre. Fuel supply as for road diesel'
+  low: 0.099722
+  high: 0.797778
+  source: *id010
+- input: LandedDemersal
+  output: P_Demersal
+  unit: kg/kg
+  status: ASSUMED
+  value: 2.5
+  note: 'kg landed per kg eaten: fillet yield 0.40 of the landed fish (0.325 to 0.50), ASSUMED; 0.325 is the source''s own figure for flatfish'
+  low: 2.0
+  high: 3.076923
+- input: Electricity
+  output: P_Demersal
+  unit: kWh/kg
+  status: ASSUMED
+  value: 0.5
+  note: filleting, chilling and freezing, ASSUMED 0.5 kWh per kg (0.2 to 1.0); the fish industry's statistic mixes in fishmeal plants and is not used
+  low: 0.2
+  high: 1.0
+- input: M_pe
+  output: P_Demersal
+  unit: kg/kg
+  status: ASSUMED
+  value: 0.03
+  note: 'packaging, ASSUMED: 30 g of plastic per kg'
+  low: 0.015
+  high: 0.06
+- input: PumpFuel
+  output: P_Demersal
+  unit: kWh_fuel/kg
+  status: ASSUMED
+  value: 0.062672
+  note: 'lorry to the shop: 300 km ASSUMED (100 to 600), 0.75 MJ of diesel per tonne-km incl. cooling and empty running (project tomato route note)'
+  low: 0.020891
+  high: 0.125344
+- input: L_F_16
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  value: 1.0
+  note: 'demersal_fish: once per person-year'
+  distribution: fixed
+  source: &id011
+    citation: 'UBE model v5, basket_denmark_v5.csv, line F_16: quantity eaten (ruling R-64) and the perishable loss factor'
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: P_Demersal
+  output: L_F_16
+  unit: kg/line-year
+  status: DERIVED
+  value: 5.6021
+  note: 4.00 kg eaten x loss factor 1.4 (v5 regimes 1.1 to 1.55)
+  low: 4.40165
+  high: 6.202325
+  source: *id011
+- input: LandedPelagic
+  output: P_Pelagic
+  unit: kg/kg
+  status: ASSUMED
+  value: 2.0
+  note: 'kg landed per kg eaten: fillet yield 0.50 (0.45 to 0.65), ASSUMED'
+  low: 1.538462
+  high: 2.222222
+- input: Electricity
+  output: P_Pelagic
+  unit: kWh/kg
+  status: ASSUMED
+  value: 0.5
+  note: filleting, chilling and freezing, ASSUMED 0.5 kWh per kg (0.2 to 1.0); the fish industry's statistic mixes in fishmeal plants and is not used
+  low: 0.2
+  high: 1.0
+- input: M_pe
+  output: P_Pelagic
+  unit: kg/kg
+  status: ASSUMED
+  value: 0.03
+  note: 'packaging, ASSUMED: 30 g of plastic per kg'
+  low: 0.015
+  high: 0.06
+- input: PumpFuel
+  output: P_Pelagic
+  unit: kWh_fuel/kg
+  status: ASSUMED
+  value: 0.062672
+  note: 'lorry to the shop: 300 km ASSUMED (100 to 600), 0.75 MJ of diesel per tonne-km incl. cooling and empty running (project tomato route note)'
+  low: 0.020891
+  high: 0.125344
+- input: L_F_17
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  value: 1.0
+  note: 'pelagic_fish: once per person-year'
+  distribution: fixed
+  source: &id012
+    citation: 'UBE model v5, basket_denmark_v5.csv, line F_17: quantity eaten (ruling R-64) and the perishable loss factor'
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: P_Pelagic
+  output: L_F_17
+  unit: kg/line-year
+  status: DERIVED
+  value: 12.03524
+  note: 8.60 kg eaten x loss factor 1.4 (v5 regimes 1.1 to 1.55)
+  low: 9.45626
+  high: 13.32473
+  source: *id012
+- input: LandedCrustacean
+  output: P_Shellfish
+  unit: kg/kg
+  status: ASSUMED
+  value: 2.424242
+  note: 'kg landed per kg eaten: 80 % shrimp and prawn by eaten weight (50 to 100 %), peeled yield 0.33 (0.25 to 0.40); both ASSUMED. The weakest input of the fish lines'
+  low: 1.25
+  high: 4.0
+- input: LandedMussel
+  output: P_Shellfish
+  unit: kg/kg
+  status: ASSUMED
+  value: 0.8
+  note: 'kg landed per kg eaten: 20 % mussels by eaten weight (0 to 50 %), meat yield 0.25; both ASSUMED'
+  low: 0.0
+  high: 2.777778
+- input: Electricity
+  output: P_Shellfish
+  unit: kWh/kg
+  status: ASSUMED
+  value: 0.5
+  note: filleting, chilling and freezing, ASSUMED 0.5 kWh per kg (0.2 to 1.0); the fish industry's statistic mixes in fishmeal plants and is not used
+  low: 0.2
+  high: 1.0
+- input: M_pe
+  output: P_Shellfish
+  unit: kg/kg
+  status: ASSUMED
+  value: 0.03
+  note: 'packaging, ASSUMED: 30 g of plastic per kg'
+  low: 0.015
+  high: 0.06
+- input: PumpFuel
+  output: P_Shellfish
+  unit: kWh_fuel/kg
+  status: ASSUMED
+  value: 0.062672
+  note: 'lorry to the shop: 300 km ASSUMED (100 to 600), 0.75 MJ of diesel per tonne-km incl. cooling and empty running (project tomato route note)'
+  low: 0.020891
+  high: 0.125344
+- input: L_F_18
+  output: PersonYear
+  unit: line-year/person-year
+  status: DERIVED
+  value: 1.0
+  note: 'crustaceans_and_shellfish: once per person-year'
+  distribution: fixed
+  source: &id013
+    citation: 'UBE model v5, basket_denmark_v5.csv, line F_18: quantity eaten (ruling R-64) and the perishable loss factor'
+    year: 2026
+    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
+    accessed: '2026-11-28'
+- input: P_Shellfish
+  output: L_F_18
+  unit: kg/line-year
+  status: DERIVED
+  value: 9.04946
+  note: 6.46 kg eaten x loss factor 1.4 (v5 regimes 1.1 to 1.55)
+  low: 7.11029
+  high: 10.019045
+  source: *id013
+external:
+- process: Electricity
+  unit: kWh/kWh
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 23, Tabel 5
+    accessed: '2026-11-28'
+  tags:
+    source_class: stock
+    carrier: coal
+  note: 'coal: 17,700 TJ over 130,909 TJ supplied; fuel split between power and heat by the statistic''s 125 % heat rule; times 1.100 for the fuel''s supply chain (EN 52000-1 B.16); band +/-2 % assumed'
+  value: 0.14872927
+  low: 0.14575468
+  high: 0.15170386
+- process: Electricity
+  unit: kWh/kWh
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 23, Tabel 5
+    accessed: '2026-11-28'
+  tags:
+    source_class: stock
+    carrier: gas
+  note: 'natural_gas: 3,602 TJ over 130,909 TJ supplied; fuel split between power and heat by the statistic''s 125 % heat rule; times 1.100 for the fuel''s supply chain (EN 52000-1 B.16); band +/-2 % assumed'
+  value: 0.03026683
+  low: 0.02966149
+  high: 0.03087216
+- process: Electricity
+  unit: kWh/kWh
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 23, Tabel 5
+    accessed: '2026-11-28'
+  tags:
+    source_class: stock
+    carrier: oil
+  note: 'oil: 2,185 TJ over 130,909 TJ supplied; fuel split between power and heat by the statistic''s 125 % heat rule; times 1.100 for the fuel''s supply chain (EN 52000-1 B.16); band +/-2 % assumed'
+  value: 0.01836008
+  low: 0.01799288
+  high: 0.01872728
+- process: Electricity
+  unit: kWh/kWh
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 23, Tabel 5
+    accessed: '2026-11-28'
+  tags:
+    source_class: stock
+    carrier: waste
+  note: 'waste_non_bio: 8,816 TJ over 130,909 TJ supplied; fuel split between power and heat by the statistic''s 125 % heat rule; times 1.000 for the fuel''s supply chain (EN 52000-1 B.16); band +/-2 % assumed'
+  value: 0.06734449
+  low: 0.0659976
+  high: 0.06869138
+- process: Electricity
+  unit: kWh/kWh
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 23, Tabel 5
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: biomass
+  note: 'biomass: 40,526 TJ over 130,909 TJ supplied; fuel split between power and heat by the statistic''s 125 % heat rule; times 1.175 for the fuel''s supply chain (EN 52000-1 B.16); band +/-2 % assumed'
+  value: 0.3637432
+  low: 0.35646834
+  high: 0.37101806
+- process: Electricity
+  unit: kWh/kWh
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 23, Tabel 5
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: biogas
+  note: 'biogas: 2,958 TJ over 130,909 TJ supplied; fuel split between power and heat by the statistic''s 125 % heat rule; times 1.400 for the fuel''s supply chain (EN 52000-1 B.16); band +/-2 % assumed'
+  value: 0.03163419
+  low: 0.0310015
+  high: 0.03226687
+- process: Electricity
+  unit: kWh/kWh
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 23, Tabel 5
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: biogas
+  note: 'bionaturgas: 2,205 TJ over 130,909 TJ supplied; fuel split between power and heat by the statistic''s 125 % heat rule; times 1.400 for the fuel''s supply chain (EN 52000-1 B.16); band +/-2 % assumed'
+  value: 0.02358127
+  low: 0.02310964
+  high: 0.02405289
+- process: Electricity
+  unit: kWh/kWh
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 23, Tabel 5
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: wind
+  note: 'wind: 69,963 TJ over 130,909 TJ supplied; counted 1 for 1; band +/-2 % assumed'
+  value: 0.53443995
+  low: 0.52375116
+  high: 0.54512875
+- process: Electricity
+  unit: kWh/kWh
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 23, Tabel 5
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: sun
+  note: 'solar: 13,169 TJ over 130,909 TJ supplied; counted 1 for 1; band +/-2 % assumed'
+  value: 0.1005966
+  low: 0.09858467
+  high: 0.10260853
+- process: Electricity
+  unit: kWh/kWh
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 23, Tabel 5
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: hydro
+  note: 'hydro: 71 TJ over 130,909 TJ supplied; counted 1 for 1; band +/-2 % assumed'
+  value: 0.00054236
+  low: 0.00053151
+  high: 0.00055321
+- process: Electricity
+  unit: kWh/kWh
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 21, Tabel 4, Nettoelimport
+    accessed: '2026-11-28'
+  tags:
+    source_class: import
+    carrier: imported_electricity
+  note: net imports 11,280 TJ over 130,909 TJ supplied, counted 1 for 1 as the statistic does; band +/-2 % assumed
+  value: 0.08616673
+  low: 0.08444339
+  high: 0.08789006
+- process: DistrictHeat
+  unit: kWh/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 27, Tabel 8
+    accessed: '2026-11-28'
+  tags:
+    source_class: stock
+    carrier: oil
+  note: 'oil: 1,274 TJ over 132,921 TJ net production; fuel split between power and heat by the statistic''s 125 % heat rule; surplus heat carries no fuel; times 1.10 for the fuel''s supply chain (EN 52000-1 B.16); band +/-2
+    % assumed'
+  value: 0.0105431
+  low: 0.01033224
+  high: 0.01075397
+- process: DistrictHeat
+  unit: kWh/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 27, Tabel 8
+    accessed: '2026-11-28'
+  tags:
+    source_class: stock
+    carrier: gas
+  note: 'natural_gas: 6,251 TJ over 132,921 TJ net production; fuel split between power and heat by the statistic''s 125 % heat rule; surplus heat carries no fuel; times 1.10 for the fuel''s supply chain (EN 52000-1 B.16);
+    band +/-2 % assumed'
+  value: 0.05173073
+  low: 0.05069611
+  high: 0.05276534
+- process: DistrictHeat
+  unit: kWh/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 27, Tabel 8
+    accessed: '2026-11-28'
+  tags:
+    source_class: stock
+    carrier: coal
+  note: 'coal: 6,655 TJ over 132,921 TJ net production; fuel split between power and heat by the statistic''s 125 % heat rule; surplus heat carries no fuel; times 1.10 for the fuel''s supply chain (EN 52000-1 B.16); band +/-2
+    % assumed'
+  value: 0.05507407
+  low: 0.05397259
+  high: 0.05617555
+- process: DistrictHeat
+  unit: kWh/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 27, Tabel 8
+    accessed: '2026-11-28'
+  tags:
+    source_class: stock
+    carrier: waste
+  note: 'waste_non_bio: 13,488 TJ over 132,921 TJ net production; fuel split between power and heat by the statistic''s 125 % heat rule; surplus heat carries no fuel; times 1.00 for the fuel''s supply chain (EN 52000-1 B.16);
+    band +/-2 % assumed'
+  value: 0.10147381
+  low: 0.09944433
+  high: 0.10350328
+- process: DistrictHeat
+  unit: kWh/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 27, Tabel 8
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: biomass
+  note: 'straw: 12,381 TJ over 132,921 TJ net production; fuel split between power and heat by the statistic''s 125 % heat rule; surplus heat carries no fuel; times 1.20 for the fuel''s supply chain (EN 52000-1 B.16); band
+    +/-2 % assumed'
+  value: 0.11177466
+  low: 0.10953917
+  high: 0.11401016
+- process: DistrictHeat
+  unit: kWh/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 27, Tabel 8
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: biomass
+  note: 'wood: 45,936 TJ over 132,921 TJ net production; fuel split between power and heat by the statistic''s 125 % heat rule; surplus heat carries no fuel; times 1.20 for the fuel''s supply chain (EN 52000-1 B.16); band
+    +/-2 % assumed'
+  value: 0.41470648
+  low: 0.40641235
+  high: 0.42300061
+- process: DistrictHeat
+  unit: kWh/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 27, Tabel 8
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: biomass
+  note: 'bio_oil: 159 TJ over 132,921 TJ net production; fuel split between power and heat by the statistic''s 125 % heat rule; surplus heat carries no fuel; times 1.50 for the fuel''s supply chain (EN 52000-1 B.16); band
+    +/-2 % assumed'
+  value: 0.0017943
+  low: 0.00175841
+  high: 0.00183018
+- process: DistrictHeat
+  unit: kWh/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 27, Tabel 8
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: biomass
+  note: 'waste_bio: 9,767 TJ over 132,921 TJ net production; fuel split between power and heat by the statistic''s 125 % heat rule; surplus heat carries no fuel; times 1.00 for the fuel''s supply chain (EN 52000-1 B.16); band
+    +/-2 % assumed'
+  value: 0.07347974
+  low: 0.07201014
+  high: 0.07494933
+- process: DistrictHeat
+  unit: kWh/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 27, Tabel 8
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: biogas
+  note: 'biogas: 1,389 TJ over 132,921 TJ net production; fuel split between power and heat by the statistic''s 125 % heat rule; surplus heat carries no fuel; times 1.40 for the fuel''s supply chain (EN 52000-1 B.16); band
+    +/-2 % assumed'
+  value: 0.01462974
+  low: 0.01433715
+  high: 0.01492234
+- process: DistrictHeat
+  unit: kWh/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 27, Tabel 8
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: biogas
+  note: 'bionaturgas: 3,826 TJ over 132,921 TJ net production; fuel split between power and heat by the statistic''s 125 % heat rule; surplus heat carries no fuel; times 1.40 for the fuel''s supply chain (EN 52000-1 B.16);
+    band +/-2 % assumed'
+  value: 0.04029762
+  low: 0.03949167
+  high: 0.04110357
+- process: DistrictHeat
+  unit: kWh/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 27, Tabel 8
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: sun
+  note: 'solar_heat: 2,623 TJ over 132,921 TJ net production; fuel split between power and heat by the statistic''s 125 % heat rule; surplus heat carries no fuel; times 1.00 for the fuel''s supply chain (EN 52000-1 B.16);
+    band +/-2 % assumed'
+  value: 0.01973353
+  low: 0.01933886
+  high: 0.0201282
+- process: DistrictHeat
+  unit: kWh/kWh_th
+  status: DATABASE
+  source:
+    citation: Energistyrelsen, Energistatistik 2024, 2023 column (https://ens.dk/media/7426/download)
+    year: 2023
+    locator: p. 27, Tabel 8
+    accessed: '2026-11-28'
+  tags:
+    source_class: flow
+    carrier: geothermal
+  note: 'geothermal: 70 TJ over 132,921 TJ net production; fuel split between power and heat by the statistic''s 125 % heat rule; surplus heat carries no fuel; times 1.00 for the fuel''s supply chain (EN 52000-1 B.16); band
+    +/-2 % assumed'
+  value: 0.00052663
+  low: 0.0005161
+  high: 0.00053716
+- process: PumpFuel
+  unit: kWh/kWh_fuel
+  status: ASSUMED
+  tags:
+    source_class: stock
+    carrier: oil
+  note: fossil part of the fuel's own energy. Blend 6.8 % biofuel by volume is the tax-table category (Energistatistik 2023, p. 59), 6.3 % by energy with the statistic's heating values; not a measured 2023 share; a share,
+    held fixed
+  distribution: fixed
+  value: 0.937
+- process: PumpFuel
+  unit: kWh/kWh_fuel
+  status: ASSUMED
+  tags:
+    source_class: flow
+    carrier: biofuel
+  note: biofuel part of the fuel's own energy; same caveat; a share, held fixed
+  distribution: fixed
+  value: 0.063
+- process: PumpFuel
+  unit: kWh/kWh_fuel
+  status: DATABASE
+  tags:
+    source_class: stock
+    carrier: oil_upstream
+  source:
+    citation: 'DS/EN ISO 52000-1, Table B.16, default factors for the supply of fuels, as used by Energistyrelsen in ''Bilag 6: 2050-maal'' (2025)'
+    year: 2025
+    locator: fossil fuel 1.1 for 1, liquid biofuel 1.5 for 1
+    accessed: '2026-11-28'
+  note: 'supply of the fuel (extraction, refining, delivery): European standard defaults on the pump blend, 0.937 x 0.1 + 0.063 x 0.5 = 0.1252, so 1.125 for 1 at the pump. DJ ruling of 28 Nov 2026; replaces model v5''s assumed
+    1.18. High end 0.21 is the EU refinery figure in the project''s tomato route note'
+  value: 0.1252
+  low: 0.1
+  high: 0.21
+- process: ShopHeat
+  unit: kWh/kWh_heat
+  status: ASSUMED
+  tags:
+    source_class: stock
+    carrier: gas_and_heat
+  note: model v5 non_electric_delivered_to_primary_factor 1.1 (1.05 to 1.2)
+  value: 1.1
+  low: 1.05
+  high: 1.2
+- process: ChainFuels
+  unit: kWh/kWh_fuel
+  status: DERIVED
+  distribution: fixed
+  value: 1.0
+  source: *id001
+  tags:
+    source_class: stock
+    carrier: chain_fuels
+  note: fuels as burned, counted at their own energy; the fuel mix is not split here
+- process: ChainFuels
+  unit: kWh/kWh_fuel
+  status: ASSUMED
+  value: 0.1
+  low: 0.0
+  high: 0.2
+  tags:
+    source_class: stock
+    carrier: chain_fuel_supply
+  note: 'supply of those fuels: EN 52000-1 fossil default 1.1 applied to the whole mix, because the mix is not split; model v5 counts 1.0'
+- process: M_concrete
+  unit: kWh/kg
+  status: DATABASE
+  value: 0.263889
+  low: 0.211111
+  high: 0.555556
+  tags:
+    source_class: stock
+    carrier: material_concrete
+  note: '0.95 MJ/kg: concrete general 1:2:4; high = precast 2.0; low = -20 % assumed'
+  source: &id014
+    citation: Hammond & Jones (2008) Embodied energy and carbon in construction materials, Proc. ICE Energy 161(2):87-98 (https://core.ac.uk/download/161909861.pdf)
+    year: 2008
+    locator: Table 2, p. 93
+    accessed: '2026-11-28'
+- process: M_steel
+  unit: kWh/kg
+  status: DATABASE
+  value: 6.777778
+  low: 2.638889
+  high: 9.805556
+  tags:
+    source_class: stock
+    carrier: material_steel
+  note: '24.4 MJ/kg: steel general, 42.3 % recycled; low = secondary 9.5, high = primary 35.3'
+  source: *id014
+- process: M_brick
+  unit: kWh/kg
+  status: DATABASE
+  value: 0.833333
+  low: 0.555556
+  high: 1.111111
+  tags:
+    source_class: stock
+    carrier: material_brick
+  note: '3.0 MJ/kg: bricks general; band assumed'
+  source: *id014
+- process: M_mortar
+  unit: kWh/kg
+  status: DATABASE
+  value: 0.388889
+  low: 0.277778
+  high: 0.5
+  tags:
+    source_class: stock
+    carrier: material_mortar
+  note: '1.4 MJ/kg: mortar 1:3; band assumed'
+  source: *id014
+- process: M_aac
+  unit: kWh/kg
+  status: DATABASE
+  value: 0.972222
+  low: 0.722222
+  high: 1.222222
+  tags:
+    source_class: stock
+    carrier: material_aac
+  note: '3.5 MJ/kg: autoclaved aerated blocks; band assumed'
+  source: *id014
+- process: M_glass
+  unit: kWh/kg
+  status: DATABASE
+  value: 4.166667
+  low: 3.333333
+  high: 6.527778
+  tags:
+    source_class: stock
+    carrier: material_glass
+  note: '15.0 MJ/kg: glass general; high = toughened 23.5'
+  source: *id014
+- process: M_timber
+  unit: kWh/kg
+  status: DATABASE
+  value: 2.055556
+  low: 1.527778
+  high: 2.583333
+  tags:
+    source_class: mixed
+    carrier: material_timber
+  note: '7.4 MJ/kg: sawn softwood; includes about 4.2 MJ of bio-energy; the wood''s own heat value is not counted'
+  source: *id014
+- process: M_plywood
+  unit: kWh/kg
+  status: DATABASE
+  value: 4.166667
+  low: 3.055556
+  high: 5.277778
+  tags:
+    source_class: mixed
+    carrier: material_plywood
+  note: '15.0 MJ/kg: plywood; band assumed'
+  source: *id014
+- process: M_minwool
+  unit: kWh/kg
+  status: DATABASE
+  value: 4.611111
+  low: 3.472222
+  high: 5.833333
+  tags:
+    source_class: stock
+    carrier: material_minwool
+  note: '16.6 MJ/kg: mineral wool 16.6'
+  source: &id015
+    citation: University of Bath, Inventory of Carbon and Energy, summary table row (v1.5 beta / v1.6a)
+    year: 2008
+    locator: summary table; row text seen in search results on 2026-11-28, full table not read back
+    accessed: '2026-11-28'
+- process: M_eps
+  unit: kWh/kg
+  status: DATABASE
+  value: 24.611111
+  low: 20.833333
+  high: 30.555556
+  tags:
+    source_class: stock
+    carrier: material_eps
+  note: '88.6 MJ/kg: expanded polystyrene 88.6, of which 46.2 is the plastic''s own feedstock energy'
+  source: *id015
+- process: M_gypsum
+  unit: kWh/kg
+  status: DATABASE
+  value: 1.875
+  low: 1.388889
+  high: 2.361111
+  tags:
+    source_class: stock
+    carrier: material_gypsum
+  note: '6.75 MJ/kg: plasterboard 6.75'
+  source: *id015
+- process: M_laminate
+  unit: kWh/kg
+  status: ASSUMED
+  value: 3.055556
+  low: 2.638889
+  high: 4.166667
+  tags:
+    source_class: mixed
+    carrier: material_laminate
+  note: '11.0 MJ/kg: laminate floor; MDF value (Hammond & Jones Table 2) used as a stand-in'
+- process: M_cembonded
+  unit: kWh/kg
+  status: ASSUMED
+  value: 1.527778
+  low: 0.972222
+  high: 2.638889
+  tags:
+    source_class: stock
+    carrier: material_cembonded
+  note: '5.5 MJ/kg: cement-bonded particleboard; own estimate from 70 % cement, 30 % wood'
+- process: M_gravel
+  unit: kWh/kg
+  status: ASSUMED
+  value: 0.023056
+  low: 0.013889
+  high: 0.069444
+  tags:
+    source_class: stock
+    carrier: material_gravel
+  note: '0.083 MJ/kg: ICE aggregate value as recalled, not read back'
+- process: M_claytile
+  unit: kWh/kg
+  status: ASSUMED
+  value: 1.805556
+  low: 1.25
+  high: 2.361111
+  tags:
+    source_class: stock
+    carrier: material_claytile
+  note: '6.5 MJ/kg: ICE clay tile value as recalled, not read back'
+- process: M_ceramic
+  unit: kWh/kg
+  status: ASSUMED
+  value: 3.333333
+  low: 1.666667
+  high: 5.0
+  tags:
+    source_class: stock
+    carrier: material_ceramic
+  note: '12.0 MJ/kg: ICE ceramic tile value as recalled, not read back'
+- process: M_adhesive
+  unit: kWh/kg
+  status: ASSUMED
+  value: 0.388889
+  low: 0.277778
+  high: 1.388889
+  tags:
+    source_class: stock
+    carrier: material_adhesive
+  note: '1.4 MJ/kg: tile adhesive; mortar value used as a stand-in'
+- process: M_alu
+  unit: kWh/kg
+  status: ASSUMED
+  value: 43.055556
+  low: 8.333333
+  high: 61.111111
+  tags:
+    source_class: stock
+    carrier: material_alu
+  note: '155.0 MJ/kg: ICE aluminium general (33 % recycled) as recalled, not read back'
+- process: M_paint
+  unit: kWh/kg
+  status: ASSUMED
+  value: 19.444444
+  low: 13.888889
+  high: 27.777778
+  tags:
+    source_class: stock
+    carrier: material_paint
+  note: '70.0 MJ/kg: ICE paint general as recalled, not read back'
+- process: M_pe
+  unit: kWh/kg
+  status: ASSUMED
+  value: 23.083333
+  low: 15.277778
+  high: 27.777778
+  tags:
+    source_class: stock
+    carrier: material_pe
+  note: '83.1 MJ/kg: ICE polyethylene general (incl. feedstock) as recalled, not read back'
+- process: M_bitumen
+  unit: kWh/kg
+  status: ASSUMED
+  value: 14.166667
+  low: 11.666667
+  high: 16.666667
+  tags:
+    source_class: stock
+    carrier: material_bitumen
+  note: '51.0 MJ/kg: ICE bitumen (incl. feedstock) as recalled, not read back'
+- process: M_rubber
+  unit: kWh/kg
+  status: ASSUMED
+  value: 25.277778
+  low: 11.111111
+  high: 33.333333
+  tags:
+    source_class: stock
+    carrier: material_rubber
+  note: '91.0 MJ/kg: ICE rubber as recalled, not read back'
+- process: M_cellulose
+  unit: kWh/kg
+  status: ASSUMED
+  value: 0.583333
+  low: 0.261111
+  high: 0.916667
+  tags:
+    source_class: mixed
+    carrier: material_cellulose
+  note: '2.1 MJ/kg: ICE cellulose insulation range as recalled, not read back'
+- process: M_equip
+  unit: kWh/kg
+  status: ASSUMED
+  value: 6.777778
+  low: 2.638889
+  high: 16.666667
+  tags:
+    source_class: stock
+    carrier: material_equip
+  note: '24.4 MJ/kg: pumps, tanks, ventilation units by weight; steel value used as a stand-in'
+- process: L_C_02
+  unit: kWh/line-year
+  status: ASSUMED
+  value: 70.0
+  low: 40.0
+  high: 110.0
+  tags:
+    source_class: stock
+    carrier: fittings_and_furnishings
+  note: model v5's sum for 'maintenance, fittings and furnishings', no list behind it. Building upkeep is now inside line C_01, so this stands for fittings and furnishings only. A sum behind a tick (DJ ruling 4 of 28 Nov);
+    the list is DJ's call
+- process: M_board
+  unit: kWh/kg
+  status: ASSUMED
+  value: 4.722222
+  low: 3.333333
+  high: 6.944444
+  tags:
+    source_class: mixed
+    carrier: material_board
+  note: 'carton and corrugated board, 17 MJ/kg (12 recycled to 25 virgin): the project''s tomato route value, original source not read back'
+- process: MilkAtDairy
+  unit: kWh/kg
+  status: DATABASE
+  value: 0.674218
+  low: 0.431499
+  high: 0.943905
+  tags:
+    source_class: mixed
+    carrier: farm_gate_primary_energy
+  note: 'raw milk at the farm gate: 2.5 MJ primary per litre, 1.03 kg per litre. English and Welsh farms, 2006, not Danish. Low = organic 1.6; high 3.5 assumed'
+  source:
+    citation: Williams, Audsley & Sandars 2006, Determining the environmental burdens and resource use in the production of agricultural and horticultural commodities, Defra project IS0205 (Cranfield University)
+    year: 2006
+    accessed: '2026-11-28'
+    locator: 2.5 MJ per litre, non-organic (1.6 organic), read from a search excerpt of Defra report SCP007, Table 8; the row label was cut off in the excerpt
+- process: CarcassPig
+  unit: kWh/kg
+  status: DATABASE
+  value: 4.722222
+  low: 3.069444
+  high: 6.375
+  tags:
+    source_class: mixed
+    carrier: farm_gate_primary_energy
+  note: 'animal at the farm gate: 17 GJ primary per tonne of carcass. English and Welsh farms, 2006, not Danish. Band 35 % either way (covers the organic variants)'
+  source: &id016
+    citation: Williams, Audsley & Sandars 2006, Determining the environmental burdens and resource use in the production of agricultural and horticultural commodities, Defra project IS0205 (Cranfield University)
+    year: 2006
+    accessed: '2026-11-28'
+    locator: primary energy per tonne of carcass (beef 28, pig meat 17, poultry meat 12 GJ), read as quoted in UK Parliament written evidence SF 37, publications.parliament.uk/pa/cm201011/cmselect/cmenvaud/writev/food/sf37.htm
+- process: CarcassCattle
+  unit: kWh/kg
+  status: DATABASE
+  value: 7.777778
+  low: 5.055556
+  high: 10.5
+  tags:
+    source_class: mixed
+    carrier: farm_gate_primary_energy
+  note: 'animal at the farm gate: 28 GJ primary per tonne of carcass. English and Welsh farms, 2006, not Danish. Band 35 % either way (covers the organic variants)'
+  source: *id016
+- process: CarcassPoultry
+  unit: kWh/kg
+  status: DATABASE
+  value: 3.333333
+  low: 2.166667
+  high: 4.5
+  tags:
+    source_class: mixed
+    carrier: farm_gate_primary_energy
+  note: 'animal at the farm gate: 12 GJ primary per tonne of carcass. English and Welsh farms, 2006, not Danish. Band 35 % either way (covers the organic variants)'
+  source: *id016
+correlation_groups:
+  space_heat_calibration_R48:
+  - HomeHeat->L_H_01
+  - HomeHeat->L_H_03
+  healthcare_scope:
+  - Electricity->L_HC_02
+  - DistrictHeat->L_HC_02
+  - ChainFuels->L_HC_02
+  dairy_throughput:
+  - Electricity->MilkAtDairy
+  - DistrictHeat->MilkAtDairy
+  - ChainFuels->MilkAtDairy
+  slaughter_throughput:
+  - Electricity->CarcassPig
+  - DistrictHeat->CarcassPig
+  - ChainFuels->CarcassPig
+  - Electricity->CarcassCattle
+  - DistrictHeat->CarcassCattle
+  - ChainFuels->CarcassCattle
+  - Electricity->CarcassPoultry
+  - DistrictHeat->CarcassPoultry
+  - ChainFuels->CarcassPoultry
+  food_loss_perishable:
+  - P_Milk->L_F_07
+  - P_Yoghurt->L_F_08
+  - P_Cheese->L_F_09
+  - P_Pork->L_F_11
+  - P_Beef->L_F_12
+  - P_Poultry->L_F_13
+  - P_Demersal->L_F_16
+  - P_Pelagic->L_F_17
+  - P_Shellfish->L_F_18

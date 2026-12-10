@@ -1,0 +1,60 @@
+line,need,name,kWh,statistic,published,assumed qty,assumed kWh,carried
+TR_01L,Transport,passenger_propulsion_liquid_fuel_component,1309.51,1309.51,0,0,0,0
+HC_02,Healthcare,"healthcare, PROVISIONAL",817.85,817.85,0,0,0,0
+H_01,Heat,space_heating,579.71,0,0,579.71,0,0
+C_01,Home,the home's structure and envelope,462.32,0,0,399.68,62.65,0
+H_02,Heat,domestic_hot_water,455.58,0,0,455.58,0,0
+T_01,Clothing and bedding,clothing,455.42,0,455.42,0,0,0
+F_25,Food,food_retail_and_cold_chain,343.46,231.29,0,0,112.18,0
+F_01,Food,grains_and_cereals,210.38,0,123.81,76.79,9.77,0
+F_03,Food,vegetables_excluding_fresh_tomato,206.73,0,62.34,124.02,20.37,0
+TR_01E,Transport,passenger_propulsion_electric_component,206.69,206.69,0,0,0,0
+F_18,Food,crustaceans_and_shellfish,195.11,0,0,195.11,0,0
+F_05,Food,fruits_and_berries,177.78,0,0,137.07,40.72,0
+A_01,Home electricity,cooking,128.52,0,128.52,0,0,0
+TR_02,Transport,vehicle_manufacture,123.98,0,0,0,0,123.98
+F_07,Food,drinking_milk,115.9,0,93.63,7.4,14.87,0
+F_13,Food,poultry,115.24,0,0,115.24,0,0
+F_16,Food,demersal_fish,88.75,0,0,88.75,0,0
+HY_01,Hygiene and waste,toilet paper,87.84,0,84.62,3.22,0,0
+A_03,Home electricity,cold_storage,86.76,0,86.76,0,0,0
+H_03,Heat,vulnerable_group_plus_2K_uplift,83.69,0,0,83.69,0,0
+A_04,Home electricity,laundry,80.64,0,80.64,0,0,0
+V_01,Home electricity,ventilation_fan_electricity,72.98,0,0,72.98,0,0
+F_23,Food,nuts_and_seeds,70.61,0,0,53.17,17.44,0
+C_02,Home,fittings and furnishings,70.0,0,0,0,70.0,0
+F_04,Food,fresh tomato,67.73,0,0,64.09,3.63,0
+A_05,Home electricity,other household electronics,60.48,0,0,60.48,0,0
+F_11,Food,pork,56.72,0,0,56.72,0,0
+F_17,Food,pelagic_fish,49.2,0,0,49.2,0,0
+HY_07,Hygiene and waste,waste_collection_and_treatment_service,49.17,0,0,0,0,49.17
+F_09,Food,cheese,48.23,0,45.75,2.48,0,0
+CM_01,Communication,telecommunications_network_share,45.36,45.36,0,0,0,0
+CM_02,Communication,customer_premises_router,43.85,0,0,43.85,0,0
+CM_05,Communication,laptop_in_use,43.38,0,43.38,0,0,0
+F_21,Food,fats_and_oils,41.77,0,23.65,18.12,0,0
+W_02,Water,wastewater_collection_and_treatment,36.74,36.74,0,0,0,0
+F_08,Food,yoghurt_and_fermented_milk,33.85,0,28.35,1.83,3.67,0
+F_02,Food,potatoes,33.79,0,0,0,0,33.79
+F_12,Food,beef,31.83,0,0,31.83,0,0
+C_03,Home,envelope extras of the reference dwelling,30.23,0,12.43,14.79,3.01,0
+T_02,Clothing and bedding,bedding,29.27,0,0,0,0,29.27
+A_02,Home electricity,artificial_lighting,25.91,0,25.91,0,0,0
+F_20,Food,eggs,25.34,0,0,0,0,25.34
+CM_06,Communication,laptop_embodied,24.48,0,0,0,0,24.48
+TR_04,Transport,bicycle,24.48,0,0,0,0,24.48
+F_10,Food,butter_and_cream,23.17,0,0,0,0,23.17
+F_06,Food,legumes_and_pulses,22.2,0,0,0,0,22.2
+F_15,Food,farmed_salmon_and_trout,22.08,0,0,0,0,22.08
+F_22,Food,sugar_and_sweeteners,19.15,0,0,0,0,19.15
+F_19,Food,other_and_processed_fish,16.3,0,0,0,0,16.3
+HY_05,Hygiene and waste,laundry_detergent,15.61,0,0,0,0,15.61
+W_01,Water,water_supply_and_distribution,13.83,13.83,0,0,0,0
+HY_02,Hygiene and waste,soap_and_body_wash,7.8,0,0,0,0,7.8
+HY_06,Hygiene and waste,dish_detergent,6.83,0,0,0,0,6.83
+CM_04,Communication,smartphone_embodied,5.97,0,0,0,0,5.97
+CM_03,Communication,smartphone_in_use,5.9,5.9,0,0,0,0
+HY_03,Hygiene and waste,shampoo,3.41,0,0,0,0,3.41
+F_14,Food,other_meat_and_offal,3.3,0,0,0,0,3.3
+HY_04,Hygiene and waste,toothpaste,1.37,0,0,0,0,1.37
+F_24,Food,salt_and_condiments,1.19,0,0,0,0,1.19
