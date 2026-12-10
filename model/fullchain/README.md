@@ -2,7 +2,8 @@
 
 The primary energy a person in Denmark needs in a year for a decent life, counted through every supply
 chain behind it: the goods and services themselves, the industries that make and move them, and the
-capital those industries wear out. Published in release v0.3.0 of `ube-ced`.
+capital those industries wear out. Published in release v0.3.0 of `ube-ced`; v0.3.1 adds DJ's uncertainty
+rulings of 10 Dec 2026 (`out_1210/RULINGS_2026-12-10.md`), which change the ranges and leave every central value as it was.
 
 This model replaces model v5 (`../wave4/ube_model_v5/`, 6,761 kWh) as the source of the project's figures.
 v5 stays in the repository unchanged: it counts each good's own recipe only, and it is still the core's
@@ -10,16 +11,19 @@ conformance target.
 
 ## Figures
 
-kWh of primary energy per person per year, Danish 2023 grid, 20,000 draws, seed 20260907.
+kWh of primary energy per person per year, Danish 2023 grid, 20,000 draws, seed 20260907, with the rulings of 10 Dec.
 
 | | Lines | Central | 5 % | 95 % | Mean ± standard deviation |
 |---|---:|---:|---:|---:|---:|
-| **Decent living** | 59 | **12,151** | 11,507 | 14,024 | 12,722 ± 770 |
-| Survival floor | 49 | 8,902 | 8,336 | 10,469 | 9,367 ± 651 |
-| Decent living adds (transport, communication) | 10 | 3,249 | 3,010 | 3,728 | 3,355 ± 218 |
+| **Decent living** | 59 | **12,151** | 11,449 | 13,688 | 12,526 ± 679 |
+| Survival floor | 49 | 8,902 | 8,343 | 10,171 | 9,218 ± 553 |
+| Decent living adds (transport, communication) | 10 | 3,249 | 2,980 | 3,660 | 3,308 ± 208 |
 | Recipes alone, before the whole-chain step | 59 | 7,738 | | | |
 
-- **Central** is every input at its most likely value. It sits at the 24th percentile of the draws, because more bands reach up than down.
+- **Central** is every input at its most likely value. It sits at the 30th percentile of the draws, because more bands reach up than down.
+- **Stated conventions, held at central** (ruling 2): imported medicines made the Danish way; no sea freight in bus and rail; the central food-loss regime. As scenarios: medicines at the world chemicals figure 13,309; bus and rail keep all sea freight 13,012; food loss household-only 11,735, cascade high 12,374.
+- **Least supported line:** the telecom network (334 kWh), whole chain 7.4 times its operating recipe, not confirmed by outside data (ruling 4).
+- **Proportional rule for goods:** measured slope 0.36, not 1; sized at −486 to +537 kWh on the 962 kWh it adds, not corrected (ruling 5).
 - **Healthcare is PROVISIONAL** (1,855 kWh, 1,649 to 2,643). It is carried by the health industry's whole chain per krone, not by a recipe.
 - 12,151 kWh a year is 33.3 kWh a day.
 - The survival floor holds eight needs: food, water, heat and hot water, the home, home electricity (kitchen, light, laundry), clothing and bedding, hygiene and waste, healthcare. Decent living adds getting around, and phone and internet.
@@ -28,19 +32,19 @@ kWh of primary energy per person per year, Danish 2023 grid, 20,000 draws, seed 
 
 | Need | Recipe | Whole chain | 5 % | 95 % |
 |---|---:|---:|---:|---:|
-| Food | 1,955 | 2,755 | 2,275 | 3,306 |
-| Transport | 1,770 | 2,594 | 2,372 | 2,983 |
-| Healthcare (PROVISIONAL) | 818 | 1,855 | 1,649 | 2,643 |
-| Home | 694 | 1,394 | 1,087 | 1,849 |
-| Heat and hot water | 1,119 | 1,185 | 1,037 | 1,486 |
-| Clothing and bedding | 485 | 685 | 504 | 931 |
-| Communication | 282 | 656 | 583 | 805 |
-| Home electricity | 395 | 414 | 387 | 503 |
-| Hygiene and waste | 171 | 398 | 305 | 537 |
-| Water | 51 | 217 | 167 | 293 |
+| Food | 1,955 | 2,755 | 2,591 | 3,161 |
+| Transport | 1,770 | 2,594 | 2,345 | 2,919 |
+| Healthcare (PROVISIONAL) | 818 | 1,855 | 1,545 | 2,314 |
+| Home | 694 | 1,394 | 1,086 | 1,846 |
+| Heat and hot water | 1,119 | 1,185 | 1,000 | 1,494 |
+| Clothing and bedding | 485 | 685 | 503 | 927 |
+| Communication | 282 | 656 | 581 | 802 |
+| Home electricity | 395 | 414 | 388 | 503 |
+| Hygiene and waste | 171 | 398 | 304 | 536 |
+| Water | 51 | 217 | 166 | 292 |
 | **Total** | **7,738** | **12,151** | | |
 
-All 59 lines with their bands and recipe basis: `out_1208/UBE_Floor_lines_2026-12-08.csv`.
+All 59 lines with their ranges: `out_1210/intervals/basket_intervals_lines.csv` (recipe basis per line: `out_1208/UBE_Floor_lines_2026-12-08.csv`, whose ranges are those of 8 Dec).
 
 ## How it is built
 
@@ -75,8 +79,9 @@ bash model/fullchain/run.sh                     # about 3 minutes: world arrays,
 bash model/fullchain/run.sh out_run --with-matrix   # also rebuilds matrix stages 1-4 (about 15 more minutes)
 ```
 
-`run.sh` ends with `tools/check_release.py`, which compares the run with the stored outputs of 8 Dec
-(`out_1208/`) to 1e-9 relative and fails if 12,151, 11,507 or 14,024 does not come out.
+`run.sh` ends with `tools/check_release.py`, which compares the run with the stored outputs (`out_1210/`)
+to 1e-9 relative and fails if 12,151, 11,449 or 13,688 does not come out. `out_1208/` keeps the outputs of 8 Dec,
+before the rulings.
 `tools/survival_floor.py` prints the survival floor and decent-living split from the same lines and draws.
 
 ### Reproduction record
@@ -85,7 +90,8 @@ bash model/fullchain/run.sh out_run --with-matrix   # also rebuilds matrix stage
 |---|---|---|
 | 8 Dec 2026 | cloud workspace | 12,151.355385 (the stored outputs) |
 | 10 Dec 2026 | second machine, from raw data | 12,151.355385; line table byte for byte; draws to 1e-13 |
-| 10 Dec 2026 | this release's code, from raw data | see `RELEASE_CHECK.md` |
+| 10 Dec 2026 | v0.3.0 code, from raw data | identical to 8 Dec (`RELEASE_CHECK.md`) |
+| 10 Dec 2026 | v0.3.1 code with the rulings, from raw data | 12,151.355385; 11,449 to 13,688 (`RELEASE_CHECK.md`) |
 
 ## Inputs and provenance
 
@@ -103,10 +109,10 @@ carried from model v5 4 %. Inventory of every assumed input: `review_1208/assume
 ## Uncertainty
 
 - Every recipe record and every chain input has a low and a high; draws are PERT (rulings of 4 Dec).
-- One shared draw of ±25 % carries the error of the proportional-tail method itself: 37 % of the variance.
-- By kind: method 45.4 %, parameters 35.4 %, choices of scope 18.5 %, interactions 0.6 %.
-- Statistics in the JCGM 101:2008 form: mean 12,722 ± 770 (6.0 %), 95 % interval 11,295 to 14,312; with the
-  three scope choices held at central 12,529 ± 671. Monte Carlo error on the interval ends 8 to 15 kWh.
+- One shared draw of ±25 % carries the error of the proportional-tail method itself: 46 % of the variance.
+- Three choices of scope are held as stated conventions and reported as scenarios (ruling 2); before that they were 18.5 % of the variance.
+- Statistics in the JCGM 101:2008 form: mean 12,526 ± 679 (5.4 %). The headline stays the central value (ruling 1).
+  Monte Carlo error on the interval ends 8 to 15 kWh; the two halves of the run agree within 20 kWh.
 - Full treatment, its tests and its limits: `notes/UBE_Uncertainty_To_Scientific_Standard_2026-12-10.md`.
 
 ## Checks done
@@ -123,8 +129,8 @@ carried from model v5 4 %. Inventory of every assumed input: `review_1208/assume
 | Item | Effect |
 |---|---|
 | Healthcare by the health industry's chain per krone | PROVISIONAL; residential care would add 1,385 kWh |
-| Headline as central (12,151) or as JCGM mean (12,722) | DJ ruled 12,151 on 10 Dec; the mean is reported beside it |
-| Scope choices inside the band or as scenarios; hot-water band; telecom network line (334); proportional rule for goods | open (uncertainty rulings 2 to 5) |
+| Telecom network line (334) | kept, least supported line; rebuild from operator data in a later version |
+| Proportional rule for goods (slope 0.36) | kept, sized, not corrected |
 | Cold-storage band starts at its central value | not ruled |
 | Waste service HY_07 (215) | blind and red team both point near 50; kept, flagged |
 | World table is 2011 | Danish block is 2023; ratio 2023/2011 is a band input (9 % of variance) |
@@ -135,6 +141,7 @@ carried from model v5 4 %. Inventory of every assumed input: `review_1208/assume
 |---|---|
 | `matrix_dk/` | recipe model, stages 1 to 5, with stored stage tables |
 | `worldtable/` | world table, Danish block, whole-chain basket, intervals, sensitivity |
+| `out_1210/` | stored outputs with the uncertainty rulings of 10 Dec (current), and the rulings record |
 | `out_1208/` | stored outputs of 8 Dec, the step-7 rerun note, ruling sheets, red-team and blind reports |
 | `review_1208/` | inventory of assumed inputs |
 | `blind_1208/` | the blind recalculation, its spec and code |
@@ -146,7 +153,7 @@ folder (one header line per script).
 
 ## Licence
 
-Code MIT. Documents CC BY 4.0. Results derived from EXIOBASE (`out_1208/`, `matrix_dk/stage*/`,
+Code MIT. Documents CC BY 4.0. Results derived from EXIOBASE (`out_1210/`, `out_1208/`, `matrix_dk/stage*/`,
 `review_1208/`, `blind_1208/` tables, and anything `run.sh` writes) are adaptations of a CC BY-SA 4.0
 database and are released under **CC BY-SA 4.0**. Attribution: Stadler et al. (2018), EXIOBASE 3, Journal of
 Industrial Ecology 22(3):502–515; the EXIOBASE 3.8.2 capital-use matrix (Zenodo 7073276); Statistics Denmark.

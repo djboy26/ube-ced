@@ -81,6 +81,15 @@ for k in ("A_01", "A_02", "A_03", "A_04", "CM_02", "CM_05"):
     r = S5[f"Electricity -> L_{k}"]; v, lo, hi = float(r["new_value"]), float(r["new_low"]), float(r["new_high"])
     band[k] = [lo / v, hi / v, r["new_status"], band[k][3]]
 
+# DJ ruling 3, 10 Dec 2026: hot water's recipe band takes the pedigree scheme's default for an assumed quantity, x/÷ 1.27 at 5 and 95 %
+# (was 0.94 to 1.18). PERT bounds solved so that the 5th and 95th percentiles of the draw are 1/1.27 and 1.27 (mode 1, lambda 4).
+band["H_02"] = [0.67053771, 1.45192614, band["H_02"][2], band["H_02"][3]]
+# DJ ruling 2, 10 Dec 2026: three choices of scope leave the band and become stated conventions, held at their central values;
+# each is reported beside the result as a scenario (res["conventions"]). Their draws are still taken, so every other input keeps its draws.
+CONVENTIONS = {"pharma_world_share": 0.0, "sea_share": 0.0}
+FOOD_LOSS_HELD = len(sys.argv) <= 3 or sys.argv[3] != "choices_drawn"
+if not FOOD_LOSS_HELD: CONVENTIONS = {}
+
 PARTS = {}
 def recipe_draws(correlated=False):
     R = np.ones((N, n))
@@ -93,6 +102,7 @@ def recipe_draws(correlated=False):
     cal = pert(CAL["low"], CAL["central"], CAL["high"], N) / CAL["central"]                     # one heating calibration factor per draw
     for k in ("H_01", "H_03"): R[:, idx[k]] *= cal
     names = list(REG); pick = rng.integers(0, len(names), N)                                     # one food-loss regime per draw
+    if FOOD_LOSS_HELD: pick = np.full(N, names.index(REG0))                                       # ruling 2: the default regime, held
     for k in ids:
         reg = band[k][3]; fac = np.array([REG[nm][reg] / REG[REG0][reg] for nm in names])
         if np.ptp(fac) > 0: R[:, idx[k]] *= fac[pick]
@@ -101,6 +111,7 @@ def recipe_draws(correlated=False):
 
 # ---------------------------------------------------------------- chain draws: one model run per draw
 t0 = time.time(); draws = {k: pert(v[0], v[1], v[2], N) for k, v in CHAIN.items()}
+for k, v in CONVENTIONS.items(): draws[k] = np.full(N, v)
 ratio = {k: pert(*RATIO_BAND, N) for k in RATIO_KEYS}; cls = pert(*CLASS_BAND, (N, len(data["codes"])))
 LIN = np.zeros((N, n)); CON = np.zeros((N, n)); base = data["mimp"]
 for j in range(N):
@@ -130,17 +141,27 @@ for nd in needs:
 for c, A in CASES.items(): res["totals"][c] = q(A.sum(axis=1))
 # what moves the total: squared correlation of each input with the total (first-order share of the variance)
 T = F.sum(axis=1); drv = {}
-for k, v in draws.items(): drv["chain: " + CHAIN[k][3]] = float(np.corrcoef(v, T)[0, 1] ** 2)
+for k, v in draws.items():
+    if np.ptp(v) > 0: drv["chain: " + CHAIN[k][3]] = float(np.corrcoef(v, T)[0, 1] ** 2)      # held conventions have no spread
 for k in RATIO_KEYS: drv["chain: goods ratio " + k] = float(np.corrcoef(ratio[k], T)[0, 1] ** 2)
 cc = np.array([np.corrcoef(cls[:, c], T)[0, 1] ** 2 for c in range(cls.shape[1])]); drv["chain: level of the world figures, all 69 classes together"] = float(cc.sum())
 for k in ids:
     if np.ptp(PARTS["own"][:, idx[k]]) > 0: drv[f"recipe: {k} {L[k]['name']}"] = float(np.corrcoef(PARTS["own"][:, idx[k]], T)[0, 1] ** 2)
 drv["recipe: heating calibration factor (H_01, H_03 together)"] = float(np.corrcoef(PARTS["cal"], T)[0, 1] ** 2)
-gm = np.array([T[PARTS["pick"] == g].mean() for g in range(len(REG))]); gw = np.array([(PARTS["pick"] == g).mean() for g in range(len(REG))])
-drv["recipe: food-loss regime (all food lines together)"] = float((gw * (gm - T.mean()) ** 2).sum() / T.var())
+if not FOOD_LOSS_HELD:
+    gm = np.array([T[PARTS["pick"] == g].mean() for g in range(len(REG))]); gw = np.array([(PARTS["pick"] == g).mean() for g in range(len(REG))])
+    drv["recipe: food-loss regime (all food lines together)"] = float((gw * (gm - T.mean()) ** 2).sum() / T.var())
 res["drivers"] = dict(sorted(drv.items(), key=lambda t: -t[1])[:25]); res["drivers_sum_all"] = float(sum(drv.values()))
 # stability of the percentiles: the two halves of the run against each other
 h = N // 2; res["halves_total"] = [q(T[:h]), q(T[h:])]
+# ruling 2: the conventions as scenarios, each one at a time from the central model
+_sc = {}
+_sc["imported medicines at the world chemicals figure (pharma_world_share 1)"] = sum(r["full_kWh"] for r in bf.run(dict(pharma_world_share=1.0), data)["lines"].values())
+_sc["buses and trains keep 30 % of land transport's sea-freight purchases (sea_share 0.3)"] = sum(r["full_kWh"] for r in bf.run(None, data, dict(u=dict(sea_share=0.3)))["lines"].values())
+_sc["buses and trains keep all of land transport's sea-freight purchases"] = sum(r["full_kWh"] for r in bf.run(None, data, dict(transport_drop_sea=False))["lines"].values())
+for nm in REG:
+    fac = np.array([REG[nm][band[k][3]] / REG[REG0][band[k][3]] for k in ids]); _sc[f"food-loss regime {nm}" + (" (held)" if nm == REG0 else "")] = float((lin0 * fac + con0).sum())
+res["conventions"] = dict(held=dict(pharma_world_share=0.0, sea_share=0.0, food_loss_regime=REG0) if FOOD_LOSS_HELD else {}, scenarios_central_kWh=_sc)
 res["central_rank_pct"] = float(100 * (T < cen.sum()).mean())
 res["chain_bands"] = {k: dict(low=v[0], central=v[1], high=v[2], what=v[3], basis=v[4]) for k, v in CHAIN.items()}
 res["chain_bands"]["goods_ratio (14 independent)"] = dict(low=RATIO_BAND[0], central=1.0, high=RATIO_BAND[2], what="fit of each goods ratio, on the part above 1", basis="one average product per class")

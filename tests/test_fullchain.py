@@ -11,19 +11,23 @@ ADDS = {"Transport", "Communication"}
 
 
 def lines():
-    return [r for r in csv.DictReader(open(F / "out_1208/basket/basket_full_chain_lines.csv")) if r["line"] != "TOTAL"]
+    return [r for r in csv.DictReader(open(F / "out_1210/basket/basket_full_chain_lines.csv")) if r["line"] != "TOTAL"]
 
 
 def test_headline_stored():
-    b = json.load(open(F / "out_1208/basket/basket_full_chain.json"))
+    b = json.load(open(F / "out_1210/basket/basket_full_chain.json"))
     assert round(b["total_full"]) == 12151 and round(b["total_recipe"]) == 7738
-    i = json.load(open(F / "out_1208/step7/basket_intervals.json"))
+    i = json.load(open(F / "out_1210/intervals/basket_intervals.json"))
     p5, p50, p95, mean = i["totals"]["recipes_and_chain"]
-    assert (round(p5), round(p95), round(mean)) == (11507, 14024, 12722) and i["draws"] == 20000
+    assert (round(p5), round(p95), round(mean)) == (11449, 13688, 12526) and i["draws"] == 20000
+    held = i["conventions"]["held"]                                           # DJ ruling 2, 10 Dec 2026
+    assert held == {"pharma_world_share": 0.0, "sea_share": 0.0, "food_loss_regime": "cascade_central"}
+    lo, hi = i["lines"]["H_02"]["band"][:2]                                     # ruling 3: PERT bounds giving x/÷ 1.27 at 5 and 95 %
+    assert abs(lo - 0.67053771) < 1e-8 and abs(hi - 1.45192614) < 1e-8
 
 
 def test_line_table_adds_up():
-    b = json.load(open(F / "out_1208/basket/basket_full_chain.json"))
+    b = json.load(open(F / "out_1210/basket/basket_full_chain.json"))
     rows = lines()
     assert len(rows) == 59
     assert abs(sum(float(r["full_chain_kWh"]) for r in rows) - b["total_full"]) < 0.5      # lines printed to 0.01

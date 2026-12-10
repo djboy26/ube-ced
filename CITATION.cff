@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software or its data, please cite it as below."
 type: software
 title: "ube-ced: Cumulative Energy Demand of survival goods by Leontief input-output, with the whole-chain model for Denmark 2023"
-version: 0.3.0
+version: 0.3.1
 date-released: 2026-12-10
 authors:
   - family-names: Jogalekar
@@ -26,6 +26,6 @@ abstract: >
   goods, and the Universal Basic Energy project's whole-chain model for Denmark 2023 (state of 8 Dec 2026):
   a 59-line basket solved with the core, carried through every supply chain with a Danish 2023
   input-output block linked to EXIOBASE 3.8.2 and its capital-use matrix. Decent living 12,151 kWh of
-  primary energy per person per year (5-95 %: 11,507 to 14,024, 20,000 draws), survival floor 8,902
-  (8,336 to 10,469). Healthcare is provisional. Every figure regenerates from the raw inputs with
+  primary energy per person per year (5-95 %: 11,449 to 13,688, 20,000 draws), survival floor 8,902
+  (8,343 to 10,171). Three choices of scope are stated conventions, reported as scenarios. Healthcare is provisional. Every figure regenerates from the raw inputs with
   model/fullchain/run.sh. Model v5 (6,761 kWh, recipes only) is kept, superseded.
