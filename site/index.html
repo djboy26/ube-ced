@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who owns the sun? · Universal Basic Energy</title>
+<meta name="claude:search" content="The home page of Universal Basic Energy. A ride from the Sun to Denmark, then panes of dark glass over films of the sea and wind turbines. It explains the idea, compares it with a basic income, and gives two figures for one person in Denmark for a year: the survival floor, 8,902 kWh, and decent living, 12,151 kWh. It traces a kilo of tomatoes through its supply chains and links to the white paper and the calculator.">
+<!-- launch head -->
+<meta name="description" content="Universal Basic Energy: every person owns a share of clean energy sized to a decent life. In Denmark that is about 12,151 kWh a person a year, 8,902 of it the survival floor, counted over every supply chain.">
+<link rel="canonical" href="https://ube-calculator.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Universal Basic Energy">
+<meta property="og:title" content="Who owns the sun? · Universal Basic Energy">
+<meta property="og:description" content="Universal Basic Energy: every person owns a share of clean energy sized to a decent life. In Denmark that is about 12,151 kWh a person a year, 8,902 of it the survival floor, counted over every supply chain.">
+<meta property="og:url" content="https://ube-calculator.vercel.app/">
+<meta property="og:image" content="https://ube-calculator.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wind turbines off Copenhagen at sunset, with the words Who owns the sun?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ube-calculator.vercel.app/og.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://ube-calculator.vercel.app/", "description": "Universal Basic Energy: every person owns a share of clean energy sized to a decent life. In Denmark that is about 12,151 kWh a person a year, 8,902 of it the survival floor, counted over every supply chain.", "inLanguage": "en", "@type": "WebSite", "name": "Universal Basic Energy", "alternateName": "UBE", "publisher": {"@type": "Organization", "name": "Universal Basic Energy project", "url": "https://ube-calculator.vercel.app/"}}</script>
+<!-- /launch head -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="sun/poster_1080.jpg">
+<link rel="preload" as="font" type="font/woff2" href="fonts/fraunces.woff2" crossorigin>
+<style>
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Inter Tight";src:url(fonts/intertight-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(fonts/intertight-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(fonts/intertight-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+
+:root{
+  --light:#FFFFFF;            /* warm white, (was #FFF4D6; whiter per DJ 10 Dec) */
+  --dim:rgba(255,255,255,.94);
+  --faint:rgba(255,255,255,.66);
+  --gold:#FFD23F;--gold-hi:#FFE07A;--gold-rgb:255,210,63;   /* brighter sun yellow (DJ, 10 Dec; was #F2B637). ?gold=amber tries #FFB703 */
+  --arrive:#FFFBEF;           /* the white of landing */
+  --ink:#17120A;              /* words on the ground */
+  --colx:66vw;
+  --small:clamp(14px,.98vw,20px);
+  --lvh:1vh; --svh:1vh;
+  --barh:clamp(54px,calc(9.2*var(--svh)),78px);
+  --padx:4vw;
+}
+@supports (height:100lvh){ :root{ --lvh:1lvh; --svh:1svh } }
+
+*{box-sizing:border-box}
+html{background:#000}
+body{margin:0;background:#000;color:var(--light);color-scheme:dark;font:400 17px/1.5 "Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:2px}
+
+/* the stage: everything here is pinned, the page scrolls underneath it */
+#still,#gl,#film,#film2,#veil,#white{position:fixed;display:block;pointer-events:none}
+#gl,#film,#film2,#veil,#white{top:0;left:0;width:100%;height:calc(100*var(--lvh))}
+/* same framing the camera opens on: disc radius 0.80 of the height, limb at 58% of the width */
+#still{z-index:0;opacity:0;transition:opacity 1.5s ease;max-width:none;width:calc(202.352*var(--lvh));height:auto;left:calc(58vw - 181.176*var(--lvh));top:calc(-51.176*var(--lvh))}
+#still.in{opacity:1}
+#gl{z-index:1;opacity:0;transition:opacity 1.2s ease}
+#gl.on{opacity:1}
+/* the films hang from the top edge and run 13.6% past the bottom one, so the lowest strip of each picture stays off screen */
+#film,#film2{z-index:2;height:calc(113.6*var(--lvh));object-fit:cover;object-position:50% 0;opacity:0}
+#film{background:#000}
+#veil{z-index:3;opacity:0;background:linear-gradient(to top right,rgba(0,0,0,.62) 0,rgba(0,0,0,.42) 28%,rgba(0,0,0,0) 60%)}
+#white{z-index:3;opacity:0;background:radial-gradient(circle farthest-corner at var(--bx,42%) var(--by,50%),var(--arrive) 0,var(--arrive) var(--r0,0%),rgba(255,251,239,0) var(--r1,60%))}
+#sunv{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
+
+/* one column of words, set where the light is not */
+.col{position:fixed;z-index:5;top:0;left:var(--colx);right:4vw;height:calc(100*var(--svh));pointer-events:none}
+.col a{pointer-events:auto}
+
+#hero{position:absolute;top:calc(29*var(--svh));left:0;right:0}
+h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;font-weight:410;font-size:clamp(44px,5.4vw,118px);line-height:.97;letter-spacing:-.024em}
+#escale{filter:opacity(var(--o,1));position:fixed;z-index:5;margin:0;left:calc(58vw + 2.6*var(--lvh));top:calc(79*var(--lvh));display:flex;align-items:center;gap:.8em;font-size:var(--small);line-height:1.2;color:var(--dim);pointer-events:none;white-space:nowrap}
+#edot{flex:none;display:block;width:calc(1.4652*var(--lvh));height:calc(1.4652*var(--lvh));border-radius:50%;background:radial-gradient(circle at 36% 34%,#dcebff 0,#86b4ee 42%,#2c5aa6 100%);box-shadow:0 0 calc(1.2*var(--lvh)) rgba(110,160,235,.35)}
+
+.beat{position:absolute;top:calc(26*var(--svh));left:0;right:0;margin:0;opacity:0;max-width:13.2em;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 72,"SOFT" 0,"WONK" 0;font-weight:400;font-size:clamp(25px,2.6vw,56px);line-height:1.12;letter-spacing:-.014em;will-change:opacity,transform}
+.beat{text-wrap:balance}
+.beat .ln{display:block;will-change:opacity}
+.beat small{text-wrap:pretty;display:block;margin-top:1em;max-width:24em;font:400 calc(var(--small) + 1px)/1.5 "Inter Tight",system-ui,sans-serif;letter-spacing:0;color:var(--dim);font-variant-numeric:tabular-nums}
+/* on the ground the words move down to the water, where the picture is dark */
+.ground{position:fixed;z-index:5;left:8vw;right:8vw;bottom:calc(13*var(--svh));height:0;pointer-events:none}
+.beat.onfilm small{margin-top:.8em;color:#FFFFFF}
+.beat.onfilm{top:auto;bottom:0;right:auto;max-width:12.5em;font-size:clamp(27px,3vw,64px);text-shadow:0 1px 26px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.35)}
+
+#read{position:absolute;left:0;bottom:calc(6.2*var(--svh));opacity:0;font-variant-numeric:tabular-nums}
+#read .t{font-weight:500;font-size:clamp(24px,2.1vw,42px);line-height:1;letter-spacing:-.012em}
+#read .l{margin-top:.55em;font-size:calc(var(--small) - 1px);line-height:1.3;color:var(--dim)}
+#read .k{margin-top:1.15em;font-weight:500;font-size:calc(var(--small) + 2px);line-height:1}
+#read .p{margin-top:1.15em;height:1.3em;font-size:calc(var(--small) - 1px);line-height:1.3;color:var(--gold);opacity:0}
+/* two doors on the first screen: ride, or go straight to the idea */
+#cue{filter:opacity(var(--o,1));position:absolute;left:0;bottom:calc(6.2*var(--svh));margin:0;font-size:var(--small);line-height:1.2;color:var(--dim)}
+#play{pointer-events:auto;display:inline-flex;align-items:center;gap:.8em;margin:0;padding:0;background:none;border:0;color:var(--light);font:500 calc(var(--small) + 2px)/1.2 "Inter Tight",system-ui,sans-serif;cursor:pointer}
+#play svg{flex:none;transition:transform .25s ease}
+#play:hover svg{transform:scale(1.08)}
+#play:hover{color:#fff}
+#play small{font:400 var(--small)/1.2 "Inter Tight",system-ui,sans-serif;color:var(--dim);font-variant-numeric:tabular-nums}
+#toidea{display:table;margin:1.05em 0 0 calc(34px + .8em);padding:.15em 0;color:var(--dim);text-underline-offset:.25em;pointer-events:auto}
+#toidea:hover{color:var(--light)}
+
+#tag{position:fixed;z-index:5;left:0;top:0;opacity:0;pointer-events:none;font-size:calc(var(--small) - 1px);line-height:1;color:var(--dim);white-space:nowrap;will-change:transform,opacity}
+#tag::before{content:"";display:inline-block;width:1.6em;height:1px;margin-right:.6em;vertical-align:middle;background:currentColor}
+
+/* ---------- the bar: five stops, always on screen ---------- */
+#bar{position:fixed;z-index:8;top:0;left:0;right:0;height:var(--barh);display:flex;align-items:center;justify-content:space-between;gap:1.4em;padding:0 var(--padx);color:var(--light);font-size:var(--small);line-height:1;transition:opacity 1s ease,color .35s ease,background-color .35s ease,box-shadow .35s ease}
+#bar a{color:inherit;text-decoration:none;white-space:nowrap}
+#bar .mark{font-weight:500}
+#bar .mark .short{display:none}
+#bar nav{display:flex;align-items:center;gap:clamp(18px,2.3vw,44px)}
+#bar nav a{padding:.55em 0;border-bottom:1px solid transparent;opacity:.9;transition:opacity .2s ease,border-color .2s ease}
+#bar nav a:hover{opacity:1}
+#bar nav a[aria-current]{opacity:1;border-bottom-color:currentColor}
+#bar nav a.go{opacity:1;color:var(--gold-hi);border-bottom-color:rgba(var(--gold-rgb),.55)}#bar nav a.go:hover{border-bottom-color:var(--gold-hi)}
+#bar.inkd,#bar a.ink{color:var(--ink)}
+#bar .mark,#bar nav a{transition:opacity .2s ease,border-color .2s ease,color .35s ease}
+#bar.glass{background-color:rgba(9,15,24,.3);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 0 rgba(255,255,255,.12)}
+#bar.inkd :focus-visible{outline-color:var(--ink)}
+/* a little night along the top edge, so the bar reads over the Sun and over a bright sky */
+#shade{position:fixed;z-index:3;top:0;left:0;right:0;height:calc(21*var(--lvh));pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,calc(.5 + .16*var(--film,0))),rgba(0,0,0,calc(.2 + .22*var(--film,0))) 48%,rgba(0,0,0,0))}
+#bar a:not(.ink){text-shadow:0 0 14px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.35)}
+
+/* ---------- the ground: glass over the two films ----------
+   The films never leave. Words sit on panes of glass along one left edge, so the sun side of the picture stays clear.
+   Between two panes the film is bare and carries one line, where the ride's last lines sat: low on the left, over the water. */
+#track{position:relative;z-index:6;pointer-events:none}
+#ride{height:calc(1600*var(--lvh))}
+#ground{position:relative;pointer-events:auto;color:var(--light);padding-bottom:calc(14*var(--lvh));
+  --sea:9,15,24;                         /* the dark of the water in both films */
+  --hair:rgba(255,255,255,.17);
+  --tx:8vw;                              /* left edge of every line of words, the same as the lines on the film */
+  --edge:4vw;                            /* left edge of the glass */
+  --in:calc(var(--tx) - var(--edge))}
+#ground :focus-visible{outline-color:var(--gold)}
+#ground :is(a,button){scroll-margin-top:calc(var(--barh) + 24px);scroll-margin-bottom:32px}
+
+/* the films behind the glass: on the ground the page chooses which of the two shows */
+.landed #film2{opacity:1;transition:opacity 1.5s ease}
+.landed.g-wind #film2{opacity:0}
+
+.pane{position:relative;box-sizing:border-box;width:min(calc(100% - 2*var(--edge)),54rem);margin:0 0 0 var(--edge);
+  padding:calc(8.5*var(--lvh)) var(--in) calc(8.5*var(--lvh));
+  background:linear-gradient(180deg,rgba(var(--sea),.5),rgba(var(--sea),.56));-webkit-backdrop-filter:blur(12px) saturate(1.25);backdrop-filter:blur(12px) saturate(1.25);
+  border:1px solid var(--hair);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+  scroll-margin-top:calc(var(--barh) + 5*var(--lvh))}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ .pane,.stick{background:rgba(var(--sea),.82)} }
+.pane h2{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;font-weight:350;font-size:clamp(33px,4.1vw,70px);line-height:1.02;letter-spacing:-.021em;text-wrap:balance}
+.lede{margin:1.45em 0 0;max-width:33em;font-size:clamp(17px,1.32vw,21px);line-height:1.55;color:#FFFFFF;text-wrap:pretty}
+.lede + .lede{margin-top:.8em}
+#claim .lede.hook{margin-top:1.6em;font-family:"Fraunces",Georgia,serif;font-weight:420;font-size:clamp(19px,1.6vw,25px);line-height:1.35;max-width:30em}
+.note{margin:1.7em 0 0;max-width:38em;font-size:clamp(13.5px,.98vw,15.5px);line-height:1.52;color:var(--dim);text-wrap:pretty}
+.pane a{color:var(--light);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.26em;text-decoration-color:rgba(255,255,255,.5);transition:text-decoration-color .2s ease,color .2s ease}
+.pane a:hover{color:#fff;text-decoration-color:var(--gold)}
+.nb{white-space:nowrap}
+.pane h2 .row{display:block}
+.air{height:calc(30*var(--lvh))}
+#idea{margin-top:calc(var(--barh) + 5*var(--lvh))}   /* where the ride sets the visitor down, the first pane stands clear of the bar */
+
+/* a line over the bare film: it waits low on the left until the glass below reaches it */
+.gap{display:flex;align-items:flex-end;box-sizing:border-box;height:calc(150*var(--lvh));padding:0 8vw 0 var(--tx);pointer-events:none}
+.say{position:sticky;bottom:calc(12*var(--svh));margin:0 0 calc(12*var(--svh));max-width:min(100%,50rem);will-change:opacity;text-shadow:0 1px 26px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.35)}
+.say blockquote,.say p{margin:0}
+.say .q{position:relative;font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:380;font-variation-settings:"opsz" 96,"SOFT" 60,"WONK" 1;font-size:clamp(25px,2.7vw,58px);line-height:1.14;letter-spacing:-.006em;color:#FFFFFF;max-width:16em;text-wrap:balance}
+.say .q::before{content:"\201C";position:absolute;margin-left:-.5em;color:var(--gold);opacity:.9}
+.say .q.el::before{margin-left:-.52em}
+.say figcaption{display:flex;align-items:center;gap:.65em;margin-top:1.1em;font:500 calc(var(--small) - 1px)/1.25 "Inter Tight",system-ui,sans-serif;letter-spacing:.012em;color:#FFFFFF;font-variant-numeric:tabular-nums}
+.say figcaption::before{content:"";flex:none;width:1.6em;height:1px;background:currentColor;opacity:.8}
+.say .big{font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 72,"SOFT" 0,"WONK" 0;font-weight:360;font-size:clamp(27px,3vw,64px);line-height:1.1;letter-spacing:-.014em;max-width:13em;text-wrap:balance}
+.say .sm{margin-top:.95em;max-width:31em;font:400 calc(var(--small) + 2px)/1.5 "Inter Tight",system-ui,sans-serif;color:#FFFFFF;text-wrap:pretty}
+
+/* the number: ten needs, each row underlined as far as its share of the largest */
+.needs{list-style:none;margin:calc(4.6*var(--lvh)) 0 0;padding:0;max-width:39rem}
+.needs li{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:1.2em;padding:.66em 0 .72em;font-size:clamp(15px,1.14vw,18px);line-height:1.25}
+.needs li::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.14)}
+.needs i{position:absolute;left:0;bottom:0;height:2px;width:var(--w);background:var(--gold)}
+.needs b{font-weight:500;font-variant-numeric:tabular-nums}
+.needs .hd{padding:.2em 0 .55em;font-size:clamp(13px,.95vw,15px);color:var(--dim)}
+.needs .hd::before{display:none}
+.needs .p i{background:repeating-linear-gradient(90deg,var(--gold) 0 5px,transparent 5px 9px)}
+.needs em{font-style:normal;margin-left:.7em;font-size:.84em;color:var(--dim)}
+.needs .g2{margin-top:1.5em}
+.needs .sum{font-weight:500}
+.needs .sum::before{background:var(--gold);height:2px}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.6vw,44px);margin:calc(4*var(--lvh)) 0 0;max-width:46rem}
+.tiers div{border-top:1px solid rgba(255,255,255,.3);padding-top:.9em}
+.tiers .own{border-top:2px solid var(--gold)}
+.tiers dt{font-size:clamp(14px,1vw,16px);font-weight:500;color:var(--dim)}
+.tiers dd{margin:.5em 0 0;max-width:22em;font-size:clamp(15px,1.1vw,17px);line-height:1.45;color:#FFFFFF;text-wrap:pretty}
+.tiers .n{margin:.2em 0 0;max-width:none;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;font-weight:350;font-size:clamp(34px,3.5vw,58px);line-height:1.04;letter-spacing:-.02em;font-variant-numeric:lining-nums;color:inherit}
+.tiers .n small{display:block;margin-top:.35em;font-family:"Inter Tight",system-ui,sans-serif;font-size:clamp(14px,1vw,16px);letter-spacing:0;color:var(--dim)}
+@media (max-width:640px){ .tiers{grid-template-columns:1fr;gap:1.6em} }
+
+/* one tomato: the tree across the whole width of one sheet of glass, opening as you scroll */
+#tomato{position:relative}
+#treeTrack{position:relative;height:440vh}
+.stick{position:sticky;top:0;box-sizing:border-box;height:100vh;height:100svh;display:flex;flex-direction:column;gap:10px;padding:calc(var(--barh) + 2.4*var(--svh)) 0 14px;
+  background:rgba(var(--sea),.6);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.cap{position:relative;flex:none;height:clamp(7rem,17svh,9.4rem);margin:0 var(--tx)}
+.cap .c{position:absolute;left:0;right:0;top:0;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+.cap .c.on{opacity:1;transform:none;pointer-events:auto}
+.cap h2{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;font-weight:350;font-size:clamp(27px,2.9vw,54px);line-height:1.04;letter-spacing:-.018em;text-wrap:balance}
+.cap p{margin:.55em 0 0;max-width:62em;font-size:clamp(15px,1.1vw,19px);line-height:1.45;color:#FFFFFF}
+.cap a{color:var(--light);font-weight:500;text-underline-offset:.22em;text-decoration-thickness:1px;text-decoration-color:rgba(255,255,255,.55)}
+.cap a:hover{text-decoration-color:var(--gold)}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:12px;margin:0 clamp(8px,1.4vw,26px)}
+#tree{position:absolute;inset:0;width:100%;height:100%;display:block}
+#tree .ed{fill:none;stroke:#FFFFFF;stroke-width:1.1}
+#tree .e1{stroke-opacity:.5}#tree .e2{stroke-opacity:.36}#tree .e3{stroke-opacity:.26}#tree .e4{stroke-opacity:.18}#tree .e5{stroke-opacity:.16}
+#tree .nd circle{fill:#FFFFFF}
+#tree text{font-family:"Inter Tight",system-ui,sans-serif;fill:#FFFFFF}
+#tree .d0 text{font:350 calc(26px*var(--tk,1)) "Fraunces",Georgia,serif;font-variation-settings:"opsz" 72,"SOFT" 0,"WONK" 0}
+#tree .d1 text{font-size:calc(16px*var(--tk,1));font-weight:600}
+#tree .d2 text{font-size:calc(13.5px*var(--tk,1));font-weight:500}
+#tree .d3 text{font-size:calc(11.5px*var(--tk,1));fill:#FFFFFF}
+#tree .d4 text,#tree .d5 text{font-size:calc(10px*var(--tk,1));fill:rgba(255,255,255,.86)}
+#tree .se circle,#tree .se text{transition:fill .5s ease}
+#tree .se.lit circle{fill:var(--gold)}
+#tree .se.lit text{fill:var(--gold-hi);font-weight:700}
+#tree .hd{font:500 calc(12px*var(--tk,1)) "Inter Tight",system-ui,sans-serif;fill:rgba(255,255,255,.82)}
+#tree .loopc circle{fill:rgba(9,15,24,.3);stroke:var(--gold);stroke-width:1.5}
+#tree .loopc text{font:600 calc(15px*var(--tk,1)) "Inter Tight",system-ui,sans-serif;fill:#FFFFFF}
+#tree .loopa{fill:none;stroke:var(--gold);stroke-width:1.5}
+#tree .tot{font:350 calc(34px*var(--tk,1)) "Fraunces",Georgia,serif;font-variation-settings:"opsz" 72,"SOFT" 0,"WONK" 0;fill:#FFFFFF;font-variant-numeric:lining-nums}
+#tree .tots{font:500 calc(12.5px*var(--tk,1)) "Inter Tight",system-ui,sans-serif;fill:rgba(255,255,255,.9)}
+
+/* the owners: one sheet as wide as the page, the world drawn in gold points */
+#owners{width:calc(100% - 2*var(--edge));max-width:none}
+#owners .head{max-width:62rem}
+.map{margin:calc(5.4*var(--lvh)) 0 0;max-width:74rem}
+.map .art{position:relative;width:100%;aspect-ratio:2.3957}
+.map canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.pin{position:absolute;width:0;height:0;pointer-events:none;--pl:26px}
+.pin i{position:absolute;left:-4px;top:-4px;width:7px;height:7px;border:1px solid rgba(255,255,255,.85);border-radius:50%}
+.pin b{position:absolute;left:0;bottom:6px;width:1px;height:calc(var(--pl) - 6px);background:rgba(255,255,255,.5)}
+.pin span{position:absolute;left:6px;bottom:0;font:400 12.5px/1 "Inter Tight",system-ui,sans-serif;color:#FFFFFF;white-space:nowrap;transform:translateY(calc(-1*var(--pl) + 3px))}
+.map figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35em 1.6em;margin-top:clamp(14px,2.4*var(--lvh),26px)}
+.map figcaption b{font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;font-weight:320;font-size:clamp(27px,2.7vw,50px);line-height:1;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.map figcaption span{max-width:30em;font-size:clamp(14.5px,1.05vw,17px);line-height:1.5;color:#FFFFFF}
+
+/* the paper */
+.links{list-style:none;margin:2.1em 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.75em 2.1em;font-size:clamp(16px,1.2vw,19px);line-height:1.3}
+.again{display:inline-block;margin:2.2em 0 0;padding:0;background:none;border:0;font:inherit;font-size:clamp(15px,1.1vw,17px);color:var(--dim);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.26em;cursor:pointer}
+.again:hover{color:var(--light)}
+.fine{margin-top:calc(5*var(--lvh));padding-top:1.3em;border-top:1px solid rgba(255,255,255,.14);max-width:46em;font-size:13.5px;line-height:1.62;color:var(--dim)}
+.fine summary{width:fit-content;cursor:pointer;font-weight:500;color:#FFFFFF}
+.fine summary:hover{color:var(--light)}
+.fine p{margin:.9em 0 0}
+.fine a{color:inherit}
+
+@media (max-width:760px){
+  .cap{height:clamp(9.4rem,27svh,12rem)}
+  #tree .d0 text{font-size:20px}
+  .map{margin-left:calc(-1*var(--in));margin-right:calc(-1*var(--in));margin-top:calc(4*var(--lvh))}
+  .map figcaption{padding:0 var(--in)}
+  .pin span{font-size:11px}
+}
+@media (max-aspect-ratio:11/10){
+  #ground{--tx:7vw;--edge:2.6vw}
+  .pane{padding-top:calc(6*var(--lvh));padding-bottom:calc(6*var(--lvh));background:linear-gradient(180deg,rgba(var(--sea),.58),rgba(var(--sea),.62))}
+  .pane h2{font-size:clamp(31px,8.6vw,54px)}
+  .gap{padding-right:7vw}
+  .say .q{font-size:clamp(24px,6.6vw,42px);max-width:none}
+  .say .big{font-size:clamp(26px,7.2vw,46px);max-width:none}
+  .say .sm{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){ .cap .c,.landed #film2,#tree .se circle,#tree .se text{transition:none} }
+
+/* portrait: the Sun rises from below, the words sit in the sky above it */
+@media (max-aspect-ratio:11/10){
+  :root{--colx:7vw}
+  .col{right:7vw}
+  :root{--padx:7vw}
+  #bar{gap:.7em}
+  #bar .mark .full{display:none}
+  #bar .mark .short{display:inline}
+  #bar nav{gap:clamp(9px,3.3vw,22px);font-size:13px}
+  :root{--R:min(100vw,calc(47*var(--lvh)))}
+  #still{width:calc(2.5294*var(--R));left:calc(50vw - 1.2647*var(--R));top:calc(70*var(--lvh) - 1.2647*var(--R))}
+  #hero{top:calc(9.5*var(--svh))}
+  h1{font-size:clamp(38px,11.6vw,72px)}
+  #escale{left:auto;right:9vw;top:calc(70*var(--lvh) - 1.04*var(--R));flex-direction:row-reverse}
+  #edot{width:calc(.018315*var(--R));height:calc(.018315*var(--R))}
+  .beat{top:calc(60*var(--svh));max-width:none;font-size:clamp(24px,6.7vw,44px)}
+  #read{bottom:calc(3.2*var(--svh))}
+  #read .t{font-size:24px}
+  #cue{bottom:calc(3.2*var(--svh));text-shadow:0 1px 12px rgba(0,0,0,.85);color:var(--light)}
+  #play small,#toidea{color:var(--light)}
+  #toidea{text-decoration-color:rgba(255,255,255,.6)}
+  #escale{color:var(--light);text-shadow:0 1px 10px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.7)}
+  #play svg{filter:drop-shadow(0 1px 6px rgba(0,0,0,.7))}
+  #veil{background:linear-gradient(to top,rgba(0,0,0,.62) 0,rgba(0,0,0,.44) 30%,rgba(0,0,0,0) 60%)}
+  .ground{left:7vw;right:7vw;bottom:calc(11*var(--svh))}
+  .beat.onfilm{top:auto;max-width:none;font-size:clamp(26px,7.4vw,48px)}
+  #film,#film2{height:calc(100*var(--lvh));object-position:58% 50%}
+}
+
+/* ---------- Tesla: a second voice. True italic, warmer than the ride's own words, always on the left ---------- */
+.tcol{position:fixed;z-index:5;top:0;left:var(--padx);width:30vw;height:calc(100*var(--svh));pointer-events:none}
+.beat.tv{top:calc(26*var(--svh));max-width:none;font-style:italic;font-weight:380;font-variation-settings:"opsz" 96,"SOFT" 60,"WONK" 1;font-size:clamp(23px,2.15vw,46px);line-height:1.17;letter-spacing:-.004em;color:var(--tv,#FFFFFF)}
+.beat.tv .s{display:block}
+.beat.tv .s + .s{margin-top:0}
+.beat.tv .w{display:inline;will-change:opacity}
+.beat.tv .s.oq::before,.beat.ep .s.oq::before{content:"\201C";position:absolute;margin-left:-.5em;color:var(--gold);opacity:.9}
+.beat cite{display:flex;align-items:center;gap:.65em;margin-top:1.15em;font:500 calc(var(--small) - 1px)/1.25 "Inter Tight",system-ui,sans-serif;font-style:normal;letter-spacing:.012em;color:var(--dim);font-variant-numeric:tabular-nums}
+.beat cite::before{content:"";flex:none;width:1.6em;height:1px;background:currentColor;opacity:.8}
+.beat.onfilm.tv{color:#FFFFFF;font-size:clamp(24px,2.35vw,52px);max-width:17em;top:auto}
+.beat.onfilm.tv cite{color:#FFFFFF}
+@media (max-aspect-ratio:11/10){
+  .tcol{left:7vw;width:86vw}
+  .beat.tv{top:calc(36*var(--svh));font-size:clamp(21px,5.9vw,38px)}
+  .beat.onfilm.tv{font-size:clamp(22px,6.2vw,40px);max-width:none}
+}
+
+/* B: Tesla's dated line set above the ride's measured line, inside the words column */
+.beat.ep{top:calc(15.5*var(--svh));max-width:21em;font-style:italic;font-weight:380;font-variation-settings:"opsz" 72,"SOFT" 60,"WONK" 1;font-size:clamp(18px,1.42vw,30px);line-height:1.24;letter-spacing:0;color:#FFFFFF}
+.beat.ep .yr{display:block;margin:0 0 .32em;font-style:normal;font-weight:260;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;font-size:2.05em;line-height:1;letter-spacing:-.02em;color:var(--gold);font-variant-numeric:lining-nums}
+.beat.ep cite{margin-top:.85em}
+.beat.low{top:calc(43*var(--svh))}
+.beat.onfilm.ep{top:auto;bottom:calc(10.2*var(--svh) + 2.6em);max-width:20em;font-size:clamp(18px,1.5vw,32px);color:#FFFFFF;text-shadow:0 1px 22px rgba(0,0,0,.55)}
+/* D: Tesla's unit, kept like a ledger: gold, tabular, under the line it counts */
+.ledger{display:flex;align-items:center;gap:.65em;margin-top:.9em;font:500 calc(var(--small) + 1px)/1.3 "Inter Tight",system-ui,sans-serif;font-style:normal;letter-spacing:.01em;color:var(--gold);font-variant-numeric:tabular-nums;opacity:0}
+.ledger::before{content:"";flex:none;width:1.6em;height:1px;background:currentColor;opacity:.9}
+.beat.onfilm .ledger{color:var(--gold-hi);text-shadow:0 1px 14px rgba(0,0,0,.6)}
+.tally{display:block;flex:none;height:1.3em;width:auto;margin-left:.6em;overflow:visible}
+.tally line{stroke:var(--gold-hi);stroke-width:1.5;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:0}
+/* C: one line of Tesla's in ink, on the white of the landing */
+.beat.ink{color:var(--ink);text-shadow:none}
+.beat.ink .s.oq::before{color:#9A6A12}
+.beat.ink cite{color:rgba(23,18,10,.62)}
+@media (max-aspect-ratio:11/10){
+  .beat.ep{top:calc(60*var(--svh));font-size:clamp(18px,4.9vw,30px);max-width:none}
+  .beat.low{top:calc(60*var(--svh))}
+  .beat.onfilm.ep{bottom:calc(9*var(--svh) + 2.4em);font-size:clamp(18px,4.9vw,30px)}
+  .ledger{display:block}
+  .ledger::before{display:inline-block;vertical-align:middle;margin-right:.65em}
+  .tally{display:block;margin:.55em 0 0 calc(1.6em + .65em)}
+  .beat.ep.hi{top:calc(44*var(--svh))}
+}
+
+#read,#tag{display:none}
+.beat.tv.act{font-size:clamp(24px,2.35vw,50px);line-height:1.16}
+.beat .ey{display:block;margin:0 0 .9em;font:600 calc(var(--small) + 1px)/1 "Inter Tight",system-ui,sans-serif;letter-spacing:.01em;color:var(--gold)}
+@media (max-aspect-ratio:11/10){ .beat.tv.act{top:calc(60*var(--svh));font-size:clamp(21px,5.9vw,38px)} }
+.js h1,.js #escale,.js #cue{opacity:0;transition:opacity 1s ease}
+.js #bar{opacity:0}
+.js.ready h1,.js.ready #escale,.js.ready #cue,.js.ready #bar{opacity:1}
+.js.ready #escale{transition-delay:.9s}
+.js.ready #cue{transition-delay:1.1s}
+@media (prefers-reduced-motion:reduce){ #gl,#still,.js h1,.js #escale,.js #cue,#bar{transition:none} }
+@media (max-aspect-ratio:11/10) and (max-width:380px){ #bar nav{gap:clamp(6px,2.2vw,9px);font-size:12.5px} }
+@media (max-aspect-ratio:11/10) and (max-width:430px){ #bar nav{gap:clamp(6px,2.6vw,11px);font-size:12.5px} }
+@media (max-aspect-ratio:11/10) and (max-width:380px){ #bar nav{gap:clamp(5px,1.7vw,7px);font-size:12px} }
+
+/* the menu (DJ, 9 Dec 2026): full names from 1,100 px, short names below, and below 600 px the tabs wrap onto two or three lines */
+#bar nav[aria-label=Stops] .ns{display:none}
+@media (max-width:1099.98px){#bar nav[aria-label=Stops] .nl{display:none}#bar nav[aria-label=Stops] .ns{display:inline}}
+@media (max-width:599.98px){
+  #bar{height:auto;min-height:54px;align-items:flex-start}
+  #bar nav[aria-label=Stops]{flex:1 1 0;min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:0}
+  #bar .mark{padding:.55em 0;flex:none}
+  #hero{top:max(calc(9.5*var(--svh)),calc(var(--barh) + 14px))}
+}
+
+/* the comparison in the UBI section (DJ, 9 Dec 2026), the same rows as the UBE vs UBI page */
+.vs{width:100%;border-collapse:collapse;margin:1.7em 0 0;font-size:clamp(15px,1.06vw,17.5px);line-height:1.5;color:#FFFFFF}
+.vs th,.vs td{text-align:left;vertical-align:top;padding:13px 16px 13px 0;border-top:1px solid rgba(255,255,255,.16);font-weight:400}
+.vs thead th{border-top:0;padding-top:0;font-size:.8em;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#FFFFFF}
+.vs tbody th{width:21%;font-weight:500;color:var(--light)}
+.vs .ube{padding-left:16px;background:rgba(var(--gold-rgb),.1);color:var(--light)}
+.vs thead th.ube{color:var(--gold-hi)}
+.vs sup a{text-decoration:none}
+.vs .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:760px){
+  .vs thead{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .vs,.vs tbody,.vs tr,.vs th,.vs td{display:block;width:auto}
+  .vs tr{border-top:1px solid rgba(255,255,255,.16);padding:14px 0 12px}
+  .vs tbody th,.vs td{border:0;padding:0}
+  .vs tbody th{width:auto;font-size:1.06em;margin-bottom:6px}
+  .vs td{padding:3px 0}
+  .vs td.ube{padding:8px 10px;margin-top:6px}
+  .vs td[data-l]::before{content:attr(data-l);display:block;font-size:.68em;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#FFFFFF;margin-bottom:2px}
+}
+
+/* the menu on phones (DJ, 10 Dec 2026): one quiet row, Universal Basic Energy, Calculate and a Menu button; the six stops open under it */
+@media (max-width:599.98px){
+  #bar{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;row-gap:0;height:auto;min-height:54px}
+  #bar nav[aria-label=Stops]{display:contents}
+  #bar > .mark{order:0;margin-right:auto;padding:.55em 0}
+  #bar .mark .full{display:inline}
+  #bar .mark .short{display:none}
+  #bar nav[aria-label=Stops] a.go{order:1}
+  #bar .mbtn{order:2;display:inline-flex;align-items:center;margin:0;padding:.42em .85em;border:1px solid currentColor;border-radius:99px;background:none;color:inherit;font:inherit;line-height:1;cursor:pointer}
+  #bar nav[aria-label=Stops] a:not(.go){order:3;display:none;flex:0 0 100%;padding:.95em 0;font-size:16px;border-bottom:0;border-top:1px solid rgba(255,255,255,.16)}
+  #bar nav[aria-label=Stops] a:not(.go):first-child{margin-top:.4em}
+  #bar.open nav[aria-label=Stops] a:not(.go){display:block}
+  #bar.open nav[aria-label=Stops] a:not(.go) .nl{display:inline}
+  #bar.open nav[aria-label=Stops] a:not(.go) .ns{display:none}
+  #bar.open{background:rgba(9,15,24,.94);padding-bottom:.6em}
+  #bar.open.inkd{background:rgba(246,248,250,.97)}
+  #bar.inkd nav[aria-label=Stops] a:not(.go){border-top-color:rgba(14,28,42,.12)}
+  #hero{top:calc(var(--barh) + 16px)}
+  h1{font-size:clamp(34px,10.6vw,64px)}
+}
+@media (min-width:600px){ #bar .mbtn{display:none} }
+@media (max-width:374.98px){ #bar{column-gap:10px} #bar .mbtn{padding:.4em .7em} #bar > .mark{font-size:14px} }
+
+/* panes and words (DJ, 10 Dec 2026): denser glass on phone and desktop; the words in the warm white the ride's lines use; "Money is an agreement. Energy is a law." in the Sun's gold */
+.pane{background:linear-gradient(180deg,rgba(var(--sea),.66),rgba(var(--sea),.72))}
+.stick{background:rgba(var(--sea),.74)}
+@media screen and (max-width:760px){ .pane{background:linear-gradient(180deg,rgba(var(--sea),.72),rgba(var(--sea),.76))} }
+#ground{--dim:var(--light)}
+#ground :is(.lede,.note,.say .sm,.tiers dd,.tiers dt,.cap p,.map figcaption span,.vs,.vs thead th,.fine,.fine summary,.pin span,.needs .hd,.needs em){color:var(--light)}
+.beat small,.beat.onfilm small,.beat cite,.beat.onfilm.tv cite{color:var(--light)}
+.beat.law{color:var(--gold)}
+/* test (10 Dec): lines placed anywhere get a soft dark halo so they read over the Sun and the films */
+.posx .beat{isolation:isolate;text-shadow:0 0 1px rgba(0,0,0,.9),0 1px 3px rgba(0,0,0,.85),0 2px 24px rgba(0,0,0,.75)}
+.posx .beat::after{content:"";position:absolute;z-index:-1;inset:-22px -26px;border-radius:28px;pointer-events:none;background:rgba(0,0,0,.66);filter:blur(16px)}
+/* glow on the gold (DJ, 10 Dec) */
+:root{--glow:0 0 4px rgba(var(--gold-rgb),.85),0 0 14px rgba(var(--gold-rgb),.55),0 0 32px rgba(255,170,20,.35)}
+.beat.law,.posx .beat.law,.beat .ey,.posx .beat .ey,#bar nav a.go,.vs thead th.ube,.beat.onfilm .ledger{text-shadow:var(--glow)}
+.beat.law{color:var(--gold-hi)}
+.beat.tv .s.oq::before,.beat.ep .s.oq::before,.say .q::before{text-shadow:var(--glow);opacity:1}
+#tree .se.lit circle,#tree .se.lit text{filter:drop-shadow(0 0 3px rgba(var(--gold-rgb),.9)) drop-shadow(0 0 10px rgba(var(--gold-rgb),.45))}
+#tree .loopc circle,#tree .loopa{filter:drop-shadow(0 0 4px rgba(var(--gold-rgb),.9)) drop-shadow(0 0 14px rgba(var(--gold-rgb),.5))}
+/* What it is: a definition, then four facts across the pane's width */
+#idea .def{margin:1.1em 0 0;max-width:30em;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:380;font-size:clamp(20px,1.75vw,29px);line-height:1.38;letter-spacing:-.004em;color:#FFFFFF;text-wrap:pretty}
+#idea .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5em clamp(24px,3.4vw,56px);margin:2.1em 0 0}
+#idea .facts div{border-top:1px solid rgba(255,255,255,.28);padding-top:.85em}
+#idea .facts dt{font-size:clamp(12px,.82vw,13.5px);font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-hi);text-shadow:var(--glow)}
+#idea .facts dd{margin:.5em 0 0;font-size:clamp(16px,1.12vw,19px);line-height:1.5;color:#FFFFFF;text-wrap:pretty}
+@media (max-width:640px){ #idea .facts{grid-template-columns:1fr;gap:1.2em} }
+/* UBI or UBE: a tick-and-cross matrix */
+.mx{width:100%;border-collapse:collapse;margin:1.6em 0 0;font-size:clamp(14.5px,1.02vw,17px);line-height:1.35;color:#FFFFFF;table-layout:fixed}
+.mx th,.mx td{padding:12px 10px;border-top:1px solid rgba(255,255,255,.16);vertical-align:middle;text-align:center;font-weight:400}
+.mx thead th{border-top:0;padding-top:4px;font-size:.78em;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.mx tbody th{text-align:left;padding-left:0;font-weight:500}
+.mx .ube{background:rgba(var(--gold-rgb),.1)}
+.mx thead th.ube{color:var(--gold-hi);text-shadow:var(--glow)}
+.mx tr.val td{font-size:.95em}
+.mx tr.val td.ube{font-weight:600}
+.mx .mk{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;font-size:1em;font-weight:700;line-height:1}
+.mx .mk.y{background:var(--gold);color:#17120A;box-shadow:0 0 10px rgba(var(--gold-rgb),.6)}
+.mx .mk.n{border:1.5px solid rgba(255,255,255,.55);color:rgba(255,255,255,.8);font-size:.85em}
+.mx .mk.p{box-sizing:border-box;border:2px solid var(--gold);background:linear-gradient(90deg,var(--gold) 50%,transparent 50%);box-shadow:0 0 10px rgba(var(--gold-rgb),.5)}
+.mx small{display:block;margin-top:.35em;font-size:.78em;color:rgba(255,255,255,.82)}
+.mx sup a{text-decoration:none;color:inherit}
+.mx .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mxn{margin:1em 0 0;max-width:46em;font-size:13px;line-height:1.5;color:rgba(255,255,255,.82)}
+@media (max-width:640px){ .mx th,.mx td{padding:11px 6px} .mx thead th{font-size:.7em;letter-spacing:.06em} }
+.mx thead th:first-child{text-align:left;padding-left:0}
+.mx thead th{font-size:.82em}
+.mx .no{display:inline-block;min-width:1.7em;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.6);font-weight:500}
+.mx .cr{display:flex;gap:.6em}
+.mx .no{min-width:1.1em}
+.mx thead th:first-child{width:56%}
+@media (max-width:640px){ .mx thead th:first-child{width:62%} .mx tbody th,.mx tbody th{width:auto} }
+.mx thead th:first-child{width:36%}
+.mx thead th:nth-child(2),.mx thead th:nth-child(3){width:9%}
+.mx td.dl,.mx th.dl{text-align:left;padding-left:18px;font-size:.88em;color:rgba(255,255,255,.86)}
+.mx thead th.dl{font-size:.74em;color:#FFFFFF}
+.mx .dlm{display:none}
+@media (max-width:760px){ .mx .dl{display:none} .mx .dlm{display:block;margin-top:.3em;font-weight:400;font-size:.82em;color:rgba(255,255,255,.8)} .mx thead th:first-child{width:62%} .mx thead th:nth-child(2),.mx thead th:nth-child(3){width:auto} }
+</style>
+</head>
+<body>
+<img id="still" src="sun/poster_1080.jpg" alt="" aria-hidden="true">
+<noscript><style>#still{opacity:1}</style></noscript>
+<canvas id="gl" aria-hidden="true"></canvas>
+<video id="sunv" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+<video id="film" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+<video id="film2" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+<div id="veil" aria-hidden="true"></div>
+<div id="shade" aria-hidden="true"></div>
+<div id="white" aria-hidden="true"></div>
+
+<div class="col" id="col">
+  <div id="hero">
+    <h1>Who owns the&nbsp;sun?</h1>
+  </div>
+
+  <p class="beat" data-a="99" data-b="99.5" hidden>This light spent about 170,000 years climbing out of the Sun.</p>
+  <p class="beat" data-a="99" data-b="99.5" hidden>It then takes <span id="lt">8&nbsp;minutes 11&nbsp;seconds</span> to cross today’s <span id="mkm">147</span>&nbsp;million&nbsp;km to&nbsp;Earth.</p>
+  <p class="beat" data-a="99" data-b="99.5" hidden>Earth, at noon in Copenhagen.<small id="noon">Today the Sun climbs to 14° above the horizon there.</small></p>
+
+  <p class="beat tv act" data-a="0.5" data-ap="0.88" data-b="1.6" data-f="0.2">
+    <span class="s oq" data-pa="0.52" data-st="0.012">The sun is the spring that drives all.</span>
+    <span class="s sl" data-pa="0.74" data-st="0.012">The sun maintains all human life and supplies all human energy.”</span>
+    <cite data-pa="0.96">Nikola Tesla, 1900</cite>
+  </p>
+  <p class="beat tv act" data-a="1.8" data-b="2.85" data-f="0.2">
+    <span class="s oq" data-pa="1.84" data-st="0.03">The energy of the universe is constant.”</span>
+    <cite data-pa="2.12">Rudolf Clausius, 1865</cite>
+  </p>
+  <p class="beat law" data-a="3.0" data-b="3.95" data-f="0.2"><span class="ln" data-pa="3.02" data-pf="0.14">Money is an agreement,</span><span class="ln" data-pa="3.26" data-pf="0.14">Energy is the&nbsp;law.</span></p>
+  <p class="beat" data-a="4.1" data-b="4.95" data-f="0.18"><span class="ey">The Solar Commons</span>About 1.5&nbsp;billion billion kWh of sunlight reach the Earth every&nbsp;year.<small>That is about 183&nbsp;million kWh a year for every person&nbsp;alive.</small></p>
+  <p class="beat" data-a="5.1" data-b="6.0" data-f="0.18">A decent life in Denmark takes 12,151&nbsp;kWh a&nbsp;year.<small>Less than a ten-thousandth of your share. The healthcare part is still a first&nbsp;estimate.</small></p>
+  <p class="beat tv act" data-a="6.15" data-b="7.1" data-f="0.2">
+    <span class="s oq" data-pa="6.19" data-st="0.016">…the fruits of the earth belong to us all, and the earth itself to nobody.”</span>
+    <cite data-pa="6.48">Jean-Jacques Rousseau, 1755</cite>
+  </p>
+
+  <div id="read" aria-hidden="true">
+    <div class="t" id="rt">2.3 seconds</div>
+    <div class="l">since this light left the Sun’s surface</div>
+    <div class="k" id="rk">688,000 km</div>
+    <div class="p" id="rp"></div>
+  </div>
+  <div id="cue" aria-hidden="true"></div>
+</div>
+<div class="ground">
+  <p class="beat onfilm tv" data-a="7.5" data-b="8.4" data-f="0.2">
+    <span class="s oq" data-pa="7.54" data-st="0.012">How can we so organize political institutions that bad or incompetent rulers can be prevented from doing too much damage?”</span>
+    <cite data-pa="7.86">Karl Popper, 1945</cite>
+  </p>
+  <p class="beat onfilm" data-a="8.5" data-b="9.2">Who owns the sunlight when it lands?</p>
+</div>
+<p id="escale"><i id="edot" aria-hidden="true"></i><span>Earth, to scale</span></p>
+<header id="bar">
+  <a class="mark" href="#top" aria-label="Universal Basic Energy, back to the start"><span class="full">Universal Basic Energy</span><span class="short" aria-hidden="true">UBE</span></a>
+  <nav aria-label="Stops">
+    <a href="#idea"><span class="nl">What it is</span><span class="ns">What</span></a>
+    <a href="#claim">UBI or UBE?</a>
+    <a href="#numbers"><span class="nl">How much</span><span class="ns">How much</span></a>
+    <a href="#tomato"><span class="nl">Tomato example</span><span class="ns">Tomato</span></a>
+    <a href="#owners"><span class="nl">Ownership</span><span class="ns">Ownership</span></a>
+    <a href="#paper"><span class="nl">Our white paper</span><span class="ns">Paper</span></a>
+    <a class="go" href="calculator/index.html"><span class="nl">Calculate your energy here</span><span class="ns">Calculate</span></a>
+  </nav>
+</header>
+<div id="tag" aria-hidden="true">Earth</div>
+
+<main id="track">
+  <div id="ride"></div>
+  <div id="ground">
+
+  <section id="idea" class="pane" data-film="sea" aria-labelledby="h-idea">
+    <h2 id="h-idea">The sun belongs to everyone who lives under&nbsp;it.</h2>
+    <p class="def">Universal Basic Energy is every person’s lifelong share of clean energy generation, sized to run every supply chain behind their basic&nbsp;needs.</p>
+    <dl class="facts">
+      <div><dt>What you own</dt><dd>A share of wind and solar generation, with the equipment to store and use what it&nbsp;makes.</dd></div>
+      <div><dt>How much</dt><dd>Enough for a decent life. In Denmark that is 12,151&nbsp;kWh a year, recounted as supply chains&nbsp;change.</dd></div>
+      <div><dt>On what terms</dt><dd>For life. It can’t be sold, borrowed against or left to&nbsp;anyone.</dd></div>
+      <div><dt>The rule</dt><dd>Energy is distributed until everyone’s survival is equally&nbsp;guaranteed.</dd></div>
+    </dl>
+  </section>
+
+  <div class="gap" data-film="sea">
+    <figure class="say">
+      <blockquote><p class="q">It is not charity but a right, not bounty but justice, that I am pleading&nbsp;for.”</p></blockquote>
+      <figcaption>Thomas Paine, 1797</figcaption>
+    </figure>
+  </div>
+
+  <section id="numbers" class="pane" data-film="wind" aria-labelledby="h-num">
+    <h2 id="h-num">What one person in Denmark needs for a&nbsp;year.</h2>
+    <dl class="tiers">
+      <div><dt>Survival floor</dt><dd class="n"><span class="nb">8,902 kWh</span><small>24.4&nbsp;kWh a day</small></dd><dd>Food, water, heat, a home, clothes, hygiene and healthcare.</dd></div>
+      <div class="own"><dt>Decent living</dt><dd class="n"><span class="nb">12,151 kWh</span><small>33.3&nbsp;kWh a day</small></dd><dd>The survival floor, plus getting around, a phone and internet. Your share is sized to&nbsp;this.</dd></div>
+    </dl>
+    <p class="lede">Only about a tenth goes through your own meters. The rest is used for you in farms, factories, shops, buses and hospitals.</p>
+    <ul class="needs" aria-label="The ten needs in kWh a year: eight make the survival floor of 8,902, two more make decent living at 12,151">
+      <li class="hd"><span>Survival floor</span><span>8,902 kWh a year</span></li>
+      <li><span>Food</span><b>2,755</b><i style="--w:100.0%"></i></li>
+      <li class="p"><span>Healthcare<em>provisional</em></span><b>1,855</b><i style="--w:67.3%"></i></li>
+      <li><span>The home itself</span><b>1,394</b><i style="--w:50.6%"></i></li>
+      <li><span>Heat and hot water</span><b>1,185</b><i style="--w:43.0%"></i></li>
+      <li><span>Clothes and bedding</span><b>685</b><i style="--w:24.9%"></i></li>
+      <li><span>Kitchen, light and laundry</span><b>414</b><i style="--w:15.0%"></i></li>
+      <li><span>Hygiene and waste</span><b>397</b><i style="--w:14.4%"></i></li>
+      <li><span>Water</span><b>217</b><i style="--w:7.9%"></i></li>
+      <li class="hd g2"><span>Decent living adds</span><span>3,249</span></li>
+      <li><span>Getting around</span><b>2,593</b><i style="--w:94.1%"></i></li>
+      <li><span>Phone and internet</span><b>656</b><i style="--w:23.8%"></i></li>
+      <li class="sum"><span>Decent living</span><b>12,151</b></li>
+    </ul>
+    <p class="note">The healthcare figure is a first estimate. No one outside the project has checked these numbers yet.</p>
+  </section>
+
+  <div class="air" aria-hidden="true"></div>
+
+  <section id="tomato" data-film="wind" aria-label="Tomato example: one kilo traced back through its supply chains">
+    <div id="treeTrack">
+      <div class="stick">
+        <div class="cap" id="tcap">
+          <div class="c"><h2>Take one kilo of tomatoes and trace its energy back.</h2><p>It is six steps from a supermarket shelf in Copenhagen back to the greenhouse in Almería.</p></div>
+          <div class="c"><h2>Each step uses things that had to be made first.</h2><p>The lorry needs diesel, the tomatoes need a cardboard box, and the plants need a greenhouse.</p></div>
+          <div class="c"><h2>Those have supply chains of their own.</h2><p>The diesel comes from a refinery, the box from a paper mill, and the greenhouse needs plastic film and fertiliser.</p></div>
+          <div class="c"><h2>Every branch leads back to steel and energy.</h2><p>Go far enough back on any chain and you reach one of the two.</p></div>
+          <div class="c"><h2>Steel is made with energy, and energy with steel.</h2><p>Leontief’s method adds up every turn of that loop at once. For everything a person needs in a year, it comes to 12,151&nbsp;kWh. <a href="tomato/index.html">See the tomato’s chain step by step</a>.</p></div>
+        </div>
+        <div class="stage"><svg id="tree" role="img" aria-label="A tree of supply chains for one kilo of tomatoes. Six steps open into the things they are made of, and those into theirs, until every branch reaches steel or energy, which loop into each other."><g id="tg"></g></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gap" data-film="wind">
+    <figure class="say">
+      <blockquote><p class="q el">…only freedom can make security secure.”</p></blockquote>
+      <figcaption>Karl Popper, 1945</figcaption>
+    </figure>
+  </div>
+
+  <section id="claim" class="pane" data-film="wind" aria-labelledby="h-claim">
+    <h2 id="h-claim"><span class="row">UBI gives you a claim.</span> <span class="row">UBE gives you the thing&nbsp;claimed.</span></h2>
+    <p class="lede">Both guarantee everyone a minimum. The difference is who can take it away from you.</p>
+    <table class="mx">
+      <thead><tr><th scope="col">Criterion</th><th scope="col">UBI</th><th scope="col" class="ube">UBE</th><th scope="col" class="dl">What separates them</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><div class="cr"><span class="no">1</span><span>Grounded in physical law<sup>*</sup><small class="dlm">Need is counted in kWh from first principles; cash rests on an agreement</small></span></div></th><td><span class="mk n" role="img" aria-label="Weak or absent">✕</span></td><td class="ube"><span class="mk y" role="img" aria-label="Strong">✓</span></td><td class="dl">Need is counted in kWh from first principles; cash rests on an agreement</td></tr>
+        <tr><th scope="row"><div class="cr"><span class="no">2</span><span>Asset ownership<small class="dlm">UBE holds a share of generation; UBI holds a payment</small></span></div></th><td><span class="mk n" role="img" aria-label="Weak or absent">✕</span></td><td class="ube"><span class="mk y" role="img" aria-label="Strong">✓</span></td><td class="dl">UBE holds a share of generation; UBI holds a payment</td></tr>
+        <tr><th scope="row"><div class="cr"><span class="no">3</span><span>Resilience to energy shortages and geopolitical events<small class="dlm">Wind and sun need no imported fuel; cash buys less in a price spike</small></span></div></th><td><span class="mk n" role="img" aria-label="Weak or absent">✕</span></td><td class="ube"><span class="mk y" role="img" aria-label="Strong">✓</span></td><td class="dl">Wind and sun need no imported fuel; cash buys less in a price spike</td></tr>
+        <tr><th scope="row"><div class="cr"><span class="no">4</span><span>Durability under budget cuts<sup><a href="ube-vs-ubi/index.html#sources" aria-label="Source 1, on the comparison page">1</a></sup><small class="dlm">Owned property, against a yearly appropriation</small></span></div></th><td><span class="mk n" role="img" aria-label="Weak or absent">✕</span></td><td class="ube"><span class="mk y" role="img" aria-label="Strong">✓</span></td><td class="dl">Owned property, against a yearly appropriation</td></tr>
+        <tr><th scope="row"><div class="cr"><span class="no">5</span><span>Value retained under inflation<small class="dlm">Energy arrives in kind; cash loses purchasing power</small></span></div></th><td><span class="mk n" role="img" aria-label="Weak or absent">✕</span></td><td class="ube"><span class="mk y" role="img" aria-label="Strong">✓</span></td><td class="dl">Energy arrives in kind; cash loses purchasing power</td></tr>
+      </tbody>
+    </table>
+    <p class="mxn">✓ strong · ✕ weak or absent; neither scheme is immune. <sup>*</sup> The amount follows physics and comes to 12,151 kWh a year for a decent life in Denmark, with healthcare still provisional. Who owns the generation is a political choice. <sup>1</sup> Ontario, 2018.</p>
+    <p class="lede hook">Paid as cash in a world without wages, a basic income can end in dystopia, with everyone living off one payer while the pot shrinks and groups fight over who gets it.</p>
+    <p class="lede"><a href="ube-vs-ubi/index.html#warning">How a UBI rollout goes wrong</a> · <a href="ube-vs-ubi/index.html">The full comparison, with facts and figures</a></p>
+  </section>
+
+  <div class="air" aria-hidden="true"></div>
+
+  <section id="owners" class="pane" data-film="wind" aria-labelledby="h-own">
+    <div class="head">
+      <h2 id="h-own">Universal Basic Energy makes every person an&nbsp;owner.</h2>
+      <p class="lede">About 7,800 people own half of Middelgrunden, a wind farm off Copenhagen.</p>
+    </div>
+    <figure class="map">
+      <div class="art" role="img" aria-label="A map of the world drawn only with 8,300 gold points, placed where people live. They are densest in India, China, Europe, Java, Nigeria and along the Nile. On first sight the points light up in order of their distance from Middelgrunden, off Copenhagen.">
+        <canvas aria-hidden="true"></canvas>
+        <span class="pin" style="left:52.76%;top:8.82%" aria-hidden="true"><i></i><b></b><span>Middelgrunden</span></span>
+      </div>
+      <figcaption><b>8,300,000,000 owners</b><span>Each point is a million people, placed where they live.</span></figcaption>
+    </figure>
+  </section>
+
+  <div class="gap" data-film="sea">
+    <div class="say">
+      <p class="big">Nikola Tesla imagined energy gathered in small amounts all over the globe, for food, clothing, heat and&nbsp;light.</p>
+      <p class="sm">Universal Basic Energy builds on his&nbsp;idea.</p>
+    </div>
+  </div>
+
+  <section id="paper" class="pane" data-film="sea" aria-labelledby="h-paper">
+    <h2 id="h-paper">How the numbers are worked&nbsp;out</h2>
+    <p class="lede">We use Leontief’s input-output method, the standard way to trace supply chains. The code and the white paper are public.</p>
+    <p class="note">The white paper is now a working draft of version 2, on the same 12,151&nbsp;kWh as this page and the calculator. The public code is still the earlier model; the whole-chain model behind 12,151&nbsp;kWh is not published yet.</p>
+    <ul class="links">
+      <li><a href="paper/index.html">Read the white paper</a></li>
+      <li><a href="paper/ube-white-paper-v2-draft.pdf">Download the draft (PDF)</a></li>
+      <li><a href="https://github.com/djboy26/ube-ced" target="_blank" rel="noopener">Code and data</a></li>
+      <li><a href="calculator/index.html">Calculate your energy here</a></li>
+    </ul>
+    <details class="fine">
+      <summary>Sources and credits</summary>
+      <p>This page was built on 7 December 2026. Its figures come from the whole-chain model of 8 December 2026, published on 10 December 2026 as version 0.3.0 (DOI 10.5281/zenodo.25060686).</p>
+      <p>Nikola Tesla is quoted from The Century Magazine, June 1900, page 193, checked against a scanned copy of the original issue. His picture of energy collected all over the globe in small amounts is from Electrical World and Engineer, 5 March 1904, page 430, and his list of food, clothing, heat and light from the same journal, 7 January 1905, page 24. Rudolf Clausius’s line is the first of the two that close his 1865 paper on the mechanical theory of heat. In German it reads “Die Energie der Welt ist constant”. Jean-Jacques Rousseau is quoted from the Discourse on Inequality, 1755, in G. D. H. Cole’s translation. Thomas Paine is quoted from Agrarian Justice, 1797. Karl Popper is quoted from The Open Society and Its Enemies, 1945.</p>
+      <p>12,151 kWh is the primary energy one person in Denmark takes in a year, every supply chain included, counted with Leontief’s method on Statistics Denmark’s 2023 tables and the EXIOBASE world tables. Nine in ten model runs fall between 11,507 and 14,024 kWh. Spread over 365 days it is 33.3 kWh a day. The tenth through your own meters is the 1,210 kWh of heat and electricity delivered to the home, 10% of the total. The survival floor, 8,902 kWh, is the part of it for food, water, heat and hot water, the home, kitchen, light and laundry, clothes and bedding, hygiene and waste, and healthcare; nine in ten model runs put it between 8,336 and 10,469 kWh. Getting around and phone and internet are the other 3,249 kWh. DOI of the white paper: <a href="https://doi.org/10.5281/zenodo.23651855" target="_blank" rel="noopener">10.5281/zenodo.23651855</a>. In the tomato tree, each material at the end of a branch is joined to the loop sector its supply chain reaches first, found by following every path through the EXIOBASE 2011 world tables, capital goods included, and weighting each first touch of steel or energy by the energy it carries. Every material reaches energy first, 83 to 98% of it, except drilling rigs, which split about evenly between steel and energy.</p>
+      <p>Middelgrunden’s twenty turbines, built in 2000, are from power-technology.com and Wikipedia, and its 40,500 shares and 7,763 members from the cooperative’s newsletter of March 2026. The cooperative owns ten of the twenty. The map of owners places one point for every million people from NASA SEDAC’s Gridded Population of the World, version 4 (2015, CC BY 4.0), scaled to 8.3 billion. The gold lights on the Earth stand for shares and mark no real places.</p>
+      <p>The Sun is real. It is 145 photographs taken on 21 November 2026 by NASA’s Solar Dynamics Observatory in extreme ultraviolet light at 17.1 nanometres, coloured gold by NASA. Between two photographs the picture is a blend of its neighbours, turned with the Sun’s own rotation. Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams. From far away the Sun is drawn as a point of light.</p>
+      <p>The Earth is NASA’s Blue Marble map on a sphere, turned to noon in Copenhagen and lit for today’s date. Its clouds are NASA’s 2002 cloud map and do not show today’s weather. Sizes, distances and the light’s travel time are computed for today.</p>
+      <p>The sunlight reaching the top of the atmosphere comes to about 11,900 kWh a year on each square metre facing the Sun. Across the Earth’s disc, 127.5 million square kilometres, that is about 1.5 billion billion kWh a year. About 30% of it is reflected back to space. Divided among 8.3 billion people the full figure comes to about 183 million kWh a year each. A decent life in Denmark, 12,151 kWh, is about 1/15,000 of that share, and about 1/10,500 of what is left after the 30% reflected. Both are less than a ten-thousandth.</p>
+      <p>The stars are 115,570 catalogued stars at their true positions, from the HYG database v4.1 by David Nash, licensed CC BY-SA 4.0. The two films come from Pexels. Lars H Knudsen filmed the wind turbines off Copenhagen. Benjamin Eriksen filmed the sunset over the open sea.</p>
+    </details>
+  </section>
+
+  </div>
+</main>
+
+<script>
+(() => {
+'use strict';
+document.documentElement.classList.add('js');
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
+const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const lerp = (a, b, t) => a + (b - a) * t;
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = (a) => { const l = Math.hypot(a[0], a[1], a[2]); return [a[0] / l, a[1] / l, a[2] / l]; };
+
+const RAD = Math.PI / 180;
+const AU = 149597870.7, RSUN = 695700, REARTH = 6371, CKM = 299792.458;
+const L1KM = 1.5e6;               // the camera turns around about where the L1 point is
+const FOV = 40 * RAD;             // vertical field of view of the lens
+const HALF = 2048 / 1619.3;       // the video frame's half-width, in solar (photosphere) radii
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const Q = new URLSearchParams(location.search);
+if (Q.get('gold') === 'amber') { const r = document.documentElement.style; r.setProperty('--gold', '#FFB703'); r.setProperty('--gold-hi', '#FFC94D'); r.setProperty('--gold-rgb', '255,183,3'); }
+const CPH = { lat: 55.68, lon: 12.57 };                       // Copenhagen
+const WDC = { lat: 40.95, lon: -72.90 };                     // Wardenclyffe, Shoreham, Long Island: Tesla's tower, 1901 to 1917
+const WDC_E = [Math.cos(WDC.lat * Math.PI / 180) * Math.cos(WDC.lon * Math.PI / 180), Math.cos(WDC.lat * Math.PI / 180) * Math.sin(WDC.lon * Math.PI / 180), Math.sin(WDC.lat * Math.PI / 180)];
+const VIEW_LAT = Q.has('vl') ? +Q.get('vl') : 44;           // the camera ends above this latitude, on Copenhagen's meridian
+// screens of scrolling per unit of the ride. Phones 4, so a swipe moves the ride 2.5 times slower (DJ, 10 Dec 2026); ?k= overrides
+const K = Q.has('k') ? Math.max(0.5, +Q.get('k') || 1.6) : (matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 600 ? 4 : 1.6);
+
+/* ---------- where things are right now (Meeus, Astronomical Algorithms, ch. 12, 21, 25) ---------- */
+function sky(ms) {
+  const jd = ms / 86400000 + 2440587.5, n = jd - 2451545.0, T = n / 36525;
+  const L0 = 280.46646 + 36000.76983 * T + 0.0003032 * T * T;
+  const M = (357.52911 + 35999.05029 * T - 0.0001537 * T * T) * RAD;
+  const ecc = 0.016708634 - 0.000042037 * T - 0.0000001267 * T * T;
+  const Cc = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(M) + (0.019993 - 0.000101 * T) * Math.sin(2 * M) + 0.000289 * Math.sin(3 * M);
+  const R = 1.000001018 * (1 - ecc * ecc) / (1 + ecc * Math.cos(M + Cc * RAD));
+  const Om = (125.04 - 1934.136 * T) * RAD;
+  const lam = (L0 + Cc - 0.00569 - 0.00478 * Math.sin(Om)) * RAD;
+  const eps = (23 + 26 / 60 + 21.448 / 3600 - (46.8150 * T + 0.00059 * T * T - 0.001813 * T * T * T) / 3600 + 0.00256 * Math.cos(Om)) * RAD;
+  const sun = [Math.cos(lam), Math.cos(eps) * Math.sin(lam), Math.sin(eps) * Math.sin(lam)];   // Earth to Sun, equator of date
+  const ra = Math.atan2(sun[1], sun[0]), dec = Math.asin(sun[2]);
+  let gst = 280.46061837 + 360.98564736629 * n + 0.000387933 * T * T - T * T * T / 38710000 - 0.00478 * Math.sin(Om) * Math.cos(eps);
+  gst = (((gst % 360) + 360) % 360) * RAD;
+  let lon = (ra - gst) / RAD; lon = ((lon % 360) + 540) % 360 - 180;
+  const as = RAD / 3600;
+  const ze = (2306.2181 * T + 0.30188 * T * T + 0.017998 * T * T * T) * as;
+  const zz = (2306.2181 * T + 1.09468 * T * T + 0.018203 * T * T * T) * as;
+  const th = (2004.3109 * T - 0.42665 * T * T - 0.041833 * T * T * T) * as;
+  const c1 = Math.cos(ze), s1 = Math.sin(ze), c2 = Math.cos(zz), s2 = Math.sin(zz), c3 = Math.cos(th), s3 = Math.sin(th);
+  const P = [c2 * c3 * c1 - s2 * s1, -c2 * c3 * s1 - s2 * c1, -c2 * s3,
+             s2 * c3 * c1 + c2 * s1, -s2 * c3 * s1 + c2 * c1, -s2 * s3,
+             s3 * c1, -s3 * s1, c3];                                   // J2000 to date, row-major
+  // the Sun's north pole (IAU: RA 286.13, Dec 63.87, J2000), brought to the equator of date
+  const a0 = 286.13 * RAD, d0 = 63.87 * RAD;
+  const nj = [Math.cos(d0) * Math.cos(a0), Math.cos(d0) * Math.sin(a0), Math.sin(d0)];
+  const pole = [P[0] * nj[0] + P[1] * nj[1] + P[2] * nj[2], P[3] * nj[0] + P[4] * nj[1] + P[5] * nj[2], P[6] * nj[0] + P[7] * nj[1] + P[8] * nj[2]];
+  const gshow = ra - CPH.lon * RAD;                          // the Earth's turn at which it is solar noon in Copenhagen
+  return { sun, R, D: R * AU, gst, gshow, lat: dec / RAD, lon, P, pole, noonAlt: 90 - Math.abs(CPH.lat - dec / RAD) };
+}
+
+/* camera: it sits on the line from the Sun to the Earth. psi is how far it has turned from facing the Sun.
+   On the last leg (g from 0 to 1) it swings north along Copenhagen's meridian and rolls until north is up, so Europe faces us. */
+function camera(S, psi, g) {
+  const e = [-S.sun[0], -S.sun[1], -S.sun[2]];
+  const pe = dot(S.pole, e);
+  const up0 = norm([S.pole[0] - pe * e[0], S.pole[1] - pe * e[1], S.pole[2] - pe * e[2]]);   // solar north on the sky, as in NASA's pictures
+  if (!(g > 0)) {
+    const w = cross(e, up0), c = Math.cos(psi), s = Math.sin(psi);
+    const fwd = [-e[0] * c - w[0] * s, -e[1] * c - w[1] * s, -e[2] * c - w[2] * s];
+    return { e, up: up0, fwd, right: cross(fwd, up0), pos: S.sun };
+  }
+  const lat = (S.lat + g * (VIEW_LAT - S.lat)) * RAD, lon = CPH.lon * RAD + S.gshow, cl = Math.cos(lat);
+  const pos = [cl * Math.cos(lon), cl * Math.sin(lon), Math.sin(lat)];                         // from the Earth's centre toward the camera
+  const fwd = [-pos[0], -pos[1], -pos[2]];
+  const ur = [up0[0] * (1 - g), up0[1] * (1 - g), up0[2] * (1 - g) + g], d = dot(ur, fwd);
+  const up = norm([ur[0] - d * fwd[0], ur[1] - d * fwd[1], ur[2] - d * fwd[2]]);
+  return { e, up, fwd, right: cross(fwd, up), pos };
+}
+
+/* ---------- the ride: scroll position (in screen heights) to place ---------- */
+const U = { go: 0.08, pp: 1.2, l1: 3.7, turnA: 3.3, turnB: 4.25, near: 6.65, hit: 7.25, filmOn: 7.22, clear: 7.85, cut: 8.37, end: 10.0 };
+if (K !== 1.6) document.getElementById('ride').style.height = `calc(${U.end * K * 100} * var(--lvh))`;   // the ride's length follows K (1,600 lvh at 1.6)
+const ease = (v) => lerp(v, v * v * (3 - 2 * v), 0.5);
+const smoother = (t) => t * t * t * (t * (t * 6 - 15) + 10);
+
+let W = 2, H = 2, CW = 2, CH = 2, dpr = 1, fpx = 1, land = true, heroR = 1, hero = [0, 0], cruise = [0, 0], d0 = 2, qNear = 4;
+function ride(u, S) {
+  const o = {};
+  const dL1 = (S.D - L1KM) / RSUN;
+  if (u <= U.l1) {
+    const v = clamp((u - U.go) / (U.l1 - U.go), 0, 1);
+    o.d = Math.exp(lerp(Math.log(d0), Math.log(dL1), ease(v)));
+    o.km = (o.d - 1) * RSUN;
+    o.q = (S.D - o.d * RSUN) / REARTH;
+    o.fall = 0;
+  } else {
+    let lq;
+    if (u <= U.near) { lq = lerp(Math.log(L1KM / REARTH), Math.log(qNear), ease((u - U.l1) / (U.near - U.l1))); o.fall = 0; }
+    else { o.fall = clamp((u - U.near) / (U.hit - U.near), 0, 1); lq = Math.log(qNear) + Math.log(0.80) * sstep(0, 1, o.fall); }   // a slight push in, nothing more
+    o.q = Math.exp(lq);
+    const ql = o.fall > 0 ? lerp(o.q, 1, o.fall * o.fall) : o.q;      // the camera holds back here; the light itself goes on to the ground
+    o.km = S.D - RSUN - ql * REARTH;
+    o.d = (S.D - o.q * REARTH) / RSUN;
+  }
+  o.psi = Math.PI * smoother(clamp((u - U.turnA) / (U.turnB - U.turnA), 0, 1));
+  o.g = smoother(clamp((u - U.turnB - 0.1) / (U.near - 0.25 - U.turnB - 0.1), 0, 1));
+  const k = sstep(U.go, land ? U.pp : 0.85, u);
+  o.pp = [lerp(hero[0], cruise[0], k), lerp(hero[1], cruise[1], k)];
+  return o;
+}
+
+/* ---------- words and numbers ---------- */
+const nf = new Intl.NumberFormat('en-GB');
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const fmtKm = (km) => km < 1e6 ? nf.format(Math.round(km / 1000) * 1000) + ' km' : (km / 1e6).toFixed(1) + ' million km';
+const unit = (n, w) => n + '\u00a0' + w + (n === 1 ? '' : 's');
+const fmtTime = (s) => {
+  if (s < 9.95) return s.toFixed(1) + '\u00a0seconds';
+  const r = Math.round(s);
+  if (r < 60) return unit(r, 'second');
+  return unit(Math.floor(r / 60), 'minute') + ' ' + unit(r % 60, 'second');
+};
+const fmtLatLon = (lat, lon) => Math.abs(lat).toFixed(1) + '°' + (lat >= 0 ? 'N' : 'S') + ', ' + Math.abs(lon).toFixed(1) + '°' + (lon >= 0 ? 'E' : 'W');
+const setText = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+
+const escale = $('escale');
+const canvas = $('gl'), still = $('still'), sunv = $('sunv'), film = $('film'), film2 = $('film2'), veil = $('veil'), white = $('white');
+const shade = $('shade');
+const col = $('col'), heroEl = $('hero'), cue = $('cue'), read = $('read'), rt = $('rt'), rk = $('rk'), rp = $('rp'), tag = $('tag'), bar = $('bar');
+// Tesla's lines enter word by word: each word of a .s[data-pa] gets its own small fade, staggered along the scroll
+document.querySelectorAll('.tv .s[data-pa]').forEach((s) => {
+  const a0 = +s.dataset.pa, st = +(s.dataset.st || 0.014), q = s;
+  const words = q.textContent.trim().split(/\s+/); q.textContent = '';
+  words.forEach((w, i) => { const sp = document.createElement('span'); sp.className = 'w'; sp.dataset.wa = (a0 + i * st).toFixed(4); sp.textContent = w; q.appendChild(sp); if (i < words.length - 1) q.appendChild(document.createTextNode(' ')); });
+});
+const beats = [...document.querySelectorAll('.beat')].map((el) => ({ el, a: +el.dataset.a, ap: +(el.dataset.ap || el.dataset.a), b: +el.dataset.b, bp: +(el.dataset.bp || el.dataset.b), f: +(el.dataset.f || 0.26), fx: 'f' in el.dataset, o: -1 }));
+const parts = [...document.querySelectorAll('[data-wa],[data-pa]:not(.s)')].map((el) => {
+  const a = +(el.dataset.wa || el.dataset.pa), bt = el.closest('.beat');
+  let p = a;   // on a phone a beat may start or end elsewhere (data-ap, data-bp): its words keep their place inside it
+  if (bt) { const A = +bt.dataset.a, B = +bt.dataset.b, Ap = +(bt.dataset.ap || A), Bp = +(bt.dataset.bp || B); p = Ap + (a - A) * (Bp - Ap) / (B - A); }
+  return { el, a, p, f: +(el.dataset.pf || 0.11), o: -1 };
+});
+
+// Experiment (DJ, 10 Dec): where each line of the ride appears. ?pos=random (default) picks a new spot every time a line comes up,
+// ?pos=spread gives every line its own fixed spot, ?pos=off keeps the original layout.
+const POS = ['random', 'spread', 'off'].includes(Q.get('pos')) ? Q.get('pos') : 'random';
+if (POS !== 'off') document.documentElement.classList.add('posx');
+const SLOTS = [[0.08, 0.16], [0.62, 0.3], [0.12, 0.62], [0.7, 0.72], [0.3, 0.38], [0.85, 0.12], [0.05, 0.9], [0.5, 0.55], [0.9, 0.5]];
+let BOD = [], lastSpot = null; window.__bod = () => BOD;
+function placeBeat(b, i) {
+  if (POS === 'off') return;
+  const el = b.el, vw = innerWidth, vh = innerHeight, top0 = (bar && bar.offsetHeight || 56) + 16, phone = vw / vh < 1.1;
+  el.style.position = 'fixed'; el.style.right = 'auto'; el.style.bottom = 'auto'; el.style.maxWidth = 'none';
+  el.style.width = phone ? '80vw' : 'min(38vw, 620px)';
+  const w = el.offsetWidth, h = el.offsetHeight, side = phone ? 20 : 32, spanX = Math.max(0, vw - w - 2 * side), spanY = Math.max(0, vh - top0 - h - 28);
+  const at = (x, y) => [Math.round(side + x * spanX), Math.round(top0 + y * spanY)];
+  // how much of a spot the Sun and the Earth cover, sampled on a 7 x 5 grid over the text block
+  const cover = (L, T) => { let n = 0; for (let a = 0; a < 7; a++) for (let c = 0; c < 5; c++) { const px = L + w * a / 6, py = T + h * c / 4;
+    for (const [on, cx, cy, r] of BOD) if (on && (px - cx) ** 2 + (py - cy) ** 2 < r * r) { n++; break; } } return n / 35; };
+  let best = null, bs = Infinity;
+  const tries = POS === 'spread' ? SLOTS.map((q, k) => SLOTS[(i + k) % SLOTS.length]) : Array.from({ length: 48 }, () => [Math.random(), Math.random()]);
+  tries.forEach(([x, y], k) => {
+    const [L, T] = at(x, y);
+    let sc = cover(L, T) * 10 + (POS === 'spread' ? k * 0.01 : 0);
+    if (lastSpot && Math.hypot(L - lastSpot[0], T - lastSpot[1]) < Math.min(vw, vh) * 0.25) sc += 0.5;   // somewhere new each time
+    if (sc < bs) { bs = sc; best = [L, T]; }
+  });
+  lastSpot = best;
+  el.style.left = best[0] + 'px'; el.style.top = best[1] + 'px';
+}
+
+const NOW = Q.has('t') ? Date.parse(Q.get('t')) : Date.now();
+const clockOffset = NOW - Date.now();
+let S = sky(NOW);
+{
+  const total = S.D - RSUN - REARTH, secs = Math.round(total / CKM);
+  setText($('mkm'), String(Math.round(total / 1e6)));
+  setText($('lt'), Math.floor(secs / 60) + '\u00a0minutes ' + (secs % 60) + '\u00a0seconds');
+  setText($('noon'), 'Today the Sun climbs to ' + Math.round(S.noonAlt) + '° above the horizon\u00a0there.');
+}
+
+let barItems = [];
+function layout() {
+  barItems = [bar.querySelector('.mark'), ...bar.querySelectorAll('nav a')].map((el) => { const r = el.getBoundingClientRect(); return { el, cx: r.left + r.width / 2, cy: r.top + r.height / 2 }; });
+  CW = document.documentElement.clientWidth || innerWidth;
+  CH = canvas.clientHeight || innerHeight;
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = Math.max(2, Math.round(CW * dpr)); H = Math.max(2, Math.round(CH * dpr));
+  if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+  fpx = (H / 2) / Math.tan(FOV / 2);
+  land = CW / CH > 1.1;
+  if (land) { heroR = 0.80 * H; hero = [0.58 * W - heroR, 0.5 * H]; cruise = [0.42 * W, 0.5 * H]; qNear = 1 / Math.sin(Math.atan(0.36 * H / fpx)); }
+  else { heroR = Math.min(1.0 * W, 0.47 * H); hero = [0.5 * W, 0.70 * H]; cruise = [0.5 * W, 0.30 * H]; qNear = 1 / Math.sin(Math.atan(0.40 * W / fpx)); }
+  d0 = 1 / Math.sin(Math.atan(heroR / fpx));
+  const ed = (2 * heroR / dpr) / 109.2;                 // Earth's diameter is 1/109.2 of the Sun's
+  $('edot').style.width = $('edot').style.height = ed.toFixed(2) + 'px';
+  if (land) {   // just outside the limb, a little below the middle, and clear of the two doors below it
+    const room = ($('cue').getBoundingClientRect().top - 26 - (escale.offsetHeight || 18) + ed / 2) * dpr - hero[1];
+    const dy = Math.min(0.29 * H, room), limbX = hero[0] + Math.sqrt(Math.max(heroR * heroR - dy * dy, 0));
+    escale.style.left = ((limbX + 0.085 * H) / dpr).toFixed(1) + 'px'; escale.style.top = ((hero[1] + dy) / dpr - ed / 2).toFixed(1) + 'px'; escale.style.right = 'auto';
+  } else {      // just above the limb, to the right
+    const dx = Math.min(0.27 * W, 0.6 * heroR), limbY = hero[1] - Math.sqrt(Math.max(heroR * heroR - dx * dx, 0));
+    escale.style.left = 'auto'; escale.style.right = ((W / 2 - dx) / dpr - ed / 2).toFixed(1) + 'px'; escale.style.top = ((limbY - 0.045 * H) / dpr - ed / 2).toFixed(1) + 'px';
+  }
+}
+
+/* ---------- WebGL ---------- */
+const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+const VS_FULL = `#version 300 es
+void main(){ vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2)); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`;
+
+const VS_STAR = `#version 300 es
+layout(location=0) in vec3 aDir;
+layout(location=1) in vec2 aMC;
+uniform mat3 uPrec;
+uniform vec3 uFwd, uRight, uUp;
+uniform vec2 uPP, uRes;
+uniform float uF, uDpr, uGain;
+out vec3 vCol; out float vAmp; out float vSig; out float vSize;
+void main(){
+  vec3 d = uPrec * aDir;
+  float z = dot(d, uFwd);
+  vAmp = 0.0; vCol = vec3(0.0); vSig = 1.0; vSize = 1.0;
+  if (z < 0.06 || uGain < 0.003) { gl_Position = vec4(3.0, 3.0, 0.0, 1.0); gl_PointSize = 1.0; return; }
+  vec2 s = uPP + uF * vec2(dot(d, uRight), dot(d, uUp)) / z;
+  gl_Position = vec4(s / uRes * 2.0 - 1.0, 0.0, 1.0);
+  float m = aMC.x;
+  float big = max(0.0, 6.5 - m);
+  vSig = (0.50 + 0.21 * big) * uDpr;
+  vAmp = (m <= 6.5 ? 0.62 + 0.38 * clamp(big / 2.5, 0.0, 1.0) : 0.62 * pow(10.0, -0.4 * (m - 6.5))) * uGain;
+  vSize = ceil(vSig * 6.0) + 2.0;
+  gl_PointSize = vSize;
+  float t = clamp((aMC.y + 0.3) / 2.0, 0.0, 1.0);
+  vec3 blue = vec3(0.70, 0.81, 1.0), whit = vec3(1.0, 0.98, 0.94), warm = vec3(1.0, 0.79, 0.56);
+  vCol = t < 0.42 ? mix(blue, whit, t / 0.42) : mix(whit, warm, (t - 0.42) / 0.58);
+}`;
+const FS_STAR = `#version 300 es
+precision mediump float;
+in vec3 vCol; in float vAmp; in float vSig; in float vSize;
+out vec4 o;
+void main(){
+  vec2 p = (gl_PointCoord - 0.5) * vSize;
+  float g = exp(-dot(p, p) / (2.0 * vSig * vSig));
+  o = vec4(vCol * (vAmp * g), 0.0);
+}`;
+
+const FS_SUN = `#version 300 es
+precision highp float;
+uniform sampler2D uTex;
+uniform vec2 uC;
+uniform float uR, uHalf, uBurn, uSmall, uGlare, uGain, uDpr;
+out vec4 o;
+void main(){
+  vec2 p = gl_FragCoord.xy - uC;
+  float px = length(p);
+  vec2 q = p / uR;
+  vec3 photo = vec3(0.0);
+  if (abs(q.x) < uHalf && abs(q.y) < uHalf) photo = texture(uTex, vec2(0.5 + q.x / (2.0 * uHalf), 0.5 - q.y / (2.0 * uHalf))).rgb;
+  float disc = smoothstep(uR * 1.013 + 0.8, uR * 1.013 - 0.8, px);
+  // far away the camera can no longer hold the detail: the photograph hands over to a plain bright ball
+  float mu = sqrt(max(1.0 - (px * px) / (uR * uR * 1.026), 0.0));
+  vec3 ball = mix(vec3(1.0, 0.60, 0.15), vec3(1.0, 0.95, 0.80), pow(mu, 0.5));
+  ball = mix(ball, vec3(1.0, 0.97, 0.87), uSmall) * disc;
+  vec3 lifted = photo * uGain;
+  float lum = dot(lifted, vec3(0.45, 0.50, 0.05));
+  lifted = mix(lifted, vec3(1.0, 0.93, 0.70) * min(lum * 1.05, 1.0), 0.62 * (uGain - 1.0) / 0.85);   // brighter means paler, not lemon
+  vec3 col = mix(lifted, ball, uBurn);
+  vec3 hot = vec3(1.0, 0.93, 0.74);
+  float core = exp(-pow(px / (uR * 1.25 + 2.0 * uDpr), 2.0));
+  float halo = exp(-max(px - uR, 0.0) / (uR * 0.85 + 13.0 * uDpr));
+  float wide = exp(-px / (150.0 * uDpr));
+  col += uGlare * (hot * core * 0.55 * uSmall + vec3(1.0, 0.80, 0.46) * halo * 0.42 + vec3(1.0, 0.66, 0.28) * wide * 0.045);
+  col = min(col, vec3(1.0));
+  float a = clamp(max(disc, max(col.r, max(col.g, col.b))), 0.0, 1.0);
+  o = vec4(col, a);
+}`;
+
+const FS_EARTH = `#version 300 es
+precision highp float;
+uniform vec2 uPP, uEC, uG;
+uniform float uF, uER, uDpr, uTex;
+uniform vec3 uFwd, uRight, uUp, uCam, uSun;
+uniform sampler2D uEarth, uClouds;
+uniform vec3 uWdc;            // Wardenclyffe, unit vector, Earth-fixed
+uniform vec2 uWpx;            // its place on the screen, device pixels from the bottom left
+uniform float uWp;            // brightness of the gold point
+uniform vec4 uRr, uRa, uRw;   // four rings: angular radius, strength, depth of the wake behind the front (radians)
+uniform vec4 uShr;            // shares: reveal radius from the tower (radians), strength, cell size (degrees), dot radius (device px)
+out vec4 o;
+void main(){
+  vec2 fc = gl_FragCoord.xy;
+  if (uER < 2.5 * uDpr) {
+    float r = max(uER, 1.25 * uDpr);
+    float dd = length(fc - uEC);
+    float a = smoothstep(r + 0.9, r - 0.9, dd);
+    float glow = exp(-dd * dd / (2.0 * pow(r * 2.6, 2.0))) * 0.30;
+    o = vec4(vec3(0.66, 0.80, 1.0) * (a + glow), a);
+    return;
+  }
+  vec3 d = normalize(uFwd * uF + uRight * (fc.x - uPP.x) + uUp * (fc.y - uPP.y));
+  float b = dot(uCam, d);
+  vec3 m = uCam - b * d;                         // the ray's closest point to the Earth's centre
+  float m2 = dot(m, m);
+  float h = sqrt(m2) - 1.0;                      // height above the limb, in Earth radii
+  float front = step(b, 0.0);
+  float cover = clamp(0.5 - h * uER, 0.0, 1.0) * front;
+  float s = sqrt(max(1.0 - m2, 0.0));
+  vec3 N = normalize(m - s * d);
+  vec3 E = vec3(uG.x * N.x + uG.y * N.y, -uG.y * N.x + uG.x * N.y, N.z);
+  float lat = asin(clamp(E.z, -1.0, 1.0));
+  float uA = atan(E.y, E.x) / 6.28318530718 + 0.5;
+  float uB = fract(uA + 0.5) - 0.5;
+  // the longitude wraps once around the globe: take the gradient from whichever copy is smooth here,
+  // so the map's seam never picks a blurry mip level
+  float tv = 0.5 - lat / 3.14159265359;
+  bool smoothA = fwidth(uA) <= fwidth(uB);
+  vec2 gx = vec2(smoothA ? dFdx(uA) : dFdx(uB), dFdx(tv));
+  vec2 gy = vec2(smoothA ? dFdy(uA) : dFdy(uB), dFdy(tv));
+  vec2 uv = vec2(uA, tv);
+  vec3 surf = textureGrad(uEarth, uv, gx, gy).rgb;
+  float cl = textureGrad(uClouds, uv, gx, gy).r;
+  float lum = dot(surf, vec3(0.30, 0.59, 0.11));
+  float water = smoothstep(0.0, 0.07, surf.b - surf.r) * (1.0 - smoothstep(0.16, 0.30, lum));
+  float mu = max(dot(N, -d), 0.0);
+  float sd = dot(N, uSun);
+  float sunl = max(sd, 0.0);
+  // daylight, with a band of twilight about 6 degrees wide past the terminator instead of a hard edge
+  float lit = mix(smoothstep(-0.10, 0.30, sd) * 0.55, pow(sunl, 0.50), smoothstep(0.0, 0.30, sd));
+  vec3 Hh = normalize(uSun - d);
+  float spec = pow(max(dot(N, Hh), 0.0), 34.0) * water;
+  surf = surf * 1.12 + vec3(0.010, 0.026, 0.060);
+  float cc = smoothstep(0.10, 0.92, cl);
+  vec3 col = mix(surf, vec3(0.965, 0.97, 0.98), cc * 0.93);
+  col += spec * vec3(1.0, 0.95, 0.84) * 0.42 * (1.0 - cc);
+  col *= mix(0.02, 1.0, lit);
+  float limb = pow(1.0 - mu, 2.6);
+  vec3 air = vec3(0.36, 0.60, 1.0);
+  col = mix(col, air * (0.20 + 0.80 * lit), 0.085 + 0.50 * limb);
+  col = mix(vec3(0.34, 0.50, 0.78), col, uTex);  // until the maps arrive: a plain blue ball
+  float dayRim = smoothstep(-0.30, 0.30, dot(normalize(m), uSun));
+  float halo = (exp(-max(h, 0.0) / 0.011) * 0.50 + exp(-max(h, 0.0) / 0.045) * 0.09) * front * (0.10 + 0.90 * dayRim);
+  // Wardenclyffe: a gold light before dawn on Long Island, and the rings of Tesla's world system
+  if (uWp > 0.0 || dot(uRa, vec4(1.0)) > 0.0 || uShr.y > 0.0) {
+    float wa = 2.0 * asin(clamp(0.5 * length(E - uWdc), 0.0, 1.0));   // arc from the tower, radians (chord form: exact near 0)
+    float fw = max(fwidth(wa), 1e-6);                     // one screen pixel, in the same units
+    float face = smoothstep(0.03, 0.42, mu);              // the wave thins out where the globe turns away
+    float rg = 0.0, lead = 0.0;
+    for (int i = 0; i < 4; i++) {
+      float x = wa - uRr[i];                              // > 0 ahead of the front, < 0 behind it
+      float core = exp(-(x / fw) * (x / fw) * 0.9);       // the front: about 1.8 px wide
+      float wake = x < 0.0 ? 0.42 * exp(x / max(uRw[i], 0.01)) : 0.0;  // a soft wake of light behind the front
+      rg += uRa[i] * (core + wake + 0.10 * exp(-(x / fw) * (x / fw) * 0.02));
+      float xl = x / fw - 2.6; lead += uRa[i] * exp(-xl * xl * 0.25);   // just ahead of the front
+    }
+    float pd = length(fc - uWpx) / uDpr;
+    float pt = uWp * (exp(-pd * pd / 3.2) + 0.45 * exp(-pd * pd / 50.0) + 0.12 * exp(-pd * pd / 700.0));
+    vec3 gold = vec3(0.949, 0.714, 0.216);
+    float night = 1.0 - lit;
+    float bright = clamp(dot(col, vec3(0.30, 0.59, 0.11)) * 1.6, 0.0, 1.0) * (1.0 - night);   // sunlit cloud or desert
+    col *= 1.0 - 0.16 * lead * face * bright;            // in daylight a faint dark edge leads the front, so it reads on white cloud
+    col += cover * (gold * rg * face * mix(0.62, 1.0, night) * (1.0 - 0.35 * cc * (1.0 - night)) + vec3(1.0, 0.86, 0.58) * pt);
+    // a share for every person: small gold lights over the land, lit behind the ring from the tower
+    if (uShr.y > 0.0) {
+      vec3 s0 = (surf - vec3(0.010, 0.026, 0.060)) / 1.12;
+      float sat = max(s0.r, max(s0.g, s0.b)) - min(s0.r, min(s0.g, s0.b));
+      float land = (1.0 - water) * (1.0 - smoothstep(0.50, 0.68, lum) * (1.0 - smoothstep(0.05, 0.14, sat)));
+      float latd = lat * 57.2957795, lond = atan(E.y, E.x) * 57.2957795;
+      float cs = uShr.z, j = floor(latd / cs), latc = (j + 0.5) * cs;
+      float csl = cs / max(cos(radians(latc)), 0.25), i = floor(lond / csl);
+      vec2 hh = fract(sin(vec2(dot(vec2(i, j), vec2(127.1, 311.7)), dot(vec2(i, j), vec2(269.5, 183.3)))) * 43758.5453);
+      vec2 pc = vec2((i + 0.2 + 0.6 * hh.x) * csl, (j + 0.2 + 0.6 * hh.y) * cs);
+      vec2 dd = vec2((lond - pc.x) * cos(lat), latd - pc.y);
+      float dpx = length(dd) / max(fwidth(latd), 1e-4);      // distance to the light, in device pixels
+      float rr2 = uShr.w * uShr.w;
+      float dotv = exp(-dpx * dpx / rr2) + 0.22 * exp(-dpx * dpx / (10.0 * rr2));
+      float keep = step(0.38, fract(hh.x * 7.13 + hh.y * 3.71));
+      float behind = 1.0 - smoothstep(uShr.x - 0.06, uShr.x, wa);
+      col += cover * vec3(1.0, 0.80, 0.40) * dotv * keep * land * behind * uShr.y * face * mix(0.42, 1.25, night) * (1.0 - 0.7 * cc);
+    }
+  }
+  o = vec4(col * cover + air * halo * (1.0 - cover), cover);
+}`;
+
+let glOK = !!gl, prog = {}, sunTex, earthTex, cloudTex, starVAO, fullVAO, nStars = 0, sunReady = false, earthReady = 0;
+function compile(vs, fs) {
+  const p = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+    const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+    gl.attachShader(p, sh);
+  }
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+  for (let i = 0; i < n; i++) { const info = gl.getActiveUniform(p, i); u[info.name] = gl.getUniformLocation(p, info.name); }
+  return { p, u };
+}
+function texture(wrapS) {
+  const t = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrapS);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
+  return t;
+}
+function upload(t, src) {
+  gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+  gl.generateMipmap(gl.TEXTURE_2D);
+}
+function initGL() {
+  prog.star = compile(VS_STAR, FS_STAR);
+  prog.sun = compile(VS_FULL, FS_SUN);
+  prog.earth = compile(VS_FULL, FS_EARTH);
+  fullVAO = gl.createVertexArray();
+  sunTex = texture(gl.CLAMP_TO_EDGE);
+  earthTex = texture(gl.REPEAT);
+  cloudTex = texture(gl.REPEAT);
+  const an = gl.getExtension('EXT_texture_filter_anisotropic');
+  if (an) for (const t of [earthTex, cloudTex]) { gl.bindTexture(gl.TEXTURE_2D, t); gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT))); }
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  gl.enable(gl.BLEND);
+}
+const loadImage = (src) => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+
+async function loadStars() {
+  // one star per line: right ascension (0..65535 = 24 h), declination (+-32767 = +-90 deg), magnitude x20 + 30, colour index x100 + 40
+  const txt = await fetch('stars.csv').then((r) => { if (!r.ok) throw new Error('stars ' + r.status); return r.text(); });
+  const lines = txt.split('\n'), a = new Float32Array((lines.length - 1) * 5);
+  let n = 0;
+  for (let i = 1; i < lines.length; i++) {
+    const f = lines[i].split(',');
+    if (f.length < 4) continue;
+    const ra = +f[0] / 65536 * 2 * Math.PI, de = +f[1] / 32767 * (Math.PI / 2), cd = Math.cos(de);
+    a[n * 5] = cd * Math.cos(ra); a[n * 5 + 1] = cd * Math.sin(ra); a[n * 5 + 2] = Math.sin(de);
+    a[n * 5 + 3] = +f[2] / 20 - 1.5; a[n * 5 + 4] = +f[3] / 100 - 0.4;
+    n++;
+  }
+  starVAO = gl.createVertexArray();
+  gl.bindVertexArray(starVAO);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, a.subarray(0, n * 5), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0);
+  gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12);
+  gl.bindVertexArray(null);
+  nStars = n;
+}
+async function loadEarth() {
+  if (earthReady) return; earthReady = 0.5;
+  // the 4096 map first, so the ball is a planet before anyone scrolls to it; each image gets a second try
+  const twice = (src) => loadImage(src).catch(() => new Promise((r) => setTimeout(r, 2500)).then(() => loadImage(src)));
+  try {
+    const [e, c] = await Promise.all([twice('earth/earth_4096.jpg'), twice('earth/clouds_2048.jpg')]);
+    upload(earthTex, e); upload(cloudTex, c); earthReady = 1;
+  } catch (err) { earthReady = 0.25; return; }
+  // tall screens get the sharper map once it has arrived
+  if (H >= 1500 && gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 8192)
+    loadImage('earth/earth_8192.jpg').then((e) => (e.decode ? e.decode().then(() => e) : e)).then((e) => upload(earthTex, e)).catch(() => {});
+}
+
+/* ---------- streaming video in 4-second pieces ---------- */
+const MSE = window.ManagedMediaSource || window.MediaSource;
+async function stream(v, base, rung, opt = {}) {
+  const j = await fetch(`${base}/${rung}/index.json`).then((r) => { if (!r.ok) throw new Error('playlist ' + r.status); return r.json(); });
+  const type = `video/mp4; codecs="${j.codec}"`;
+  if (!MSE || !MSE.isTypeSupported(type)) throw new Error('mse');
+  const names = j.segs.slice(opt.from || 0, opt.to || j.segs.length);
+  const get = (n) => fetch(`${base}/${rung}/${n}`).then((r) => { if (!r.ok) throw new Error(n + ' ' + r.status); return r.arrayBuffer(); });
+  const t0 = performance.now(), first = await get(names[0]);
+  if (opt.slow && (performance.now() - t0) / 1000 > opt.slow) throw new Error('slow');
+  const ms = new MSE();
+  if (window.ManagedMediaSource && MSE === window.ManagedMediaSource) v.disableRemotePlayback = true;
+  v.src = URL.createObjectURL(ms);
+  await new Promise((res) => ms.addEventListener('sourceopen', res, { once: true }));
+  const sb = ms.addSourceBuffer(type);
+  if (opt.offset) sb.timestampOffset = opt.offset;
+  const append = (buf) => new Promise((res, rej) => { sb.addEventListener('updateend', res, { once: true }); sb.addEventListener('error', rej, { once: true }); sb.appendBuffer(buf); });
+  await append(await get(j.init));
+  await append(first);
+  if (opt.started) opt.started();
+  const bufs = [first];
+  for (let i = 1; i < names.length; i++) { const b = await get(names[i]); bufs.push(b); await append(b); }
+  // a loop is laid end to end a few times, so it plays on without a seek
+  const span = j.durs.slice(opt.from || 0, opt.to || j.segs.length).reduce((a, b) => a + b, 0);
+  // a browser holds about 150 MB of video in one buffer, so the larger sizes are laid down fewer times
+  const laid = Math.min(opt.repeat || 1, Math.max(1, Math.floor(110e6 / bufs.reduce((a, b) => a + b.byteLength, 0))));
+  try { for (let r = 1; r < laid; r++) { sb.timestampOffset = (opt.offset || 0) + r * span; for (const b of bufs) await append(b); } } catch (e) {}
+  if (ms.readyState === 'open') ms.endOfStream();
+}
+
+const SUN_START = 66 / 24;   // the loop's first 60 frames are its dissolve; the page opens just after it
+let sunMeta = { t0: '2026-11-21T00:04:58Z', dt: 100, fps: 24, frames: 806 }, sunT0 = Date.parse(sunMeta.t0);
+async function startSun() {
+  try { sunMeta = await fetch('sun/sun.json').then((r) => r.json()); sunT0 = Date.parse(sunMeta.t0); } catch (e) {}
+  if (reduced || Q.has('nosun')) return;
+  sunv.loop = true;
+  const go = () => { const p = sunv.play(); if (p) p.catch(() => {}); };
+  const begin = () => { try { sunv.currentTime = SUN_START; } catch (e) {} go(); };
+  sunv.addEventListener('ended', () => { sunv.currentTime = 0; go(); });
+  const saver = (navigator.connection || {}).saveData;
+  const want = !saver && heroR > 520 ? 2160 : 1080;      // the first 4-second piece is timed: a slow line falls back to 1080
+  try { await stream(sunv, 'sun', want, { slow: want === 2160 ? 3.2 : 0, started: begin }); }
+  catch (e1) {
+    try { if (want === 2160) await stream(sunv, 'sun', 1080, { started: begin }); else throw e1; }
+    catch (e2) { sunv.src = 'sun/sun_1080.mp4'; sunv.addEventListener('loadedmetadata', begin, { once: true }); sunv.load(); }
+  }
+}
+
+/* The landing: two loops, one under each line. Wind turbines off Copenhagen, then the open sea at sunset.
+   Each loop comes in several sizes. The page takes the smallest one that fills the screen's own lines. It steps down
+   a size if the first 4-second piece takes too long to arrive, or if the browser cannot play that size.
+   The wind film stops at 1440 lines in this preview, which may hold 256 MiB in all. On a 1440-line screen the larger
+   size brought the sea film 2.5 dB closer to its master and the wind film 1.8 dB, so the sea film got the room. */
+let filmState = 0, film2State = 0;
+const RUNGS = { wind: [1080, 1440], sea: [1080, 1440, 1620] };
+// lines of film on screen: a wide window draws the films 13.6% taller than itself, a tall one draws their full height
+const filmLines = () => Math.max(CH * (land ? 1.136 : 1), CW * 9 / 16) * Math.min(window.devicePixelRatio || 1, 3);
+function loopClip(v, name, reps, ready) {
+  v.loop = true; v.poster = `film/${name}_poster.jpg`;
+  v.addEventListener('ended', () => { v.currentTime = 0; const p = v.play(); if (p) p.catch(() => {}); });
+  const all = RUNGS[name], ask = +Q.get('film');
+  let k = all.findIndex((r) => r >= filmLines() * 0.94);
+  if (k < 0) k = all.length - 1;
+  const touch = matchMedia('(pointer:coarse)').matches, phone = touch && Math.min(screen.width, screen.height) < 600;
+  if (touch) k = Math.min(k, 1);                                  // tablets stop at the middle size
+  if (phone || (navigator.connection || {}).saveData) k = 0;      // phones and data-saving lines take the smallest
+  if (all.includes(ask)) k = all.indexOf(ask);                    // ?film=1440 asks for one size, for checking
+  const go = (i) => stream(v, 'film/' + name, all[i], { repeat: reps, slow: i ? 4.5 : 0, started: () => { v.dataset.rung = all[i]; ready(); } })
+    .catch((e) => { if (i) return go(i - 1); throw e; });
+  go(k).catch(() => { v.dataset.rung = 'file'; v.src = `film/${name}_720.mp4`; v.addEventListener('loadedmetadata', ready, { once: true }); v.load(); });
+}
+function startFilm() {
+  if (filmState) return; filmState = 1;
+  loopClip(film, 'wind', land ? 4 : 2, () => { filmState = 2; });
+  loopClip(film2, 'sea', land ? 4 : 2, () => { film2State = 2; });
+}
+const playing = (v, want) => { if (reduced && v !== sunv) want = false; if (want && v.paused) { const p = v.play(); if (p) p.catch(() => {}); } else if (!want && !v.paused) v.pause(); };
+
+/* ---------- one frame ---------- */
+let uT = 0, uS = 0, uV = 0, lastT = 0, lastSunTime = -1, lastSky = 0, shown = false, stillGone = false, asleep = false, gWind = null, gT = 0;
+const root = document.documentElement;
+let sunFresh = false, lastSunFrame = -1, sunTexR = 1080 / (2 * HALF), sunMipped = true, sunMinMip = true;
+const hasRVFC = 'requestVideoFrameCallback' in HTMLVideoElement.prototype;
+if (hasRVFC) { const tick = () => { sunFresh = true; sunv.requestVideoFrameCallback(tick); }; sunv.requestVideoFrameCallback(tick); }
+const readU = () => (window.scrollY || document.documentElement.scrollTop || 0) / Math.max(1, CH) / K;
+
+let frameCount = 0;
+function draw(now) {
+  frameCount++;
+  const dt = Math.min(0.1, (now - lastT) / 1000 || 0.016); lastT = now;
+  uT = readU();
+  if (reduced || Math.abs(uT - uS) > 1.6) { uS = uT; uV = 0; }
+  else {
+    const k = auto ? 40 : 22, c = 2 * Math.sqrt(k), h = dt / 3;     // critically damped: it eases in and out, never overshoots
+    for (let i = 0; i < 3; i++) { uV += (k * (uT - uS) - c * uV) * h; uS += uV * h; }
+    if (Math.abs(uT - uS) < 0.0003 && Math.abs(uV) < 0.0005) { uS = uT; uV = 0; }
+  }
+  // down on the ground the Sun, the Earth and the ride's words rest. The two films go on behind the glass,
+  // and the ground says which of them shows (window.__gfilm); the other one rests once the fade is over.
+  const down = uT > U.end + 0.25 && uS > U.end + 0.25;
+  if (down && asleep) {
+    const wind = window.__gfilm === 'wind';
+    if (wind !== gWind) { gT = gWind === null ? -1e9 : now; gWind = wind; root.classList.toggle('g-wind', wind); }
+    const mid = now - gT < 1800;
+    if (filmState === 2) playing(film, wind || mid);
+    if (film2State === 2) playing(film2, !wind || mid);
+    requestAnimationFrame(draw); return;
+  }
+  if (asleep) { asleep = false; root.classList.remove('landed', 'g-wind'); }
+  if (now - lastSky > 1000) { S = sky(Date.now() + clockOffset); lastSky = now; }
+  const r = ride(uS, S);
+  const cam = camera(S, r.psi, r.g);
+
+  // the Sun
+  const zs = Math.cos(r.psi), thS = Math.asin(Math.min(1, 1 / r.d));
+  const Rs = fpx * Math.tan(thS);
+  const sunOn = zs > 0.03;
+  const sx = r.pp[0] - fpx * Math.sin(r.psi) / Math.max(zs, 1e-4), sy = r.pp[1];
+  // the Sun's own film rests once the Sun is a point of light or behind the camera
+  if (sunReady && (Rs < 12 * dpr || Rs > 16 * dpr || !sunOn)) playing(sunv, sunOn && Rs > 16 * dpr && uS < U.clear);
+  // the Earth
+  const ze = -zs, thE = Math.asin(Math.min(1, 1 / r.q));
+  const Re = fpx * Math.tan(Math.min(thE, 1.45));
+  const earthOn = ze > 0.03;
+  const ex = r.pp[0] + fpx * Math.sin(r.psi) / Math.max(ze, 1e-4), ey = r.pp[1];
+  if (window.__tesla) window.__tesla(uS, ex, ey, Re, r, cam, earthOn);
+  BOD = [[sunOn, sx / dpr, sy / dpr, Rs / dpr * 1.12 + 26], [earthOn, ex / dpr, ey / dpr, Re / dpr * 1.1 + 22]];   // where the words must not sit
+
+  if (glOK && uS < U.clear + 0.05) {
+    const mips = Rs < sunTexR * 0.9;                    // only a Sun drawn smaller than its picture needs the smaller copies
+    const fr = Math.floor(sunv.currentTime * 24);
+    if (sunv.readyState >= 2 && (hasRVFC ? sunFresh : fr !== lastSunFrame)) {
+      gl.bindTexture(gl.TEXTURE_2D, sunTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sunv);
+      if (mips) gl.generateMipmap(gl.TEXTURE_2D);
+      sunFresh = false; lastSunFrame = fr; lastSunTime = sunv.currentTime; sunReady = true; sunTexR = sunv.videoWidth / (2 * HALF); sunMipped = mips;
+    } else if (mips && !sunMipped && sunReady) { gl.bindTexture(gl.TEXTURE_2D, sunTex); gl.generateMipmap(gl.TEXTURE_2D); sunMipped = true; }
+    if (mips !== sunMinMip && sunReady) { gl.bindTexture(gl.TEXTURE_2D, sunTex); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); sunMinMip = mips; }
+    gl.viewport(0, 0, W, H);
+    gl.disable(gl.SCISSOR_TEST);
+    gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+    const ppg = [r.pp[0], H - r.pp[1]];
+    let gain = lerp(1, 0.06, sstep(0.6 * RAD, 24 * RAD, thS));
+    if (earthOn) gain *= 1 - 0.8 * sstep(3 * RAD, 26 * RAD, thE);
+    if (nStars) {
+      const p = prog.star; gl.useProgram(p.p); gl.blendFunc(gl.ONE, gl.ONE);
+      gl.uniformMatrix3fv(p.u.uPrec, true, S.P);
+      gl.uniform3fv(p.u.uFwd, cam.fwd); gl.uniform3fv(p.u.uRight, cam.right); gl.uniform3fv(p.u.uUp, cam.up);
+      gl.uniform2f(p.u.uPP, ppg[0], ppg[1]); gl.uniform2f(p.u.uRes, W, H);
+      gl.uniform1f(p.u.uF, fpx); gl.uniform1f(p.u.uDpr, dpr); gl.uniform1f(p.u.uGain, gain);
+      gl.bindVertexArray(starVAO); gl.drawArrays(gl.POINTS, 0, nStars);
+    }
+    gl.bindVertexArray(fullVAO);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.enable(gl.SCISSOR_TEST);
+    if (sunOn && sunReady) {
+      const p = prog.sun; gl.useProgram(p.p);
+      const burn = 1 - sstep(14 * dpr, 64 * dpr, Rs), glare = 1 - sstep(26 * dpr, 190 * dpr, Rs);
+      const reach = Math.max(Rs * HALF * 1.01, glare > 0 ? 700 * dpr : 0) + 2;
+      const cx = sx, cy = H - sy;
+      const x0 = clamp(Math.floor(cx - reach), 0, W), x1 = clamp(Math.ceil(cx + reach), 0, W), y0 = clamp(Math.floor(cy - reach), 0, H), y1 = clamp(Math.ceil(cy + reach), 0, H);
+      if (x1 > x0 && y1 > y0) {
+        gl.scissor(x0, y0, x1 - x0, y1 - y0);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, sunTex); gl.uniform1i(p.u.uTex, 0);
+        gl.uniform2f(p.u.uC, cx, cy); gl.uniform1f(p.u.uR, Rs); gl.uniform1f(p.u.uHalf, HALF);
+        gl.uniform1f(p.u.uBurn, burn); gl.uniform1f(p.u.uSmall, 1 - sstep(8 * dpr, 34 * dpr, Rs));
+        gl.uniform1f(p.u.uGain, 1 + 0.85 * (1 - sstep(40 * dpr, 260 * dpr, Rs)));
+        gl.uniform1f(p.u.uGlare, glare); gl.uniform1f(p.u.uDpr, dpr);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+    }
+    if (earthOn) {
+      const p = prog.earth; gl.useProgram(p.p);
+      const cx = ex, cy = H - ey, reach = Math.max(Re * 1.16, 12 * dpr) + 3;
+      const x0 = clamp(Math.floor(cx - reach), 0, W), x1 = clamp(Math.ceil(cx + reach), 0, W), y0 = clamp(Math.floor(cy - reach), 0, H), y1 = clamp(Math.ceil(cy + reach), 0, H);
+      if (x1 > x0 && y1 > y0) {
+        gl.scissor(x0, y0, x1 - x0, y1 - y0);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, earthTex); gl.uniform1i(p.u.uEarth, 0);
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, cloudTex); gl.uniform1i(p.u.uClouds, 1);
+        gl.uniform2f(p.u.uPP, ppg[0], ppg[1]); gl.uniform2f(p.u.uEC, cx, cy); gl.uniform2f(p.u.uG, Math.cos(S.gshow), Math.sin(S.gshow));
+        gl.uniform1f(p.u.uF, fpx); gl.uniform1f(p.u.uER, Re); gl.uniform1f(p.u.uDpr, dpr); gl.uniform1f(p.u.uTex, earthReady === 1 ? 1 : 0);
+        gl.uniform3fv(p.u.uFwd, cam.fwd); gl.uniform3fv(p.u.uRight, cam.right); gl.uniform3fv(p.u.uUp, cam.up);
+        gl.uniform3f(p.u.uCam, cam.pos[0] * r.q, cam.pos[1] * r.q, cam.pos[2] * r.q); gl.uniform3fv(p.u.uSun, S.sun);
+        const T = window.__teslaGL || { p: 0, px: [0, 0], rr: [0, 0, 0, 0], ra: [0, 0, 0, 0] };
+        gl.uniform3fv(p.u.uWdc, WDC_E); gl.uniform2f(p.u.uWpx, T.px[0], T.px[1]); gl.uniform1f(p.u.uWp, T.p);
+        gl.uniform4fv(p.u.uRr, T.rr); gl.uniform4fv(p.u.uRa, T.ra); gl.uniform4fv(p.u.uRw, T.rw || [0.05, 0.05, 0.05, 0.05]);
+        gl.uniform4fv(p.u.uShr, T.shr || [0, 0, 2, 1]);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+    }
+    if (!shown && sunReady) { shown = true; canvas.classList.add('on'); setTimeout(() => { still.style.display = 'none'; stillGone = true; }, 1500); }
+  }
+
+  // the still picture follows the opening framing only, so it leaves as soon as the ride starts without WebGL
+  if (!glOK && !stillGone) still.style.opacity = String(1 - sstep(0.05, 0.6, uS));
+
+  // words
+  heroEl.style.opacity = String(1 - sstep(0.1, 0.5, uS));
+  heroEl.style.visibility = uS > 0.55 ? 'hidden' : 'visible';
+  escale.style.setProperty('--o', String(1 - sstep(0.04, 0.3, uS)));
+  escale.style.visibility = uS > 0.32 ? 'hidden' : 'visible';
+  cue.style.visibility = uS > 0.2 ? 'hidden' : 'visible';
+  cue.style.setProperty('--o', String(1 - sstep(0.02, 0.18, uS)));
+  for (let bi = 0; bi < beats.length; bi++) {
+    const b = beats[bi];
+    const a = land ? b.a : b.ap, bb = land ? b.b : b.bp;
+    const f = POS === 'off' ? (b.fx ? b.f : Math.min(0.26, 0.22 * (bb - a))) : Math.min(0.42, 0.38 * (bb - a));   // slow fade in, slow fade out      // short beats get shorter fades, so they are readable for longer
+    const o = sstep(a, a + f, uS) * (1 - sstep(bb - f, bb, uS));
+    if (o > 0 && !(b.o > 0)) placeBeat(b, bi);
+    if (o !== b.o) { b.o = o; b.el.style.opacity = o.toFixed(3); b.el.style.transform = POS === 'off' ? `translate3d(0,${(((a + bb) / 2 - uS) * 16).toFixed(1)}px,0)` : 'none'; }
+  }
+  for (const p of parts) { const pa = land ? p.a : p.p, o = sstep(pa, pa + p.f, uS); if (o !== p.o) { p.o = o; p.el.style.opacity = o.toFixed(3); } }
+  const ro = sstep(0.2, 0.55, uS) * (1 - sstep(5.05, 5.35, uS));
+  read.style.opacity = ro.toFixed(3);
+  if (ro > 0) {
+    const total = S.D - RSUN - REARTH, km = Math.min(r.km, total);
+    setText(rt, fmtTime(km / CKM)); setText(rk, fmtKm(km));
+    const dk = r.d * RSUN, near = (x) => Math.max(0, 1 - Math.abs(Math.log(dk / x)) / 0.13);
+    const pm = near(57.909e6), pv = near(108.21e6);
+    if (pm > 0) setText(rp, 'Crossing Mercury’s orbit'); else if (pv > 0) setText(rp, 'Crossing Venus’s orbit');
+    rp.style.opacity = Math.max(pm, pv).toFixed(3);
+  }
+  const tg = earthOn ? sstep(0.25, 0.6, ze) * (1 - sstep(14 * dpr, 46 * dpr, Re)) * (1 - sstep(U.turnB + 0.05, U.turnB + 0.45, uS)) : 0;
+  tag.style.opacity = tg.toFixed(3);
+  if (tg > 0) tag.style.transform = `translate3d(${(ex / dpr + Math.max(Re / dpr, 3) + 10).toFixed(1)}px,${(ey / dpr - 7).toFixed(1)}px,0)`;
+
+  // landing: the screen goes white as the light arrives, then the white clears on the ground
+  const wUp = sstep(0.16, 0.95, r.fall || 0), wDown = 1 - sstep(U.hit + 0.08, U.clear, uS);
+  let wo = 0;
+  if (uS >= U.near && wUp * wDown > 0) {
+    // where Copenhagen is on the screen: the white grows outward from there
+    const la = CPH.lat * RAD, lo = CPH.lon * RAD + S.gshow, cl = Math.cos(la);
+    const v = [cl * Math.cos(lo) - cam.pos[0] * r.q, cl * Math.sin(lo) - cam.pos[1] * r.q, Math.sin(la) - cam.pos[2] * r.q];
+    const vz = Math.max(dot(v, cam.fwd), 1e-3);
+    const bx = (r.pp[0] + fpx * dot(v, cam.right) / vz) / dpr, by = (r.pp[1] - fpx * dot(v, cam.up) / vz) / dpr;
+    const r0 = wUp * wUp * 150;                                   // in % of the way to the far corner
+    white.style.setProperty('--bx', bx.toFixed(1) + 'px'); white.style.setProperty('--by', by.toFixed(1) + 'px');
+    white.style.setProperty('--r0', r0.toFixed(1) + '%'); white.style.setProperty('--r1', (r0 + 44).toFixed(1) + '%');
+    wo = Math.min(1, wUp * 1.6) * wDown;
+    white.style.opacity = wo.toFixed(3);
+  } else white.style.opacity = '0';
+  // each word of the bar turns to ink where the white is really under it; on the way out the bar is light again
+  // as soon as the film shows through
+  let allInk = barItems.length > 0;
+  if (wo > 0 && uS < U.hit) {
+    const bx = parseFloat(white.style.getPropertyValue('--bx')) || 0, by = parseFloat(white.style.getPropertyValue('--by')) || 0;
+    const far = Math.max(Math.hypot(bx, by), Math.hypot(CW - bx, by), Math.hypot(bx, CH - by), Math.hypot(CW - bx, CH - by));
+    const r0p = parseFloat(white.style.getPropertyValue('--r0')) || 0, r1p = r0p + 44;
+    for (const it of barItems) {
+      const a = wo * clamp((r1p - 100 * Math.hypot(it.cx - bx, it.cy - by) / far) / (r1p - r0p), 0, 1);
+      it.el.classList.toggle('ink', a > 0.5); allInk = allInk && a > 0.5;
+    }
+  } else {
+    const ink = wo > 0.22;
+    for (const it of barItems) it.el.classList.toggle('ink', ink);
+    allInk = ink;
+  }
+  bar.classList.toggle('inkd', allInk);
+  const fo = uS > U.filmOn ? 1 : 0, cut = sstep(U.cut - 0.11, U.cut + 0.11, uS);
+  film.style.opacity = String(fo);
+  film2.style.opacity = (fo * cut).toFixed(3);
+  veil.style.opacity = (sstep(U.hit + 0.15, U.clear, uS)).toFixed(3);
+  shade.style.setProperty('--film', veil.style.opacity);
+  canvas.style.visibility = uS > U.clear + 0.05 ? 'hidden' : 'visible';
+  if (uT > 2.2) startFilm();
+  if (uT > 0.2 && glOK) loadEarth();
+  // each loop runs only while it can be seen, with a little lead so it is moving when it appears
+  if (filmState === 2 && (uS < U.near || uS > U.near + 0.2)) playing(film, uS > U.near + 0.2 && uS < U.cut + 0.5);
+  if (film2State === 2 && (uS < U.cut - 0.9 || uS > U.cut - 0.7)) playing(film2, uS > U.cut - 0.7);
+  const away = 1 - sstep(U.end - 0.55, U.end - 0.2, uS);
+  col.style.opacity = away.toFixed(3);
+  // the first frame down on the ground is drawn in full, so the stage is left as the landing leaves it; then it rests
+  if (down) { asleep = true; gWind = null; playing(sunv, false); film2.style.opacity = ''; root.classList.add('landed'); }
+
+  requestAnimationFrame(draw);
+}
+
+/* ---------- start ---------- */
+let ready = false;
+const arrive = () => { if (ready) return; document.documentElement.classList.add('ready'); setTimeout(() => { ready = true; }, 700); };
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(arrive, 250));
+setTimeout(arrive, 2600);
+layout();
+addEventListener('resize', layout);
+if (still.complete && still.naturalWidth) still.classList.add('in'); else still.addEventListener('load', () => still.classList.add('in'), { once: true });
+$('again') && $('again').addEventListener('click', () => { stopAuto(); scrollTo(0, 0); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} if (!reduced) setTimeout(playRide, 400); });
+
+/* the ride can also play by itself: one steady move from the Sun to the ground. Any touch of the page hands control back. */
+let auto = null;
+function stopAuto() { if (auto) { auto.off = true; auto = null; } }
+function playRide() {
+  stopAuto();
+  const from = window.scrollY, to = U.end * K * CH, me = auto = { off: false };
+  const dur = 79000 * Math.max(0.05, (to - from) / to), t0 = performance.now();
+  const step = (now) => {
+    if (me.off) return;
+    const t = clamp((now - t0) / dur, 0, 1), e = t < 0.06 ? t * t / 0.12 : t - 0.03;      // a soft start, then constant speed
+    window.scrollTo(0, from + (to - from) * Math.min(1, e / 0.97));
+    if (t < 1) requestAnimationFrame(step); else auto = null;
+  };
+  requestAnimationFrame(step);
+}
+$('play') && $('play').addEventListener('click', playRide);
+for (const ev of ['wheel', 'touchstart', 'mousedown']) addEventListener(ev, (e) => { if (!e.target.closest || !e.target.closest('#play, #again')) stopAuto(); }, { passive: true });
+addEventListener('keydown', (e) => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' ', 'Escape'].includes(e.key) && document.activeElement !== $('play')) stopAuto(); });
+if (glOK) {
+  try {
+    initGL();
+    loadStars().catch(() => {});
+    loadImage('sun/poster_1080.jpg').then((im) => { if (!sunReady || lastSunTime < 0) { upload(sunTex, im); sunReady = true; sunTexR = im.naturalWidth / (2 * HALF); sunMipped = true; } }).catch(() => {});
+  } catch (e) { glOK = false; }
+}
+if (!glOK) document.documentElement.classList.add('nogl');
+startSun();
+setTimeout(() => { if (glOK) loadEarth(); }, 1200);
+setTimeout(startFilm, 9000);
+window.__place = (lat, lon, r, cam) => {
+  const la = lat * RAD, lo = lon * RAD + S.gshow, cl = Math.cos(la), P = [cl * Math.cos(lo), cl * Math.sin(lo), Math.sin(la)];
+  const v = [P[0] - cam.pos[0] * r.q, P[1] - cam.pos[1] * r.q, P[2] - cam.pos[2] * r.q], vz = Math.max(dot(v, cam.fwd), 1e-3);
+  const front = dot(P, [cam.pos[0] * r.q - P[0], cam.pos[1] * r.q - P[1], cam.pos[2] * r.q - P[2]]) > 0;
+  return { x: (r.pp[0] + fpx * dot(v, cam.right) / vz) / dpr, y: (r.pp[1] - fpx * dot(v, cam.up) / vz) / dpr, front, dpr, H, sun: dot(P, S.sun) };
+};
+window.__ube = { K, get state() { return { frames: frameCount, uT, uS, W, H, dpr, land, d0, glOK, nStars, sunReady, earthReady, filmState, film2State, sunTime: sunv.currentTime, sunReadyState: sunv.readyState, lat: S.lat, lon: S.lon, D: S.D, R: S.R, gst: S.gst, sun: S.sun, pole: S.pole, P: S.P }; }, sky, ride: (u) => ride(u, S), camera };
+requestAnimationFrame(draw);
+})();
+</script>
+<script>
+/* ---------- the ground: the bar, the film behind the glass, the lines over the film, one kilo of tomatoes, the owners ---------- */
+(() => {
+'use strict';
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const RMQ = matchMedia('(prefers-reduced-motion: reduce)'), RM = RMQ.matches;
+const narrow = () => innerWidth <= 760;
+
+/* the bar turns to glass on the ground, and the stop you are at is underlined */
+const bar = $('bar'), ground = $('ground');
+const links = [...bar.querySelectorAll('nav a[href^="#"]')], stops = links.map((a) => $(a.getAttribute('href').slice(1)));
+const filmed = [...ground.querySelectorAll('[data-film]')];
+const says = [...ground.querySelectorAll('.gap')].map((g) => ({ g, s: g.querySelector('.say'), o: -1 })).filter((q) => q.s);
+function barState() {
+  const gt = ground.getBoundingClientRect().top, vh = innerHeight;
+  bar.classList.toggle('glass', gt <= vh * 0.5);
+  let cur = -1;
+  if (gt <= vh * 0.5) { let best = -Infinity; stops.forEach((s, i) => { const t = s.getBoundingClientRect().top; if (t <= vh * 0.5 && t > best) { best = t; cur = i; } }); }
+  links.forEach((a, i) => { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  // which film is behind the glass: the one named by the last part whose top has passed the lower middle of the screen
+  let f = 'sea';
+  for (const el of filmed) { if (el.getBoundingClientRect().top <= vh * 0.6) f = el.dataset.film; else break; }
+  window.__gfilm = f;
+  // a line over the film comes up once the glass above has cleared it, and goes before the glass below arrives
+  if (!RM) for (const q of says) {
+    const r = q.g.getBoundingClientRect();
+    const o = r.bottom < 0 || r.top > vh ? 0 : sstep(0.36 * vh, 0.1 * vh, r.top) * (1 - sstep(vh, 0.8 * vh, r.bottom));
+    if (o !== q.o) { q.o = o; q.s.style.opacity = o.toFixed(3); }
+  }
+}
+
+/* ---------- the tree: one kilo, opening across the whole width ---------- */
+const L = (n, c) => ({ n, c });
+const TREE = L('One kilo of tomatoes', [
+  L('Sell', [L('Shop electricity', [L('Power station', [L('Steel'), L('Gas')]), L('The grid', [L('Copper'), L('Steel')])]),
+             L('The shop', [L('Concrete', [L('Cement kiln'), L('Electricity')]), L('Glass', [L('Gas'), L('Electricity')])])]),
+  L('Deliver', [L('Diesel', [L('Refinery', [L('Steel'), L('Electricity')])]), L('A smaller lorry', [L('Steel', [L('Electricity'), L('Iron ore')])])]),
+  L('Store', [L('Depot electricity', [L('Wind turbines', [L('Steel'), L('Fibreglass')])]), L('The depot', [L('Steel', [L('Electricity'), L('Coke')])])]),
+  L('Truck', [L('Diesel burned', [L('Crude oil', [L('Drilling rig'), L('Steel')]), L('Tanker', [L('Steel'), L('Fuel oil')])]),
+              L('Making the diesel', [L('Refinery', [L('Steel'), L('Electricity')])]),
+              L('Lorry and road', [L('Steel', [L('Electricity'), L('Iron ore')]), L('Asphalt', [L('Bitumen'), L('Gravel')]), L('Tyres', [L('Rubber'), L('Steel')])])]),
+  L('Pack', [L('The box', [L('Paper mill', [L('Electricity'), L('Steel')]), L('Wood', [L('Forestry'), L('Diesel')])]),
+             L('Packhouse electricity', [L('Power station', [L('Steel'), L('Gas')])])]),
+  L('Grow', [L('The greenhouse', [L('Plastic film', [L('Oil'), L('Electricity')]), L('Steel frame', [L('Electricity'), L('Coke')]),
+                                  L('Fertiliser', [L('Natural gas'), L('Electricity')]), L('Water pumps', [L('Electricity'), L('Steel')])]),
+             L('Kilos lost')]),
+]);
+// Steel and energy close the loop. Every other material at the end of a branch is followed one step further back, to the loop
+// sector its supply chain reaches first. Worked out on EXIOBASE 3.8.2 (2011, 200 products x 49 regions) with capital goods inside
+// the chain: paths are followed until they first touch steel or an energy product (fuels, electricity, heat), and each first touch is
+// weighted by the energy it carries. Every material reaches energy first, 83 to 98 %. Drilling rigs split, 48 % steel by energy and
+// 62 % by money, so they get both. Script and numbers: project files, model-data/tree_links (10 Dec 2026).
+const UP = { 'Drilling rig': ['Steel', 'Energy'] };
+const UP_DEFAULT = ['Energy'];
+(function grow(n, d) {
+  if (n.n === 'Electricity' && !n.c) n.n = 'Energy';
+  if (n.c) n.c.forEach((c) => grow(c, d + 1));
+  else if (d === 4 && n.n !== 'Steel' && n.n !== 'Energy') n.c = (UP[n.n] || UP_DEFAULT).map((u) => L(u));
+})(TREE, 0);
+const NS = 'http://www.w3.org/2000/svg', svg = $('tree'), tg = $('tg'), tT = $('treeTrack');
+const el = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); (parent || tg).appendChild(e); return e; };
+const nodes = []; let leaves = 0;
+(function walk(n, d, p) { n.d = d; n.p = p; nodes.push(n); if (n.c && n.c.length) { n.c.forEach((c) => walk(c, d + 1, n)); n.y = (n.c[0].y + n.c[n.c.length - 1].y) / 2; } else n.y = leaves++; })(TREE, 0, null);
+const heads = ['The kilo', 'Six steps', 'Made of', 'Made of', 'And so on', 'Back to the loop'].map((t) => { const e = el('text', { class: 'hd' }); e.textContent = t; return e; });
+const edges = tg.appendChild(document.createElementNS(NS, 'g')), dots = tg.appendChild(document.createElementNS(NS, 'g'));
+nodes.forEach((n) => {
+  if (n.p) n.path = el('path', { class: 'ed e' + n.d, pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 }, edges);
+  n.g = el('g', { class: 'nd d' + n.d + (/^(Steel|Energy)$/.test(n.n) ? ' se' : '') }, dots);
+  n.dot = el('circle', { r: 3 }, n.g);
+  n.t = el('text', {}, n.g);
+  if (n.d === 0) {
+    n.t.setAttribute('text-anchor', 'end');
+    [['One kilo', -4], ['of tomatoes', 28]].forEach(([w, y]) => { const s = el('tspan', { x: -16, y }, n.t); s.textContent = w; });
+  } else n.t.textContent = n.n;
+});
+const defs = el('defs', {}, svg), mk = el('marker', { id: 'ah', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto' }, defs);
+el('path', { d: 'M0,0 L10,5 L0,10 z', style: 'fill:var(--gold)' }, mk);
+const loop = el('g', { opacity: 0 });
+const lh = el('text', { class: 'hd', 'text-anchor': 'middle' }, loop); lh.textContent = 'The loop';
+const lc1 = el('g', { class: 'loopc' }, loop), lc2 = el('g', { class: 'loopc' }, loop);
+el('circle', { r: 40 }, lc1); el('text', { 'text-anchor': 'middle', dy: 5 }, lc1).textContent = 'Steel';
+el('circle', { r: 40 }, lc2); el('text', { 'text-anchor': 'middle', dy: 5 }, lc2).textContent = 'Energy';
+const la1 = el('path', { class: 'loopa', 'marker-end': 'url(#ah)' }, loop), la2 = el('path', { class: 'loopa', 'marker-end': 'url(#ah)' }, loop);
+const tot = el('text', { class: 'tot', 'text-anchor': 'middle' }, loop); tot.textContent = '12,151 kWh';
+const tots = el('text', { class: 'tots', 'text-anchor': 'middle' }, loop); tots.textContent = 'one person, one year';
+let W = 0, H = 0, colW = 230, X0 = 46, needW = 0;
+function layout() {
+  const r = svg.getBoundingClientRect(); W = r.width; H = r.height; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const tk = clamp(Math.min(W / 1500, H / 520), 1, 1.5); svg.style.setProperty('--tk', tk.toFixed(3));     // large screens get larger words
+  X0 = (narrow() ? 140 : 168) * tk;
+  const loopW = (narrow() ? 200 : 290) * tk, lab = (narrow() ? 74 : 110) * tk;
+  colW = Math.max((narrow() ? 172 : 170) * tk, (W - X0 - lab - loopW) / 5);      // all of it fits on a wide screen; narrower screens pan
+  needW = X0 + 5 * colW + lab + loopW;
+  const topY = (narrow() ? 52 : 58) * tk, botY = 22, rowH = (H - topY - botY) / Math.max(1, leaves - 1);
+  nodes.forEach((n) => { n.x = X0 + n.d * colW; n.yy = topY + n.y * rowH; });
+  nodes.forEach((n) => {
+    n.g.setAttribute('transform', `translate(${n.x.toFixed(1)},${n.yy.toFixed(1)})`);
+    n.dot.setAttribute('r', ([8, 5.5, 4.5, 3.5, 2.6, 2.6][n.d] * tk).toFixed(2));
+    if (n.d > 0) { n.t.setAttribute('x', 9 * tk); n.t.setAttribute('y', (n.d < 3 ? 5 : 3.5) * tk); }
+    else n.t.querySelectorAll('tspan').forEach((s, i) => { s.setAttribute('x', -16 * tk); s.setAttribute('y', [-4, 28][i] * tk); });
+    // a branch leaves from the end of its parent's word, so no line runs under a word
+    n.ex = n.x;
+    if (n.d > 0 && n.c && n.c.length) { let w = 0; try { w = n.t.getComputedTextLength(); } catch (e) {} n.ex = Math.min(n.x + (9 + 7) * tk + w, n.x + colW - 26 * tk); }
+  });
+  nodes.forEach((n) => { if (n.p) { const a = n.p, mx = (a.ex + n.x) / 2; n.path.setAttribute('d', `M${a.ex.toFixed(1)},${a.yy.toFixed(1)} C${mx.toFixed(1)},${a.yy.toFixed(1)} ${mx.toFixed(1)},${n.yy.toFixed(1)} ${n.x.toFixed(1)},${n.yy.toFixed(1)}`); } });
+  heads.forEach((h, d) => { h.setAttribute('x', d ? X0 - 4 + d * colW : X0); h.setAttribute('text-anchor', d ? 'start' : 'end'); h.setAttribute('y', 26 * tk); });
+  const lx = X0 + 5 * colW + lab + loopW / 2, ly = H / 2 - 10, sp = (narrow() ? 60 : 76) * tk, R = 40 * tk;
+  lh.setAttribute('x', lx); lh.setAttribute('y', 26 * tk);
+  loop.querySelectorAll('circle').forEach((c) => c.setAttribute('r', R)); loop.querySelectorAll('.loopc text').forEach((t) => t.setAttribute('dy', 5 * tk));
+  lc1.setAttribute('transform', `translate(${lx},${ly - sp})`); lc2.setAttribute('transform', `translate(${lx},${ly + sp})`);
+  la1.setAttribute('d', `M${lx + 31 * tk},${ly - sp + 27 * tk} C${lx + 72 * tk},${ly - 20 * tk} ${lx + 72 * tk},${ly + 20 * tk} ${lx + 33 * tk},${ly + sp - 31 * tk}`);
+  la2.setAttribute('d', `M${lx - 31 * tk},${ly + sp - 27 * tk} C${lx - 72 * tk},${ly + 20 * tk} ${lx - 72 * tk},${ly - 20 * tk} ${lx - 33 * tk},${ly - sp + 31 * tk}`);
+  tot.setAttribute('x', lx); tot.setAttribute('y', ly + sp + 84 * tk); tots.setAttribute('x', lx); tots.setAttribute('y', ly + sp + 106 * tk);
+}
+const START = [0, 0, 0.12, 0.3, 0.46, 0.62], LEN = 0.14, CAPS = [0, 0.12, 0.32, 0.6, 0.8];
+const capEls = [...$('tcap').querySelectorAll('.c')];
+function setCaps(p) { let k = 0; CAPS.forEach((t, i) => { if (p >= t) k = i; }); capEls.forEach((c, i) => { c.classList.toggle('on', i === k); c.querySelectorAll('a').forEach((a) => { a.tabIndex = i === k ? 0 : -1; }); }); }
+let panX = 0;
+function drawTree(p) {
+  const o = [1, 1, 0, 0, 0, 0];
+  for (let d = 2; d <= 5; d++) o[d] = RM ? 1 : clamp((p - START[d]) / LEN);
+  const q = RM ? 1 : clamp((p - 0.8) / 0.1);
+  nodes.forEach((n) => {
+    n.g.style.opacity = o[n.d];
+    if (n.path) n.path.setAttribute('stroke-dashoffset', (1 - o[n.d]).toFixed(3));
+    if (n.g.classList.contains('se')) n.g.classList.toggle('lit', RM || p >= 0.6);
+  });
+  heads.forEach((h, d) => { h.style.opacity = o[d]; });
+  loop.setAttribute('opacity', q.toFixed(3));
+  const f = 1 + o[2] + o[3] + o[4] + o[5] + q;                        // how far right the tree has opened, in columns
+  const far = Math.max(0, needW - W), base = clamp(X0 + f * colW + (narrow() ? 72 : 150) - W, 0, far);
+  const want = base + (far - base) * q;                      // once the loop is drawn, pan all the way to it
+  panX = RM ? want : panX + (want - panX) * 0.18;
+  tg.setAttribute('transform', `translate(${(-panX).toFixed(1)},0)`);
+  setCaps(p);
+  return Math.abs(want - panX) > 0.5;
+}
+
+/* ---------- 8,300,000,000 owners: 8,300 points, one for every million people, placed where people live.
+   On first sight they light in order of their distance from Middelgrunden, off Copenhagen. ---------- */
+const rnd = (a) => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+function sprite(r, rgb, a0, a1) {     // a soft round light, r in device pixels
+  const c = document.createElement('canvas'), n = Math.max(2, Math.ceil(r * 2)); c.width = c.height = n;
+  const g = c.getContext('2d'), gr = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
+  gr.addColorStop(0, `rgba(${rgb},${a0})`); gr.addColorStop(.42, `rgba(${rgb},${a1})`); gr.addColorStop(1, `rgba(${rgb},0)`);
+  g.fillStyle = gr; g.fillRect(0, 0, n, n); return c;
+}
+const MD = 'CA8CKB4Y8BHAiZJAsaBAlkBDA9XDAteFC2ZF4MBCoZ8B3BCAmfDFlXkCKB1CpCBD6XvCCGBG6XCsCBABtBBAyYBGlYSBbSDqDBAvbBB1XgBBCrYqEnEBBnXgBBAvdBCjY7FvEBAvbBC4Z7DXBDnW8DzBrCBDwZvBlCeBB0XuDBEjW1BnEoCoDBJkYkDLJGLbsDOiBBR-VBDgCiDBABAAABABIjBrBlEBPgYBjBNyBCBAAABAtBN0B_CBFpWuB0B7B4BnCBHzVrEKiB2CFwBnBBJ7VHGCrBoEkBPlCmBBF1VlDIsChC_DBD5XgBgBnBBIsWiCD1CCdKBCBJoWBFoBE9BHLhH-BBKpI8NBBEnBECnBQPBVpIkNICMBBBBCB6BGNOtBH8BeJRyCBL3VUfDGGhBOahCVCBH3VQDFWnCpCKBNsVbBDnBEPBLLKnC8B6DBWoWDBDILBCDGIOBBEZSGLGxCTgGBOlWOOCBCFHIEVGKB_GBJtWTBBFFIqB3BnDBchWCCEFABAABABSCFDCCCNMLM9BMbBgCwHBdlWBFBBBBAABDCJDHCBBBBLIVGOkC9DmB_F4BBNnI0OGECDBTIDKR5BIBUiWIFCQACBEDBBWGNGJgCiB9C_EBRzHVI7NLECBBINDKGLnBRMBM7VjBCQCNcoBGBA0JwCBSnXBHDGCPBEMCCCIHDbUoKBNqKS8LFNHmBBHFMGrB0EBG8G3QDlB3BIYBNjHoPIONDKBJbPMHLBOkHBvPFPEGCVIBJHK4MBRmHyPABAAAAABaCICUfEvBBQkP1HBOGCDBIePGtBRUDoLBRhH-ONJFKVCCHSIDlBVGHgLBU4MvJCOXIICJGBBVYDMJREvImCBI6HqQYVrB0G0ECFBRlHBB7OKGWECCFeJdxBGI7KBOsN6IVYKQHIK5BPwKBNNBSmHBnE7KlBDBFiBWOGNXHpFvCzCnBBMwKjD5J3CEJGzLBFJCDBJwIvOCEFUQQGjNBLyH2BrNhC2BBlCtJGBGLBPwNbgIdaHXIEIGyBEoHpDhBBPsWXODDHLGEFY1MFAARBclHBsE2BBByJEDCNCBCCCGGNiBGnH0EENCABBBXkH2DmCCHDpJTLBABHDCecHgC9JIGELBO8KrMHALtByBFKFK_BnHnBYBPjHoDPzLESLFKiBCSGgBa3KBP_G8DBdW_BsJBmBL6BsKIKIKBU6MG4JcKZNTBAFaoBjFGKyECCUSBLgJuCyMYiBItBKgFUzEUBXzKUpBCBlB9IMEXdOEpHZBAA2EBAAFABhB-HzDNTABAAABAYM4HKTIWCNCJNR8CfYuBlGLGFDnCBZtMDBIqJBEVBHBaFtBhCQK5B1BIH4FEDH1BBVpLGBGQIFBLRoIZoDuCBqCxBUqFmBeLBWvLBJNMCa-HdRkBlBbpClDON3FGIJErBBQ-KfDDmBKiKTkBBO0CpB9HLI_BBPwLRBBBvBA9HX8CCyCvDoGLNBWoH6DNCAqBFQDB6H1CEFRV5F9FDSCJPBbwI-CCBAAAZjBHpIkCABAIG4I4DWGBAAAACCBYvLBBCDRBBfKwIKMBBrB9DBHrEF3EEIBBavKdOMESNCBrJBAAnCWIF5BlCpBQWtEWJKRB0BvIrCnBHGWDmIABmB0BJSGFUBAAAAAABAABTKwByCABBHEsESBESHHDBBCBBBMIBnBiMGFSEEABAAAACC8KBABUTSBBApBRlCEVJGCE8EAMLUCbBuBwIc1DFBABAAAABCiITBCvBVELVcDWJiBEHT4BHICjBuDEABQEMGEBHnCBe0LLVIKyIIABA2CPeELxBTAjBxBCC7EFQDWEEM6BBtBxI9CWKCDPBBDqIR4DJBPBJkBBS6BEJJR0CvBcBCJBAABDCBDDCRDEKB0BrJCgBqBBHFeBABoITd0BYqBBBgBMLG0C0DhCGAABAAAAAAAAABABBDCBEQDKDyBEBesJ7BCKsBCtJ4CWGND9BmCDCmBzEMBCBCDADCJCMDBT0KDhCFxJA7D4Ed9DUFKDDCEQMGBjBnH2BgDBcCBmJYZ-DrDoB8CnBJMCBCBBAAAAABABBPBPBBBjBrHhCdNQbZBAHhGnCByEgBhBHyCQByESHJBBDEBAQAAQD7BBaqHI1D1BvIBkBiCyBSQIJEzCVe4EBDCBDCgBCHBdoH-D0ByJChCtBAADMPOhBJtCDmERgBCCBDBDfD6BCBcnH2DcEvK5BFfFB1EOJqBzDNQCCABABBCDCnB5BBkBmHACD0C-LDuDBrBLNFNFBrBEApBEkEMbBAAEEECFnBDsBBHBpBmHBxESQ-INDkCwBINoEqFIBECHCBCEECCICBBUABAAAABAAAABpBnHBhELfgJByCddhByBDBlCX-EGCBHBCDBIFCCRBAAAAABAABtBHBoBpHtDsBTJ7I_BTgCUFHBODDHjB6BpBD2CKKQECKCBCBEDDFDHTBGBpB2KagBOB_IIWACaABRhCODGPGOkByBO9DRiBCBCDDBCBBCCCDFVB5BoHIvBuDwJeBABEBHBDCEG-CHHCDQDFiB8BEgEDBKdEFBCCCDBABACBBCCDCDWEkBCCJBlBmMwJhBCCDnDfCtBQZD6FMFKDCBBBCCICCEBBbAHeICBEB6ByHRABnCFlBlKZBPCCEEG_BtBDAWFZECCgBQqBzDBBAeCEBEBBDCCBCBCGBDAAcEnBFBBBB5B2LJOIlJTCCOMPnDBLQDIOECABBkCFlEFdJCCCBDDDDDBCcECABnBDABAAABAAABDBiCpLXTBEgJVaCSkDlBLMBABABABcEYZCjEFFGGBHGBCDBCBCBDCqBbEIBAABAAAAAAAABAAABABBwB0HxBmBQtBFqJEqBNiESWDmBtBQpDBRDJKBCBCCBCCCBCIlBDSDIBKAABAAADB3BoLTR2JLFDmBmDCgBrCQRhEHPECDCDBCBCDCCBCDBBBBEbBBHBAAOMBCCAABBECDB9BuIwCD0BlJRFQapDcRCKoCHCGCgEDMDCDDDBCBAAACBDDBBCBCCBGcHOHDBCABAABDBBDCByBmKvBQH8JrENCiEALBBI2DDFHEBCFGBACCBBDBDEDCCCBpBTEBAAABAAABGB0B1HBD8NIiFrBLvCAFDCBBCCCmEBBCBBBAABAMFBBBCCCBCCBADCCCBxBDCDGEB5BzHDABABCyDRCB0JBFFZGTtDkBKeeZMBBBBCCEBBB5DLCBABCCHDBBDCCCDDCFC-BDBzB2HBABBBD6DGB2JFC9BlDBAAQeiCVKBAEDDCCB1C2BMBBCCDCDBEBBBDCBrBFFB4B2HCDUpBjCDBHO9IAABBB3ByDBCBAfBASIsCCHCBBADE3DEdCCBCBBCDCCBFBADqBABBuB5HVC-BjBQsJDS7EDBAfBAAB4BHZDPHBBBGoEJBHBDCCBCBHCGZPBFRBgB7HW6BBjCnPHEFYtCDFGhECCSCBFCCBFDCGBCCoBHBpB6HBV7BBBQzB2L2C1BQzBRFGFDCCCEgEFBHCBCCDDCBBCDIEoBBCBtB7HBGoCCNe1IiBHT8B4CCBBfCFXwCGDBBBB7DCUFDGCCCCCBBCDEBClBBmB7HBJP2BdkK2C6CoBEFPuCCCBDCCCBBBBEuECMGEECBBBBBCBtBoMoJDIgFAACBChBfyCCCCABBCBE6DDCQBBECECEIABAAABBCCBBBBvB_LrJE1B3DBBBCAiBCmBjCHDBCCBB1CTUBDSDMECBAABEBDBABABBBDjBDBzBlJBAObC_KEvD6B0B5CHBCBCBBAABBBDBCFsDBDKHNBEHECBBBCCBBABABBCBnCkMjOBCBCCCICDHgBDdxBcBBAAABDAABAABDBBBxDBGBEHCKJBGDDDACCBBBBBAABABABAAAAAABAABlCrLlK3DgBAAAABABBBBBABBH2BHK-BODEDCBBBBBEECrDBBCEEBDCTDGHEJBABBABAAAAAAABAAABjBB3BvL1OGABABABABBBpCtBRUDCCDBDDCBBBCFnDABBBBFKEPCDJCCDDCBBBBBBBCBnCpKF7KiFBABABBwBMDBF4CFCBBCBCFCBBBpDBBABAAAAABEBCCBBCDKCCBDCCBAABAAAAABCCFBNBBBBzB8IjCERUhJD_EBABkD1BIBBCCFDCFCCCjDDFBEBFNDCCBCDACBDDCLBAABAKBjCoKJCTSSwMwBCAAAAAABAAAAAAABCanBsBdQBCAABDCCBFDCCCCGiDCCFGFDLIDBEJFCABBBBBBBsBxKBUlPBABAEtELDCCBCBNCCBABBDiDECEBBCBSDBEIDHGEDBABqBmKLBB3BiO0CCDmCCCHEDCCBCBDGF8CDCBEABAAEEILFDCRDCBB2BlKBOwNmCBB3BLBBMsCDBCFFCFBDCBBBBCL1BZKDCCCBBBDDFDHBBDEICLBCAHBiBzI0DkOBhFIIFCBBBDBDDiBMtBGCDVCFBDICDBGDFBBmBlMmOkFMHBBABBBBBBBABBBCgDCCBBEEQDDCHCDICEBEB6BnJiDBhO9ECVBDAABAAAAAAAABAAAAAAABABBCBBBCBDBH4BwBECHCBIEAABDBCDLBBqBqMDhI8FrDrBCBCEQEDDBAABABBBDCABBF6CFJFEIBEDKDGHFBByBkMDCpIYgFB2C4BOCMKDBCCBBCBBEBEDGCkCEIDDBYDAABCDEBCEDLAABCBoB7JpCBlOpCX1BBDBFWCECBBBCDCBCCoBrBNIECKFBFCDCCQABB0BhKqQ3EEQECEDBCBBCCBBCCBCCBCDCCDBAAABoBdHHCAMBFCCCBCBGMDFBBwBmMI9NB7DZDPCGDBEDBCBCCBBBDBCBCCBBBFHEFWBChBGBIKECCFSLBxBgYsCBwECCXGCECBBABBCDCBCBBCBBBCBCBBEKWGjBCFEQDDBDEDEQDB8BoMlOKmFBABCECCBDCBBCAABCBBBBBBBBABBBBBCCBJBKHHESHDIODGCECBBCGKGCBiCvM-NBBtBbXxBBSEEFCCEBDBCDBBBBBCCCBBBCBBBABBBBDBBCBDBCCHCDDBqBCDCBABEOCEOBiC_ICuDgOoCBC-BKTPLBBABCDBBBBCBBBABBBABABBBABBBCCEBCCDCBEBBEBkBDCHCCSLGBHHhBBvCmKBBhCGhOCR3BXMjBBDLEGCDEEDBDCBBCBCBCDBBBCABBBBABBBABBBBBBBBBCBBBCBCBCBDYNPBQKCCIPBAhBBkC6IjBBABLkCBuSFVDIEFICCBBBBABBBACBBBABBABBBBBBBCBCBBBBBCEFCcOVJDDCBFCBDDHEBjCrJHMBvCjOBAsCxBUOMLFBDBDBBCBBCCBCBBAABABBABABBBBBBBBCBBBBBIhBCDEIBCKIQFGMBBiC7J7RnBRZaADBHJCBCECKKBBBABBBBABABBBBBBBBBBBBBBBBBBBBBBDBRBISGKJODPKFBBBpC6MrPIQBPvBAFBIIMFECECCBECBBBBDBBBBCABBBCBBADBDBBBBBCCDCUHOABDBHTICVDBIBAABAABBwCiJpTBgBCCqBBABAAAAAAAAAABKNMFEDIECDCBBBBBBBCDDBBBDBACBBBBDBCBDXJGBNEGLIFIEBCAABIBABABB4B0awBBEFPlCGFDCFCCCBIMENBDCBCCBBBBBBCBBBBBBCBBBCEiBBaFBJLICABBBtBtbdlB_BXEBGDCCDDBEDCCCBDBBBBBBBABBCBBBBCZSFQFITIKB1B2IqWCOBFDEDNMGBBEDCECBBBBCBBBAABBBBJCGGLCMFSMGDDCGCBKBAAB1B8J2QgFFBCGDBDDHUCBBCDBBBBBBBBCBAAAAAAAAABABABBCDSVVIIRCENBgCnJcgTV2BDECFCLDDHKCCCCBBBABBBCBCBBBBBBAAAAAABABABwBHEOEHDBBFDDBBABBJDB4ByfBFEJMBGCDIECCCBBBADBBBBBBBABcFFICDGEJCECHCBCBCEBBABABABPBqCuJ4CBxP_BxBHBCAAACCCCFBDCBFEGKDDCDCDBBBBBBCBBBBBBC_BDGFCDCBAAAAABAAAAAABABAACAIAQB_B0b4DFBAAAEDGDJCCNLBBDBCBBABBBCBBBBBBBBD6BFBDCCCHCBAABABABAABABBDCBQBwCmMC1IrKLBBDCCCBBAENGJDBFBEBBABAAAAAAAAAAAABABBBBCBDCBLERIaBGFBDDABACAAAABAAAAAABCWAAB9B3JRoC8O7DEIBADDJEBLGBEOBBBABABAAABBECCEAAABCRaOEDDCBBCHBBBCBAAAAAaBgB8JlCN8SCCCDCIOLCLDCDDBBBBDDCTDSNEEXHBnB2JFB4C4O5DIGBDFDBFEGBHCECHCDCBBCOBJHlBQCBCCDBBXkK1CzO8DDEKbFCFMFCNOCVODLJBCBjB4C0GHFQ8MoEDD3BsCCBDEHCDCBDCCBViBiBGCCFGEBBBBoB5JKmBL5P8DDDDBABIBDDIBAICBCEBEDEBWQGgBABAABBCNBiB-C3G0B1BxO6DDIKCHEDFCDEIDCDhBGBPRCBABBBABNBcyJAAABHDBAMzC4SCCBCCFCLODFCCXOoBBBVyJCEMvVDKDEELODABCgBtBBBBOBZ8JGEDpBxBCvO_DBFCCIIOBFFBCcZYCRBa4JLCgBvUCBEBBBEECCEIECJBqBmBBQCABX7JDDBBAAAABFDhBgCCGvNvEGIDe0CPBoBxJGKBABAAAAAAAABAABCmDCG-RAAABABCBFBaDIpBHZdBBrBuJTCDBEEhDHB_N8DAAAAAAAAAAAAAABABFICBBDDGPB9BDPFRBb_JEBDBEjDB_MYsECBDCEDCFCCJEDCBvBmBBahKnDGAAAJBCD2RBDAAABJF1CBEIGIPDBerKII-BRCDJAABOBzN8DAMBECCDKDDsBBEHgBMBT6JVGH7BFaQBoGBpLCDDFHFM0EBVhKbhC6SBCCDDDBCCCCBDK3BXP4BBMlLwUKKBQCBwBBKF5CBanKPkR9DCICCBCBAAABAAFBCEBD0BDYDBMtKrE-LoBD5DELDMpCRkCBZgKMRB6JlHD4DBCFEPDBBB3BAAAABOBMBbnKUPuPL1ECDCHCFBDBCCB0BDCFESI-BEBBTzK9LtF7DCQGBBDB3BCWEGMEyBBBRlL0D4LC_BkDFBCDDDIBCuDvBDBSiLQLkKhF7EDECCJ6BUEEDGhCBBU-KQC-I5EqBBCnBDB4DDBIJrCgBJByBBVlLKhJPzFZREA4DDCBEGH_CFK0BCBBWiLG4JJJ1BUmCSdS1DJFBEGxCHPMvBABf_KBCECM1IBACBDyCEqDHXOF6DDCEED_CDjCDABABoBhLDBABGEsDtFBAAnDkCeXVVyDIyCDOD-BBAAAAABAAAAAAAAABgBjLCFlJzBOYG0EFFtDFCFKrCLeBvBAAABAAAAAAABBYyL6IGqBNW7CbIFMPD-DFIyCEBBwCBBBFBkBqL_KLctBMkBGVCVBCE0DCDBECJBxCAABAAAABLWvBBBEBfoLDABHwJ1BOCFpDpBBoECDuCEBBAABAAAAEDJqCEBevLMyIALkBJKJMgCLaSMGMHlEBGDxCDBLREwBJBBqB0LtDvFWOGHhBDGDDEBRHtHCDDCAABAAAAACCECAAAABAA5CSiCBkBvVMLJKKKEBDFEDG9CEbB4DEFBACBCCCBAAB1CNOE7BBZzLC7IfBAccGdoBVHYFvECGCCDCC1Cb6BBbpMsIzBBABVCDECGBHiB-BL5EDBCDECCD9CxCBc2LBD_CtGNIJfJDCBBEVuB1BuEFBFECB8CLKEBc4LkC1GmBLMXMABACBIHFgD0ECCLCBvCTCBDsCBd8UQ-BCCCBCISc8BBHPiEHCBBBDBlDAGBJzBFBY4NwIWQGCDBNKgB9BxEABBBDCBGlDM5BGBhBoNEwHhBBTPPBnCCaQDDHLZrDBDCBDCBCmDFBC_BGDBsBkNABMfuGHpBFqBmCJemEPBACBBBBCCBBCkDCDCBAAAAAAABAF7BCFBkBhNBIHABSW8GOnBCIFGFBF4CCKxEBBCFEClDGABBB8BBBBlB-LkBWIDBABBJ7GVtBGKJEnBoBOG0ECEBEBwCZBBBB0BRBABBV7NDCBB-HZJFIxBoC4EBIDlDGBCkCIBf_LCnBXNlHmBNGGDLMDgDEJN6DADEADmDCBACmCDCBf9L8BblGABeTEBjBDCFDHLqCCGHMqEBBCCBvDCgCNBSjN1HP4BJ6DHCKDElEBBDCDuCjDBUxMBVOoH6BVBEDO5BrBEBMrEDHpDBBXoMHCBzB9GpCCCOkDFDBCHEYzDBE3CVxCBb_MBvBsGMsBMEPCSNiCGDNECU-DABBBC1FFFBRlNGBGjBmGCxBX8CsB2EBBMEtFHBSgNVkIgBHCLUXpCFD9EzCDF-CB-CBXqNiILFHCFNLBBCTrDCDEnFlChDCCDGBUvNzHMsBCDBCDEIGVyCFImFBsCnClBBc7OoGPGPKDIDABCCCGGzDCBJMyECBFpCiDDBBWrN0JBEEDDCEd4BWCFCCEhFBCuFGBBc9MO9HQSGFDDDEGFCEMkDGDFXnEABEtCEzCNBgBwVFRDAAKEDCABAAAAAAABGHCKnBoCBDlFBCwFjDBchNABiIBZEGQBABCABABFDHBCBH9CQDB2HBehNApCsGFRDFABSCBBABDyCNdP2ECvCDE5BRQCxFBUgNG9IJGVEBBDLS5CGnEBewCgCGdBS3VQEDABAAXDCBABBKlCtB3HBUoNMrIAAABAnBBCDCIlDLlHVBJzBBMhNJnILNCfCBBBJ6KBSgNBGtI1BBBBCBBFxB2BSWuGSJBKnNAAAlKBBDQuCpKBKiNDCAgKEKlBmBXgIBKmNBADsKBHnDxEuDhCBQgNGBuKBHABAdB7CF3DDoDFBG-M3L1BvIBABBJ9MABuNEqILCC5IBK9MlMpBtIDBJBAAABJvaCDaJPtDrDHCBI9MmMNVFnBqHBLBF-Y0BHiIOoDBEqaC5BlHDBJ9XqBIRJCIwBxD8DBI0MNEqLnC_HZbaBQ6M6NCDjIEOBAAABUJSkBgGBL9M7KmCMDLDDoIHnCQBL0MhNgBECI7HPDmBdOBMlaDDEBCDCBCCqI1CBQ8MuKLdTLVHGAACCDCEmIBMjQhKCKBBFBCCL7HjBBLzMDAsNGKCED-HsBKBN1M1NEGDDDBCCE7HCiCBKlaIOCHCStHGe0BBN5MiMsBCOCBBHCF4HiCMBKyM_DGtJCEEMJAkIBWzPbAA6IeDHCAAFCJBAAC9H_BRcZBOwMFxL-BBCEDBGNEkIEDBKrMD6D0JHDCALkKGBOsMEjMJoBBCCGBBD7IIBBMvMBwNDGJBEBQL7IgBBI-QBkJDCCJqKUBKzM4BXhCgJCCJFyILBOwMHoCBAf2IyBR6IEiBTrB2BBN7ZJBBCDFSCFiIBuBUBNrN0DSEpGnCCIFItIzBanCBIsRJABtIrBjI_BqCBF2RvIpBAiIiEBToQTS_GBAAAAAAABQoBNBToKHBJ4R0GzBJhBlCkGDB3BBKtM4EgHVLDeVCyIrCBJtMxCmC3HMW2J6BACBLxR8GTzBbmIBB7BLkBoBBPyQJhBkGGRHTRaGJmID6BrBBK2M1D1BDhGlBCwKPnETBc1YZAA-BrIBABBAAAABAAAAAAABAABB2EnBBZjSnHDBdX2IBBAAABAAAAAABABCCKnEBVwMOpEPuHJ-BBuIABAABBCBBBICvEBjBxMyMPJhBIIAABAqICCBBBAAAAACBBBBBBDBBDDEIBXyROEjH0KCBBCBCABBBBBADCCCBCBbyMgDtCrHEV3JCBBBBCDBCBBBCCBBBAABDBTlN_EyHW0JBCBCCBBBBBDBBABBY3M4EFOCqGLhBDnBjJCABBBCBBCBBCCoDBMzMG1D2BAAmSFCCBBCBPhSCgILD9JCCECCCBFJSBIrYjBuLBDBOETBP-RmGAABAAAByBeFSsJHHBDkYByCrLBE8MpEbwHsPBEgSyGZmBFBG0OnDD2HJjMwEBA-MBC5aQHBGhOrDIsIKU5KBE7RAtGyBzBBFhN0E3GfPgBBDzZOKyBBF7M-EkIABYBE7MAABxOBN6MABAAABAAAJlLJrBBCtRHkJBEzRyGKyBWBHoN3DXAAB9GxDBF8O4CC_IXFBGpNJ5K4BNN1BBDnRBJmJBCiN0NDBDuaHCVBF_MiClJ0CDVBElQoIzBZ9BBB8aGBGhOuDvIQMTsBBE-QjHgCAdBI5N2BiBR-IYFBIBFqQFBsKPeBHyNIDyC5IsBISBFxNNuK0CtBEBEpQBBnIsCBA4ZBBgRiKBHmOBsD2ICTIuBBFzNhBgBlKTGBG8E3J6BclH-BlCBCyOjMkSBDnO5LNhCBC1QxJhCBDuQ_LBABBhQ4KBDlRlJ9BFBDnOtCbtJBJvQPBABAADuJ9BBE8QPhJKhDBF1P5BAxIuCoBBCSvZFBEqQHTtLdBBwQWBCmQF-LBAiRBHzO8BECHO0KRBDiQWLsLBA0QBI8PREBQBBEsHBT9N6BSKAGFDABAAAAABADjJ-BBFzQBFLlJjCBKtPVIHEAAABACBVxOxBRBAAABAAAAAAABAAAvJWlOBC3PeBBDpOsC0J8BBBiZjBBDsOvB4KIBDhQ2JKLBDtPGpKHBKpPABUHFBrJKM7BBF1PVBC0JRBF_ZBAEOABHmP5KABAABBBDsQzJABBDrQxJDJBDrOrB8KiPBCpOpBLBElPKZrZBBD_OuBBmZBEmQsJJNHBChaMDBA8PBAnaBA1pBBCgQD1JBCmO5LOBDkQlKCBBDjQAoKABCjQAoKBBialPBDyNvBcgKBBxP1KCF9NRBPZsKBA8ZBEzN0BzJO3LBB_PgVBByOwLCC9Nf-KBBxNBBG0NBABnBE_VBG0NBAAoBP_ZBJpOxKAAbB1PBABBD5YBBxQBCkPBzZBM1NvBBAAABAAAA0YCBHgOlBABABIABC1NyB2ZDA0OBAtNCApsBBBrNgfBAuNBAxNBBqPpZBDzoBBAMBA1oBDAsNDAzsBEAsNBAusBCAxNEAwOCA9oBGA8rBpBAlO', B = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+const A1 = 1.340264, A2 = -0.081106, A3 = 0.000893, A4 = 0.003796, M = Math.sqrt(3) / 2, RAD = Math.PI / 180;
+const ee = (la, lo) => { const th = Math.asin(M * Math.sin(la * RAD)), t2 = th * th, t6 = t2 * t2 * t2;
+  return [lo * RAD * Math.cos(th) / (M * (A1 + 3 * A2 * t2 + t6 * (7 * A3 + 9 * A4 * t2))), th * (A1 + A2 * t2 + t6 * (A3 + A4 * t2))]; };
+const XM = ee(0, 180)[0], YN = ee(72, 0)[1], YS = ee(-56, 0)[1];
+const W0 = [55.69 * RAD, 12.67 * RAD];                              // Middelgrunden
+const mpts = (() => {
+  const r = rnd(1904), out = []; let i = 0, row = 0;
+  const vi = () => { let n = 0, sh = 0, c; do { c = B.indexOf(MD[i++]); n |= (c & 31) << sh; sh += 5; } while (c & 32); return n; };
+  while (i < MD.length) {
+    row += vi(); const cnt = vi() + 1; let col = 0;
+    for (let j = 0; j < cnt; j++) {
+      col += vi();
+      const la = 72 - (row + r()) * 0.25, lo = -180 + (col + r()) * 0.25, xy = ee(la, lo);
+      const p1 = la * RAD, l1 = lo * RAD;
+      const d = Math.acos(Math.max(-1, Math.min(1, Math.sin(p1) * Math.sin(W0[0]) + Math.cos(p1) * Math.cos(W0[0]) * Math.cos(l1 - W0[1]))));
+      out.push([(xy[0] + XM) / (2 * XM), (YN - xy[1]) / (YN - YS), d, r() * 6.2832, 0.35 + r() * 0.9, r()]);
+    }
+  }
+  out.sort((a, b) => a[2] - b[2]);
+  return out;
+})();
+const WAVE = 8, BLOOM = .5;                                         // seconds for the light to go round the world
+const mapEl = document.querySelector('.map .art'), mcv = mapEl && mapEl.querySelector('canvas');
+const mv = mcv && mcv.getContext ? { el: mapEl, cv: mcv, ctx: mcv.getContext('2d'), w: 0, h: 0, dpr: 1, on: false, ratio: 0 } : null;
+function sizeMap() {
+  const v = mv, r = v.el.getBoundingClientRect(); v.dpr = Math.min(2, devicePixelRatio || 1); v.w = r.width; v.h = r.height;
+  v.cv.width = Math.max(1, Math.round(v.w * v.dpr)); v.cv.height = Math.max(1, Math.round(v.h * v.dpr)); v.ready = false; drawMap(performance.now());
+}
+function light(v, n) {
+  const g = v.lit.getContext('2d'), { w, h, dpr } = v, hs = v.halo.width;
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  for (let i = v.n; i < n; i++) { const p = mpts[i]; g.drawImage(v.halo, p[0] * w * dpr - hs / 2, p[1] * h * dpr - hs / 2); }
+  const lo = v.lo.getContext('2d'); lo.fillStyle = 'rgba(246,190,70,.26)';
+  for (let i = v.n; i < n; i++) { const p = mpts[i]; lo.beginPath(); lo.arc(p[0] * w / v.q, p[1] * h / v.q, 1.15, 0, 6.2832); lo.fill(); }
+  g.globalAlpha = .96; g.fillStyle = '#F4BC45';
+  for (let i = v.n; i < n; i++) { const p = mpts[i]; g.beginPath(); g.arc(p[0] * w * dpr, p[1] * h * dpr, v.r0 * dpr * (.85 + .3 * p[4]), 0, 6.2832); g.fill(); }
+  v.n = n;
+}
+function drawMap(now) {
+  const v = mv, { ctx, w, h, dpr } = v; if (!w || !h) return;
+  if (!v.ready) {
+    v.halo = sprite(Math.max(1.5, w / 235) * dpr, getComputedStyle(document.documentElement).getPropertyValue('--gold-rgb').trim() || '255,210,63', .32, .1);
+    v.flare = sprite(Math.max(3.2, w / 118) * dpr, '255,226,150', .95, .3);
+    const mk2 = () => { const c = document.createElement('canvas'); c.width = v.cv.width; c.height = v.cv.height; return c; };
+    v.dim = mk2(); v.lit = mk2(); v.n = 0;
+    v.q = Math.max(3, w / 132); v.lo = document.createElement('canvas'); v.lo.width = Math.ceil(w / v.q); v.lo.height = Math.ceil(h / v.q);
+    const g = v.dim.getContext('2d'), r0 = Math.max(.55, Math.min(1.05, w / 740));
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = 'rgba(255,255,255,.2)';
+    for (const p of mpts) { g.beginPath(); g.arc(p[0] * w, p[1] * h, r0 * .8, 0, 6.2832); g.fill(); }
+    v.r0 = r0; v.ready = true;
+    if (RMQ.matches || v.done) { light(v, mpts.length); v.done = true; }
+  }
+  const dt = Math.min(100, Math.max(0, now - (v.last || now))); v.last = now;
+  if (!v.go && v.ratio >= .3 && !RMQ.matches && !v.done) { v.go = true; v.clock = 0; }
+  if (v.go && !v.done) v.clock += dt;
+  const f = v.done ? 1e9 : (v.go ? Math.PI * 1.04 * sstep(0, 1, v.clock / 1000 / WAVE) : -1);
+  if (!v.done && f >= Math.PI) v.done = true;
+  let n = v.n; while (n < mpts.length && mpts[n][2] <= f) n++;
+  if (n > v.n) light(v, n);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, v.cv.width, v.cv.height);
+  if (v.n < mpts.length) ctx.drawImage(v.dim, 0, 0);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.globalAlpha = BLOOM; ctx.drawImage(v.lo, 0, 0, v.cv.width, v.cv.height); ctx.globalAlpha = 1;
+  ctx.drawImage(v.lit, 0, 0);
+  if (RMQ.matches) return;
+  const fl = v.flare, fs = fl.width;
+  if (!v.done) {                                                      // the front: points flare as the light reaches them
+    for (let i = v.n - 1; i >= 0 && f - mpts[i][2] < 0.1; i--) {
+      const p = mpts[i], a = 1 - (f - p[2]) / 0.1;
+      ctx.globalAlpha = a * a * .9; const S = fs * (.6 + .5 * a);
+      ctx.drawImage(fl, p[0] * w * dpr - S / 2, p[1] * h * dpr - S / 2, S, S);
+    }
+  } else {                                                            // then a slow twinkle, a few at a time
+    const t = now / 1000, N = mpts.length;
+    for (let i = 3; i < N; i += 37) {
+      const p = mpts[i], a = Math.pow(Math.max(0, Math.sin(t * (0.25 + p[5] * 0.4) + p[3])), 26);
+      if (a < .04) continue;
+      ctx.globalAlpha = a * .65; const S = fs * (.55 + .45 * a);
+      ctx.drawImage(fl, p[0] * w * dpr - S / 2, p[1] * h * dpr - S / 2, S, S);
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+if (mv) {
+  let mraf = 0, mlast = 0;
+  const mloop = (now) => { mraf = 0; if (now - mlast > 38) { mlast = now; if (mv.on) drawMap(now); } if (mv.on && !RMQ.matches) mraf = requestAnimationFrame(mloop); };
+  const wake = () => { if (!mraf && !RMQ.matches) mraf = requestAnimationFrame(mloop); };
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { const e = es[0]; mv.ratio = e.isIntersecting ? e.intersectionRatio : 0; mv.on = mv.ratio > 0; if (mv.on) { mv.last = 0; drawMap(performance.now()); wake(); } }, { threshold: [0, .3, .6] }).observe(mapEl);
+  else { mv.on = true; mv.ratio = 1; wake(); }
+  if ('ResizeObserver' in window) new ResizeObserver(sizeMap).observe(mapEl); else addEventListener('resize', sizeMap);
+  RMQ.addEventListener && RMQ.addEventListener('change', () => { mv.ready = false; drawMap(performance.now()); wake(); });
+  sizeMap();
+}
+
+/* ---------- scroll ---------- */
+let raf = 0;
+function frame() {
+  raf = 0;
+  barState();
+  const r = tT.getBoundingClientRect(), vh = innerHeight;
+  const moving = r.top < vh * 1.5 && r.bottom > -vh * 0.5 ? drawTree(clamp(-r.top / Math.max(1, r.height - vh))) : false;
+  if (moving) raf = requestAnimationFrame(frame);
+}
+const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+addEventListener('scroll', kick, { passive: true });
+addEventListener('resize', () => { layout(); kick(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { layout(); kick(); });
+layout(); drawTree(0); frame();
+window.__ground = { barState, get tree() { return { W, H, needW, panX, leaves, nodes: nodes.length }; }, get map() { return mv ? { n: mv.n, of: mpts.length, done: !!mv.done } : null; } };
+})();
+</script>
+<script>
+/* The share lights: small gold lights over the land while Universal Basic Energy is named. Driven by the ride's own u.
+   The tower's light, ring and label of the 28 November version are switched off here (point, tag, rings). */
+(() => {
+  const CFG = { wdc: { point: () => 0, tag: () => 0, rings: [], ringsOut: 6.08,
+                      shares: { born: 5.99, speed: 5000, cell: 2.2, r: 1.25, amp: (u) => sstep(6.0, 6.32, u) * (1 - sstep(6.98, 7.1, u)) } },
+              tagRight: () => innerWidth / innerHeight <= 1.1 };
+  const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
+  const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const tag = document.getElementById('wtag');
+  const RAD = Math.PI / 180, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let tw = 0, th = 0;
+  window.__tesla = (u, ex, ey, Re, r, cam, earthOn) => {
+    const W = CFG.wdc;
+    if (!W || !earthOn) { window.__teslaGL = null; if (tag) tag.style.opacity = '0'; return; }
+    const P = window.__place(40.95, -72.90, r, cam);
+    const breathe = RM ? 1 : 0.86 + 0.14 * Math.sin(performance.now() / 1000 * 2 * Math.PI / 2.8);
+    let flash = 0; (W.rings || []).forEach((g) => { flash += Math.exp(-Math.pow((u - g.born) / 0.035, 2)); });
+    const p = P.front ? W.point(u) * breathe * (1 + 1.6 * Math.min(flash, 1)) : 0;
+    const rr = [0, 0, 0, 0], ra = [0, 0, 0, 0], rw = [0.05, 0.05, 0.05, 0.05];
+    (W.rings || []).forEach((g, i) => {
+      if (i > 3) return;
+      const rad = (u - g.born) * g.speed;                   // degrees
+      if (rad <= 0) return;
+      rr[i] = rad * RAD;
+      rw[i] = ((g.wake0 || 3) + (g.wakeGrow || 0) * rad) * RAD;
+      ra[i] = g.amp * sstep(0, 3, rad) * (1 - sstep(g.fadeAt - 6, g.fadeAt, rad)) * (1 - 0.4 * clamp(rad / 90, 0, 1)) * (1 - sstep(W.ringsOut - 0.08, W.ringsOut, u));
+    });
+    const Sh = W.shares;
+    const shr = Sh ? [Math.max(0, (u - Sh.born) * Sh.speed) * RAD, Sh.amp(u), Sh.cell, Sh.r * P.dpr] : [0, 0, 2, 1];
+    window.__teslaGL = { p, px: [P.x * P.dpr, P.H - P.y * P.dpr], rr, ra, rw, shr };
+    if (tag) {
+      const o = P.front ? W.tag(u) : 0;
+      tag.style.opacity = o.toFixed(3);
+      if (o > 0) {
+        if (!tw) { tw = tag.offsetWidth; th = tag.offsetHeight; }
+        const right = CFG.tagRight && CFG.tagRight();
+        tag.classList.toggle('r', !!right);
+        const x = right ? P.x + 7 : P.x - tw - 7, y = P.y - th / 2;
+        tag.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+      }
+    }
+  };
+})();
+</script>
+<script src="bar.js"></script>
+</body>
+</html>

@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>White paper, working draft · Universal Basic Energy</title>
+<!-- launch head -->
+<meta name="description" content="White paper v2, working draft: the case for Universal Basic Energy, the 12,151 kWh decent-living share for Denmark and how it is counted, and how a person would own the plant behind it.">
+<link rel="canonical" href="https://ube-calculator.vercel.app/paper/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Universal Basic Energy">
+<meta property="og:title" content="White paper, working draft · Universal Basic Energy">
+<meta property="og:description" content="White paper v2, working draft: the case for Universal Basic Energy, the 12,151 kWh decent-living share for Denmark and how it is counted, and how a person would own the plant behind it.">
+<meta property="og:url" content="https://ube-calculator.vercel.app/paper/">
+<meta property="og:image" content="https://ube-calculator.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wind turbines off Copenhagen at sunset, with the words Who owns the sun?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ube-calculator.vercel.app/og.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://ube-calculator.vercel.app/paper/", "name": "White paper, working draft · Universal Basic Energy", "description": "White paper v2, working draft: the case for Universal Basic Energy, the 12,151 kWh decent-living share for Denmark and how it is counted, and how a person would own the plant behind it.", "inLanguage": "en", "@type": "Report", "headline": "Universal Basic Energy: owning the energy that survival runs on", "version": "2, working draft", "author": {"@type": "Person", "name": "Sourabh Jogalekar"}, "publisher": {"@type": "Organization", "name": "Universal Basic Energy project", "url": "https://ube-calculator.vercel.app/"}, "datePublished": "2026-12-09", "creativeWorkStatus": "Draft", "encoding": {"@type": "MediaObject", "contentUrl": "https://ube-calculator.vercel.app/paper/ube-white-paper-v2-draft.pdf", "encodingFormat": "application/pdf"}}</script>
+<!-- /launch head -->
+<meta name="theme-color" content="#a9c3dc">
+<link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="page">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<header class="top">
+  <a class="mark" href="../index.html" aria-label="Universal Basic Energy, back to the start"><span class="full">Universal Basic Energy</span><span class="short" aria-hidden="true">UBE</span></a>
+  <nav class="nav" id="nav" aria-label="Stops">
+    <a href="../index.html#idea"><span class="nl">What it is</span><span class="ns">What</span></a>
+    <a href="../index.html#claim">UBI or UBE?</a>
+    <a href="../index.html#numbers"><span class="nl">How much</span><span class="ns">How much</span></a>
+    <a href="../index.html#tomato"><span class="nl">Tomato example</span><span class="ns">Tomato</span></a>
+    <a href="../index.html#owners"><span class="nl">Ownership</span><span class="ns">Ownership</span></a>
+    <a aria-current="true" href="../index.html#paper"><span class="nl">Our white paper</span><span class="ns">Paper</span></a>
+    <a class="go" href="../calculator/index.html"><span class="nl">Calculate your energy here</span><span class="ns">Calculate</span></a>
+  </nav>
+</header>
+<main>
+<section class="hero"><div class="copy"><h1>Owning the energy that survival runs&nbsp;on.</h1><p class="sub">White paper, version 2, a working draft. The case for Universal Basic Energy, how the 12,151&nbsp;kWh is counted, and how a person would own the plant behind it.</p></div></section>
+<section class="sheet paper">
+  <div class="meta">
+    <p><b>White paper, version 2 · working draft</b> · 9 December 2026 · Sourabh Jogalekar, Universal Basic Energy project</p>
+    <p class="wip"><b>Work in progress.</b> The positions in Part III were ruled on 9 December 2026, with one (P10) still to be costed. No one outside the project has checked the numbers yet, and figures and wording may change before the final version.</p>
+    <p>Earlier version: <a href="./ube-white-paper-v1.pdf">version 1 of 21 November 2026 (PDF)</a>, which counted 7,543&nbsp;kWh and stopped short of the whole chain.</p>
+    <div class="cta no-print"><a class="btn ghost" href="./ube-white-paper-v2-draft.pdf">Download this draft (PDF)</a></div>
+    <details class="toc no-print"><summary>Contents</summary><ol><li><a href="#summary">Summary</a></li><li><a href="#the-positions-of-part-iii">The positions of Part III</a></li><li><a href="#part-i">Part I. The case</a><ol><li><a href="#s1">1. The wrong foundation</a></li><li><a href="#s2">2. What UBE proposes</a></li><li><a href="#s3">3. Why energy is the measure</a></li><li><a href="#s4">4. Why ownership and not cash</a></li></ol></li><li><a href="#part-ii">Part II. The number</a><ol><li><a href="#s5">5. The question, the unit and the boundary</a></li><li><a href="#s6">6. Axioms, definitions, consequences</a></li><li><a href="#s7">7. The Danish survival basket: 12,151 kWh</a></li><li><a href="#s8">8. How the number is built</a></li><li><a href="#s9">9. How sure the number is</a></li><li><a href="#s10">10. One kilo of tomatoes</a></li><li><a href="#s11">11. What 12,151 kWh looks like</a></li></ol></li><li><a href="#part-iii">Part III. Getting there</a><ol><li><a href="#s12">12. What a person owns</a></li><li><a href="#s13">13. How the energy reaches survival goods</a></li><li><a href="#s14">14. Who builds it and who pays</a></li><li><a href="#s15">15. Law: welfare, tax and a unit with no market</a></li></ol></li><li><a href="#part-iv">Part IV. Objections and limits</a><ol><li><a href="#s16">16. The value objection</a></li><li><a href="#s17">17. Other objections</a></li><li><a href="#s18">18. What UBE does not claim</a></li><li><a href="#s19">19. Limits and open questions</a></li><li><a href="#s20">20. Check it yourself</a></li></ol></li><li><a href="#appendix-a">Appendix A. Ownership in law, in detail</a><ol><li><a href="#a1">A1. What a share is</a></li><li><a href="#a2">A2. Which rights of ownership a share carries</a></li><li><a href="#a3">A3. Seven legal forms compared</a></li><li><a href="#a4">A4. Why a share cannot be sold</a></li><li><a href="#a5">A5. Governance</a></li><li><a href="#a6">A6. Capital, surplus and a missed floor</a></li><li><a href="#a7">A7. Moving, birth, death and exclusion</a></li><li><a href="#a8">A8. Structures rejected</a></li><li><a href="#a9">A9. What the design cannot fix</a></li></ol></li><li><a href="#references">References</a></li></ol></details>
+  </div>
+<h2 id="summary">Summary</h2>
+<p>Every person should own enough energy generation, and the hardware to use it, to run the whole supply chain of their survival basket. In Denmark that comes to about 12,151 kWh of primary energy a year.</p>
+<ul>
+<li><strong>The idea.</strong> Energy is distributed until everyone&rsquo;s survival is equally guaranteed. Survival is what is equalised. The kWh differ by person, place and hardware.</li>
+<li><strong>The number.</strong> One person in Denmark, one year, ten needs, every supply chain counted back to the source: 12,151 kWh. Nine in ten model draws land between 11,507 and 14,024. Healthcare is still a first estimate.</li>
+<li><strong>The method.</strong> Leontief&rsquo;s input-output arithmetic on physical recipes, closed with Danish and world tables, capital goods included, on 2023 data.</li>
+<li><strong>What a person owns.</strong> An equal, undivided share of the plant that keeps their settlement alive through the winter: turbines, heat storage, heat pumps and the network. It cannot be sold, borrowed against or left in a will.</li>
+<li><strong>How it differs from a basic income.</strong> Cash is a claim that a later budget can cut and a landlord can absorb. A share of working plant is a thing a person holds.</li>
+<li><strong>What it does not claim.</strong> The kWh measure a cost. They say nothing about what anything is worth. Above the floor, markets carry on.</li>
+<li><strong>What is not settled.</strong> The transition (who builds, who pays, how the law treats an energy share) is set out as ruled positions, and the cost of one of them (P10) is still to be worked out. No one outside the project has checked the numbers yet.</li>
+</ul>
+<h2 id="the-positions-of-part-iii">The positions of Part III</h2>
+<p>Parts I, II and IV use figures and positions ruled earlier. The seventeen positions of Part III were ruled on 9 December 2026: all accepted as drafted, with P10 still to be costed. Each is listed here with the main alternative it was chosen over.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">#</th>
+<th scope="col">Position</th>
+<th scope="col">The alternative it was chosen over</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">P1</th><td data-l="Position">Plant held by a limited-liability consumer cooperative (a.m.b.a.), membership by residence, supply by need, no income</td><td data-l="The alternative it was chosen over">A wind-guild partnership (I/S), which makes members personally liable</td></tr>
+<tr><th scope="row">P2</th><td data-l="Position">Equal 1/N share for the vote; an equal right of supply up to the floor, kept separate</td><td data-l="The alternative it was chosen over">Supply in proportion to the share, which makes it a quota</td></tr>
+<tr><th scope="row">P3</th><td data-l="Position">Owned generation sized to the floor on wind-and-sun terms, about 11,588 kWh, roughly 13 shares</td><td data-l="The alternative it was chosen over">Size only the home&rsquo;s heat and power (about 1,210 kWh delivered)</td></tr>
+<tr><th scope="row">P4</th><td data-l="Position">No sale, pledge, seizure or inheritance</td><td data-l="The alternative it was chosen over">A resale price capped by formula, as in cooperative housing</td></tr>
+<tr><th scope="row">P5</th><td data-l="Position">Moving ends one membership and starts the next at no cost; birth vests a full share; death ends it</td><td data-l="The alternative it was chosen over">A portable share, valued on every move</td></tr>
+<tr><th scope="row">P6</th><td data-l="Position">A missed floor is repaid in energy from the region, then the nation; a system shortfall is shared in proportion</td><td data-l="The alternative it was chosen over">Compensation in money</td></tr>
+<tr><th scope="row">P7</th><td data-l="Position">Surplus goes to storage, plant and settlements in deficit; never paid out as cash</td><td data-l="The alternative it was chosen over">A cash dividend, as wind guilds paid</td></tr>
+<tr><th scope="row">P8</th><td data-l="Position">Survival kWh are credited to the supplier of each basket good and extinguished</td><td data-l="The alternative it was chosen over">Survival kWh held in a balance the person can save</td></tr>
+<tr><th scope="row">P9</th><td data-l="Position">Basket quantities settle in energy; anything beyond them is bought in money</td><td data-l="The alternative it was chosen over">A kWh price on goods</td></tr>
+<tr><th scope="row">P10</th><td data-l="Position">In the transition, wages, rent and upkeep inside basket goods are paid at cost from the welfare money the floor replaces</td><td data-l="The alternative it was chosen over">Cover only the energy and leave the rest to cash</td></tr>
+<tr><th scope="row">P11</th><td data-l="Position">Public and private money together; no payer owns the floor</td><td data-l="The alternative it was chosen over">Public money only</td></tr>
+<tr><th scope="row">P12</th><td data-l="Position">The build is financed by grants and loans, never by selling equity in the settlement body</td><td data-l="The alternative it was chosen over">Investor equity</td></tr>
+<tr><th scope="row">P13</th><td data-l="Position">First pilot: one consumer-owned district heating society joined with a wind cooperative</td><td data-l="The alternative it was chosen over">A retailer-funded rooftop solar loop</td></tr>
+<tr><th scope="row">P14</th><td data-l="Position">UBE replaces the survival tier of cash welfare</td><td data-l="The alternative it was chosen over">A supplement on top of it</td></tr>
+<tr><th scope="row">P15</th><td data-l="Position">Floor deliveries and the share are exempt from income tax by statute</td><td data-l="The alternative it was chosen over">Taxed as benefits in kind</td></tr>
+<tr><th scope="row">P16</th><td data-l="Position">Survival flows recorded in physical units only; plant recorded at cost</td><td data-l="The alternative it was chosen over">A money value for each survival kWh</td></tr>
+<tr><th scope="row">P17</th><td data-l="Position">The basket is a national standard set by an independent body; settlements may add, never subtract</td><td data-l="The alternative it was chosen over">Each settlement sets its own basket</td></tr>
+</tbody>
+</table></div>
+<p>Also ruled on 9 December 2026: the whole-chain model behind 12,151 goes into the public repository with the final paper.</p>
+<h2 class="part" id="part-i">Part I. The case</h2>
+<h3 class="s" id="s1">1. The wrong foundation</h3>
+<p>Survival today is paid for in money, and money moves for reasons that have nothing to do with what survival physically takes. A warm room in January needs the same heat whether gas is cheap or dear. The bill is what changes.</p>
+<p><strong>Price and physical cost come apart.</strong> Every good arrives at the end of a supply chain that burned fuel at each step. That energy is spent and does not come back. The price laid on top of it carries fuel markets, exchange rates, insurance, rent and margin. When a pipeline is cut or a strait closes, the price can triple while the physical requirement stays the same to the kWh.</p>
+<p><strong>Cash floors fail in exactly that moment.</strong> A transfer fixed in money buys less heat when heat gets dearer, and indexation looks backwards. Across the EU, the share of people who could not afford to keep their home adequately warm rose from 6.9 % in 2021 to 9.3 % in 2022 and 10.6 % in 2023 (<a target="_blank" rel="noopener" href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/DDN-20230515-1">Eurostat 2021</a>, <a target="_blank" rel="noopener" href="https://ec.europa.eu/eurostat/de/web/products-eurostat-news/w/ddn-20230911-1">2022</a>, <a target="_blank" rel="noopener" href="https://ec.europa.eu/eurostat/statistics-explained/index.php/Living_conditions_in_Europe_-_housing">2023</a>). In Denmark it was 6.9 % in 2023 (<a target="_blank" rel="noopener" href="https://tradingeconomics.com/denmark/population-unable-to-keep-home-adequately-warm-eurostat-data.html">Eurostat via Trading Economics</a>).</p>
+<p><strong>Survival pressure is a lever.</strong> People take jobs they would refuse and stay in homes they would leave, because shelter and food depend on the next payment. Welfare states soften this. They do not remove it, because the floor is still conditional, earned or revocable.</p>
+<p><strong>Automation makes the old route narrower.</strong> For ten thousand years survival ran through work: you work, you are paid, you eat. When machines do more of the work, a wage can carry less of survival. What the machines need is energy. So the question of who owns the energy becomes the question of who can survive without asking permission.</p>
+<h3 class="s" id="s2">2. What UBE proposes</h3>
+<p>Universal Basic Energy guarantees a survival basket, and gives every person ownership of the energy generation that runs its whole supply chain.</p>
+<p><strong>The bounded claim.</strong> Energy is distributed until everyone&rsquo;s survival is equally guaranteed. The claim stops at survival. Above the floor, UBE has no opinion and no instrument.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">Layer</th>
+<th scope="col">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">The promise</th><td data-l="What it is">A basket of outcomes a person lives on: food, warmth, water, a home, clothes, getting around, care when ill, a phone. It is a national standard that a settlement may add to and never subtract from.</td></tr>
+<tr><th scope="row">The count</th><td data-l="What it is">The energy, in kWh at the source, that the basket&rsquo;s supply chains take where the person lives. Leontief&rsquo;s method is that calculation over every chain.</td></tr>
+<tr><th scope="row">The thing owned</th><td data-l="What it is">A share of generation and of the hardware that turns it into heat, light and motion.</td></tr>
+</tbody>
+</table></div>
+<p><strong>Equal survival, unequal kWh.</strong> Two homes with the same water supply but pumps of different efficiency need different energy for the same water. UBE equalises the outcome. Equal kWh for everyone would give unequal survival, so UBE does not promise them.</p>
+<p><strong>Children count in full.</strong> The floor is per person, from birth.</p>
+<p><strong>The share is inalienable.</strong> It cannot be sold, pledged, seized by a creditor or left in a will. The day a share can be sold, someone starts buying them all up.</p>
+<p><strong>The energy does not circulate.</strong> A kWh delivered to the floor is used once and is gone. The grocer who receives it gains no purchasing power. Nothing accrues, so there is no stock to hoard, dilute or speculate on.</p>
+<p><strong>No margin on survival.</strong> Labour, land and profit are value, and value lives in the money economy. Inside the floor only upkeep is recovered, the way tap water is run.</p>
+<p><strong>Two layers.</strong> The survival layer is settled in energy. The market layer above it is settled in money. The two are never added together, and there is no exchange rate between them.</p>
+<h3 class="s" id="s3">3. Why energy is the measure</h3>
+<p>Energy measures what survival physically takes, the way litres measure water. It does not measure what anything is worth.</p>
+<p><strong>The oxygen analogy.</strong> A person needs about 500 litres of oxygen a day. Past enough, more does nothing. Nobody prices anything in oxygen, and every decent system guarantees it as an engineering specification: in submarines, aircraft cabins and mines. Survival energy has the same shape. It can be measured in the amount a person needs, it can be guaranteed, and it is plainly not a measure of worth.</p>
+<p><strong>Where the analogy breaks.</strong> Energy is rival: a kWh used here is not used there. The floor varies with climate, household and hardware. And energy has substitutes: insulation replaces heat, a bus replaces fuel. So the floor has to be calculated, place by place, which is what Part II does.</p>
+<p><strong>Cost, never value.</strong> Water is cheap and diamonds are dear, though water keeps you alive. A price tracks the next unit, never the need. UBE asks what a good takes to produce and deliver. It never asks what the good is worth. Worth depends on the situation and the person, and the paradox of value settled that long ago.</p>
+<p><strong>A fuel, never a currency.</strong> Energy is not a currency. It is a fuel, like oxygen, or truer than oxygen. Oxygen spending is close to reality. Energy spending is what reality is. A currency circulates, stores value and measures worth. The survival kWh does none of the three.</p>
+<p><strong>Survival needs are satiable.</strong> The 4,000th calorie adds no survival, and you cannot be warmer than warm enough. That is why a floor can be measured once and guaranteed to everyone without becoming a claim on everything.</p>
+<p><strong>The source is a commons.</strong> About 1.5 billion billion kWh of sunlight reach the Earth each year, roughly 183 million kWh a year for every person alive. A decent life in Denmark takes 12,151 kWh of it a year. Nobody made the sunlight. The plant that collects it was built, and its cost is real. A charge above that cost, on survival, is a toll on something no one created.</p>
+<h3 class="s" id="s4">4. Why ownership and not cash</h3>
+<p>A basic income gives people a claim on money. UBE gives them the thing the money would have bought, and the plant that makes it.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">Question</th>
+<th scope="col">Universal Basic Income</th>
+<th scope="col">Universal Basic Energy</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">What you get</th><td data-l="Universal Basic Income">Money, every month</td><td data-l="Universal Basic Energy">Part-ownership of real wind turbines, storage and heat pumps, and the energy they deliver</td></tr>
+<tr><th scope="row">How much</th><td data-l="Universal Basic Income">Whatever the budget vote says</td><td data-l="Universal Basic Energy">A measurement: about 12,151 kWh a year for one person in Denmark, healthcare still a first estimate</td></tr>
+<tr><th scope="row">Can it be cut?</th><td data-l="Universal Basic Income">Yes, by any later budget. Ontario ended its pilot for about 4,000 people one year into three, before results came in (<a target="_blank" rel="noopener" href="https://www.cbc.ca/news/canada/basic-income-pilot-project-ford-cancel-1.4771343">CBC</a>)</td><td data-l="Universal Basic Energy">Only by taking away property people own. Your share delivers whatever you do</td></tr>
+<tr><th scope="row">When rents rise</th><td data-l="Universal Basic Income">Landlords can raise rents and take part of the cash</td><td data-l="Universal Basic Energy">The energy part cannot be priced up, because the person already holds it. Land rent still can</td></tr>
+<tr><th scope="row">Selling it</th><td data-l="Universal Basic Income">Cash circulates, so it can be inflated away, taxed or piled up into claims on others</td><td data-l="Universal Basic Energy">It never circulates. It cannot be sold, borrowed against or left in a will</td></tr>
+</tbody>
+</table></div>
+<p><strong>Where they are the same.</strong> A comparison that lists only differences is selling something, so these rows belong in it too:</p>
+<ul>
+<li><strong>The reason.</strong> Survival should not depend on selling your time. UBE did not invent this.</li>
+<li><strong>The evidence.</strong> Every cash trial counts for both, the awkward results included. In the three-year OpenResearch trial, people given $1,000 a month worked about 1 to 2 hours a week less (<a target="_blank" rel="noopener" href="https://www.nber.org/system/files/working_papers/w32719/revisions/w32719.rev2.pdf">Vivalt and others, NBER 2024</a>).</li>
+<li><strong>Land.</strong> Neither one fixes land.</li>
+<li><strong>Meaning.</strong> Neither one gives people status, structure or a role.</li>
+</ul>
+<p><strong>The claim and the switch.</strong> A cash floor is a claim inside someone else&rsquo;s system. The claim can be diluted, captured by rents, or conditioned by whoever controls the payment rail. Alaska&rsquo;s dividend is the clearest case: universal, unconditional, and cut roughly in half by a governor&rsquo;s veto in 2016, a cut the state&rsquo;s Supreme Court upheld in <em>Wielechowski v. State</em> (2017) because the payment was an ordinary appropriation (<a target="_blank" rel="noopener" href="https://caselaw.findlaw.com/court/ak-supreme-court/1872118.html">FindLaw</a>).</p>
+<p><strong>The test UBE is built to pass.</strong> Good systems are not systems that work only when good people are in charge. Good systems are systems that survive bad people being in charge. Karl Popper put the same test to governments in 1945. A share of working plant passes it better than a promise of payment, because nobody has to keep deciding to honour it.</p>
+<h2 class="part" id="part-ii">Part II. The number</h2>
+<h3 class="s" id="s5">5. The question, the unit and the boundary</h3>
+<p>The question is how much energy it takes to keep one person in Denmark alive and decently provided for, for one year, counting every supply chain behind what they use.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">Choice</th>
+<th scope="col">What the paper uses</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Unit</th><td data-l="What the paper uses">Kilowatt-hours of primary energy at lower heating value, summed over the whole supply chain. This is cumulative energy demand in the sense of VDI 4600.</td></tr>
+<tr><th scope="row">Who</th><td data-l="What the paper uses">The average resident, children included. Worked baskets show an adult living alone and a family of four.</td></tr>
+<tr><th scope="row">When and where</th><td data-l="What the paper uses">One year, Denmark, 2023 data.</td></tr>
+<tr><th scope="row">What</th><td data-l="What the paper uses">Ten needs sized to a decent minimum in the sense of the decent-living literature (Rao and Min 2018; Millward-Hopkins and others 2020): enough to live healthily and take part in society, at Danish standards.</td></tr>
+<tr><th scope="row">Where the chain stops</th><td data-l="What the paper uses">At the person. Goods lost along the way are carried by the goods that arrive.</td></tr>
+<tr><th scope="row">Capital</th><td data-l="What the paper uses">Included. The machines, buildings, research and software used up in making a good are part of what it takes.</td></tr>
+<tr><th scope="row">Imports</th><td data-l="What the paper uses">Counted the way they are made where they are made, through a world input-output table.</td></tr>
+<tr><th scope="row">Electricity and district heat</th><td data-l="What the paper uses">Counted with the factors the model computes for Denmark in 2023: 1.512 kWh of primary energy per kWh of electricity and 1.230 per kWh of district heat. The page lets a visitor switch to all fossil plants or all wind and sun.</td></tr>
+<tr><th scope="row">Wind and sun</th><td data-l="What the paper uses">A kWh generated counts as a kWh. No fossil-equivalent mark-up is applied.</td></tr>
+<tr><th scope="row">Sunlight on the field</th><td data-l="What the paper uses">Not counted. The energy stored in food and wood fibre comes from the sun, which UBE treats as a commons.</td></tr>
+<tr><th scope="row">Healthcare</th><td data-l="What the paper uses">Hospitals, doctors and clinics, plus medicines, aids and glasses bought outside the health industry. Residential care and social work sit outside the floor, behind a switch. Still a first estimate.</td></tr>
+</tbody>
+</table></div>
+<p><strong>Exergy is not used in this version.</strong> Exergy and useful energy are internal tools for sizing hardware. At a power source they give the same number as energy, and the floor is counted at the source.</p>
+<h3 class="s" id="s6">6. Axioms, definitions, consequences</h3>
+<p>The whole count follows from three axioms. Each consequence names what it follows from.</p>
+<p><strong>Axioms</strong></p>
+<ul>
+<li><strong>A1.</strong> Every good delivered to a person required energy along its supply chain, and that energy does not return. (The first and second laws.)</li>
+<li><strong>A2.</strong> A supply chain can be written as n processes, each making one output and using fixed amounts of the others&rsquo; outputs per unit of its own. (Leontief 1936.)</li>
+<li><strong>A3.</strong> Primary energy enters the system from outside, at known processes, in known amounts per unit of their output.</li>
+</ul>
+<p><strong>Definitions</strong></p>
+<ul>
+<li><strong>D1.</strong> A is the n × n matrix in which a_ij is the amount of output i used per unit of output j. Each column is a recipe.</li>
+<li><strong>D2.</strong> e_d(i) is the primary energy, in kWh at lower heating value, entering from outside per unit of output i.</li>
+<li><strong>D3.</strong> f is the final demand: the basket, in physical units.</li>
+<li><strong>D4.</strong> L = (I − A)⁻¹, the total-requirements matrix.</li>
+<li><strong>D5.</strong> ε = e_d L, the cumulative energy intensity: primary kWh per unit of each output, across all tiers.</li>
+<li><strong>D6.</strong> CED(f) = ε f.</li>
+</ul>
+<p class="eq" role="img" aria-label="CED of f equals e d times the inverse of I minus A, times f, which equals e d times I plus A plus A squared plus A cubed and so on, times f">CED(<i>f</i>) = <i>e</i><sub>d</sub> (<i>I</i> − <i>A</i>)<sup>−1</sup> <i>f</i> = <i>e</i><sub>d</sub> (<i>I</i> + <i>A</i> + <i>A</i><sup>2</sup> + <i>A</i><sup>3</sup> + …) <i>f</i></p>
+
+<p><strong>Consequences</strong></p>
+<ul>
+<li><strong>C1</strong> (from A2, D4). L = I + A + A² + … whenever the spectral radius of A is below 1. The k-th term is the k-th tier upstream. So the chain counted backwards and the loop that never closes are one calculation.</li>
+<li><strong>C2</strong> (from D5). For a single process that uses a share a of its own output, ε = e_d / (1 − a), the geometric series.</li>
+<li><strong>C3</strong> (from D5, D6). CED is linear in f. A basket&rsquo;s total is the sum of its items, with no interaction terms.</li>
+<li><strong>C4</strong> (from D5). The total splits exactly by tier and by sector. Both splits add back to the total.</li>
+<li><strong>C5</strong> (from C1). Changing one coefficient updates every feedback loop with one inversion. A scenario is an edit to A or e_d, and nothing else.</li>
+<li><strong>C6</strong> (from A3, D2). Grid electricity and district heat enter through factors that the same calculation produces for the grid itself. A different grid is a different e_d, so the switch on the page is computed, never assumed.</li>
+</ul>
+<h3 class="s" id="s7">7. The Danish survival basket: 12,151 kWh</h3>
+<p>One person in Denmark needs about 12,151 kWh of primary energy a year for a decent minimum, counted over every supply chain. That is 29 % of what the average Dane&rsquo;s consumption takes today, 41,444 kWh by the same method.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">Need</th>
+<th scope="col" class="n">kWh a year</th>
+<th scope="col" class="n">5–95 %</th>
+<th scope="col">What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Food</th><td class="n" data-l="kWh a year">2,755</td><td class="n" data-l="5–95 %">2,275–3,306</td><td data-l="What it holds">24 food lines at the Danish dietary guidelines by age band, losses along the chain, and the shops and wholesale that bring the food</td></tr>
+<tr><th scope="row">Getting around</th><td class="n" data-l="kWh a year">2,594</td><td class="n" data-l="5–95 %">2,372–2,983</td><td data-l="What it holds">5,000 km a year, 80 % by bus and train, 15 % by car, 5 % by bicycle: fuel and power, making the vehicles</td></tr>
+<tr><th scope="row">Healthcare (first estimate)</th><td class="n" data-l="kWh a year">1,855</td><td class="n" data-l="5–95 %">1,649–2,643</td><td data-l="What it holds">Hospitals, doctors and clinics; medicines, aids and glasses</td></tr>
+<tr><th scope="row">The home itself</th><td class="n" data-l="kWh a year">1,394</td><td class="n" data-l="5–95 %">1,087–1,849</td><td data-l="What it holds">The building, its upkeep and furnishings, ventilation; about 23 m² a person</td></tr>
+<tr><th scope="row">Heat and hot water</th><td class="n" data-l="kWh a year">1,185</td><td class="n" data-l="5–95 %">1,037–1,486</td><td data-l="What it holds">A monthly heat balance on homes built to the current Danish code, 20 litres of hot water a day, extra warmth for vulnerable people</td></tr>
+<tr><th scope="row">Clothes and bedding</th><td class="n" data-l="kWh a year">685</td><td class="n" data-l="5–95 %">504–931</td><td data-l="What it holds">Clothing and bedding</td></tr>
+<tr><th scope="row">Phone and internet</th><td class="n" data-l="kWh a year">656</td><td class="n" data-l="5–95 %">583–805</td><td data-l="What it holds">The network, a router, a phone and a laptop</td></tr>
+<tr><th scope="row">Kitchen, light and laundry</th><td class="n" data-l="kWh a year">414</td><td class="n" data-l="5–95 %">387–503</td><td data-l="What it holds">Cooking, lighting, fridge and freezer, laundry</td></tr>
+<tr><th scope="row">Hygiene and waste</th><td class="n" data-l="kWh a year">397</td><td class="n" data-l="5–95 %">305–537</td><td data-l="What it holds">Toilet paper, soap and toothpaste, detergents, rubbish collection</td></tr>
+<tr><th scope="row">Water</th><td class="n" data-l="kWh a year">217</td><td class="n" data-l="5–95 %">167–293</td><td data-l="What it holds">Tap water, sewers and treatment</td></tr>
+<tr><th scope="row"><strong>Total</strong></th><td class="n" data-l="kWh a year"><strong>12,151</strong></td><td class="n" data-l="5–95 %"><strong>11,507–14,024</strong></td><td data-l="What it holds">Denmark 2023</td></tr>
+</tbody>
+</table></div>
+<p>The ten ranges do not add up to the total&rsquo;s range, because the needs do not all run high or low together.</p>
+<p><strong>Where the quantities come from.</strong> Floor space follows a rule of 10 m² for each person plus 20 m² shared, net, counted gross with walls. Food follows the official Danish dietary guidelines by age band. Hot water is 20 litres a day and travel 5,000 km, both at the bottom of the decent-living ranges; what Danes actually use, 41 litres and 8,540 km, is offered on the page as a worked basket. Other electronics, such as a television, a kettle or a vacuum cleaner, sit outside the floor as an add-on.</p>
+<p><strong>Every person&rsquo;s floor differs.</strong> The calculator lets a visitor change any of the 59 items. An adult living alone, eating an adult&rsquo;s diet in a home of about 35 m², comes to 13,863 kWh.</p>
+<h3 class="s" id="s8">8. How the number is built</h3>
+<p>The count runs in two layers: physical recipes for the 59 items, then the whole supply chain behind every step of every recipe. The recipes give 7,738 kWh; the chains behind them bring the total to 12,151.</p>
+<p><strong>Layer 1: recipes.</strong> Each item is a short chain of steps in physical units: grow, pack, ship, store, sell; or build, heat, run. Each step carries an amount and an energy per unit, and each figure is tagged with its basis.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">What the recipe energy rests on</th>
+<th scope="col" class="n">kWh</th>
+<th scope="col" class="n">Share</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Danish statistic or standard default</th><td class="n" data-l="kWh">2,667</td><td class="n" data-l="Share">34 %</td></tr>
+<tr><th scope="row">Assumed quantity, share or yield along the way</th><td class="n" data-l="kWh">2,625</td><td class="n" data-l="Share">34 %</td></tr>
+<tr><th scope="row">Published value</th><td class="n" data-l="kWh">1,286</td><td class="n" data-l="Share">17 %</td></tr>
+<tr><th scope="row">Published life-cycle study</th><td class="n" data-l="kWh">529</td><td class="n" data-l="Share">7 %</td></tr>
+<tr><th scope="row">Assumed energy value</th><td class="n" data-l="kWh">351</td><td class="n" data-l="Share">5 %</td></tr>
+<tr><th scope="row">Carried from the earlier model (v5)</th><td class="n" data-l="kWh">280</td><td class="n" data-l="Share">4 %</td></tr>
+</tbody>
+</table></div>
+<p><strong>Layer 2: the whole chain.</strong> Every step buys from industries that buy from other industries, without end. The model closes that loop with input-output tables:</p>
+<ul>
+<li><strong>Steps in Denmark</strong> use the Statistics Denmark input-output table for 2023 (NAIO1F) with the Danish energy accounts, at 69 industries.</li>
+<li><strong>Steps abroad</strong> use the world multi-regional table EXIOBASE 3.8.2, an open release on Zenodo, linked to the Danish table product by product.</li>
+<li><strong>Capital</strong> enters from the national capital accounts: machines, buildings, research and software used up per unit of output.</li>
+<li><strong>Double counting</strong> is removed where a published source already includes a piece of the chain, for example greenhouse structures inside a life-cycle study, or food that hospitals buy, which the diet already covers.</li>
+</ul>
+<p><strong>Why the number rose from 7,543 to 12,151.</strong> Version 1 of this paper counted the chain to a measured depth and stopped. Version 2 counts all of it. Capital alone is worth 12.9 % of the total, and healthcare more than doubled once its whole chain and medical goods were counted. Every change is logged with the number before and after.</p>
+<p><strong>What is checked by code.</strong> In the review of 3 December 2026, a clean rerun from stored inputs reproduced every line, and a second implementation, solved as a power series, agreed on ten lines to 0.00002 kWh. The calculator on the website equals the model to 0.000000 kWh across 12 worked cases and 24 random baskets.</p>
+<h3 class="s" id="s9">9. How sure the number is</h3>
+<p>Nine in ten draws of the model land between 11,507 and 14,024 kWh, with a median of 12,695. The central figure, 12,151, sits below the median because most inputs have more room to be higher than lower.</p>
+<p><strong>How the range is made.</strong> Every uncertain input carries a low, a likely and a high value, drawn on a PERT curve. The model runs 20,000 draws of all of them together. The two halves of the run agree within 30 kWh at both ends. All low choices at once give 10,727; all high choices at once give 15,780.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">What moves the total most</th>
+<th scope="col" class="n">Share of the spread</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Error of the whole-chain method itself (one shared draw)</th><td class="n" data-l="Share of the spread">37 %</td></tr>
+<tr><th scope="row">How much food is lost along the chain</th><td class="n" data-l="Share of the spread">13 %</td></tr>
+<tr><th scope="row">Energy per unit of output abroad, 2023 against the table&rsquo;s 2011</th><td class="n" data-l="Share of the spread">9 %</td></tr>
+<tr><th scope="row">The home&rsquo;s structure</th><td class="n" data-l="Share of the spread">8 %</td></tr>
+<tr><th scope="row">Fit of the health industry&rsquo;s chain</th><td class="n" data-l="Share of the spread">5 %</td></tr>
+<tr><th scope="row">Imported medicines at the world chemicals figure</th><td class="n" data-l="Share of the spread">5 %</td></tr>
+</tbody>
+</table></div>
+<p><strong>Choices that would move it, one at a time.</strong> Leaving capital out everywhere gives 10,578 (−12.9 %). Counting residential care in healthcare gives 13,558 (+11.6 %). Making every import the Danish way gives 10,808 (−11.1 %). These are stated choices, shown beside the number.</p>
+<p><strong>A blind recalculation.</strong> A separate pass rebuilt the floor from public sources without seeing the model&rsquo;s figures and reached 11,885 kWh, 2.2 % below. The needs differed by 5 to 60 % and partly cancelled, so the agreement on the total is closer than on the parts.</p>
+<p><strong>A red team.</strong> A second separate pass looked for errors. Three were found and fixed (bakery gas counted at its gross heating value, plastics at their higher heating value, and a wrong energy figure for aluminium made from scrap), together 14.8 kWh. Its other findings are listed in section 19.</p>
+<p><strong>What is assumed.</strong> About a third of the recipe energy rests on an assumed quantity, share or yield, and 5 % on an assumed energy value. Each is marked in the model with its swing.</p>
+<p><strong>Not yet done.</strong> No one outside the project has checked the floor. Until someone does, every figure here is the project&rsquo;s own.</p>
+<h3 class="s" id="s10">10. One kilo of tomatoes</h3>
+<p>A kilo of fresh tomatoes in the Danish basket takes about 10.4 kWh over its whole supply chain (8.6 to 12.4). The basket holds 7.9 kg a year, so tomatoes take 82.5 kWh of the floor. The shop&rsquo;s share is counted once for all food, in the food shops line.</p>
+<p><strong>The route decides most of it.</strong> The same kilo takes about 3.4 kWh from an unheated greenhouse in Almería and about 15.3 kWh from a heated glasshouse, whole chain in both cases. The basket&rsquo;s 10.4 is the mix Denmark buys: 59 % heated, from Danish growers and about half of the imports.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">Where the kilo comes from</th>
+<th scope="col" class="n">kWh per kilo, whole chain</th>
+<th scope="col" class="n">Range</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Unheated greenhouse in Almería, 2,900 km by lorry</th><td class="n" data-l="kWh per kilo, whole chain">3.4</td><td class="n" data-l="Range">2.9–3.9</td></tr>
+<tr><th scope="row">Heated glasshouse in Denmark or the Netherlands</th><td class="n" data-l="kWh per kilo, whole chain">15.3</td><td class="n" data-l="Range">6.4–23.7</td></tr>
+<tr><th scope="row">Denmark&rsquo;s mix, 59 % heated</th><td class="n" data-l="kWh per kilo, whole chain">10.4</td><td class="n" data-l="Range">8.6–12.4</td></tr>
+</tbody>
+</table></div>
+<p>The route ranges come from the published spread of the greenhouse&rsquo;s own energy, one input at a time: for the heated glasshouse, from a grower that sells the electricity of its gas engine (low) to the highest figure in González and others (2011) (high). The mix range comes from the full uncertainty run.</p>
+<p><strong>Counted backwards.</strong> Start at the shelf in Copenhagen and open the chain one tier at a time.</p>
+<ul>
+<li><strong>Sell.</strong> The shop&rsquo;s electricity comes from a power station, built of steel and fed with gas. The shop itself is concrete and glass, made with kilns and electricity.</li>
+<li><strong>Deliver.</strong> The lorry burns diesel from a refinery, which is built of steel and runs on electricity. The lorry itself is steel, made from iron ore with electricity.</li>
+<li><strong>Store.</strong> The depot runs on electricity from wind turbines, built of steel and fibreglass.</li>
+<li><strong>Truck.</strong> 2,900 km from Almería, on diesel.</li>
+<li><strong>Pack.</strong> Trays, film and cartons, each with a chain of its own.</li>
+<li><strong>Grow.</strong> An unheated greenhouse in Almería, or a heated glasshouse in the Netherlands or Denmark, which takes about four and a half times more over the whole chain.</li>
+</ul>
+<p><strong>Around the loop.</strong> Open any branch far enough and it reaches steel and energy. Steel is made with energy, and energy is made with steel. A tree cannot draw that, because the branches grow back into each other without end.</p>
+<p><strong>Leontief&rsquo;s answer.</strong> The total-requirements matrix adds up every turn of that loop at once (consequence C1). The k-th power of A is the k-th tier upstream, and the series converges because each tier needs less than the one below it. The 10.4 kWh is that sum, for the mix of origins Denmark actually buys.</p>
+<p><strong>What the number is and is not.</strong> It is a measurement of a process. It moves only when the process changes: a different greenhouse, a shorter route, a cleaner grid. It is never a price, and it says nothing about what a tomato is worth to the person who eats it.</p>
+<h3 class="s" id="s11">11. What 12,151 kWh looks like</h3>
+<p>12,151 kWh a year is 1.39 kW, day and night, or about 33 kWh a day.</p>
+<p><strong>Most of it is spent for you, elsewhere.</strong> Only about a tenth, 1,210 kWh, passes through a person&rsquo;s own meters: 791 kWh of district heat and 420 kWh of electricity. The rest is used on their behalf in farms, factories, shops, buses and hospitals, in Denmark and abroad.</p>
+<p><strong>In wind shares.</strong> The Middelgrunden cooperative&rsquo;s shares produced about 900 kWh a year each on average from 2016 to 2024. The floor is about 13.5 such shares. If every Danish kWh came from wind and sun, the floor would be 11,588 kWh, or about 12.9 shares. Shares count electricity made and the floor counts primary energy; with wind counted a kWh for a kWh, the two describe the same thing.</p>
+<p><strong>In solar panels.</strong> In Denmark a 400 W panel makes about 405 kWh a year (<a target="_blank" rel="noopener" href="https://re.jrc.ec.europa.eu/pvg_tools/en/">PVGIS 5.2</a>, 1,012 kWh per kW, 2005 to 2020). Thirty panels match the floor over a year. In December the same thirty panels make 222 kWh, against 1,013 kWh that a person&rsquo;s floor takes in an average month.</p>
+<p><strong>The winter decides the design.</strong> November to February bring 11.5 % of the year&rsquo;s sunlight in Denmark and most of the heating need. Wind blows harder in winter, and stored heat can carry summer into autumn. That is why a real share is mostly wind, with heat storage and heat pumps, held at the scale of a settlement (Part III).</p>
+<h2 class="part" id="part-iii">Part III. Getting there</h2>
+<h3 class="s" id="s12">12. What a person owns</h3>
+<p>Each person owns an equal, undivided share of the plant that keeps their settlement alive through the winter, and through it enough generation to cover their whole floor. Part III sets out positions P1 to P17, ruled on 9 December 2026. The legal detail behind them is in Appendix A: seven legal forms compared, the rights a share carries, and the governance worked through.</p>
+<p><strong>Why a settlement.</strong> Household heat storage does not work over a season, and communal storage does: a pit of water in the ground only holds heat from August to February above a certain size. Danish winter is a wind problem, and wind is shared at the scale of a town. The scale at which commons have lasted, from a few hundred to a few tens of thousands of people, is the same scale. Denmark already runs about 310 consumer-owned district heating societies at it, next to about 50 municipal ones (<a target="_blank" rel="noopener" href="https://danskfjernvarme.dk/media/w1ghiibk/faktaark_heat_generation_in_denmark-v2.pdf">Dansk Fjernvarme</a>), and Middelgrunden put about 8,650 people into co-ownership of an offshore wind farm when it was built.</p>
+<p><strong>P1. The legal form.</strong> The plant is held by a limited-liability consumer cooperative, the Danish <em>andelsselskab med begrænset ansvar</em> (a.m.b.a.), with three changes: membership follows the person&rsquo;s residence, never a connection or a purchase; supply is measured by need, never by turnover; and there is no income right of any kind. The partnership form used by most wind guilds (<em>I/S</em>) is ruled out, because it makes every member personally liable for the plant.</p>
+<p><strong>P2. Two magnitudes.</strong> Each member holds an undivided 1/N of the body&rsquo;s assets, where N is the number of members. That fraction governs the vote and the residue on a winding-up. Separately, each member has a right of supply up to the floor, equal for everyone and unconditional. The fraction governs; the floor supplies. Keeping them apart stops the share from turning into a tradeable quota.</p>
+<p><strong>P3. How much generation.</strong> Each person&rsquo;s owned generation is sized to their floor on wind-and-sun terms: about 11,588 kWh a year in Denmark today, or roughly 13 Middelgrunden-type shares. The settlement&rsquo;s own plant delivers the heat and power used at home. The rest is fed into the grid and credited against the supply chains that run elsewhere (section 13). An earlier engineering sketch for 10,000 people&rsquo;s home heat and power gave three 4 MW turbines, a 14,200 m³ pit heat store and a 5 MW heat pump; that sketch predates the 12,151 floor and needs redoing.</p>
+<p><strong>P4. No sale, no loan, no will.</strong> The share cannot be sold, pledged, seized by creditors or inherited. Denmark tested the alternative. From 2009 the Promotion of Renewable Energy Act made wind developers offer 20 % of new turbines to local residents, with each share priced on 1,000 kWh of yearly output. The shares could be resold, gains on resale were tax-free for owners on the simplified tax scheme of ligningsloven § 8 P (<a target="_blank" rel="noopener" href="https://info.skat.dk/data.aspx?oID=2062840">SKAT</a>), and the scheme was repealed in 2020 and replaced with cash payments to neighbours (<a target="_blank" rel="noopener" href="https://www.ft.dk/samling/20191/lovforslag/l114/index.htm">L 114, 2019–20</a>; <a target="_blank" rel="noopener" href="https://www.retsinformation.dk/eli/lta/2020/738">LOV nr 738 af 30/05/2020</a>).</p>
+<p><strong>P5. Moving, birth and death.</strong> Moving ends membership in one settlement and starts it in the next, with no payment either way: because the share is a headcount fraction, it revalues itself. Birth vests a full share from day one. Death ends it, and nothing passes to the estate. What travels with a person is a right to be admitted wherever they lawfully live, never a claim on a national fund.</p>
+<p><strong>P6. A missed floor is repaid in energy.</strong> If a settlement cannot deliver the floor in a bad winter, it draws on its region, then the nation, by a physical import right. The remedy is energy, never money. If the whole system falls short, the restriction falls on everyone in proportion, with no queue by ability to pay.</p>
+<p><strong>P7. Surplus is never paid out as cash.</strong> The plant is sized for February, so August makes more than the floor needs. Surplus goes into storage, then into the plant, then to settlements in deficit. Energy above the floor is sold in money, like any other good, including to members.</p>
+<h3 class="s" id="s13">13. How the energy reaches survival goods</h3>
+<p>At home, the floor arrives as heat and electricity through the settlement&rsquo;s own network. Everywhere else, the person&rsquo;s owned kWh are credited to the suppliers who make their basket, once, and then they are gone.</p>
+<p><strong>P8. Survival kWh are tagged and used once.</strong> A person&rsquo;s generation is metered as survival energy. When their grocer, bus operator or hospital supplies a basket good, the matching survival kWh are credited to that supplier and extinguished. The supplier gains no balance it can spend, lend or save. Every credit is checked against the basket standard and the model&rsquo;s count for that good.</p>
+<p><strong>P9. The first kilo and the second.</strong> Within the basket&rsquo;s quantities, a good is settled in survival energy. Beyond them, the same good is bought in money, at whatever price the market sets. A person who wants more tomatoes than the basket holds buys the extra kilo like anyone else. No good ever carries a kWh price tag. A price moves when people want things; the count moves only when the process changes.</p>
+<p><strong>P10. What survival energy does not cover today.</strong> Until production is fully automated, a basket good also carries wages, rent and the upkeep of shops and depots. The position, ruled but not yet costed: in the transition these costs are paid from the public money that today pays the survival part of cash welfare, at cost and with no margin, so the person receives the good and never the money. The alternative is to cover only the energy and leave the rest to cash. That keeps the floor partly in the money layer, where it can be cut.</p>
+<p><strong>Data.</strong> A per-person energy ledger is surveillance infrastructure unless it is built against that. The meter data belongs to the settlement&rsquo;s members collectively, never to a supplier, a platform or a ministry, and the national level sees only totals. A kWh delivered to a person cannot be conditioned on how they vote, what they read or where they go, and the design must keep it that way.</p>
+<h3 class="s" id="s14">14. Who builds it and who pays</h3>
+<p>For about six million people at 11,588 kWh each, the floor needs about 70 TWh a year of owned wind and sun, plus heat storage, heat pumps and networks. This paper does not yet put a cost on that build; the cost estimate is the next piece of work and is published before any pilot.</p>
+<p><strong>P11. Public and private money together.</strong> No single payer builds it. The state, municipalities, pension funds and private lenders each carry part, and none of them ends up owning the floor.</p>
+<p><strong>P12. Debt and grants, never equity.</strong> A share of 1/N per person cannot be topped up by selling new shares, because that would make the fractions unequal. So the settlement body is built with grants and loans, repaid from energy sold above the floor and from the welfare money the floor replaces (P14). Investors can lend to it. They cannot own part of it. After the build, plant is replaced from a mandatory reserve, then from a regional and national pool.</p>
+<p><strong>P13. Start with one settlement.</strong> The first pilot joins an existing consumer-owned district heating society with a wind cooperative, for a few thousand people. It runs the floor for heat and home power first, measures everything, and publishes its costs and its failures.</p>
+<p><strong>Publish the costs first.</strong> An unclaimed cost is supplied by whoever wants the proposal defeated. The project will publish its own estimate of the build, with the method, before asking anyone to fund it.</p>
+<h3 class="s" id="s15">15. Law: welfare, tax and a unit with no market</h3>
+<p>Danish law pays the survival tier of welfare in money, can tax benefits in kind, and expects every flow in the accounts to have a price. Each of these needs a decision before a pilot.</p>
+<p><strong>P14. UBE replaces the survival tier of cash welfare.</strong> It is not a top-up. The part of today&rsquo;s cash benefits that pays for the basket is replaced by the delivered floor; cash for needs outside the basket continues. A replacement is the only version that changes who holds the leverage. A supplement would leave the survival floor where it is, in a budget line.</p>
+<p><strong>P15. The floor is not taxable income.</strong> Danish tax law values most benefits in kind at market value; for employee benefits, <em>ligningsloven</em> § 16 sets that rule (<a target="_blank" rel="noopener" href="https://tax.dk/lv-2010-2/lva/A_B_1_9_1.htm">tax.dk</a>). If the floor were taxed, the tax would be due in money, and the floor would be back in the money layer. The draft position: a statutory exemption for floor deliveries and for the share, which has no income and no capital value to tax. This needs a tax lawyer&rsquo;s opinion.</p>
+<p><strong>P16. Survival flows are kept in physical units.</strong> National accounts, energy statistics and company books need to record the floor. The draft position: record survival deliveries in kWh and basket quantities only, and record the plant at what it cost to build. No document ever states a money value for a survival kWh, because a quoted value is an exchange rate, and an exchange rate makes the unit a currency.</p>
+<p><strong>P17. The basket is a public standard.</strong> The basket is set nationally by an independent body, as dietary guidelines and building codes are, and published with its sources. Settlements may add to it and never subtract. The kWh are recalculated whenever the chains change; the basket changes only by public decision.</p>
+<p><strong>What the law cannot fix here.</strong> A settlement that cannot refuse a resident membership can still control who gets a home there. Exclusion through housing is a housing-law problem, and nothing in the energy structure reaches it.</p>
+<h2 class="part" id="part-iv">Part IV. Objections and limits</h2>
+<h3 class="s" id="s16">16. The value objection</h3>
+<p>Every earlier attempt to run an economy on energy died on one objection: energy is not a measure of value. UBE accepts the objection and makes a narrower claim, which narrows the objection and does not fully escape it.</p>
+<p><strong>The graveyard.</strong> Technocracy in the 1930s proposed energy certificates in place of money. Frederick Soddy argued that wealth is energy. Howard Odum&rsquo;s emergy and the net energy analysis of the 1970s tried to price goods by the energy behind them. Ernst Berndt&rsquo;s survey of 1982 shows why each failed: energy is one scarce input among many, prices also carry wants and time, and an energy price ignores both (not read in full; <a target="_blank" rel="noopener" href="http://hdl.handle.net/1721.1/2023">Berndt 1982, MIT</a>).</p>
+<p><strong>The narrower claim.</strong> UBE does not price anything in energy and does not allocate anything above the floor. It measures one thing, what a fixed and satiable basket physically takes, and guarantees the energy input of that basket through ownership. That is a provision standard, like a water minimum or an emergency ration, and a standard is not a theory of value.</p>
+<p><strong>Why non-circulation matters.</strong> A currency circulates, stores value and measures worth. The survival kWh is used once, by the person whose floor it is, and is gone. With no stock and no onward transfer, no exchange rate can form, and with no exchange rate no price in energy exists to be wrong.</p>
+<p><strong>Where the objection still bites.</strong></p>
+<ul>
+<li><strong>Choosing the basket is a value judgment.</strong> Physics costs the basket; it does not choose it. How much floor space a person gets, or how far they travel, moves the total as much as the choice of grid does. That choice is political and is made in public (P17).</li>
+<li><strong>Energy is not the only scarce input.</strong> Land, labour and materials also bound what a settlement can deliver. UBE guarantees the energy and owns it; it does not claim the other inputs follow.</li>
+<li><strong>Comparing goods by their kWh is tempting.</strong> The moment anyone says a share is worth so many kWh, or a tomato costs so many, the unit has started to work as a price. The design forbids every mechanism that would make such a sentence testable, and the public material must never write it.</li>
+</ul>
+<p>The honest result: Berndt&rsquo;s objection defeats energy as a measure of value. It does not defeat a measured energy floor, owned and used once. It does leave the basket&rsquo;s contents as a choice people have to argue about openly.</p>
+<h3 class="s" id="s17">17. Other objections</h3>
+<p>Each objection below is real. The answer says how far UBE meets it, and where it does not.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">Objection</th>
+<th scope="col">Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row"><strong>The windless week.</strong> In January the wind can drop for days.</th><td data-l="Answer">Storage carries those days, and storage is the hard part. Heat is stored cheaply in pits; electricity is not. A settlement in deficit draws on its region by right (P6). The size of the windless residual still has to be computed on the 12,151 floor.</td></tr>
+<tr><th scope="row"><strong>Where you live.</strong> Some places have more wind, better ground for storage or denser heat networks.</th><td data-l="Answer">The floor is equal everywhere. The plant behind it is not: two people with the same floor will co-own different amounts of plant. Equalising holdings would need tradeable shares or a national fund, and both reopen the failures UBE exists to avoid. This is a stated weakness.</td></tr>
+<tr><th scope="row"><strong>Land rent.</strong></th><td data-l="Answer">UBE does not touch it. The energy part of a home cannot be priced up; the ground under it still can.</td></tr>
+<tr><th scope="row"><strong>Meaning and status.</strong></th><td data-l="Answer">A floor ends the fear. It does not give anyone a role, a structure or a reason to get up. Neither does a basic income.</td></tr>
+<tr><th scope="row"><strong>Hoarding and speculation.</strong></th><td data-l="Answer">The survival kWh is used once and the share cannot be sold, so there is nothing to hoard. Energy above the floor is ordinary property in the money economy. No one, inside or outside, may tamper with a person&rsquo;s survival energy.</td></tr>
+<tr><th scope="row"><strong>People will stop working.</strong></th><td data-l="Answer">The evidence from cash trials applies to both: a modest fall in hours, about 1 to 2 a week in the largest recent trial. Work above the floor still pays. What ends is work done only because refusing it means going cold.</td></tr>
+<tr><th scope="row"><strong>Exit is gone.</strong></th><td data-l="Answer">A share that cannot be sold gives a member no way out of a badly run settlement. The answer is a strong voice instead: one member, one vote, a minority right to call an assembly, and the floor, equal shares and inalienability entrenched beyond any vote.</td></tr>
+<tr><th scope="row"><strong>Supply chains for panels and turbines are concentrated.</strong></th><td data-l="Answer">They are, and owning plant does not change where it was made. A floor run mostly on wind, with stored heat, is less exposed than one run on imported fuel.</td></tr>
+<tr><th scope="row"><strong>Automation may come slower than expected.</strong></th><td data-l="Answer">The floor is measured on today&rsquo;s supply chains, with today&rsquo;s labour in them. It does not wait for automation; automation only makes the case sharper.</td></tr>
+</tbody>
+</table></div>
+<h3 class="s" id="s18">18. What UBE does not claim</h3>
+<ul>
+<li>That energy measures what anything is worth. The kWh describe a process.</li>
+<li>That any good has a price in kWh. No good carries a kWh label, and no share has a kWh value.</li>
+<li>That the floor resists inflation because of thermodynamics. The first law says nothing about money. The floor holds because the unit never circulates.</li>
+<li>That everyone gets the same kWh. Survival is equalised; the kWh differ with place, household and hardware.</li>
+<li>That energy is the only scarce input. Land, labour and materials remain.</li>
+<li>That markets end. Above the floor, people earn, buy and sell as before.</li>
+<li>That the basket is a law of nature. Physics counts it; people choose it, in public.</li>
+<li>That the floor is fixed. It is recalculated as supply chains change, and the basket can grow as technology allows.</li>
+<li>That ownership is equal across settlements. The floor is equal; the plant behind it differs.</li>
+<li>That healthcare&rsquo;s figure is settled. It is a first estimate.</li>
+<li>That the numbers have been checked outside the project. They have not, yet.</li>
+</ul>
+<h3 class="s" id="s19">19. Limits and open questions</h3>
+<p>The floor is the project&rsquo;s own count, unchecked from outside, and several of its parts are known to need work.</p>
+<p><strong>Known items for the next version of the count</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">Item</th>
+<th scope="col">Why</th>
+<th scope="col">Likely effect</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Rubbish collection and treatment (215 kWh)</th><td data-l="Why">The red team and the blind recalculation both point to about 50</td><td data-l="Likely effect">Down by up to about 166 kWh</td></tr>
+<tr><th scope="row">Grain quantity (90 kg a year)</th><td data-l="Why">Counted on a weight basis the guidelines may not use</td><td data-l="Likely effect">Down by up to about 60 kWh</td></tr>
+<tr><th scope="row">Ten lines carried from model v5 (280 kWh in all)</th><td data-l="Why">Not yet rebuilt as recipes</td><td data-l="Likely effect">Unknown, small</td></tr>
+<tr><th scope="row">Packaging weights, meat yields, the shellfish mix, bakery energy</th><td data-l="Why">Assumed or estimated</td><td data-l="Likely effect">Small each</td></tr>
+<tr><th scope="row">World table for 2011</th><td data-l="Why">Energy per unit abroad has fallen since</td><td data-l="Likely effect">Part of the 9 % of spread it drives</td></tr>
+<tr><th scope="row">Healthcare</th><td data-l="Why">Scope, imported medicines and the health industry&rsquo;s chain are all first estimates</td><td data-l="Likely effect">Its own range is 1,649 to 2,643 kWh</td></tr>
+</tbody>
+</table></div>
+<p><strong>Open for the project</strong></p>
+<ul>
+<li>An outside check of the method and the largest lines. No one has been asked yet.</li>
+<li>The settlement plant, the windless residual and the cost of the build, all recomputed on the 12,151 floor.</li>
+<li>Exergy, left out of this version, for sizing heat pumps and other hardware.</li>
+<li>The cost of P10: wages, rent and upkeep inside basket goods, paid from the welfare money the floor replaces.</li>
+<li>Unequal plant between settlements, and exclusion through housing, which the design cannot remove.</li>
+</ul>
+<h3 class="s" id="s20">20. Check it yourself</h3>
+<p>The whole-chain model behind 12,151, with every line, its basis and its swing, is public at <a target="_blank" rel="noopener" href="https://github.com/djboy26/ube-ced">github.com/djboy26/ube-ced</a>, version 0.3.0, archived at DOI <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.25060686">10.5281/zenodo.25060686</a>. The code is under the MIT licence. Results derived from EXIOBASE are under CC BY-SA 4.0. Check the number, then argue with us about the floor.</p>
+<h2 class="part" id="appendix-a">Appendix A. Ownership in law, in detail</h2>
+<p>This appendix holds the legal reasoning behind positions P1 to P17 in Part III. It is drawn from the project&rsquo;s legal brief of September 2026. Facts with a link were rechecked against that source on 9 December 2026. It is a design for a Danish lawyer to test before any pilot, and it is no legal opinion.</p>
+<h3 class="s" id="a1">A1. What a share is</h3>
+<p>A share is three legal things held together: a membership, an equal fraction of the plant, and a right to supply up to the floor. The fraction and the supply right are kept apart on purpose.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">Part</th>
+<th scope="col">What it is</th>
+<th scope="col">What it decides</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Membership</th><td data-l="What it is">Personal membership of the settlement body, a limited-liability cooperative. It starts with lawful residence and with nothing else.</td><td data-l="What it decides">Who belongs</td></tr>
+<tr><th scope="row">Fraction</th><td data-l="What it is">An undivided 1/N of the body&rsquo;s net assets, where N is the number of members. It attaches to the whole plant and to no single turbine. No member can demand division or sale.</td><td data-l="What it decides">Vote, voice, and the share of what remains if the body is ever wound up</td></tr>
+<tr><th scope="row">Supply right</th><td data-l="What it is">Delivered heat, power and hot water up to the floor. The same for every member, unconditional, and unrelated to the size of the plant.</td><td data-l="What it decides">What a person receives</td></tr>
+</tbody>
+</table></div>
+<p><strong>Why the fraction and the supply are kept apart.</strong></p>
+<ul>
+<li>Supply tied to the fraction would turn the share into a quota, a claim on a fixed quantity of a scarce good. Markets form around claims of that kind, as tradeable fishing quotas show.</li>
+<li>Ownership tied to consumption, the ordinary cooperative rule, gives the most to whoever draws the most. An equal floor needs the opposite.</li>
+</ul>
+<p><strong>What is owned.</strong> Each settlement publishes its own list, in the same categories everywhere.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">Category</th>
+<th scope="col">Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Generation</th><td data-l="Contents">The settlement&rsquo;s turbines, or its undivided interest in a wind array shared with neighbours; any solar heat field; heat pumps and electric boilers</td></tr>
+<tr><th scope="row">Storage</th><td data-l="Contents">The pit heat store with its charge and discharge plant; any electrical storage</td></tr>
+<tr><th scope="row">Network</th><td data-l="Contents">Heat mains, pipes, substations and every dwelling&rsquo;s meter; low-voltage power lines where the settlement holds them</td></tr>
+<tr><th scope="row">Connection</th><td data-l="Contents">The point of connection to the grid and its transformer. This point is the edge of the commons.</td></tr>
+<tr><th scope="row">Outside the share</th><td data-l="Contents">The national transmission grid, the interconnectors and the balancing system. Settlements reach these by right of access through the levels above them.</td></tr>
+</tbody>
+</table></div>
+<p><strong>The failure test.</strong> If anyone can say what a share is worth, the design has failed. A worth implies an exchange ratio between shares, and an exchange ratio is a price. Every route by which a worth could form is closed for that reason: sale, income, pledge, payment on exit and division.</p>
+<h3 class="s" id="a2">A2. Which rights of ownership a share carries</h3>
+<p>Honoré&rsquo;s eleven incidents of full ownership (1961) serve as the checklist. A share holds four in full, holds two only together with the other members, and withholds the four that would let a price form. The eleventh is a duty.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">Incident</th>
+<th scope="col">In a UBE share</th>
+<th scope="col">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Use</th><td data-l="In a UBE share">Held in full</td><td data-l="Reason">The supply right to the floor, with no condition on conduct, work, tenure or payment</td></tr>
+<tr><th scope="row">Security</th><td data-l="In a UBE share">Held, strengthened</td><td data-l="Reason">No expropriation, no dilution below 1/N, no forfeiture. Alaska&rsquo;s dividend lacked this, which let a governor halve it (section 4).</td></tr>
+<tr><th scope="row">No end date</th><td data-l="In a UBE share">Held</td><td data-l="Reason">The share lasts as long as the person lives in the settlement</td></tr>
+<tr><th scope="row">Residue on winding-up</th><td data-l="In a UBE share">Held among members</td><td data-l="Reason">Members take equal parts; there is no outside owner</td></tr>
+<tr><th scope="row">Possession</th><td data-l="In a UBE share">Held together</td><td data-l="Reason">No member has an exclusive part of the plant</td></tr>
+<tr><th scope="row">Management</th><td data-l="In a UBE share">Held together</td><td data-l="Reason">One member, one vote in the assembly (A5)</td></tr>
+<tr><th scope="row">Income</th><td data-l="In a UBE share">Withheld</td><td data-l="Reason">No dividend or cash of any kind. A share that pays cash is a security, and securities get traded.</td></tr>
+<tr><th scope="row">Capital</th><td data-l="In a UBE share">Withheld</td><td data-l="Reason">No sale, gift, pledge or division</td></tr>
+<tr><th scope="row">Passing on death</th><td data-l="In a UBE share">Withheld</td><td data-l="Reason">The share ends at death and forms no part of the estate</td></tr>
+<tr><th scope="row">Seizure by creditors</th><td data-l="In a UBE share">Withheld</td><td data-l="Reason">A share that creditors can seize has a market value</td></tr>
+<tr><th scope="row">Harmful use</th><td data-l="In a UBE share">A duty</td><td data-l="Reason">Members consume the energy; they must not damage or waste the plant</td></tr>
+</tbody>
+</table></div>
+<p>What remains is a real, present and secure interest in physical plant with no price. In shape it is closer to a use right in a Norwegian commons (A3) than to a company share.</p>
+<h3 class="s" id="a3">A3. Seven legal forms compared</h3>
+<p>No existing form fits as it stands. The closest is the Danish consumer cooperative, the a.m.b.a., and UBE needs it with three changes (P1).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">Form</th>
+<th scope="col">Where</th>
+<th scope="col">What UBE takes</th>
+<th scope="col">What rules it out as it stands</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Housing cooperative (<em>andelsbolig</em>)</th><td data-l="Where">Denmark</td><td data-l="What UBE takes">A share in a body that owns the asset, plus a use right; board consent to transfers</td><td data-l="What rules it out as it stands">Shares are sold at a capped price, and the cap failed</td></tr>
+<tr><th scope="row">Wind guild (<em>vindmøllelaug</em>) and the 2009–2020 purchase-option scheme</th><td data-l="Where">Denmark</td><td data-l="What UBE takes">A share sized in yearly kWh; eligibility by where a person lives</td><td data-l="What rules it out as it stands">Shares resold; cash returns; partnership liability; scheme repealed</td></tr>
+<tr><th scope="row">Community land trust</th><td data-l="Where">US, UK</td><td data-l="What UBE takes">A permanent community layer under a personal layer; a three-part board</td><td data-l="What rules it out as it stands">The resident&rsquo;s interest is priced on resale</td></tr>
+<tr><th scope="row">Alaska Permanent Fund</th><td data-l="Where">Alaska</td><td data-l="What UBE takes">Universal, equal, unconditional payment; equal shares whatever the years of residence</td><td data-l="What rules it out as it stands">Citizens own nothing; they hold a claim the state can cut</td></tr>
+<tr><th scope="row">Village commons (<em>bygdeallmenning</em>)</th><td data-l="Where">Norway</td><td data-l="What UBE takes">A right that cannot be sold apart from what it is attached to; use limited by need</td><td data-l="What rules it out as it stands">The right belongs to farms, so it is inherited and closed to the landless</td></tr>
+<tr><th scope="row">Ostrom&rsquo;s design principles</th><td data-l="Where">Long-lived commons worldwide</td><td data-l="What UBE takes">The governance rules (A5)</td><td data-l="What rules it out as it stands">Drawn from commons where the risk is over-use; two principles do not carry over</td></tr>
+<tr><th scope="row">Consumer cooperative utility (<em>a.m.b.a.</em>, US rural electric cooperatives, EU energy communities)</th><td data-l="Where">Denmark, US, EU</td><td data-l="What UBE takes">The base form: personal membership, limited liability, surplus kept, cost-only tariffs</td><td data-l="What rules it out as it stands">Membership follows a connection; benefit follows purchases; non-payment means disconnection</td></tr>
+</tbody>
+</table></div>
+<p><strong>The form UBE needs.</strong> The a.m.b.a., with three changes. Membership follows the person&rsquo;s residence. Supply follows need, measured against the floor. No income right exists.</p>
+<p><strong>The record behind each row.</strong></p>
+<ul>
+<li><strong>Housing cooperatives.</strong> Section 5 of the cooperative housing act caps the price of a share and allows three ways to value the property, one of them a professional appraisal (<a target="_blank" rel="noopener" href="https://admin.sm.dk/media/24551/renteswapaftaler-i-andelsboligforeninger-final-a.pdf">Social- og Boligministeriet</a>). Appraisals rose with the market and share prices rose with them. Many associations refinanced with loans tied to interest-rate swaps, and when prices fell some owed more than they owned. A/B Duegården, founded in 2007, asked to go bankrupt, and a majority of the Supreme Court allowed it (<a target="_blank" rel="noopener" href="https://www.altinget.dk/by/artikel/andelsboligforening-vinder-over-nykredit-faar-lov-at-gaa-konkurs">Altinget</a>). A capped price is still a price.</li>
+<li><strong>Wind guilds.</strong> From 2009 a developer of new onshore turbines had to offer at least 20 % of the shares, priced on 1,000 kWh of yearly production per share. Adults living within 4.5 km had first call, then the rest of the municipality (<a target="_blank" rel="noopener" href="https://info.skat.dk/data.aspx?oid=2062840">SKAT</a>). The scheme ended in 2020 (P4). Middelgrunden, built in 2000, let 8,650 people raise EUR 23 million for half of a 40 MW offshore farm (<a target="_blank" rel="noopener" href="https://www.iea.org/policies/17800-denmark-community-ownership-of-renewables">IEA</a>). It is a partnership, an I/S (<a target="_blank" rel="noopener" href="https://www.middelgrunden.dk/middelgrunden-windmill-cooperative/">Middelgrunden</a>), and partners answer personally for the whole debt. For a universal share that alone rules the I/S out.</li>
+<li><strong>Community land trusts.</strong> The trust owns the land for good. The resident owns the house on a renewable 99-year ground lease and on resale typically keeps 25–30 % of the appreciation (<a target="_blank" rel="noopener" href="https://burlingtonassociates.com/wp-content/uploads/2024/11/a-CLT_Overview_for_Lender.pdf">Burlington Associates</a>). The classic board is one third residents, one third neighbours and one third public interest (<a target="_blank" rel="noopener" href="https://www.nyc.gov/site/hpd/services-and-information/community-land-trusts.page">NYC HPD</a>).</li>
+<li><strong>Alaska.</strong> <em>Zobel v. Williams</em> (1982) struck down a dividend graded by years of residence as a breach of equal protection (<a target="_blank" rel="noopener" href="https://www.law.cornell.edu/supremecourt/text/457/55">Cornell LII</a>). That supports a full share at birth and on arrival (P5). <em>Wielechowski</em> (2017) upheld a veto that cut the dividend (section 4).</li>
+<li><strong>Norwegian village commons.</strong> The use right belongs to the farms of the village, cannot be separated from the farm and sold, and is limited to the farm&rsquo;s needs. When the commons falls short, every holder accepts cuts (<a target="_blank" rel="noopener" href="https://snl.no/allmenning">Store norske leksikon</a>). UBE keeps the inseparability and attaches the right to the person, which removes inheritance and lets everyone in.</li>
+<li><strong>Consumer cooperatives.</strong> Under the Danish act on certain commercial undertakings, a cooperative serves its members through their dealings with it as buyers or suppliers, and either keeps its surplus or shares it by turnover. Members are not personally liable, and the membership certificate is in principle not transferable (<a target="_blank" rel="noopener" href="https://erhvervsstyrelsen.dk/vejledning-virksomheder-med-begraenset-ansvar-amba-og-fmba">Erhvervsstyrelsen</a>). US rural electric cooperatives credit surplus to members as patronage capital and repay it years later with no interest, so it never gains a market price (<a target="_blank" rel="noopener" href="https://codes.findlaw.com/ny/rural-electric-cooperative-law/rel-sect-60/">New York Rural Electric Cooperative Law § 60</a>). EU law defines renewable energy communities (Directive 2018/2001, art. 2(16) and 22) and citizen energy communities (Directive 2019/944, art. 2(11) and 16) as open and voluntary, controlled by members or local actors, with community benefit ahead of profit (<a target="_blank" rel="noopener" href="https://www.rescoop.eu/uploads/rescoop/downloads/QA-What-are-citizens-energy-communities-renewable-energy-communities-in-the-CEP.pdf">REScoop</a>).</li>
+</ul>
+<h3 class="s" id="a4">A4. Why a share cannot be sold</h3>
+<p>A share that can be sold gets a price, and a priced claim on energy circulates where the energy itself cannot. Three reasons rule a sale out.</p>
+<ol>
+<li><strong>Local ownership leaks away.</strong> Denmark&rsquo;s 2009 scheme let local shares be resold, and in 2020 it was replaced by cash payments to neighbours (P4).</li>
+<li><strong>The share becomes the thing that circulates.</strong> A priced claim on a stream of energy can be held, lent against, bundled and traded. That brings back through the share every feature the unit design keeps out: accumulation, onward transfer, a balance that persists. The ban on sale is the non-circulation rule applied to the share.</li>
+<li><strong>A priced share makes the body an issuer.</strong> Valuing the share means valuing the body&rsquo;s promise to supply. The member becomes a creditor and the body an issuer whose promise can shrink, which is the Alaska structure (section 4).</li>
+</ol>
+<p>Law knows five ways to keep an interest from being sold. UBE uses one in full and a reduced form of another.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">Mechanism</th>
+<th scope="col">Where it is used</th>
+<th scope="col">Verdict for UBE</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Plain ban</th><td data-l="Where it is used">Many statutes</td><td data-l="Verdict for UBE">Kept. It leaves the member no exit, so all discipline falls on voice (Hirschman 1970), and A5 makes voice strong.</td></tr>
+<tr><th scope="row">Capped resale price</th><td data-l="Where it is used">Housing cooperatives, land trusts</td><td data-l="Verdict for UBE">Rejected. A cap is only as good as its valuation, and a capped price is still a price.</td></tr>
+<tr><th scope="row">First refusal by the collective</th><td data-l="Where it is used">Land trusts</td><td data-l="Verdict for UBE">Rejected as a main tool. It needs a sale and a valuation.</td></tr>
+<tr><th scope="row">Attachment to something that cannot be sold</th><td data-l="Where it is used">Norwegian commons (the farm); cooperatives (the member&rsquo;s own dealings)</td><td data-l="Verdict for UBE">Used. The share is attached to the person&rsquo;s residence, which nobody else can buy.</td></tr>
+<tr><th scope="row">Repayment at book value on exit</th><td data-l="Where it is used">US electric cooperatives</td><td data-l="Verdict for UBE">Used in reduced form. With a 1/N share the repayment is zero, because the remaining fractions grow by themselves.</td></tr>
+</tbody>
+</table></div>
+<p><strong>Is an unsellable share worthless?</strong> It has no exchange value and a large use value: it makes the February heat the member&rsquo;s own, held by right. Denmark shows the difference. A neighbour bonus pays cash and owns nothing; a wind-guild member owned a turbine. The cost is real. Inalienability buys permanence and gives up exit, and the governance in A5 is the payment.</p>
+<h3 class="s" id="a5">A5. Governance</h3>
+<p>UBE follows most of Ostrom&rsquo;s design principles and departs from two on purpose: benefits in proportion to costs (2B) and exclusion as the final sanction (5). Each departure has a replacement, and the replacements cost more than the commons norm.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">Principle</th>
+<th scope="col">UBE design</th>
+<th scope="col">Fit</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">1A User boundaries</th><td data-l="UBE design">A register of members set by lawful residence. The body records residence and decides nothing.</td><td data-l="Fit">Holds</td></tr>
+<tr><th scope="row">1B Resource boundaries</th><td data-l="UBE design">The plant list (A1) and the grid connection point. The heat left in store, week by week through winter, is published continuously as the early warning of a missed floor.</td><td data-l="Fit">Holds</td></tr>
+<tr><th scope="row">2A Fit to local conditions</th><td data-l="UBE design">Plant sized to each settlement&rsquo;s climate, load and ground. Only the floor and the legal form are national.</td><td data-l="Fit">Holds</td></tr>
+<tr><th scope="row">2B Benefits in proportion to costs</th><td data-l="UBE design">Benefit is equal and owes nothing to contribution. The floor is also a ceiling, so there is no margin to over-draw.</td><td data-l="Fit">Departs</td></tr>
+<tr><th scope="row">3 Collective choice</th><td data-l="UBE design">An assembly, one member one vote, never weighted by consumption. A qualified majority to change the plant list; a minority can call an assembly.</td><td data-l="Fit">Holds, strengthened</td></tr>
+<tr><th scope="row">4 Monitoring</th><td data-l="UBE design">Meters watch both the plant and each member&rsquo;s draw. The data belongs to the members together; the national level sees totals.</td><td data-l="Fit">Holds</td></tr>
+<tr><th scope="row">5 Graduated sanctions</th><td data-l="UBE design">Sanctions fall on conduct (damage, obstruction, false residence): warning, repair costs, loss of office, loss of vote, court orders. Supply is never cut.</td><td data-l="Fit">Departs</td></tr>
+<tr><th scope="row">6 Conflict resolution</th><td data-l="UBE design">A settlement tribunal of members, quick and free, with appeal to the region</td><td data-l="Fit">Holds</td></tr>
+<tr><th scope="row">7 Right to organise</th><td data-l="UBE design">Upper levels set the floor, enforce adequacy and share imports in a shortage. They do not run the settlement or choose its plant.</td><td data-l="Fit">Holds</td></tr>
+<tr><th scope="row">8 Nested enterprises</th><td data-l="UBE design">Settlement, region, nation. Capital renewal, winter backup and the adequacy duty all run through it.</td><td data-l="Fit">Holds, and carries the most weight</td></tr>
+</tbody>
+</table></div>
+<p><strong>What the evidence says.</strong> A 2009 meta-analysis of 112 studies by Cox, Arnold and Villamayor-Tomás found conflict resolution (6) and proportional costs and benefits (2B) the best supported, and nested enterprises (8) the least, at 34 supportive to 16 unsupportive tallies (<a target="_blank" rel="noopener" href="https://www.lincolninst.edu/app/uploads/legacy-files/pubfiles/1707_925_Cox%20Final.pdf">Lincoln Institute</a>). Their 2010 review of 91 studies found the principles well supported overall (<a target="_blank" rel="noopener" href="https://doi.org/10.5751/es-03704-150438">Ecology and Society 15(4): 38</a>). Two findings cut against UBE. It departs from 2B, one of the best-supported principles, and it leans hardest on 8, the weakest. The principles come from commons where the risk is taking too much, such as pastures and fisheries. A commons whose draw is capped by design may behave differently, and that is untested.</p>
+<p><strong>Who decides.</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">Decision</th>
+<th scope="col">Who</th>
+<th scope="col">Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Maintenance within the plan</th><td data-l="Who">Board</td><td data-l="Rule">Budgeted and reported</td></tr>
+<tr><th scope="row">Replacing plant at end of life</th><td data-l="Who">Board</td><td data-l="Rule">Paid from the mandatory reserve; reported to the assembly</td></tr>
+<tr><th scope="row">Changing the plant list: new plant, expansion, retirement, disposal of a part</th><td data-l="Who">Assembly</td><td data-l="Rule">Qualified majority</td></tr>
+<tr><th scope="row">Selling the whole, converting the body, or changing the floor, equal shares or the ban on sale</th><td data-l="Who">Nobody</td><td data-l="Rule">Entrenched beyond any vote</td></tr>
+</tbody>
+</table></div>
+<p>A commons that can vote to enclose itself will one day do so, on a bad day and for a good reason. Entrenchment does the job the land trust&rsquo;s three-part board does, with one rule in place of a balance of seats.</p>
+<h3 class="s" id="a6">A6. Capital, surplus and a missed floor</h3>
+<p>Equal shares rule out equity finance. New shares sold to members who can pay would make the fractions unequal, and a capital call would make the floor depend on ability to pay. So each flow of capital and energy runs through a fixed order of routes (P6, P7, P12).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">Event</th>
+<th scope="col">Routes, in order</th>
+<th scope="col">Never</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Plant wears out</th><td data-l="Routes, in order">1. The settlement&rsquo;s own reserve, built from depreciation as Danish heat societies already do. 2. The regional, then the national pool. 3. Less plant, with the floor kept by imports.</td><td data-l="Never">New shares; capital calls</td></tr>
+<tr><th scope="row">Surplus, mostly in summer</th><td data-l="Routes, in order">1. Storage. 2. Plant and reserve. 3. Settlements in deficit. 4. Sale above the floor, in money, to members or anyone else.</td><td data-l="Never">Cash to members</td></tr>
+<tr><th scope="row">A bad winter misses the floor</th><td data-l="Routes, in order">1. Import from the region, then the nation, by right. 2. A plan from the settlement to restore adequacy, which the level above may fund. 3. If the whole system is short, the same proportional cut for everyone.</td><td data-l="Never">Money compensation; fines; a queue by ability to pay</td></tr>
+</tbody>
+</table></div>
+<p>Three points carry the design.</p>
+<ul>
+<li><strong>Renewal never changes a fraction.</strong> New plant joins the asset base and every 1/N becomes a fraction of something larger. Nobody&rsquo;s share is watered down, because no share was ever a fixed quantity.</li>
+<li><strong>The remedy for a missed floor is energy.</strong> Money compensation would turn a duty to keep someone warm into a debt with a price.</li>
+<li><strong>Cuts fall evenly.</strong> Norwegian commons law already does this: when the commons cannot meet everyone&rsquo;s need, every holder accepts a cut (A3).</li>
+</ul>
+<h3 class="s" id="a7">A7. Moving, birth, death and exclusion</h3>
+<p>Membership follows lawful residence and nothing else. Three ways to handle a move were tested, and two fail.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">Option</th>
+<th scope="col">How it works</th>
+<th scope="col">Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Portable share</th><td data-l="How it works">The member carries a fraction of the old settlement&rsquo;s plant to the new one</td><td data-l="Verdict">Rejected. Every move needs a valuation, and members would drain the settlements they leave.</td></tr>
+<tr><th scope="row">End and restart</th><td data-l="How it works">Membership ends on leaving and starts on arrival, with no payment either way</td><td data-l="Verdict">Adopted. With a 1/N share, both settlements&rsquo; fractions adjust by themselves.</td></tr>
+<tr><th scope="row">National holding</th><td data-l="How it works">The nation owns all plant and settlements run it</td><td data-l="Verdict">Rejected. The share becomes a claim on a national issuer, the Alaska failure.</td></tr>
+</tbody>
+</table></div>
+<p><strong>The rules.</strong></p>
+<ul>
+<li><strong>Joining.</strong> Registration of lawful residence. No ballot, waiting time, income test or fee. A settlement cannot refuse a resident for lack of capacity; capacity is the system&rsquo;s problem.</li>
+<li><strong>What travels.</strong> A personal right to be admitted wherever one lawfully lives, and a duty on the system that no settlement&rsquo;s plant falls below what the floor needs per head, met in plant. The national level owes no person any energy, so it holds no promise a hard year could cut.</li>
+<li><strong>Birth.</strong> A full share from birth. Each birth lowers every fraction slightly, as intended: the fraction is a vote and a residue, never a store of wealth.</li>
+<li><strong>Death.</strong> The share ends. Nothing passes to the estate or to creditors.</li>
+<li><strong>Households.</strong> Shares are individual. A family of four holds four, and there is no head of household.</li>
+<li><strong>Exclusion.</strong> Membership cannot be refused and the floor cannot be voted down. Control over who gets a home stays outside the energy structure (section 15).</li>
+</ul>
+<h3 class="s" id="a8">A8. Structures rejected</h3>
+<p>Each of these brings circulation back through the share. All five fail A1&rsquo;s test: they let someone say what a share is worth.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">Structure</th>
+<th scope="col">Why it appeals</th>
+<th scope="col">Why it is rejected</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Tradeable floor: sell the part you do not use</th><td data-l="Why it appeals">Rewards thrift</td><td data-l="Why it is rejected">It is a quota. Quotas invite markets, and traded quotas tend to concentrate.</td></tr>
+<tr><th scope="row">Share as collateral for a loan</th><td data-l="Why it appeals">Seems to give back the value a ban on sale removes</td><td data-l="Why it is rejected">A pledged floor can be lost to a creditor</td></tr>
+<tr><th scope="row">Cash dividend from surplus</th><td data-l="Why it appeals">Familiar from wind guilds</td><td data-l="Why it is rejected">A share with a yield is a security, and gets traded despite any ban</td></tr>
+<tr><th scope="row">Sale at a capped price</th><td data-l="Why it appeals">The obvious Danish answer</td><td data-l="Why it is rejected">It failed in housing cooperatives (A3), and a capped price is still a price</td></tr>
+<tr><th scope="row">Share held as a token or on a securities register</th><td data-l="Why it appeals">Easy to build</td><td data-l="Why it is rejected">A register built for transfer gets used for transfer. UBE keeps a membership roll and computes the 1/N.</td></tr>
+</tbody>
+</table></div>
+<h3 class="s" id="a9">A9. What the design cannot fix</h3>
+<p>Four weaknesses remain, and the first goes to the core claim.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">Weakness</th>
+<th scope="col">Why it stays</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Unequal plant between settlements</th><td data-l="Why it stays">Wind, ground for pit storage and network density differ by place, so two people with the same floor co-own different amounts of plant. Equalising holdings would need tradeable shares or a national pool, and both are ruled out (A7, A8). The floor is equal; the ownership behind it is not.</td></tr>
+<tr><th scope="row">No exit</th><td data-l="Why it stays">A member of a badly run settlement cannot sell up and leave with value. Strong voice and entrenchment (A5) reduce the harm and do not remove it.</td></tr>
+<tr><th scope="row">Weight on the weakest principle</th><td data-l="Why it stays">Capital renewal, winter backup, the adequacy duty and fairness between settlements all run through nesting (principle 8), the least supported of Ostrom&rsquo;s eight.</td></tr>
+<tr><th scope="row">Housing</th><td data-l="Why it stays">A settlement that cannot refuse membership can still control who gets a home there. That is a housing-law problem, and the energy structure cannot reach it.</td></tr>
+</tbody>
+</table></div>
+<p>The honest claim is narrower than equal ownership. Every person owns real plant, unconditionally, inalienably, and in an equal fraction of their own settlement&rsquo;s plant, and settlements differ.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>Berndt, E. R. (1982). From technocracy to net energy analysis: engineers, economists and recurring energy theories of value. MIT Sloan Working Paper 1353-82. <a target="_blank" rel="noopener" href="http://hdl.handle.net/1721.1/2023">hdl.handle.net/1721.1/2023</a></li>
+<li>CBC News (2018). Ontario&rsquo;s basic income pilot scrapped before results could be gleaned. <a target="_blank" rel="noopener" href="https://www.cbc.ca/news/canada/basic-income-pilot-project-ford-cancel-1.4771343">cbc.ca</a></li>
+<li>Eurostat (2023–2025). Inability to keep home adequately warm, EU-SILC (ilc_mdes01). <a target="_blank" rel="noopener" href="https://ec.europa.eu/eurostat/statistics-explained/index.php/Living_conditions_in_Europe_-_housing">Living conditions in Europe: housing</a></li>
+<li>EXIOBASE 3.8.2, multi-regional input-output tables, open release on Zenodo.</li>
+<li>Folketinget (2020). L 114, repeal of the purchase-option scheme for wind turbines; LOV nr 738 af 30/05/2020. <a target="_blank" rel="noopener" href="https://www.ft.dk/samling/20191/lovforslag/l114/index.htm">ft.dk</a>, <a target="_blank" rel="noopener" href="https://www.retsinformation.dk/eli/lta/2020/738">retsinformation.dk</a></li>
+<li>Hawkins, D. and Simon, H. A. (1949). Some conditions of macroeconomic stability. Econometrica 17(3/4), 245–248.</li>
+<li>Leontief, W. (1936). Quantitative input and output relations in the economic system of the United States. Review of Economics and Statistics 18(3), 105–125.</li>
+<li>Millward-Hopkins, J., Steinberger, J. K., Rao, N. D. and Oswald, Y. (2020). Providing decent living with minimum energy: a global scenario. Global Environmental Change 65, 102168.</li>
+<li>Ostrom, E. (1990). Governing the Commons. Cambridge University Press.</li>
+<li>Popper, K. (1945). The Open Society and Its Enemies. Routledge.</li>
+<li>PVGIS 5.2, European Commission Joint Research Centre. <a target="_blank" rel="noopener" href="https://re.jrc.ec.europa.eu/pvg_tools/en/">re.jrc.ec.europa.eu</a></li>
+<li>Rao, N. D. and Min, J. (2018). Decent living standards: material prerequisites for human wellbeing. Social Indicators Research 138, 225–244.</li>
+<li>Statistics Denmark. Input-output table NAIO1F, energy accounts ENE2HA and ENE3H, capital stock NABK69. <a target="_blank" rel="noopener" href="https://www.statbank.dk">statbank.dk</a></li>
+<li>VDI 4600 (2012). Cumulative energy demand: terms, definitions, methods of calculation. Verein Deutscher Ingenieure.</li>
+<li>Vivalt, E., Rhodes, E., Bartik, A. W., Broockman, D. E., Krause, P. and Miller, S. (2024, revised 2025). The employment effects of a guaranteed income. NBER Working Paper 32719. <a target="_blank" rel="noopener" href="https://www.nber.org/system/files/working_papers/w32719/revisions/w32719.rev2.pdf">nber.org</a></li>
+<li><em>Wielechowski v. State</em>, Alaska Supreme Court (2017). <a target="_blank" rel="noopener" href="https://caselaw.findlaw.com/court/ak-supreme-court/1872118.html">FindLaw</a></li>
+</ul>
+</section>
+<footer class="foot static">Universal Basic Energy · White paper v2, working draft · All figures await independent checking · Model: <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.25060686">DOI 10.5281/zenodo.25060686</a></footer>
+</main>
+<script src="../sky.js"></script>
+<script>
+(function () {
+  const top = document.querySelector('.top'), solid = () => top.classList.toggle('solid', scrollY > 40);
+  addEventListener('scroll', solid, { passive: true }); solid();
+  let s = null; try { s = UBESky2(document.getElementById('sky')); } catch (e) { document.documentElement.classList.add('nogl'); }
+  if (s && s.ok) { s.set({"H": -22, "cov": 0.5, "cir": 0.3, "turb": 0.95, "yaw": 0, "pitch": 10}, true); s.start(); }
+})();
+</script>
+<script src="../bar.js"></script>
+</body>
+</html>

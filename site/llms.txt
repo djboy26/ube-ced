@@ -1,0 +1,21 @@
+# Universal Basic Energy
+
+> Universal Basic Energy (UBE) proposes that every person owns enough wind and sun generation to run the whole supply chain of a decent life. For one person in Denmark that is about 12,151 kWh of primary energy a year (11,507 to 14,024 in nine of ten model draws). The count has two levels. The survival floor, 8,902 kWh (8,336 to 10,469), covers food, water, heat, the home, kitchen, light and laundry, clothes, hygiene and healthcare. Decent living, 12,151 kWh, adds getting around and phone and internet, and the share each person owns is sized to it. Both are counted with Leontief's input-output method over every supply chain, capital goods included, on 2023 data. The kWh measure a cost in energy; they make no claim about what anything is worth. Healthcare is a first estimate, and no one outside the project has checked the numbers yet.
+
+## Pages
+
+- [Home](https://ube-calculator.vercel.app/): the idea, UBI or UBE, how much, a kilo of tomatoes, ownership, and the white paper
+- [Calculator](https://ube-calculator.vercel.app/calculator/): six quick questions, or the full basket with your own amounts; it shows your survival floor and your decent-living total
+- [One kilo of tomatoes](https://ube-calculator.vercel.app/tomato/): 10.4 kWh for Denmark's mix, 3.4 from Almería, 15.3 from a heated glasshouse, step by step
+- [UBE vs UBI](https://ube-calculator.vercel.app/ube-vs-ubi/): the two compared, where they differ and where they are the same
+
+## White paper
+
+- [White paper v2, working draft](https://ube-calculator.vercel.app/paper/): the case, the number and how it is built, how a person would own the plant, objections and limits, and an appendix on ownership in law
+- [PDF of the working draft](https://ube-calculator.vercel.app/paper/ube-white-paper-v2-draft.pdf)
+- [Version 1, 21 November 2026 (PDF)](https://ube-calculator.vercel.app/paper/ube-white-paper-v1.pdf): the earlier count of 7,543 kWh, which stopped short of the whole chain
+
+## Code
+
+- [Whole-chain model, v0.3.0](https://github.com/djboy26/ube-ced): the model behind 12,151 kWh, DOI 10.5281/zenodo.25060686. Code under the MIT licence; results derived from EXIOBASE under CC BY-SA 4.0.
+- [Earlier model, v5](https://doi.org/10.5281/zenodo.23651855): the count of 7,543 kWh, kept for the record.

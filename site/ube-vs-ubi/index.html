@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UBE vs UBI · Universal Basic Energy</title>
+<meta name="claude:search" content="Universal Basic Energy compared with a universal basic income: a table of where they differ, a table of where they are the same, and the sources. A page of the Universal Basic Energy site.">
+<!-- launch head -->
+<meta name="description" content="Universal Basic Income and Universal Basic Energy side by side: how a cash floor can end in dystopia, where they differ, and where they are the same.">
+<link rel="canonical" href="https://ube-calculator.vercel.app/ube-vs-ubi/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Universal Basic Energy">
+<meta property="og:title" content="UBE vs UBI · Universal Basic Energy">
+<meta property="og:description" content="Universal Basic Income and Universal Basic Energy side by side: how a cash floor can end in dystopia, where they differ, and where they are the same.">
+<meta property="og:url" content="https://ube-calculator.vercel.app/ube-vs-ubi/">
+<meta property="og:image" content="https://ube-calculator.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wind turbines off Copenhagen at sunset, with the words Who owns the sun?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ube-calculator.vercel.app/og.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://ube-calculator.vercel.app/ube-vs-ubi/", "name": "UBE vs UBI · Universal Basic Energy", "description": "Universal Basic Income and Universal Basic Energy side by side: how a cash floor can end in dystopia, where they differ, and where they are the same.", "inLanguage": "en", "@type": "Article", "headline": "UBE or UBI?", "author": {"@type": "Person", "name": "Sourabh Jogalekar"}, "publisher": {"@type": "Organization", "name": "Universal Basic Energy project", "url": "https://ube-calculator.vercel.app/"}, "dateModified": "2026-12-09"}</script>
+<!-- /launch head -->
+<meta name="theme-color" content="#a9c3dc">
+<link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css">
+<style>
+.fx{width:100%;border-collapse:collapse;margin:1.4em 0 0;font-size:15.5px;line-height:1.45}
+.fx th,.fx td{padding:14px 10px;border-top:1px solid rgba(0,0,0,.12);vertical-align:top;text-align:left;font-weight:400}
+.fx thead th{border-top:0;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.fx thead th:nth-child(2),.fx thead th:nth-child(3),.fx td.m{text-align:center;width:8%}
+.fx thead th:first-child{width:28%}
+.fx tbody th{font-weight:600}
+.fx .no{display:inline-block;min-width:1.5em;color:rgba(0,0,0,.45);font-weight:500}
+.fx .ube{background:rgba(240,166,58,.12)}
+.fx .mk{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;font-weight:700;line-height:1}
+.fx .mk.y{background:#F2A900;color:#17120A}
+.fx .mk.n{border:1.5px solid rgba(0,0,0,.45);color:rgba(0,0,0,.6);font-size:.85em}
+.fx .f{font-size:.95em}
+.fxn{margin:.9em 0 0;font-size:13px;opacity:.75}
+@media (max-width:760px){
+  .fx thead{display:none}
+  .fx,.fx tbody{display:block}
+  .fx tr{display:grid;grid-template-columns:1fr 3.2em 3.2em;border-top:1px solid rgba(0,0,0,.12);padding:10px 0}
+  .fx th,.fx td{border:0;padding:4px 6px}
+  .fx td.m{width:auto;align-self:start}
+  .fx td.m::before{content:"UBI";display:block;font-size:10px;font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+  .fx td.m.ube::before{content:"UBE"}
+  .fx td.f{grid-column:1 / -1;padding-top:6px}
+}
+.warn .chain{counter-reset:none}
+.warn .sn{display:inline-grid;place-items:center;width:1.5em;height:1.5em;margin-right:.45em;border-radius:50%;background:#17120A;color:#F2A900;font:700 .62em/1 var(--sans);vertical-align:.25em}
+.warn .chain i{color:var(--soft);font-size:.92em}
+.warn .end{margin-top:2.2rem;padding:20px 22px;border-left:4px solid #F2A900;background:rgba(242,169,0,.09);border-radius:0 14px 14px 0;font-size:1.05rem;line-height:1.55;max-width:48em}
+.warn .end p+p{margin-top:.8em}
+</style>
+</head>
+<body class="page">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<header class="top">
+  <a class="mark" href="../index.html" aria-label="Universal Basic Energy, back to the start"><span class="full">Universal Basic Energy</span><span class="short" aria-hidden="true">UBE</span></a>
+  <nav class="nav" id="nav" aria-label="Stops">
+    <a href="../index.html#idea"><span class="nl">What it is</span><span class="ns">What</span></a>
+    <a aria-current="true" href="../index.html#claim">UBI or UBE?</a>
+    <a href="../index.html#numbers"><span class="nl">How much</span><span class="ns">How much</span></a>
+    <a href="../index.html#tomato"><span class="nl">Tomato example</span><span class="ns">Tomato</span></a>
+    <a href="../index.html#owners"><span class="nl">Ownership</span><span class="ns">Ownership</span></a>
+    <a href="../index.html#paper"><span class="nl">Our white paper</span><span class="ns">Paper</span></a>
+    <a class="go" href="../calculator/index.html"><span class="nl">Calculate your energy here</span><span class="ns">Calculate</span></a>
+  </nav>
+</header>
+<main>
+<section class="hero"><div class="copy"><h1><span style="display:block">UBI gives you a claim.</span> <span style="display:block">UBE gives you the thing claimed.</span></h1><p class="sub">Both put a floor under everyone, and they differ in who can take it away. A basic income is money from a budget, while basic energy is a share of the clean energy your survival runs on.</p></div></section>
+<section class="sheet warn" id="warning">
+  <p class="kicker">A warning</p>
+  <h2>How a cash floor can end in dystopia</h2>
+  <p class="note">Basic income comes from a good place. Its defenders want what we want, which is that nobody’s survival should depend on selling their time. This section sets out, without softening, how a cash floor can turn into the opposite once machines do most of the work. The precedents below are history and carry sources. The rest follows from how the money moves, and each forecast is marked as one.</p>
+  <ol class="list chain">
+    <li><b><span class="sn">1</span>Survival moves to one payer</b>As wages disappear, the payment stops being a top-up and becomes most people’s income. The share of national income going to workers has already fallen in most countries and industries since the early 1980s.<sup>10</sup> At the end of that road, millions of households hang on one budget line that none of them can change alone. <i>Forecast.</i></li>
+    <li><b><span class="sn">2</span>The pot shrinks as the need grows</b>A basic income is paid out of taxes on wages and profits. Automation removes the wages, and profits can move to wherever they are taxed least. Pensions already strain when fewer workers fund each retiree; a basic income asks the same machine to fund everyone. <i>Forecast, from arithmetic.</i></li>
+    <li><b><span class="sn">3</span>The next government can cut it</b>Cash transfers are ordinary spending, so they last as long as the budget vote. Alaska’s governor cut the oil dividend roughly in half in 2016, and the state’s Supreme Court upheld it in 2017.<sup>6</sup> Ontario cancelled its pilot in 2018, one year into three.<sup>1</sup> Julius Caesar cut Rome’s free grain list from 320,000 people to 150,000.<sup>8</sup></li>
+    <li><b><span class="sn">4</span>Prices and rents eat it</b>Money that arrives on a fixed day meets sellers who know it is coming. In France, each extra euro of housing benefit raised the rent paid by new claimants by 78 cents.<sup>7</sup> An energy shock makes it worse, because when gas triples a fixed payment buys a third of the heat. The share of EU people unable to keep warm rose from 6.9% to 10.6% between 2021 and 2023.<sup>5</sup></li>
+    <li><b><span class="sn">5</span>Ownership concentrates</b>Cash is spent and flows back to whoever owns the machines, the land and the energy, while the people receiving it own nothing that produces anything. Each year the gap between owners and recipients widens, and the recipients depend more on the owners’ taxes. <i>Forecast.</i></li>
+    <li><b><span class="sn">6</span>Groups fight over the moneybag</b>When one pot set by politics feeds a growing share of people and the base under it shrinks, every gain for one group is a loss for another. Classes, regions, faiths, generations, long-time residents and newcomers all have reason to fight over who counts as eligible and how much each gets. Nobody needs to be wicked for this to happen, because the pot alone makes it zero-sum. Research on welfare states finds that divisions between groups are among the strongest reasons support for sharing breaks down.<sup>9</sup> In Rome the grain dole became a weapon of faction. Clodius made it free in 58 BC to win the crowd, and Caesar later cut the list by more than half.<sup>8</sup> The likely result is rising resentment, scapegoating and unrest, with much of the anger landing on neighbours while whoever holds the pot goes unchallenged. <i>Forecast, from precedent.</i></li>
+    <li><b><span class="sn">7</span>The payment becomes a switch</b>Any payment that can be paused can also be made conditional on behaviour, speech or compliance, and digital money makes that cheap. In July 2025, 49 countries were piloting central bank digital currencies, which can be programmed by category, place and person.<sup>11</sup> A switch built by a kind government passes to the next one. Popper’s test is whether a system limits the harm a bad ruler can do.<sup>3</sup> A single switch on everyone’s survival fails it. <i>Forecast.</i></li>
+    <li><b><span class="sn">8</span>Citizens become clients</b>Over the years the payment builds a debt of loyalty, and whoever pays can use it to steer the people who depend on it. Once your survival hangs on one payer, saying no to that payer gets expensive, and the floor starts to work like a leash. <i>Forecast.</i></li>
+  </ol>
+  <div class="end">
+    <p><b>Put together, the picture is a society with few wages and one payer,</b> a pot that keeps shrinking, groups turned against each other over who gets it, and a switch on survival held by whoever wins the next election. The intentions were good at every step.</p>
+    <p>Universal Basic Energy has no pot. Each person holds a share of generation that can’t be sold, cut by a budget, inflated away or switched off, so there is no central sum to fight over. Land rent and the windless week are still unsolved, as the rest of this page says.</p>
+  </div>
+</section>
+<section class="sheet">
+  <h2>Where they differ</h2>
+  <p class="note">They share a moral argument and differ in structure.</p>
+  <table class="fx">
+    <thead><tr><th scope="col">Criterion</th><th scope="col">UBI</th><th scope="col" class="ube">UBE</th><th scope="col">Facts and figures</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><span class="no">1</span>Grounded in physical law</th><td class="m"><span class="mk n" role="img" aria-label="Weak or absent">✕</span></td><td class="m ube"><span class="mk y" role="img" aria-label="Strong">✓</span></td><td class="f">UBE counts the energy a life takes, in kWh, over every supply chain with Leontief’s method: 12,151 kWh a year for a decent life in Denmark, 8,902 of it the survival floor (nine in ten model runs: 11,507 to 14,024). The healthcare part is still provisional. A basic income is a sum set by budget vote. The count follows physics; who owns the generation is a political design.<sup>4</sup></td></tr>
+      <tr><th scope="row"><span class="no">2</span>Asset ownership</th><td class="m"><span class="mk n" role="img" aria-label="Weak or absent">✕</span></td><td class="m ube"><span class="mk y" role="img" aria-label="Strong">✓</span></td><td class="f">UBE gives part-ownership of wind turbines, storage and a heat pump. At the 900 kWh a year a Middelgrunden share produced on average from 2016 to 2024, 12,151 kWh is about 13.5 shares.<sup>4</sup> UBI gives money each month.</td></tr>
+      <tr><th scope="row"><span class="no">3</span>Resilience to energy shortages and geopolitical events</th><td class="m"><span class="mk n" role="img" aria-label="Weak or absent">✕</span></td><td class="m ube"><span class="mk y" role="img" aria-label="Strong">✓</span></td><td class="f">Owned wind and sun need no imported fuel. Cash buys less when prices spike, and the share of EU people unable to keep their home adequately warm rose from 6.9% in 2021 to 10.6% in 2023, after Europe’s gas cut-offs.<sup>5</sup></td></tr>
+      <tr><th scope="row"><span class="no">4</span>Durability under budget cuts</th><td class="m"><span class="mk n" role="img" aria-label="Weak or absent">✕</span></td><td class="m ube"><span class="mk y" role="img" aria-label="Strong">✓</span></td><td class="f">A budget line can be ended by the next government. Ontario ended its pilot for about 4,000 people one year into three, before any results came in.<sup>1</sup> Taking back a share means taking property people own.</td></tr>
+      <tr><th scope="row"><span class="no">5</span>Value retained under inflation</th><td class="m"><span class="mk n" role="img" aria-label="Weak or absent">✕</span></td><td class="m ube"><span class="mk y" role="img" aria-label="Strong">✓</span></td><td class="f">The share delivers kWh in kind, so rising prices don’t shrink it. Cash circulates and can be inflated away or taxed.</td></tr>
+      <tr><th scope="row"><span class="no">6</span>Insulation of the energy share from rent capture</th><td class="m"><span class="mk n" role="img" aria-label="Weak or absent">✕</span></td><td class="m ube"><span class="mk y" role="img" aria-label="Strong">✓</span></td><td class="f">Landlords can raise the rent and take part of a cash payment. The energy part can’t be priced up, because the person already holds it.</td></tr>
+      <tr><th scope="row"><span class="no">7</span>Insulation from land-rent increases</th><td class="m"><span class="mk n" role="img" aria-label="Weak or absent">✕</span></td><td class="m ube"><span class="mk n" role="img" aria-label="Weak or absent">✕</span></td><td class="f">Neither scheme reaches land rent. A UBE household can still face rising rent for the land under its home.</td></tr>
+      <tr><th scope="row"><span class="no">8</span>Limits on sale, pledge and seizure for debt</th><td class="m"><span class="mk n" role="img" aria-label="Weak or absent">✕</span></td><td class="m ube"><span class="mk y" role="img" aria-label="Strong">✓</span></td><td class="f">The share can’t be sold, borrowed against or left in a will, so it stays with the person. Cash can be piled up into claims on others.</td></tr>
+      <tr><th scope="row"><span class="no">9</span>Independence from weather and place</th><td class="m"><span class="mk y" role="img" aria-label="Strong">✓</span></td><td class="m ube"><span class="mk n" role="img" aria-label="Weak or absent">✕</span></td><td class="f">A payment arrives whatever the weather. Wind can drop for days in January, storage has to carry those days, and some places get more wind and sun than others.</td></tr>
+    </tbody>
+  </table>
+  <p class="fxn">✓ strong · ✕ weak or absent. These are design properties; neither scheme is immune.</p>
+</section>
+<section class="sheet">
+  <h2>Where they are the same</h2>
+  <p class="note">A comparison that lists only the differences is selling something, so here is what holds for both.</p>
+  <table class="same">
+    <tbody>
+      <tr><th scope="row">The reason</th><td>Survival shouldn’t depend on selling your time. UBE didn’t invent this.</td></tr>
+      <tr><th scope="row">The evidence</th><td>Every cash trial counts for both, the awkward results too. In OpenResearch’s three-year trial, people given $1,000 a month worked 1 to 2 hours a week less.<sup>2</sup></td></tr>
+      <tr><th scope="row">Land</th><td>Neither one fixes land.</td></tr>
+      <tr><th scope="row">Meaning</th><td>Neither one gives people status, structure or a role.</td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="quote"><blockquote>“Good systems are not systems that work only when good people are in charge. Good systems are systems that survive bad people being in charge.”</blockquote><p class="sub" style="max-width:33em">Karl Popper put the same test to governments in 1945. He set aside the question of who should rule and asked how much harm a bad ruler could do.<sup>3</sup></p></section>
+<section class="sheet">
+  <h2>Where basic energy has it harder</h2>
+  <ul class="list">
+    <li><b>The windless week</b>In January the wind can drop for days. Storage has to carry those days, and storage is the hard part.</li>
+    <li><b>Where you live</b>Some places get more wind and sun than others. Shares that stay local can’t even that out.</li>
+  </ul>
+  <div class="cta"><a class="btn" href="../calculator/index.html">Calculate your energy here</a><a class="btn ghost" href="../paper/index.html">Read our white paper</a></div>
+</section>
+<section class="sheet src" id="sources">
+  <p class="kicker">Sources</p>
+  <ol>
+    <li>CBC News, <a target="_blank" rel="noopener" href="https://www.cbc.ca/news/canada/basic-income-pilot-project-ford-cancel-1.4771343">Ontario’s basic income pilot scrapped before results could be gleaned</a>, 2018; CBC Hamilton, <a target="_blank" rel="noopener" href="https://amp.cbc.ca/news/canada/hamilton/basic-income-1.5019970">one year into the three-year pilot</a>.</li>
+    <li>Vivalt, Rhodes, Bartik, Broockman, Krause and Miller, <a target="_blank" rel="noopener" href="https://www.nber.org/system/files/working_papers/w32719/revisions/w32719.rev2.pdf">The Employment Effects of a Guaranteed Income</a>, NBER Working Paper 32719, 2024, revised 2025.</li>
+    <li>Karl Popper, The Open Society and Its Enemies, 1945.</li>
+    <li>Universal Basic Energy white paper, version 2 working draft, December 2026: the whole-chain count (Statistics Denmark 2023 input-output tables and EXIOBASE 3.8.2) and the Middelgrunden production average. <a href="../paper/index.html">Read it</a>.</li>
+    <li>Eurostat, EU-SILC, inability to keep home adequately warm (ilc_mdes01), 2021 to 2023.</li>
+    <li>Wielechowski v. State of Alaska, Alaska Supreme Court, 2017, upholding the 2016 veto of about half the Permanent Fund Dividend appropriation.</li>
+    <li>Gabrielle Fack, <a target="_blank" rel="noopener" href="https://ideas.repec.org/p/hal/journl/hal-00813573.html">Are housing benefits an effective way to redistribute income? Evidence from a natural experiment in France</a>, Labour Economics 13(6), 2006.</li>
+    <li>Suetonius, Life of Julius Caesar 41.3, <a target="_blank" rel="noopener" href="https://lexundria.com/suet_jul/41.3/r">Rolfe translation</a>; on Clodius’s free grain law of 58 BC, <a target="_blank" rel="noopener" href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/secondary/SMIGRA*/Frumentariae_Leges.html">Smith’s Dictionary, Frumentariae Leges</a>.</li>
+    <li>Alesina, Glaeser and Sacerdote, <a target="_blank" rel="noopener" href="https://www.brookings.edu/wp-content/uploads/2001/06/2001b_bpea_alesina.pdf">Why Doesn’t the United States Have a European-Style Welfare State?</a>, Brookings Papers on Economic Activity, 2001.</li>
+    <li>Karabarbounis and Neiman, <a target="_blank" rel="noopener" href="https://www.nber.org/papers/w19136">The Global Decline of the Labor Share</a>, Quarterly Journal of Economics 129(1), 2014.</li>
+    <li>Atlantic Council, <a target="_blank" rel="noopener" href="https://www.atlanticcouncil.org/cbdctracker/">Central Bank Digital Currency Tracker</a>, as reported by <a target="_blank" rel="noopener" href="https://www.axios.com/2025/07/03/cbdc-pilots-in-49-countries-crypto">Axios, 3 July 2025</a>.</li>
+  </ol>
+</section>
+
+<footer class="foot static">Universal Basic Energy · All figures await independent checking · <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.25060686">DOI 10.5281/zenodo.25060686</a></footer>
+</main>
+<script src="../sky.js"></script>
+<script>
+(function () {
+  const top = document.querySelector('.top'), solid = () => top.classList.toggle('solid', scrollY > 40);
+  addEventListener('scroll', solid, { passive: true }); solid();
+  let s = null; try { s = UBESky2(document.getElementById('sky')); } catch (e) { document.documentElement.classList.add('nogl'); }
+  if (s && s.ok) { s.set({"H": -40, "cov": 0.5, "cir": 0.45, "turb": 1.0, "yaw": 6, "pitch": 9}, true); s.start(); }
+})();
+</script>
+<script src="../bar.js"></script>
+</body>
+</html>
