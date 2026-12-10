@@ -1,15 +1,14 @@
-# UBE calculator: the public page
+# UBE site: the public pages
 
-This branch (`calculator-site`) holds the public calculator page. The model it reads from is on `main`.
+This branch (`calculator-site`) holds the public site. The model it reads from is on `main`.
 
 | Path | What it is |
 |---|---|
-| `index.html` | The whole page in one file. Fonts, drawing and data are inside it; it makes no outside requests. |
-| `og.png` | The picture shown when the link is shared (1200 x 630). |
-| `deploy/` | The build step used on Vercel. It fetches the two files above at a pinned commit, checks their SHA-256, and stamps the public address into the share tags. Since 24 Nov 2026 it also shortens the title to under 70 characters, adds schema.org JSON-LD, and writes `robots.txt`, `sitemap.xml` and `llms.txt` for search and AI answer engines. To publish a new version of the page: commit the new `index.html`, then put that commit's hash and the new SHA-256 values in `deploy/build.mjs`, and redeploy. |
-| `checks/` | Checks of the page against model v5 and of the page against itself. |
+| `site/` | The whole site since 10 Dec 2026: home, calculator, tomato, UBE vs UBI, white paper, with fonts, the Sun loop, Earth maps and stars. `site/manifest.json` lists the SHA-256 of every file. The wind and sea films are not in it yet; the home page shows their still frames until they are added. |
+| `deploy/` | The build step used on Vercel. It fetches `site/` at a pinned commit, checks every file against the manifest, and writes it to `public/`. To publish a new version: commit the new `site/` with a fresh manifest, then put that commit's hash and the manifest's SHA-256 in `deploy/build.mjs`, and redeploy. |
+| `index.html`, `og.png`, `checks/` | The calculator page of 18 Nov 2026 (model v5, 7,543 kWh) and its checks, kept for the record. It is no longer deployed. |
 
-## What the page computes
+## The calculator page of 18 Nov 2026
 
 Primary energy for one person for one year in Denmark, in kWh, from model v5 (`main`, `model/wave4/ube_model_v5`).
 The start state is 7,543 kWh a year on Denmark's 2023 grid: the model's floor of 6,761 plus healthcare 782 (provisional).

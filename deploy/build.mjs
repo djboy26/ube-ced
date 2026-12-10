@@ -1,84 +1,47 @@
-// Vercel build step. Fetches the checked page from the public repo at a pinned commit, verifies it, stamps the public address
-// into the share tags, and writes the result to public/. Nothing else is changed.
+// Vercel build step. Fetches the site from the public repo at a pinned commit, checks every file against the manifest's
+// SHA-256 values, and writes the result to public/. Nothing is changed on the way: the pages carry their own head tags,
+// and robots.txt, sitemap.xml and llms.txt are part of the site.
+//
+// To publish a new version: commit the new site/ with a fresh site/manifest.json, then put that commit's hash in COMMIT
+// and the manifest's SHA-256 in MANIFEST below.
 import { createHash } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
+import { dirname } from 'node:path';
 
-const COMMIT = '92e12b990e5882fe6c966cc728b6baf987023b47';
-const FILES = { 'index.html': '5c1fec1e2e08a8a987915be6bdae67c4716bcf4a865566684c5187a0bc692a9b', 'og.png': '1df98fef749cf9d194719055d151eabcf66f1f025f26ea09b2e89b83a0817046' };
-const base = `https://raw.githubusercontent.com/djboy26/ube-ced/${COMMIT}/`;
-const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || 'ube-calculator.vercel.app';
-const site = 'https://' + host;
-console.log('public address:', site, '| VERCEL_PROJECT_PRODUCTION_URL =', process.env.VERCEL_PROJECT_PRODUCTION_URL, '| VERCEL_ENV =', process.env.VERCEL_ENV);
+const COMMIT = '69741b4c2791f5a902757293b66fa51e796b6b57';
+const MANIFEST = '3ab8c661129bb090150e2c5a360b869e6a7339750913afbe9e3988827633b1fb';
+const base = `https://raw.githubusercontent.com/djboy26/ube-ced/${COMMIT}/site/`;
+console.log('commit', COMMIT, '| VERCEL_ENV =', process.env.VERCEL_ENV);
 
-await mkdir('public', { recursive: true });
-for (const [name, want] of Object.entries(FILES)) {
-  const r = await fetch(base + name);
-  if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
-  let buf = Buffer.from(await r.arrayBuffer());
-  const got = createHash('sha256').update(buf).digest('hex');
-  if (got !== want) throw new Error(`${name}: sha256 is ${got}, expected ${want}`);
-  if (name === 'index.html') {
-    let s = buf.toString('utf8');
-    const tag = '<meta property="og:image" content="og.png">';
-    if (s.split(tag).length !== 2) throw new Error('share tag not found exactly once');
-    s = s.replace(tag, [
-      `<meta property="og:image" content="${site}/og.png">`,
-      '<meta property="og:image:width" content="1200">',
-      '<meta property="og:image:height" content="630">',
-      `<meta property="og:url" content="${site}/">`,
-      `<meta name="twitter:image" content="${site}/og.png">`,
-      `<link rel="canonical" href="${site}/">`,
-    ].join('\n'));
-    // AI-search fixes (24 Nov 2026): title under 70 characters, and schema.org JSON-LD saying what the page is.
-    const oldTitle = '<title>How much energy does it take to keep you alive? · Universal Basic Energy</title>';
-    if (s.split(oldTitle).length !== 2) throw new Error('title not found exactly once');
-    s = s.replace(oldTitle, '<title>How much energy does it take to keep you alive? · UBE</title>');
-    if (s.split('</head>').length !== 2) throw new Error('</head> not found exactly once');
-    s = s.replace('</head>', '<script type="application/ld+json">' + JSON.stringify(jsonld()) + '</script>\n</head>');
-    buf = Buffer.from(s, 'utf8');
+const sha = (buf) => createHash('sha256').update(buf).digest('hex');
+async function get(name, want) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const r = await fetch(base + name.split('/').map(encodeURIComponent).join('/'));
+      if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
+      const buf = Buffer.from(await r.arrayBuffer());
+      const got = sha(buf);
+      if (got !== want) throw new Error(`${name}: sha256 is ${got}, expected ${want}`);
+      return buf;
+    } catch (e) {
+      if (attempt >= 4) throw e;
+      console.log('retry', attempt, e.message);
+      await new Promise((res) => setTimeout(res, 1000 * attempt));
+    }
   }
-  await writeFile('public/' + name, buf);
-  console.log('wrote', name, buf.length, 'bytes');
 }
 
-// Files for crawlers and AI answer engines. All crawlers are welcome, training crawlers included.
-const today = new Date().toISOString().slice(0, 10);
-const extra = {
-  'robots.txt': `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`,
-  'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${site}/</loc><lastmod>${today}</lastmod></url>\n</urlset>\n`,
-  'llms.txt': [
-    '# Universal Basic Energy (UBE)',
-    '',
-    '> How much energy does it take to keep a person alive? UBE measures a survival basket (food, heat, water, transport, everyday goods, healthcare) in kWh of primary energy a year, and proposes that every citizen owns an inalienable share of the energy their survival runs on.',
-    '',
-    'One person, one year, in Denmark: about 7,500 kWh of primary energy on the 2023 grid (model v5; healthcare is a provisional figure).',
-    '',
-    '## Pages',
-    '',
-    `- [Survival energy calculator](${site}/): pick a place in Denmark and a basket of survival goods, see the kWh need by need, and follow each supply chain to its roots`,
-    '',
-    '## Sources',
-    '',
-    '- [Model and data, open source](https://github.com/djboy26/ube-ced)',
-    '- [Archived model with DOI](https://doi.org/10.5281/zenodo.23651855)',
-    '',
-  ].join('\n'),
-};
-for (const [name, text] of Object.entries(extra)) {
-  await writeFile('public/' + name, text);
-  console.log('wrote', name, Buffer.byteLength(text), 'bytes');
-}
-
-function jsonld() {
-  const project = { '@type': 'Organization', '@id': `${site}/#ube`, name: 'Universal Basic Energy', alternateName: 'UBE', url: `${site}/`,
-    sameAs: ['https://github.com/djboy26/ube-ced', 'https://doi.org/10.5281/zenodo.23651855'] };
-  return { '@context': 'https://schema.org', '@graph': [
-    project,
-    { '@type': 'WebSite', '@id': `${site}/#site`, url: `${site}/`, name: 'Universal Basic Energy', publisher: { '@id': `${site}/#ube` }, inLanguage: 'en' },
-    { '@type': 'WebApplication', '@id': `${site}/#calculator`, name: 'UBE survival energy calculator', url: `${site}/`,
-      description: 'Calculates the primary energy, in kWh a year, that one person in Denmark needs to survive: food, heat, water, transport, everyday goods and healthcare, need by need, with each supply chain traced to its roots.',
-      applicationCategory: 'EducationalApplication', operatingSystem: 'Any', isAccessibleForFree: true,
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
-      creator: { '@id': `${site}/#ube` }, isBasedOn: 'https://doi.org/10.5281/zenodo.23651855', inLanguage: 'en' },
-  ] };
-}
+const manifestBuf = await get('manifest.json', MANIFEST);
+const files = Object.entries(JSON.parse(manifestBuf.toString('utf8')));
+let bytes = 0;
+const queue = [...files];
+await Promise.all(Array.from({ length: 6 }, async () => {
+  for (let job; (job = queue.shift()); ) {
+    const [name, want] = job;
+    const buf = await get(name, want);
+    await mkdir(dirname('public/' + name), { recursive: true });
+    await writeFile('public/' + name, buf);
+    bytes += buf.length;
+  }
+}));
+console.log('wrote', files.length, 'files,', bytes, 'bytes, every one checked');
