@@ -1,0 +1,756 @@
+{
+ "cases": [
+  {
+   "case": "central",
+   "total": 12151.35538498699,
+   "delta": 0.0,
+   "needs": {
+    "Home electricity": 414.14348075344793,
+    "Communication": 655.7017331199984,
+    "Heat": 1184.6791131310272,
+    "Transport": 2593.5537506831865,
+    "Water": 217.4752165405577,
+    "Hygiene and waste": 397.6031710687004,
+    "Food": 2754.7414547432095,
+    "Healthcare": 1854.9223428247524,
+    "Clothing and bedding": 684.8510517912146,
+    "Home": 1393.6840703308944
+   },
+   "tau": 0.0740211564890218
+  },
+  {
+   "case": "capital left out everywhere",
+   "total": 10577.755132256952,
+   "delta": -1573.600252730037,
+   "needs": {
+    "Home electricity": 404.7802474393576,
+    "Communication": 494.8124079162346,
+    "Heat": 1152.8473759040169,
+    "Transport": 2319.8897141183133,
+    "Water": 148.3334554232801,
+    "Hygiene and waste": 321.311604917676,
+    "Food": 2462.610989262196,
+    "Healthcare": 1380.8778334431636,
+    "Clothing and bedding": 627.8248182402646,
+    "Home": 1264.4666855924488
+   },
+   "tau": 0.038163327452879425
+  },
+  {
+   "case": "capital counted in Denmark only, not abroad",
+   "total": 11462.577686171997,
+   "delta": -688.7776988149926,
+   "needs": {
+    "Home electricity": 412.65516215644885,
+    "Communication": 599.6629985706413,
+    "Heat": 1179.6193474602892,
+    "Transport": 2480.20483184441,
+    "Water": 202.6463577283968,
+    "Hygiene and waste": 372.1726794582076,
+    "Food": 2566.3257321173355,
+    "Healthcare": 1721.0131230025077,
+    "Clothing and bedding": 641.4921970424735,
+    "Home": 1286.7852567912873
+   },
+   "tau": 0.06832142948102449
+  },
+  {
+   "case": "Danish capital consumption x0.75",
+   "total": 11797.87149774652,
+   "delta": -353.4838872404689,
+   "needs": {
+    "Home electricity": 411.6808267578793,
+    "Communication": 621.0550358963857,
+    "Heat": 1176.306945927843,
+    "Transport": 2534.1971571742747,
+    "Water": 199.30681809182693,
+    "Hygiene and waste": 380.16932494857247,
+    "Food": 2698.3118293371135,
+    "Healthcare": 1729.1833699877407,
+    "Clothing and bedding": 677.6094578980845,
+    "Home": 1370.0507317267989
+   },
+   "tau": 0.0645900739787328
+  },
+  {
+   "case": "Danish capital consumption x1.25",
+   "total": 12518.529429260238,
+   "delta": 367.174044273248,
+   "needs": {
+    "Home electricity": 416.69632235372467,
+    "Communication": 691.7365450918437,
+    "Heat": 1193.3578868277057,
+    "Transport": 2654.96243194785,
+    "Water": 236.29906021250756,
+    "Hygiene and waste": 415.68222280684444,
+    "Food": 2813.49456202794,
+    "Healthcare": 1986.0924342856156,
+    "Clothing and bedding": 692.0225265555422,
+    "Home": 1418.1854371506631
+   },
+   "tau": 0.08379762521391432
+  },
+  {
+   "case": "no efficiency gain abroad since 2011",
+   "total": 12735.992870737622,
+   "delta": 584.6374857506325,
+   "needs": {
+    "Home electricity": 417.02798910593503,
+    "Communication": 700.4817759557263,
+    "Heat": 1194.48543844894,
+    "Transport": 2713.5960110090873,
+    "Water": 245.87809839942003,
+    "Hygiene and waste": 422.8315221625986,
+    "Food": 2858.9422777421296,
+    "Healthcare": 2115.5292043961663,
+    "Clothing and bedding": 697.0968495071328,
+    "Home": 1370.123704010485
+   },
+   "tau": 0.08506779004894376
+  },
+  {
+   "case": "efficiency gain abroad twice as large",
+   "total": 11681.092916428515,
+   "delta": -470.2624685584742,
+   "needs": {
+    "Home electricity": 411.7882796836421,
+    "Communication": 620.3786806321336,
+    "Heat": 1176.6722485089515,
+    "Transport": 2495.756228233245,
+    "Water": 194.28426350279653,
+    "Hygiene and waste": 378.2671473281915,
+    "Food": 2666.3054224070647,
+    "Healthcare": 1642.1368403516935,
+    "Clothing and bedding": 675.5320489369658,
+    "Home": 1419.9717568438314
+   },
+   "tau": 0.06500158018734552
+  },
+  {
+   "case": "imports made the Danish way (model v5's rule)",
+   "total": 10808.108824476434,
+   "delta": -1343.2465605105554,
+   "needs": {
+    "Home electricity": 405.78817511835837,
+    "Communication": 620.1850831455295,
+    "Heat": 1156.2739795082975,
+    "Transport": 2262.1759638996778,
+    "Water": 138.68461682284135,
+    "Hygiene and waste": 397.5867827412135,
+    "Food": 2439.326123849173,
+    "Healthcare": 1069.6474109133194,
+    "Clothing and bedding": 685.0159464383189,
+    "Home": 1633.424742039705
+   },
+   "tau": 0.04202332935414753
+  },
+  {
+   "case": "imported medicines at the world chemicals figure",
+   "total": 13309.352497332435,
+   "delta": 1157.9971123454452,
+   "needs": {
+    "Home electricity": 414.55697400306514,
+    "Communication": 667.6284689782119,
+    "Heat": 1186.0848463884856,
+    "Transport": 2604.301699766603,
+    "Water": 221.02929257797894,
+    "Hygiene and waste": 402.1709914294756,
+    "Food": 2771.4997501791936,
+    "Healthcare": 2953.282845636223,
+    "Clothing and bedding": 687.1674414143339,
+    "Home": 1401.6301869588642
+   },
+   "tau": 0.07560468749321696
+  },
+  {
+   "case": "import prices: one deflator 1.246 for goods and services",
+   "total": 12105.500349955864,
+   "delta": -45.855035031125226,
+   "needs": {
+    "Home electricity": 413.7142594216755,
+    "Communication": 654.7205937707956,
+    "Heat": 1183.2199098636424,
+    "Transport": 2573.5829072777674,
+    "Water": 213.70592695628,
+    "Hygiene and waste": 395.9561350110224,
+    "Food": 2744.503817690599,
+    "Healthcare": 1828.140568592854,
+    "Clothing and bedding": 684.8080271321168,
+    "Home": 1413.148204239112
+   },
+   "tau": 0.07237739256505792
+  },
+  {
+   "case": "import prices: goods deflator 1.10",
+   "total": 12277.832722092862,
+   "delta": 126.47733710587272,
+   "needs": {
+    "Home electricity": 414.84777331997145,
+    "Communication": 664.3329567936481,
+    "Heat": 1187.0734629412343,
+    "Transport": 2623.723911981093,
+    "Water": 224.22376605819363,
+    "Hygiene and waste": 402.91424624269365,
+    "Food": 2778.294543607231,
+    "Healthcare": 1913.6609040501871,
+    "Clothing and bedding": 687.130934590622,
+    "Home": 1381.630222507989
+   },
+   "tau": 0.07671834469256943
+  },
+  {
+   "case": "import prices: goods deflator 1.30",
+   "total": 11964.109549910467,
+   "delta": -187.24583507652278,
+   "needs": {
+    "Home electricity": 413.08403210636965,
+    "Communication": 643.0995663960315,
+    "Heat": 1181.0773561515707,
+    "Transport": 2548.2324975019355,
+    "Water": 207.32355230890013,
+    "Hygiene and waste": 389.9896084730152,
+    "Food": 2718.8327003404956,
+    "Healthcare": 1766.5634814941855,
+    "Clothing and bedding": 681.6498014894275,
+    "Home": 1414.2569536485346
+   },
+   "tau": 0.06996384773838607
+  },
+  {
+   "case": "fuel supply tail left out",
+   "total": 12108.41901806842,
+   "delta": -42.93636691856955,
+   "needs": {
+    "Home electricity": 414.10260442114856,
+    "Communication": 654.8601562981153,
+    "Heat": 1184.5401478158515,
+    "Transport": 2570.048164588544,
+    "Water": 217.12747218643682,
+    "Hygiene and waste": 397.1632343131418,
+    "Food": 2744.567376865769,
+    "Healthcare": 1851.8449201683918,
+    "Clothing and bedding": 684.5543968319301,
+    "Home": 1389.6105445790913
+   },
+   "tau": 0.07386461478104088
+  },
+  {
+   "case": "fuel supply tail doubled",
+   "total": 12194.291443272425,
+   "delta": 42.93605828543514,
+   "needs": {
+    "Home electricity": 414.1843570857471,
+    "Communication": 656.5432951878769,
+    "Heat": 1184.8180784462024,
+    "Transport": 2617.0593148223343,
+    "Water": 217.82296089467854,
+    "Hygiene and waste": 398.04308312340953,
+    "Food": 2764.915516082468,
+    "Healthcare": 1857.999765481114,
+    "Clothing and bedding": 685.1475355289274,
+    "Home": 1397.7575366196654
+   },
+   "tau": 0.07417769819700275
+  },
+  {
+   "case": "services by the ratio rule only",
+   "total": 12652.520633285983,
+   "delta": 501.1652482989939,
+   "needs": {
+    "Home electricity": 414.14348075344793,
+    "Communication": 903.1317080488927,
+    "Heat": 1184.6791131310272,
+    "Transport": 2593.5537506831865,
+    "Water": 205.69723865200038,
+    "Hygiene and waste": 397.6031710687004,
+    "Food": 3020.2547060018665,
+    "Healthcare": 1854.9223428247524,
+    "Clothing and bedding": 684.8510517912146,
+    "Home": 1393.6840703308944
+   },
+   "tau": 0.0740211564890218
+  },
+  {
+   "case": "trade margins on non-food goods left out",
+   "total": 11844.981817749356,
+   "delta": -306.3735672376333,
+   "needs": {
+    "Home electricity": 414.14348075344793,
+    "Communication": 609.4967469027839,
+    "Heat": 1184.6791131310272,
+    "Transport": 2586.5151890428324,
+    "Water": 217.4752165405577,
+    "Hygiene and waste": 348.9120936618107,
+    "Food": 2754.7414547432095,
+    "Healthcare": 1854.9223428247524,
+    "Clothing and bedding": 560.8384539462351,
+    "Home": 1313.2577262026984
+   },
+   "tau": 0.0740211564890218
+  },
+  {
+   "case": "clothing trade by embodied energy, not by kilograms",
+   "total": 12273.148393331261,
+   "delta": 121.79300834427158,
+   "needs": {
+    "Home electricity": 414.14348075344793,
+    "Communication": 655.7017331199984,
+    "Heat": 1184.6791131310272,
+    "Transport": 2593.5537506831865,
+    "Water": 217.4752165405577,
+    "Hygiene and waste": 397.6031710687004,
+    "Food": 2754.7414547432095,
+    "Healthcare": 1854.9223428247524,
+    "Clothing and bedding": 806.6440601354852,
+    "Home": 1393.6840703308944
+   },
+   "tau": 0.0740211564890218
+  },
+  {
+   "case": "bus and rail keep the industry's sea-freight purchases",
+   "total": 13011.585393935607,
+   "delta": 860.230008948618,
+   "needs": {
+    "Home electricity": 414.14348075344793,
+    "Communication": 655.7017331199984,
+    "Heat": 1184.6791131310272,
+    "Transport": 3453.7837596318036,
+    "Water": 217.4752165405577,
+    "Hygiene and waste": 397.6031710687004,
+    "Food": 2754.7414547432095,
+    "Healthcare": 1854.9223428247524,
+    "Clothing and bedding": 684.8510517912146,
+    "Home": 1393.6840703308944
+   },
+   "tau": 0.0740211564890218
+  },
+  {
+   "case": "pump fuel upstream at the world table's 1.187",
+   "total": 12223.278348015785,
+   "delta": 71.9229630287955,
+   "needs": {
+    "Home electricity": 414.14348075344793,
+    "Communication": 655.7017331199984,
+    "Heat": 1184.6791131310272,
+    "Transport": 2665.476713711982,
+    "Water": 217.4752165405577,
+    "Hygiene and waste": 397.6031710687004,
+    "Food": 2754.7414547432095,
+    "Healthcare": 1854.9223428247524,
+    "Clothing and bedding": 684.8510517912146,
+    "Home": 1393.6840703308944
+   },
+   "tau": 0.0740211564890218
+  },
+  {
+   "case": "healthcare with residential care added",
+   "total": 13558.198514940803,
+   "delta": 1406.8431299538133,
+   "needs": {
+    "Home electricity": 414.14348075344793,
+    "Communication": 655.7017331199984,
+    "Heat": 1184.6791131310272,
+    "Transport": 2593.5537506831865,
+    "Water": 217.4752165405577,
+    "Hygiene and waste": 397.6031710687004,
+    "Food": 2754.7414547432095,
+    "Healthcare": 3261.7654727785653,
+    "Clothing and bedding": 684.8510517912146,
+    "Home": 1393.6840703308944
+   },
+   "tau": 0.0740211564890218
+  },
+  {
+   "case": "bus and rail tail by cost of the pass, 2.5 DKK per passenger-km (assumed)",
+   "total": 12070.139338309114,
+   "delta": -81.21604667787506,
+   "needs": {
+    "Home electricity": 414.14348075344793,
+    "Communication": 655.7017331199984,
+    "Heat": 1184.6791131310272,
+    "Transport": 2512.3377040053115,
+    "Water": 217.4752165405577,
+    "Hygiene and waste": 397.6031710687004,
+    "Food": 2754.7414547432095,
+    "Healthcare": 1854.9223428247524,
+    "Clothing and bedding": 684.8510517912146,
+    "Home": 1393.6840703308944
+   },
+   "tau": 0.0740211564890218
+  },
+  {
+   "case": "home: site energy of house building at half the construction average",
+   "total": 12065.025936549826,
+   "delta": -86.32944843716359,
+   "needs": {
+    "Home electricity": 414.14348075344793,
+    "Communication": 655.7017331199984,
+    "Heat": 1184.6791131310272,
+    "Transport": 2593.5537506831865,
+    "Water": 217.4752165405577,
+    "Hygiene and waste": 397.6031710687004,
+    "Food": 2754.7414547432095,
+    "Healthcare": 1854.9223428247524,
+    "Clothing and bedding": 684.8510517912146,
+    "Home": 1307.3546218937304
+   },
+   "tau": 0.0740211564890218
+  },
+  {
+   "case": "A off: capital inside the sources not taken off",
+   "total": 12208.874699921542,
+   "delta": 57.51931493455231,
+   "needs": {
+    "Home electricity": 414.14348075344793,
+    "Communication": 657.5127171791037,
+    "Heat": 1184.6791131310272,
+    "Transport": 2597.6469956341843,
+    "Water": 217.4752165405577,
+    "Hygiene and waste": 397.6031710687004,
+    "Food": 2782.7330442984485,
+    "Healthcare": 1854.9223428247524,
+    "Clothing and bedding": 708.4745481604257,
+    "Home": 1393.6840703308944
+   },
+   "tau": 0.0740211564890218
+  },
+  {
+   "case": "A at its bound: no capital at all on life-cycle sourced steps",
+   "total": 12063.800594954684,
+   "delta": -87.55479003230539,
+   "needs": {
+    "Home electricity": 414.14348075344793,
+    "Communication": 657.5127171791037,
+    "Heat": 1184.6791131310272,
+    "Transport": 2597.6469956341843,
+    "Water": 217.4752165405577,
+    "Hygiene and waste": 397.59473005422757,
+    "Food": 2692.36427844941,
+    "Healthcare": 1854.9223428247524,
+    "Clothing and bedding": 653.7776500570782,
+    "Home": 1393.6840703308944
+   },
+   "tau": 0.0740211564890218
+  },
+  {
+   "case": "B off: freight to the border left out",
+   "total": 12077.579576028995,
+   "delta": -73.77580895799474,
+   "needs": {
+    "Home electricity": 413.61127842552145,
+    "Communication": 653.7853380401505,
+    "Heat": 1182.8698102881017,
+    "Transport": 2571.4028447383025,
+    "Water": 212.78275393635923,
+    "Hygiene and waste": 393.1084041111017,
+    "Food": 2745.3141297297952,
+    "Healthcare": 1809.8670394720486,
+    "Clothing and bedding": 684.2430394051668,
+    "Home": 1410.594937882447
+   },
+   "tau": 0.07198301224469296
+  },
+  {
+   "case": "B high: freight 8 % of the value of imported goods",
+   "total": 12191.889557164493,
+   "delta": 40.53417217750393,
+   "needs": {
+    "Home electricity": 414.42796708873936,
+    "Communication": 657.0690487859465,
+    "Heat": 1185.6462677416089,
+    "Transport": 2605.440865054534,
+    "Water": 219.98355109625646,
+    "Hygiene and waste": 400.00664410667736,
+    "Food": 2759.802782694208,
+    "Healthcare": 1879.0064504351074,
+    "Clothing and bedding": 685.2208378533377,
+    "Home": 1385.2851423080772
+   },
+   "tau": 0.07511063723053577
+  },
+  {
+   "case": "C off: v5's assumed 60 % food share of retail's energy kept (as on 3 Dec)",
+   "total": 12237.233164725243,
+   "delta": 85.8777797382536,
+   "needs": {
+    "Home electricity": 414.14348075344793,
+    "Communication": 655.7017331199984,
+    "Heat": 1184.6791131310272,
+    "Transport": 2593.5537506831865,
+    "Water": 217.4752165405577,
+    "Hygiene and waste": 397.6031710687004,
+    "Food": 2840.6192344814635,
+    "Healthcare": 1854.9223428247524,
+    "Clothing and bedding": 684.8510517912146,
+    "Home": 1393.6840703308944
+   },
+   "tau": 0.0740211564890218
+  },
+  {
+   "case": "C low: none of the hypermarkets' energy is food",
+   "total": 12103.220880344548,
+   "delta": -48.13450464244124,
+   "needs": {
+    "Home electricity": 414.14348075344793,
+    "Communication": 655.7017331199984,
+    "Heat": 1184.6791131310272,
+    "Transport": 2593.5537506831865,
+    "Water": 217.4752165405577,
+    "Hygiene and waste": 397.6031710687004,
+    "Food": 2706.606950100768,
+    "Healthcare": 1854.9223428247524,
+    "Clothing and bedding": 684.8510517912146,
+    "Home": 1393.6840703308944
+   },
+   "tau": 0.0740211564890218
+  },
+  {
+   "case": "C high: all of the hypermarkets' energy is food",
+   "total": 12199.48988962943,
+   "delta": 48.13450464244124,
+   "needs": {
+    "Home electricity": 414.14348075344793,
+    "Communication": 655.7017331199984,
+    "Heat": 1184.6791131310272,
+    "Transport": 2593.5537506831865,
+    "Water": 217.4752165405577,
+    "Hygiene and waste": 397.6031710687004,
+    "Food": 2802.875959385651,
+    "Healthcare": 1854.9223428247524,
+    "Clothing and bedding": 684.8510517912146,
+    "Home": 1393.6840703308944
+   },
+   "tau": 0.0740211564890218
+  },
+  {
+   "case": "C_04 off: making of household appliances left out",
+   "total": 11952.136233897714,
+   "delta": -199.21915108927533,
+   "needs": {
+    "Home electricity": 414.14348075344793,
+    "Communication": 655.7017331199984,
+    "Heat": 1184.6791131310272,
+    "Transport": 2593.5537506831865,
+    "Water": 217.4752165405577,
+    "Hygiene and waste": 397.6031710687004,
+    "Food": 2754.7414547432095,
+    "Healthcare": 1854.9223428247524,
+    "Clothing and bedding": 684.8510517912146,
+    "Home": 1194.464919241619
+   },
+   "tau": 0.0740211564890218
+  },
+  {
+   "case": "C_04 by the money route of 4 Dec: half of what Danes buy in appliances (ASSUMED share)",
+   "total": 12075.216789342734,
+   "delta": -76.13859564425547,
+   "needs": {
+    "Home electricity": 414.14348075344793,
+    "Communication": 655.7017331199984,
+    "Heat": 1184.6791131310272,
+    "Transport": 2593.5537506831865,
+    "Water": 217.4752165405577,
+    "Hygiene and waste": 397.6031710687004,
+    "Food": 2754.7414547432095,
+    "Healthcare": 1854.9223428247524,
+    "Clothing and bedding": 684.8510517912146,
+    "Home": 1317.5454746866383
+   },
+   "tau": 0.0740211564890218
+  },
+  {
+   "case": "C_04 money route, the full Danish purchase",
+   "total": 12198.297344787752,
+   "delta": 46.94195980076256,
+   "needs": {
+    "Home electricity": 414.14348075344793,
+    "Communication": 655.7017331199984,
+    "Heat": 1184.6791131310272,
+    "Transport": 2593.5537506831865,
+    "Water": 217.4752165405577,
+    "Hygiene and waste": 397.6031710687004,
+    "Food": 2754.7414547432095,
+    "Healthcare": 1854.9223428247524,
+    "Clothing and bedding": 684.8510517912146,
+    "Home": 1440.6260301316572
+   },
+   "tau": 0.0740211564890218
+  },
+  {
+   "case": "other household electronics back inside the floor (ruled out 8 Dec)",
+   "total": 12214.796231246552,
+   "delta": 63.44084625956202,
+   "needs": {
+    "Home electricity": 477.5843270130088,
+    "Communication": 655.7017331199984,
+    "Heat": 1184.6791131310272,
+    "Transport": 2593.5537506831865,
+    "Water": 217.4752165405577,
+    "Hygiene and waste": 397.6031710687004,
+    "Food": 2754.7414547432095,
+    "Healthcare": 1854.9223428247524,
+    "Clothing and bedding": 684.8510517912146,
+    "Home": 1393.6840703308944
+   },
+   "tau": 0.0740211564890218
+  },
+  {
+   "case": "healthcare: services only, medical goods bought outside the health industry left out (before ruling R3)",
+   "total": 11831.245978881856,
+   "delta": -320.10940610513353,
+   "needs": {
+    "Home electricity": 414.14348075344793,
+    "Communication": 655.7017331199984,
+    "Heat": 1184.6791131310272,
+    "Transport": 2593.5537506831865,
+    "Water": 217.4752165405577,
+    "Hygiene and waste": 397.6031710687004,
+    "Food": 2754.7414547432095,
+    "Healthcare": 1534.8129367196193,
+    "Clothing and bedding": 684.8510517912146,
+    "Home": 1393.6840703308944
+   },
+   "tau": 0.0740211564890218
+  },
+  {
+   "case": "grid case: every kWh from fossil plants at 40 %",
+   "total": 14004.273412797811,
+   "delta": 1852.9180278108215,
+   "needs": {
+    "Home electricity": 794.6912230651164,
+    "Communication": 808.9886916452077,
+    "Heat": 1417.5548405593056,
+    "Transport": 2836.3370228331864,
+    "Water": 333.06950092761963,
+    "Hygiene and waste": 443.91198693433734,
+    "Food": 3108.071269999585,
+    "Healthcare": 2131.3080945526845,
+    "Clothing and bedding": 728.2553418906674,
+    "Home": 1402.0854403901012
+   },
+   "tau": 0.08480485833848146
+  },
+  {
+   "case": "grid case: every kWh from wind and sun",
+   "total": 11587.9870902649,
+   "delta": -563.3682947220896,
+   "needs": {
+    "Home electricity": 299.4056199471068,
+    "Communication": 609.4795582415227,
+    "Heat": 1114.4543555140242,
+    "Transport": 2520.3519045435537,
+    "Water": 175.36887448816043,
+    "Hygiene and waste": 385.2622023337119,
+    "Food": 2648.6305797478108,
+    "Healthcare": 1771.5880518413903,
+    "Clothing and bedding": 672.2837658063531,
+    "Home": 1391.1621778012668
+   },
+   "tau": 0.0707697792733964
+  },
+  {
+   "case": "clean-up undone: the six double counts of the audit kept",
+   "total": 12120.464295716181,
+   "delta": -30.891089270808152,
+   "needs": {
+    "Home electricity": 416.8449039460726,
+    "Communication": 660.6393561139482,
+    "Heat": 1193.8630125728125,
+    "Transport": 2596.706582196481,
+    "Water": 218.43755138135802,
+    "Hygiene and waste": 400.72857769823713,
+    "Food": 2650.2029280251977,
+    "Healthcare": 1886.5120417733976,
+    "Clothing and bedding": 695.2502613539884,
+    "Home": 1401.279080654688
+   },
+   "tau": 0.08436663948041902
+  },
+  {
+   "case": "ruling B undone: packaging polyethylene with its feedstock",
+   "total": 12237.991307626906,
+   "delta": 86.63592263991632,
+   "needs": {
+    "Home electricity": 414.14348075344793,
+    "Communication": 655.7017331199984,
+    "Heat": 1184.6791131310272,
+    "Transport": 2593.5537506831865,
+    "Water": 217.4752165405577,
+    "Hygiene and waste": 399.2823787453126,
+    "Food": 2839.6981697065144,
+    "Healthcare": 1854.9223428247524,
+    "Clothing and bedding": 684.8510517912146,
+    "Home": 1393.6840703308944
+   },
+   "tau": 0.0740211564890218
+  },
+  {
+   "case": "re-sourcing undone: vehicles, phone, laptop and bicycle at model v5's figures, appliance making left out",
+   "total": 11641.721181916782,
+   "delta": -509.63420307020715,
+   "needs": {
+    "Home electricity": 414.14348075344793,
+    "Communication": 484.71748069979117,
+    "Heat": 1184.6791131310272,
+    "Transport": 2454.122951122462,
+    "Water": 217.4752165405577,
+    "Hygiene and waste": 397.6031710687004,
+    "Food": 2754.7414547432095,
+    "Healthcare": 1854.9223428247524,
+    "Clothing and bedding": 684.8510517912146,
+    "Home": 1194.464919241619
+   },
+   "tau": 0.0740211564890218
+  },
+  {
+   "case": "ruling A instead of B: waste-fired heat and power carry no waste fuel, plastics keep feedstock",
+   "total": 12023.736593415408,
+   "delta": -127.61879157158182,
+   "needs": {
+    "Home electricity": 395.05002504524015,
+    "Communication": 647.0543647646019,
+    "Heat": 1072.57491081557,
+    "Transport": 2579.262330677824,
+    "Water": 213.15030490513612,
+    "Hygiene and waste": 400.20568302763945,
+    "Food": 2820.4120154032234,
+    "Healthcare": 1822.7755347829868,
+    "Clothing and bedding": 681.6763742948228,
+    "Home": 1391.5750496983628
+   },
+   "tau": 0.0733518474464325
+  }
+ ],
+ "low": 10726.809460328683,
+ "high": 15779.953333725281,
+ "central": 12151.35538498699,
+ "recipes": 7738.425001611083,
+ "danish_actual": {
+  "household_direct_energy": 13507.08820898137,
+  "household_purchases": 20735.818523858317,
+  "non_profits": 426.7036582456922,
+  "government_individual": 4288.447444024809,
+  "government_collective": 2485.5838087963025,
+  "all_consumption": 41443.64164390649
+ },
+ "danish_actual_by_group": {
+  "food and drink": 4140.9086534531,
+  "clothing and footwear": 1275.9140812545224,
+  "housing, water, upkeep": 3310.850249093095,
+  "furnishings and household goods": 1192.712437108275,
+  "health": 435.351944406471,
+  "vehicles and transport": 3299.5367514667637,
+  "communication": 1037.1503446101622,
+  "recreation and culture": 2089.4783848282755,
+  "education": 93.26294768482978,
+  "restaurants and hotels": 1306.8082244958814,
+  "insurance, finance, other": 1831.034547602682,
+  "energy bought (chain of ACP0450 purchases)": 722.8099127714769
+ },
+ "government_by_industry": {
+  "86000": 1354.7456977584625,
+  "87880": 1185.50800697207,
+  "85202": 1181.3600608770041,
+  "84202": 1996.356561166644
+ }
+}

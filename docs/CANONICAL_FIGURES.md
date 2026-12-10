@@ -6,15 +6,18 @@
 
 | Quantity | Value | Basis |
 |---|---|---|
-| Danish decent living | 12,151 kWh per person per year (5–95 %: 11,507 to 14,024), 33.3 kWh a day | Primary energy, whole supply chain, Danish 2023 technology. The UBE share is sized to this figure |
-| Danish survival floor | 8,902 kWh per person per year (5–95 %: 8,336 to 10,469) | Eight needs: food, water, heat and hot water, the home, kitchen/light/laundry, clothes and bedding, hygiene and waste, healthcare |
-| Decent living adds | 3,249 kWh (getting around 2,593; phone and internet 656) | Same model |
+| Danish decent living | 12,151 kWh per person per year (5–95 %: 11,449 to 13,688), 33.3 kWh a day | Primary energy, whole supply chain, Danish 2023 technology. The UBE share is sized to this figure |
+| Danish survival floor | 8,902 kWh per person per year (5–95 %: 8,343 to 10,171) | Eight needs: food, water, heat and hot water, the home, kitchen/light/laundry, clothes and bedding, hygiene and waste, healthcare |
+| Decent living adds | 3,249 kWh (5–95 %: 2,980 to 3,660; getting around 2,593; phone and internet 656) | Same model |
+| Stated conventions, as scenarios | imported medicines at the world chemicals figure 13,309; bus and rail keep all sea freight 13,012; food loss household-only 11,735 or cascade high 12,374 | Held at central and kept out of the range (ruling of 10 Dec 2026) |
 | Largest needs | food 2,755 (22.7 %), getting around 2,593 (21.3 %), healthcare 1,855 (15.3 %, provisional) | Share of 12,151 |
 | Space heating and hot water | 1,185 kWh (9.8 % of 12,151) | Same model |
 | Danish tomato, average kilo eaten in Denmark | about 10.4 kWh per kilogram (8.6 to 12.4) | Whole chain of line F_04 (82.5 kWh a person a year, band 67.7 to 98.1) over the fresh tomato eaten per person (about 7.9 kg); per route 3.40 (Almería) and 15.31 (heated Danish glasshouse). The division and the per-route figures are not scripted in `model/fullchain/` |
 | Danish households unable to heat, 2023 | 6.9 per cent overall, 14.1 per cent of the poorest | Eurostat EU-SILC |
 
-Healthcare is a provisional figure and must be caveated wherever it is cited.
+Healthcare is a provisional figure and must be caveated wherever it is cited. The ranges are those of the uncertainty rulings of 10 Dec 2026 (`model/fullchain/out_1210/RULINGS_2026-12-10.md`); the central figures did not move.
+
+**Ranges of 8 Dec 2026 superseded:** decent living 11,507 to 14,024 and survival floor 8,336 to 10,469 are replaced by 11,449 to 13,688 and 8,343 to 10,171.
 
 Not recomputed on the whole-chain model, and so not current: the Tamil Nadu comparison (about 60 per cent of Denmark's, model v5) and the implied housing retrofit (127 to 286 billion euros).
 
