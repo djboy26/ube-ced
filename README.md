@@ -88,10 +88,13 @@ and are **superseded** by the whole-chain model below.
 input-output block linked to EXIOBASE 3.8.2 and its capital-use matrix. It is the source of the project's
 figures:
 
-| kWh primary energy per person per year | Central | 5–95 % (20,000 draws) |
-|---|---:|---|
-| Decent living | **12,151** | 11,449 to 13,688 |
-| Survival floor (8 of the 10 needs) | 8,902 | 8,343 to 10,171 |
+| kWh primary energy per person per year | 5–95 % range (20,000 draws) | Central point |
+|---|---|---:|
+| Decent living | **11,449 to 13,688** | 12,151 |
+| Survival floor (8 of the 10 needs) | **8,343 to 10,171** | 8,902 |
+
+The range is the headline (DJ's ruling of 10 Dec 2026). The central point is every input at its most likely value; it is kept
+because reproducing the run needs a single number to check against.
 
 Healthcare (1,855 kWh) is provisional. `bash model/fullchain/run.sh` rebuilds every figure from the raw
 inputs and checks it against the stored outputs; see `model/fullchain/README.md`.

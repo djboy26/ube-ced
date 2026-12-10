@@ -13,18 +13,20 @@ conformance target.
 
 kWh of primary energy per person per year, Danish 2023 grid, 20,000 draws, seed 20260907, with the rulings of 10 Dec.
 
-| | Lines | Central | 5 % | 95 % | Mean ± standard deviation |
-|---|---:|---:|---:|---:|---:|
-| **Decent living** | 59 | **12,151** | 11,449 | 13,688 | 12,526 ± 679 |
-| Survival floor | 49 | 8,902 | 8,343 | 10,171 | 9,218 ± 553 |
-| Decent living adds (transport, communication) | 10 | 3,249 | 2,980 | 3,660 | 3,308 ± 208 |
-| Recipes alone, before the whole-chain step | 59 | 7,738 | | | |
+| | Lines | 5–95 % range | Central point | Mean ± standard deviation |
+|---|---:|---|---:|---:|
+| **Decent living** | 59 | **11,449 to 13,688** | 12,151 | 12,526 ± 679 |
+| Survival floor | 49 | **8,343 to 10,171** | 8,902 | 9,218 ± 553 |
+| Decent living adds (transport, communication) | 10 | 2,980 to 3,660 | 3,249 | 3,308 ± 208 |
+| Recipes alone, before the whole-chain step | 59 | | 7,738 | |
 
-- **Central** is every input at its most likely value. It sits at the 30th percentile of the draws, because more bands reach up than down.
+- **The range is the headline** (DJ's ruling of 10 Dec 2026). The central point is kept for reproduction: `run.sh` checks it to 1e-9.
+
+- **Central point** is every input at its most likely value. It sits at the 30th percentile of the draws, because more bands reach up than down.
 - **Stated conventions, held at central** (ruling 2): imported medicines made the Danish way; no sea freight in bus and rail; the central food-loss regime. As scenarios: medicines at the world chemicals figure 13,309; bus and rail keep all sea freight 13,012; food loss household-only 11,735, cascade high 12,374.
 - **Least supported line:** the telecom network (334 kWh), whole chain 7.4 times its operating recipe, not confirmed by outside data (ruling 4).
 - **Proportional rule for goods:** measured slope 0.36, not 1; sized at −486 to +537 kWh on the 962 kWh it adds, not corrected (ruling 5).
-- **Healthcare is PROVISIONAL** (1,855 kWh, 1,649 to 2,643). It is carried by the health industry's whole chain per krone, not by a recipe.
+- **Healthcare is PROVISIONAL** (1,545 to 2,314 kWh, central point 1,855). It is carried by the health industry's whole chain per krone, not by a recipe.
 - 12,151 kWh a year is 33.3 kWh a day.
 - The survival floor holds eight needs: food, water, heat and hot water, the home, home electricity (kitchen, light, laundry), clothing and bedding, hygiene and waste, healthcare. Decent living adds getting around, and phone and internet.
 
