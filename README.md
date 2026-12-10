@@ -8,8 +8,8 @@ The core tool of the Universal Basic Energy (UBE) project. UBE 101.
 Code MIT · data and documents CC-BY-4.0 · results derived from EXIOBASE CC-BY-SA-4.0
 
 The public site, [ube-calculator.vercel.app](https://ube-calculator.vercel.app/), is built from the branch
-[`calculator-site`](https://github.com/djboy26/ube-ced/tree/calculator-site) (see its README); since 10 Dec 2026 it shows the
-whole-chain figures of v0.3.0 with the ranges of v0.3.1 (DJ's uncertainty rulings of 10 Dec 2026).
+[`calculator-site`](https://github.com/djboy26/ube-ced/tree/calculator-site) (see its README); since 10 Dec 2026 it leads with the
+v0.3.1 range, rounded (about 11,400 to 13,700 kWh a year), with 12,151 shown as the middle estimate.
 
 ![core block diagram](docs/core_block_diagram.svg)
 
