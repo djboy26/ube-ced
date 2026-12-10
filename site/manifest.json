@@ -2,7 +2,7 @@
  "archive/2026-11-28/index.html": "0a53347d720df4c4fb23731d4fc4afed31d9f86b6c98ac69f8b7917950fdb0a5",
  "archive/2026-11-28/ube-vs-ubi.html": "501b3bd41c2a4ae3c0bd3ec8a037c0b904c98b2d6266f81b207236200c4ac013",
  "bar.js": "32251c27f3d871e5783284377d94a94b3e8a4d3f3d2f522aca4dd894cc79deda",
- "calculator/index.html": "770d7f05131b3c1b04512c3585a2493ee36bce3e507b447edd175ea26f9a6150",
+ "calculator/index.html": "0da1c788c4a028e3cbe4ab2dcbcb9ca10f1de815a915253490d2fb64bf15ad19",
  "earth/clouds_2048.jpg": "0dd5b96c9a92222bcd9c628197182b007a0b0829b8dafafc3d1e27b9a99e3b08",
  "earth/earth_4096.jpg": "c546e4275e8d76ee1a5cf51f104d484fba444bb931f898599965386a60b32d1b",
  "favicon.svg": "663c2b2273a87e58d842ea58a6a84f6d3ce4730eaa6ff027b2bde5ee281696ed",
@@ -13,10 +13,10 @@
  "fonts/intertight-400.woff2": "6f32da94d4f26e98cb6ccd97034d306aa38945322c816f54a93c7d15dc0905b8",
  "fonts/intertight-500.woff2": "6c0019f88d5bc179f2c972998ed8c14e779254566da9081c5e29f364a0a0aeb6",
  "fonts/intertight-600.woff2": "db1a039d03ed646ef6a899f9ff92bf2f6fe382a49f1b0992066e85caf88b5be9",
- "index.html": "c0c3b41696a1cf16c9df2b91acb183052d57d13a101e3edf1f8cc0e35bdca548",
- "llms.txt": "a44f0cbabf10d7bcd1150407a76932ff4048be2672dd31f93b5541e48fae9fa8",
+ "index.html": "866fb3ae72aad3fe7505e781d544d520b22a39c3ea7d7595a84ac1ac3d918099",
+ "llms.txt": "c4f94a2aa592c2db8cb21b7a659b7c63f4226a57b9ba5d18482c83e36546b291",
  "og.jpg": "45f8e69c5a383fbd083401253fa546fbf59a9680074ea4fce25a7ae8788ae357",
- "paper/index.html": "99ae26ce009aa6eb8a31ea219a2eb3b699a29c9e1cda09fefd2c9654a20216ce",
+ "paper/index.html": "1d152261291fcccc1e5371ffedd547bd5b69b6eda994ad130bf01efc72c30b8c",
  "paper/ube-white-paper-v1.pdf": "c431e2a18f3c5de0c42aaf691c5205cc978ab70948978c0350640ee88c2ba8c2",
  "paper/ube-white-paper-v2-draft.pdf": "0aa3815bd40ac2805fc38d273cfb628fbcea943562c9823d492d5d38374f275b",
  "robots.txt": "f76f5a61c627cb0543f924ed1188f0ab435ea881987adf90eff21c64e7e072f5",
@@ -38,5 +38,5 @@
  "sun/poster_1080.jpg": "a7d8c4ebe8e5fdbdd9114a8ec3ccba459106a05705f9b876b2d17aa0ed3a60da",
  "sun/sun.json": "5eeefc19ce887b3f022bfce95e2b2288efa3b31b13920c05ed8c063fb1a5a424",
  "tomato/index.html": "745e4d656e27c3cc87a02879c9542564b36de1e26a0f1939d19fa4d9827cd24a",
- "ube-vs-ubi/index.html": "7bb3bb5ac535a9ce3de5a8cd4d4f7fd61d4fa39666f0f13bbc262650d607feee"
+ "ube-vs-ubi/index.html": "f72312ab77834c10365deffa53e19f273deb1080821ef18c591a048f051cff42"
 }
