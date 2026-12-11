@@ -1,0 +1,69 @@
+# Universal Basic Energy (UBE) — Complete Machine-Readable Reference (`ube-ced` v0.3.1)
+
+**Author:** Sourabh Jogalekar (Independent Researcher; MSc Electrical Engineering, Technical University of Denmark)
+**Canonical Site:** https://ube-calculator.vercel.app/
+**Academic Preprint:** https://ube-calculator.vercel.app/preprint/ (PDF: https://ube-calculator.vercel.app/preprint/universal-basic-energy-denmark-2023.pdf)
+**Code Repository:** https://github.com/djboy26/ube-ced
+**Zenodo DOIs:** https://doi.org/10.5281/zenodo.23651855 | https://doi.org/10.5281/zenodo.25060686
+
+## 1. Headline Denmark (2023) Findings (20,000 Monte Carlo Draws)
+
+- **Decent Living Total (all 10 needs, 59 lines):** 11,449 to 13,688 kWh/person/year (5–95% range); central point **12,151.36 kWh** (33.3 kWh/day; 43.7 GJ/person/year).
+- **Survival Floor (8 basic needs, 49 lines):** 8,343 to 10,171 kWh/person/year; central point **8,902.10 kWh**.
+- **Decent Living Additions (Transport + Communication, 10 lines):** 2,980 to 3,660 kWh/person/year; central point **3,249.26 kWh**.
+- **Share of Denmark's Consumption Footprint (41,443.64 kWh / 149.2 GJ):** Decent living = **29.3%**; Affluence above DLS = **70.7%** (29,292.29 kWh).
+- **The Household Meter Illusion:** Metered residential energy = **13.16%** (1,598.82 kWh: heat & hot water 9.75% + home electricity 3.41%); Upstream supply chains & capital = **86.84%** (10,552.54 kWh).
+- **Recipe vs. Upstream Tails & Capital (`Kbar`):** Foreground physical recipes = 7,738.43 kWh (63.7%); Global IO supply-chain tails + endogenized capital = 4,412.93 kWh (36.3%).
+- **Domestic Grid Ceiling:** 100% wind & solar domestic grid = 11,587.99 kWh (**−4.6%**); 40% fossil grid = 14,004.27 kWh (**+15.2%**).
+- **Healthcare Caveat:** `HC_02` (1,854.92 kWh; 15.27%) is flagged `PROVISIONAL`. Even flexing `HC_02` by ±50% keeps decent living at 27.1%–31.6% of Denmark's footprint, household-metered energy below 14.2%, and upstream supply chains above 85.7%.
+
+## 2. Category-Level Breakdown (Denmark 2023, Primary CED, LHV)
+
+| Need Category | Tier | Lines | Recipe (kWh) | Whole-Chain (kWh) | 5–95% Range (kWh) | Share | WC/Recipe |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Food | Survival Floor | 25 | 1,954.75 | 2,754.74 | 2,590.8–3,160.7 | 22.67% | 1.41x |
+| Transport (getting around) | Decent Living Add | 4 | 1,770.00 | 2,593.55 | 2,345.4–2,918.9 | 21.34% | 1.47x |
+| Healthcare (provisional) | Survival Floor | 1 | 817.85 | 1,854.92 | 1,545.0–2,314.0 | 15.27% | 2.27x |
+| Home (structure & envelope) | Survival Floor | 4 | 693.65 | 1,393.68 | 1,085.9–1,845.8 | 11.47% | 2.01x |
+| Heat & hot water | Survival Floor | 3 | 1,118.98 | 1,184.68 | 999.6–1,493.9 | 9.75% | 1.06x |
+| Clothing & bedding | Survival Floor | 2 | 484.69 | 684.85 | 502.7–926.8 | 5.64% | 1.41x |
+| Communication | Decent Living Add | 6 | 282.33 | 655.70 | 581.1–801.7 | 5.40% | 2.32x |
+| Home electricity | Survival Floor | 5 | 394.81 | 414.14 | 387.5–503.4 | 3.41% | 1.05x |
+| Hygiene & waste | Survival Floor | 7 | 170.79 | 397.60 | 304.0–536.2 | 3.27% | 2.33x |
+| Water | Survival Floor | 2 | 50.57 | 217.48 | 166.2–292.2 | 1.79% | 4.30x |
+| **Survival Floor Subtotal** | **8 Basic Needs** | **49** | **5,686.09** | **8,902.10** | **8,343–10,171** | **73.26%** | **1.57x** |
+| **Decent Living Total** | **All 10 Needs** | **59** | **7,738.43** | **12,151.36** | **11,449–13,688** | **100.00%** | **1.57x** |
+
+## 3. Top 10 Physical Basket Lines (67.15% of Total = 8,159.04 kWh/cap/yr)
+
+1. `TR_01L` (Liquid-fuel passenger propulsion): 1,934.05 kWh (1,706.4–2,220.7)
+2. `HC_02` (Healthcare, PROVISIONAL): 1,854.92 kWh (1,545.0–2,314.0)
+3. `C_01` (Dwelling structure & envelope): 991.55 kWh (698.2–1,420.4)
+4. `F_25` (Food retail & cold chain): 704.46 kWh (576.7–836.7)
+5. `T_01` (Clothing): 626.63 kWh (448.7–864.9)
+6. `H_01` (Space heating): 613.75 kWh (476.1–847.4)
+7. `H_02` (Domestic hot water): 482.33 kWh (378.3–612.2)
+8. `CM_01` (Telecommunications network share): 334.03 kWh (264.6–440.2)
+9. `TR_01E` (Electric passenger propulsion): 314.07 kWh (275.1–358.3)
+10. `TR_02` (Vehicle manufacture): 303.25 kWh (253.0–367.3)
+
+## 4. Scenarios, Sensitivities & International Reconciliation
+
+- **Convention scenarios (held outside headline band):** Imported medicines at world chemicals = 13,309.35 kWh (+9.5%); Sea freight 30% / 100% = 12,409.42 / 13,011.59 kWh; Food loss household-only / cascade-high = 11,735.01 / 12,374.40 kWh; Extreme simultaneous bounds = 10,726.81–15,779.95 kWh.
+- **Variance decomposition:** `method_common` = 45.64%, macro deflation coupling `phi` (0.8165) = 9.77%, `C_01` dwelling structure = 9.13%.
+- **International DLE reconciliation:**
+  - Millward-Hopkins et al. (2020) cold-climate 2050 BAT final energy: 4,720–5,110 kWh (17.0–18.4 GJ).
+  - Kikstra et al. (2025) DESIRE (173 countries, 2020 final energy): 17–35 GJ/cap/yr (median 22.3 GJ; ~2/3 global affluence).
+  - Millward-Hopkins et al. (2025a) Switzerland 2020 EXIOBASE final energy: ~37 GJ (~10,278 kWh; ~25% of ~147 GJ footprint).
+  - Superseded recipe-only `ube-ced` Model v5: 6,761.28 kWh (understates whole-chain survival floor by 24.0%; whole-chain 8,902.10 is +31.7% above v5).
+  - `ube-ced` v0.3.1 Denmark 2023 whole-chain primary + `Kbar`: 11,449–13,688 kWh (41.2–49.3 GJ; central 43.7 GJ; 29.3% of 149.2 GJ footprint).
+
+## 5. Four Structural Failures of Fiat UBI vs. Whole-Chain UBE
+
+Even steelmanned at 25% of GDP per capita with CPI indexing (Van Parijs & Vanderborght, 2017), fiat UBI fails across:
+1. **Monetary-biophysical decoupling:** Backward-looking CPI indexing feeds wage-price spirals under inelastic physical energy supply.
+2. **Upstream rent capture:** Cash transfers are captured by landlords, agribusiness oligopolies, and transport/energy incumbents across the 86.84% non-metered layer (Steinberger et al., 2024).
+3. **AI acceleration & fiscal-dependency trap:** Labor-share compression concentrates surplus in compute and primary energy infrastructure (Korinek & Stiglitz, 2018), leaving tax-funded fiat stipends unable to outbid energy-and-compute capital.
+4. **Ecological blindness:** Fiat cash carries no biophysical boundary separating the 29.3% decent-living floor from the 70.7% affluence margin (Oswald et al., 2020; Büchs, 2023).
+
+**Whole-Chain UBE Architecture:** Universal, non-alienated citizen equity in decentralized clean-energy generation and storage (Denmark scale: 72.3 TWh/yr primary equivalent -> ~25–35 TWh/yr high-exergy clean electricity/heat), settled via (1) direct residential/EV metering and (2) non-speculative kWh-denominated clearing credits redeemed solely by accredited provisioning operators (transit, cooperative cold chains, clinics, social housing trusts) against metered energy inputs.
