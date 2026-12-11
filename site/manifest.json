@@ -13,14 +13,14 @@
   "fonts/intertight-400.woff2": "6f32da94d4f26e98cb6ccd97034d306aa38945322c816f54a93c7d15dc0905b8",
   "fonts/intertight-500.woff2": "6c0019f88d5bc179f2c972998ed8c14e779254566da9081c5e29f364a0a0aeb6",
   "fonts/intertight-600.woff2": "db1a039d03ed646ef6a899f9ff92bf2f6fe382a49f1b0992066e85caf88b5be9",
-  "index.html": "4264484ae50ea6e2a2849419f772ee606b805dd99ce83245b29253f533737737",
+  "index.html": "5ab7d2a09cdba267204f1001a860beb30d8fd6e64c00519bda6f672401196b8d",
   "llms-full.txt": "998b6c4e4469430cad06a5cf4ed6d67712f2a8094935b480ecd10752ad1ab0d2",
   "llms.txt": "432464cb35c626715989e9994a5214126c811fedc78bf04ffec0bc645b905e0a",
   "og.jpg": "45f8e69c5a383fbd083401253fa546fbf59a9680074ea4fce25a7ae8788ae357",
-  "paper/index.html": "666ef07c7d6e852e45791638d69d33920afb6e9981fb09f8e20e8b3076e5d2e8",
+  "paper/index.html": "fed38a1657cc6cf29412fea8364ef38d3f900354c84185b2edb0eb6eb577564d",
   "paper/ube-white-paper-v1.pdf": "c431e2a18f3c5de0c42aaf691c5205cc978ab70948978c0350640ee88c2ba8c2",
   "paper/ube-white-paper-v2-draft.pdf": "0aa3815bd40ac2805fc38d273cfb628fbcea943562c9823d492d5d38374f275b",
-  "preprint/index.html": "2b12fd4d22b411e5c0ad951626e610cb95e6d0ca2be9acb51a1f4acb40c08f4c",
+  "preprint/index.html": "3cf7a0701bd76ae6db5ac537875d851361871b60d3258f092d8a42727d537a31",
   "preprint/universal-basic-energy-denmark-2023.pdf": "a1e754595b75810e333e32f040444ad4742c10da9c82d1c31c512b40ee5db277",
   "robots.txt": "5dc66dd30feb9c335a618491042b53363dc83bf92ed1b55d467910c03a737861",
   "site.css": "2627b2833eaa136f2fe21b6893a7e9eda29fc4e6df091c04460d3841c8e27c4e",
@@ -41,5 +41,5 @@
   "sun/poster_1080.jpg": "a7d8c4ebe8e5fdbdd9114a8ec3ccba459106a05705f9b876b2d17aa0ed3a60da",
   "sun/sun.json": "5eeefc19ce887b3f022bfce95e2b2288efa3b31b13920c05ed8c063fb1a5a424",
   "tomato/index.html": "e4379f1bee216902a12e08c64f710bd2cbd3df8c93e748dd7e433cd02192586f",
-  "ube-vs-ubi/index.html": "fb5b27d985acca321358e859dab2d6912d2c348776e9ba6d119809573d59160c"
+  "ube-vs-ubi/index.html": "ec19c67e9f167bf7c0fd7eaa4dc881c651920741cafe8f1b056c45fa555a0e35"
 }
