@@ -1,4 +1,4 @@
-﻿// Vercel build step. Fetches the site from the public repo at a pinned commit, checks every file against the manifest's
+// Vercel build step. Fetches the site from the public repo at a pinned commit, checks every file against the manifest's
 // SHA-256 values, and writes the result to public/. Nothing is changed on the way: the pages carry their own head tags,
 // and robots.txt, sitemap.xml and llms.txt are part of the site.
 //
@@ -8,8 +8,8 @@ import { createHash } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
-const COMMIT = '7c1b67fe7a8d8cd67d83381effa5962768d8bc98';
-const MANIFEST = '2610d30c0afb0e41b4d1399b2c8407347f6c590d959343801bac99135972f4b9';
+const COMMIT = '9ecd194f21818fc6a638e02a1706b0a22c172723';
+const MANIFEST = 'dd021e8815aef5c529928acaf5825beb2811747a1dcd3dd49f845b86b0537a02';
 const base = `https://raw.githubusercontent.com/djboy26/ube-ced/${COMMIT}/site/`;
 console.log('commit', COMMIT, '| VERCEL_ENV =', process.env.VERCEL_ENV);
 
