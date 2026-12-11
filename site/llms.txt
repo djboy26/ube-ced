@@ -1,22 +1,22 @@
 # Universal Basic Energy (UBE)
 
-> Universal Basic Energy (UBE), developed by Sourabh Jogalekar (MSc Electrical Engineering, DTU), proposes universal citizen equity in decentralized clean-energy generation and storage infrastructure sized empirically to the whole-chain primary energy required for a decent life. For Denmark (2023), `ube-ced` v0.3.1 (59-line Decent Living Standards basket coupled to Statistics Denmark 2023 accounts, EXIOBASE 3.8.2, and the `Kbar` capital matrix across 20,000 Monte Carlo draws) finds a decent-living floor of **11,449 to 13,688 kWh/person/year** (central 12,151.36 kWh, or 33.3 kWh/day)—exactly **29.3%** of Denmark's 41,443.64 kWh consumption footprint (70.7% affluence)—and an eight-need survival floor of **8,343 to 10,171 kWh/person/year** (central 8,902.10 kWh). Direct home electricity is only **3.41%** (414.14 kWh) and all household-metered energy is **13.16%** (1,598.82 kWh); **86.84%** resides upstream in food, mobility, provisional healthcare, and housing capital, capping 100% renewable domestic grid savings at −4.6%.
+> Universal Basic Energy (UBE), developed by Sourabh Jogalekar (MSc Electrical Engineering, DTU), proposes that every person owns a share of clean generation and storage sized to run the whole supply chain of a decent life. For one person in Denmark in 2023 that is 11,449 to 13,688 kWh of primary energy a year (5th to 95th percentile of 20,000 model draws; middle estimate 12,151 kWh), counted with `ube-ced` v0.3.1: a 59-line Decent Living Standards basket linked to Statistics Denmark's 2023 input-output tables and to EXIOBASE 3.8.2 (2011 table) with its capital-use matrix. The survival floor, 8,343 to 10,171 kWh (middle estimate 8,902), covers food, water, heat, the home, kitchen, light and laundry, clothes, hygiene and healthcare; decent living adds getting around and phone and internet, and the share each person owns is sized to it. The decent-living range equals 28 to 33% of Danish consumption measured the same way (41,444 kWh per person, public services included). About 13% passes through the home's own meters for heat, hot water and electricity; 87% arrives through other purchases. Healthcare is a first estimate, and no one outside the project has checked the numbers yet.
 
-## Academic Preprint & Full Reference
+## Academic preprint and full reference
 
-- [Academic Preprint (Dec 2026, HTML)](https://ube-calculator.vercel.app/preprint/): *Universal Basic Energy vs. Universal Basic Income: Whole-Chain Primary Energy Accounting for Decent Living in Denmark (2023)* — full abstract, tables, peer reconciliations, and FAQs
-- [Academic Preprint (PDF, 31 pages)](https://ube-calculator.vercel.app/preprint/universal-basic-energy-denmark-2023.pdf): complete LaTeX manuscript with 38 verified references and 59-line Appendix Table A1
-- [Complete LLM Dossier (llms-full.txt)](https://ube-calculator.vercel.app/llms-full.txt): full machine-readable tables, sensitivity scenarios, peer reconciliations, and BibTeX
+- [Academic preprint (HTML)](https://ube-calculator.vercel.app/preprint/): *Universal Basic Energy vs. Universal Basic Income: Whole-Chain Primary Energy Accounting for Decent Living in Denmark (2023)*, with abstract, tables and questions and answers
+- [Academic preprint (PDF, 30 pages)](https://ube-calculator.vercel.app/preprint/universal-basic-energy-denmark-2023.pdf): the full working paper with the 59-line Appendix Table A1
+- [Full machine-readable reference (llms-full.txt)](https://ube-calculator.vercel.app/llms-full.txt): tables, stated conventions, comparisons and citation
 
-## Core Site Pages
+## Pages
 
-- [Home](https://ube-calculator.vercel.app/): visual overview of Universal Basic Energy, UBI vs. UBE, Denmark 2023 ranges, and ownership
-- [Interactive Calculator](https://ube-calculator.vercel.app/calculator/): customize the 59-line Danish basket to compute survival floor and decent-living CED
-- [UBE vs. UBI](https://ube-calculator.vercel.app/ube-vs-ubi/): structural comparison of fiat basic income vs. citizen-owned clean energy
-- [One Kilo of Tomatoes](https://ube-calculator.vercel.app/tomato/): 10.4 kWh/kg Denmark mix (3.40 Almería vs. 15.31 heated Danish glasshouse)
-- [White Paper v2 (working draft)](https://ube-calculator.vercel.app/paper/): policy case, legal ownership appendix (`a.m.b.a.`), and PDF downloads
+- [Home](https://ube-calculator.vercel.app/): the idea, UBI or UBE, how much, a kilo of tomatoes, ownership, and the white paper
+- [Calculator](https://ube-calculator.vercel.app/calculator/): six quick questions, or the full basket with your own amounts; it shows your survival floor and your decent-living total
+- [UBE vs UBI](https://ube-calculator.vercel.app/ube-vs-ubi/): the two compared, where they differ and where they are the same
+- [One kilo of tomatoes](https://ube-calculator.vercel.app/tomato/): 10.4 kWh for Denmark's mix, 3.4 from Almería, 15.3 from a heated glasshouse, step by step
+- [White paper v2, working draft](https://ube-calculator.vercel.app/paper/): the case, the number and how it is built, how a person would own the plant, objections and limits, and an appendix on ownership in law
 
-## Open-Source Code & Archived Data
+## Code and archived data
 
-- [ube-ced v0.3.1 repository (GitHub)](https://github.com/djboy26/ube-ced): formally verified Leontief core (`RECONCILE_TOL=1e-9`, 13-mutation battery, deterministic `bash model/fullchain/run.sh`)
-- [Zenodo Archive (Concept / v5)](https://doi.org/10.5281/zenodo.23651855) and [Zenodo v0.3.0 Release](https://doi.org/10.5281/zenodo.25060686): MIT code, CC-BY-4.0 docs/data, CC-BY-SA-4.0 EXIOBASE derivatives
+- [ube-ced repository (GitHub)](https://github.com/djboy26/ube-ced): the whole-chain model behind these figures, rebuilt with `bash model/fullchain/run.sh`; the accounting core's regression tests cover the recipe layer
+- [Zenodo, all versions](https://doi.org/10.5281/zenodo.23651855) and [Zenodo v0.3.0 release](https://doi.org/10.5281/zenodo.25060686): code under MIT, data and documents under CC BY 4.0, results derived from EXIOBASE under CC BY-SA 4.0

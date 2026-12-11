@@ -1,23 +1,27 @@
-# Universal Basic Energy (UBE) — Complete Machine-Readable Reference (`ube-ced` v0.3.1)
+# Universal Basic Energy (UBE): full machine-readable reference (`ube-ced` v0.3.1)
 
-**Author:** Sourabh Jogalekar (Independent Researcher; MSc Electrical Engineering, Technical University of Denmark)
-**Canonical Site:** https://ube-calculator.vercel.app/
-**Academic Preprint:** https://ube-calculator.vercel.app/preprint/ (PDF: https://ube-calculator.vercel.app/preprint/universal-basic-energy-denmark-2023.pdf)
-**Code Repository:** https://github.com/djboy26/ube-ced
-**Zenodo DOIs:** https://doi.org/10.5281/zenodo.23651855 | https://doi.org/10.5281/zenodo.25060686
+**Author:** Sourabh Jogalekar (independent researcher; MSc Electrical Engineering, Technical University of Denmark)
+**Site:** https://ube-calculator.vercel.app/
+**Academic preprint:** https://ube-calculator.vercel.app/preprint/ (PDF, 30 pages: https://ube-calculator.vercel.app/preprint/universal-basic-energy-denmark-2023.pdf)
+**Code:** https://github.com/djboy26/ube-ced
+**Zenodo:** https://doi.org/10.5281/zenodo.23651855 (all versions) | https://doi.org/10.5281/zenodo.25060686 (v0.3.0)
+**Licences:** code MIT; data and documents CC BY 4.0; results derived from EXIOBASE CC BY-SA 4.0
 
-## 1. Headline Denmark (2023) Findings (20,000 Monte Carlo Draws)
+All figures are kWh of primary energy per person per year, Denmark 2023, 20,000 model draws. Healthcare is a first estimate, and no one outside the project has checked the numbers yet.
 
-- **Decent Living Total (all 10 needs, 59 lines):** 11,449 to 13,688 kWh/person/year (5–95% range); central point **12,151.36 kWh** (33.3 kWh/day; 43.7 GJ/person/year).
-- **Survival Floor (8 basic needs, 49 lines):** 8,343 to 10,171 kWh/person/year; central point **8,902.10 kWh**.
-- **Decent Living Additions (Transport + Communication, 10 lines):** 2,980 to 3,660 kWh/person/year; central point **3,249.26 kWh**.
-- **Share of Denmark's Consumption Footprint (41,443.64 kWh / 149.2 GJ):** Decent living = **29.3%**; Affluence above DLS = **70.7%** (29,292.29 kWh).
-- **The Household Meter Illusion:** Metered residential energy = **13.16%** (1,598.82 kWh: heat & hot water 9.75% + home electricity 3.41%); Upstream supply chains & capital = **86.84%** (10,552.54 kWh).
-- **Recipe vs. Upstream Tails & Capital (`Kbar`):** Foreground physical recipes = 7,738.43 kWh (63.7%); Global IO supply-chain tails + endogenized capital = 4,412.93 kWh (36.3%).
-- **Domestic Grid Ceiling:** 100% wind & solar domestic grid = 11,587.99 kWh (**−4.6%**); 40% fossil grid = 14,004.27 kWh (**+15.2%**).
-- **Healthcare Caveat:** `HC_02` (1,854.92 kWh; 15.27%) is flagged `PROVISIONAL`. Even flexing `HC_02` by ±50% keeps decent living at 27.1%–31.6% of Denmark's footprint, household-metered energy below 14.2%, and upstream supply chains above 85.7%.
+## 1. Headline findings
 
-## 2. Category-Level Breakdown (Denmark 2023, Primary CED, LHV)
+- **Decent living (all 10 needs, 59 lines):** 11,449 to 13,688 kWh (5th to 95th percentile); middle estimate 12,151 kWh; median 12,503; mean 12,526 ± 679. That is 31 to 38 kWh a day.
+- **Survival floor (8 basic needs, 49 lines):** 8,343 to 10,171 kWh; middle estimate 8,902 kWh.
+- **Decent-living additions (getting around, phone and internet; 10 lines):** 2,980 to 3,660 kWh; middle estimate 3,249 kWh.
+- **Method:** 55 lines multiply an engineering recipe by a line-specific supply-chain factor (9,202 kWh at the middle estimate); 4 lines are counted from spending: healthcare, food shops, telecommunications networks and drinking water (2,949 kWh).
+- **Supply chains the recipes miss:** recipes alone give 7,738 kWh; supply-chain and capital energy adds 57% to that and makes up 36% (4,413 kWh) of the result.
+- **Share of Danish consumption:** measured the same way, Danish consumption in 2023 was 41,444 kWh per person, covering households' own energy, household purchases, non-profit institutions and government services. The decent-living range equals 28 to 33% of it (exact 27.6 to 33.0%). The remaining 67 to 72% is consumption above the basket, public services such as education, defence and administration included.
+- **Meters:** at the middle estimate 13.16% (1,599 kWh) passes through the home's own meters (heat and hot water 9.75%, home electricity 3.41%); 86.84% arrives through other purchases, led by food, transport, healthcare and the dwelling. The basket's dwelling is a small new-build home; adding the excluded heating supplement for homes not yet upgraded (X_02, 1,080 kWh) raises the meter share to about 20%.
+- **Grid cases (nothing else changed):** Danish electricity and district heat from wind and sun gives 11,588 kWh (−4.6%); fossil plants at 40% give 14,004 kWh (+15.2%).
+- **Healthcare (HC_02, provisional, 1,855 kWh):** changing it by ±50% at the middle estimate moves decent living to 11,224 to 13,079 kWh, 27.1 to 31.6% of Danish consumption, and the meter share to 12.2 to 14.2%.
+
+## 2. By need (Denmark 2023, primary energy, lower heating value)
 
 | Need Category | Tier | Lines | Recipe (kWh) | Whole-Chain (kWh) | 5–95% Range (kWh) | Share | WC/Recipe |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -34,36 +38,39 @@
 | **Survival Floor Subtotal** | **8 Basic Needs** | **49** | **5,686.09** | **8,902.10** | **8,343–10,171** | **73.26%** | **1.57x** |
 | **Decent Living Total** | **All 10 Needs** | **59** | **7,738.43** | **12,151.36** | **11,449–13,688** | **100.00%** | **1.57x** |
 
-## 3. Top 10 Physical Basket Lines (67.15% of Total = 8,159.04 kWh/cap/yr)
+## 3. The ten largest basket lines (67.15% of the middle estimate, 8,159.04 kWh per person a year)
 
-1. `TR_01L` (Liquid-fuel passenger propulsion): 1,934.05 kWh (1,706.4–2,220.7)
+1. `TR_01L` (liquid fuel for diesel buses and trains, and 750 pkm by car): 1,934.05 kWh (1,706.4–2,220.7)
 2. `HC_02` (Healthcare, PROVISIONAL): 1,854.92 kWh (1,545.0–2,314.0)
 3. `C_01` (Dwelling structure & envelope): 991.55 kWh (698.2–1,420.4)
 4. `F_25` (Food retail & cold chain): 704.46 kWh (576.7–836.7)
 5. `T_01` (Clothing): 626.63 kWh (448.7–864.9)
 6. `H_01` (Space heating): 613.75 kWh (476.1–847.4)
 7. `H_02` (Domestic hot water): 482.33 kWh (378.3–612.2)
-8. `CM_01` (Telecommunications network share): 334.03 kWh (264.6–440.2)
+8. `CM_01` (telecommunications network share; least supported line): 334.03 kWh (264.6–440.2)
 9. `TR_01E` (Electric passenger propulsion): 314.07 kWh (275.1–358.3)
 10. `TR_02` (Vehicle manufacture): 303.25 kWh (253.0–367.3)
 
-## 4. Scenarios, Sensitivities & International Reconciliation
+## 4. Stated conventions, sources of variance and other studies
 
-- **Convention scenarios (held outside headline band):** Imported medicines at world chemicals = 13,309.35 kWh (+9.5%); Sea freight 30% / 100% = 12,409.42 / 13,011.59 kWh; Food loss household-only / cascade-high = 11,735.01 / 12,374.40 kWh; Extreme simultaneous bounds = 10,726.81–15,779.95 kWh.
-- **Variance decomposition:** `method_common` = 45.64%, macro deflation coupling `phi` (0.8165) = 9.77%, `C_01` dwelling structure = 9.13%.
-- **International DLE reconciliation:**
-  - Millward-Hopkins et al. (2020) cold-climate 2050 BAT final energy: 4,720–5,110 kWh (17.0–18.4 GJ).
-  - Kikstra et al. (2025) DESIRE (173 countries, 2020 final energy): 17–35 GJ/cap/yr (median 22.3 GJ; ~2/3 global affluence).
-  - Millward-Hopkins et al. (2025a) Switzerland 2020 EXIOBASE final energy: ~37 GJ (~10,278 kWh; ~25% of ~147 GJ footprint).
-  - Superseded recipe-only `ube-ced` Model v5: 6,761.28 kWh (understates whole-chain survival floor by 24.0%; whole-chain 8,902.10 is +31.7% above v5).
-  - `ube-ced` v0.3.1 Denmark 2023 whole-chain primary + `Kbar`: 11,449–13,688 kWh (41.2–49.3 GJ; central 43.7 GJ; 29.3% of 149.2 GJ footprint).
+- **Conventions held outside the range, each run once at central settings:** imported medicines at the world chemicals figure 13,309 kWh (+9.5%); buses and trains carrying 30% or all of land transport's sea-freight purchases 12,409 / 13,012 kWh; food loss counted at households only / high cascade 11,735 / 12,374 kWh; every setting at its low or its high end together 10,727 to 15,780 kWh.
+- **Sources of variance:** the shared method spread (`method_common`, an assumed ±25%) explains 45.64% of the variance, so the result is most sensitive to how well the proportional supply-chain method holds; the efficiency change abroad from 2011 to 2023 (phi = 0.8165) explains 9.77%; the dwelling structure (C_01) 9.13%.
+- **Other decent-living energy studies (indicative only; they report final energy, most for assumed future technology, none for a Danish basket):**
+  - Millward-Hopkins et al. (2020), global scenario, cold-climate upper end: about 4,700 to 5,100 kWh (17.0 to 18.4 GJ) of final energy, assumed 2050 technology.
+  - Kikstra et al. (2025), DESIRE, 2020: about 4,700 to 9,700 kWh (17 to 35 GJ) of final energy, range across countries.
+  - Millward-Hopkins et al. (2025), Switzerland: about 5,400 kWh (19.5 GJ [18 to 26]) of final energy in 2050, around 13% of the 2019 footprint; about 9,400 to 11,900 kWh (34 to 43 GJ) in 2020.
+  - This study: 11,449 to 13,688 kWh of primary energy, whole chain with capital, 2023 technology. Each of these differences raises it relative to a final-energy figure for 2050.
 
-## 5. Four Structural Failures of Fiat UBI vs. Whole-Chain UBE
+## 5. What the accounting implies for a basic income, and the UBE proposal
 
-Even steelmanned at 25% of GDP per capita with CPI indexing (Van Parijs & Vanderborght, 2017), fiat UBI fails across:
-1. **Monetary-biophysical decoupling:** Backward-looking CPI indexing feeds wage-price spirals under inelastic physical energy supply.
-2. **Upstream rent capture:** Cash transfers are captured by landlords, agribusiness oligopolies, and transport/energy incumbents across the 86.84% non-metered layer (Steinberger et al., 2024).
-3. **AI acceleration & fiscal-dependency trap:** Labor-share compression concentrates surplus in compute and primary energy infrastructure (Korinek & Stiglitz, 2018), leaving tax-funded fiat stipends unable to outbid energy-and-compute capital.
-4. **Ecological blindness:** Fiat cash carries no biophysical boundary separating the 29.3% decent-living floor from the 70.7% affluence margin (Oswald et al., 2020; Büchs, 2023).
+The paper argues, without testing it empirically, that four concerns weaken even a strong UBI indexed to prices and sized at 25% of GDP per person (Van Parijs & Vanderborght, 2017):
+1. **Money and physical supply:** indexation restores purchasing power only after prices have risen, and in a supply shock cash adds demand against supply that cannot grow quickly. How large this effect is depends on supply elasticity, which the paper does not estimate.
+2. **Rent capture:** where housing, land or energy supply is inelastic, a predictable cash floor can be bid into higher rents and margins (Coote, 2021; Büchs, 2021; Steinberger et al., 2024).
+3. **AI and the tax base:** if AI lowers labour's share of income (Korinek & Stiglitz, 2018), a payment funded by taxes on labour depends on a narrowing base.
+4. **Blindness to energy use:** money carries no mark of what it buys, so a cash floor treats a kWh in basic food and a kWh in discretionary consumption alike (Oswald et al., 2020; Langridge, Büchs & Howard, 2023).
 
-**Whole-Chain UBE Architecture:** Universal, non-alienated citizen equity in decentralized clean-energy generation and storage (Denmark scale: 72.3 TWh/yr primary equivalent -> ~25–35 TWh/yr high-exergy clean electricity/heat), settled via (1) direct residential/EV metering and (2) non-speculative kWh-denominated clearing credits redeemed solely by accredited provisioning operators (transit, cooperative cold chains, clinics, social housing trusts) against metered energy inputs.
+**UBE:** a universal, non-transferable ownership share in decentralized clean generation and storage, sized to the national decent-living range. For Denmark's 5.9 million residents that is 68 to 81 billion kWh a year of primary energy (middle estimate 72 billion kWh). The range is primary energy along whole supply chains, so a share of generation does not cover it kWh for kWh; the paper does not model that mapping. Two settlement channels are proposed: a direct channel for the home's electricity, district heat and electric transport charging, and a clearing channel, through municipal energy trusts and cooperative clearing houses, for the 87% that arrives through other purchases. The proposal is a design built on the accounting, not a tested policy.
+
+## 6. Citation
+
+Jogalekar, S. (2026). Universal Basic Energy vs. Universal Basic Income: Whole-Chain Primary Energy Accounting for Decent Living in Denmark (2023). Working paper / preprint, based on ube-ced v0.3.1. https://ube-calculator.vercel.app/preprint/

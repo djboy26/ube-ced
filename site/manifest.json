@@ -13,15 +13,15 @@
   "fonts/intertight-400.woff2": "6f32da94d4f26e98cb6ccd97034d306aa38945322c816f54a93c7d15dc0905b8",
   "fonts/intertight-500.woff2": "6c0019f88d5bc179f2c972998ed8c14e779254566da9081c5e29f364a0a0aeb6",
   "fonts/intertight-600.woff2": "db1a039d03ed646ef6a899f9ff92bf2f6fe382a49f1b0992066e85caf88b5be9",
-  "index.html": "720e98ca392a7d956adcc4b389135ba8a6dcb66519f0c861beb616c1be08c10b",
-  "llms-full.txt": "f1649617953ac91b36ac3b74a3a39a82a3e563c305d8a44aace0df9169228e56",
-  "llms.txt": "9cb60457579c11bdc793426b23bbb8a82489079c9a40511eb941e98347e8379d",
+  "index.html": "4264484ae50ea6e2a2849419f772ee606b805dd99ce83245b29253f533737737",
+  "llms-full.txt": "998b6c4e4469430cad06a5cf4ed6d67712f2a8094935b480ecd10752ad1ab0d2",
+  "llms.txt": "432464cb35c626715989e9994a5214126c811fedc78bf04ffec0bc645b905e0a",
   "og.jpg": "45f8e69c5a383fbd083401253fa546fbf59a9680074ea4fce25a7ae8788ae357",
-  "paper/index.html": "885da62c3026461835263f01b302a9caa7ff0b4c14c20c893ffc2d7bbc12fab6",
+  "paper/index.html": "666ef07c7d6e852e45791638d69d33920afb6e9981fb09f8e20e8b3076e5d2e8",
   "paper/ube-white-paper-v1.pdf": "c431e2a18f3c5de0c42aaf691c5205cc978ab70948978c0350640ee88c2ba8c2",
   "paper/ube-white-paper-v2-draft.pdf": "0aa3815bd40ac2805fc38d273cfb628fbcea943562c9823d492d5d38374f275b",
-  "preprint/index.html": "279338abaa00c5941806225aa29227f535363a0b0b813d50cd4cefc747a83067",
-  "preprint/universal-basic-energy-denmark-2023.pdf": "498b6ae56f5b39a003159cce9f3172f39398cb016abe24d05e515a0810995c77",
+  "preprint/index.html": "b845781bf237e5d04d53324f7a825493d5c70cb0605c212291ead457b685b2cf",
+  "preprint/universal-basic-energy-denmark-2023.pdf": "a1e754595b75810e333e32f040444ad4742c10da9c82d1c31c512b40ee5db277",
   "robots.txt": "5dc66dd30feb9c335a618491042b53363dc83bf92ed1b55d467910c03a737861",
   "site.css": "2627b2833eaa136f2fe21b6893a7e9eda29fc4e6df091c04460d3841c8e27c4e",
   "sitemap.xml": "330c531b92e526c3cf6de1bf7cae1d01763c92466414e88550fffc3d551adcda",
@@ -41,5 +41,5 @@
   "sun/poster_1080.jpg": "a7d8c4ebe8e5fdbdd9114a8ec3ccba459106a05705f9b876b2d17aa0ed3a60da",
   "sun/sun.json": "5eeefc19ce887b3f022bfce95e2b2288efa3b31b13920c05ed8c063fb1a5a424",
   "tomato/index.html": "e4379f1bee216902a12e08c64f710bd2cbd3df8c93e748dd7e433cd02192586f",
-  "ube-vs-ubi/index.html": "e1de9cd7d16ef3a134e350b647b37408bc1ac4ba1025c62fbfd6bfa0c692bfd0"
+  "ube-vs-ubi/index.html": "fb5b27d985acca321358e859dab2d6912d2c348776e9ba6d119809573d59160c"
 }
