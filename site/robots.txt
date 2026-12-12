@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /archive/
 
-Sitemap: https://ube-calculator.vercel.app/sitemap.xml
+Sitemap: https://universalbasicenergy.org/sitemap.xml

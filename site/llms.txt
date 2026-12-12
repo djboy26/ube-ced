@@ -4,16 +4,16 @@
 
 ## Pages
 
-- [Home](https://ube-calculator.vercel.app/): the idea, UBI or UBE, how much, a kilo of tomatoes, ownership, and the white paper
-- [Calculator](https://ube-calculator.vercel.app/calculator/): six quick questions, or the full basket with your own amounts; it shows your survival floor and your decent-living total
-- [One kilo of tomatoes](https://ube-calculator.vercel.app/tomato/): 10.4 kWh for Denmark's mix, 3.4 from Almería, 15.3 from a heated glasshouse, step by step
-- [UBE vs UBI](https://ube-calculator.vercel.app/ube-vs-ubi/): the two compared, where they differ and where they are the same
+- [Home](https://universalbasicenergy.org/): the idea, UBI or UBE, how much, a kilo of tomatoes, ownership, and the white paper
+- [Calculator](https://universalbasicenergy.org/calculator/): six quick questions, or the full basket with your own amounts; it shows your survival floor and your decent-living total
+- [One kilo of tomatoes](https://universalbasicenergy.org/tomato/): 10.4 kWh for Denmark's mix, 3.4 from Almería, 15.3 from a heated glasshouse, step by step
+- [UBE vs UBI](https://universalbasicenergy.org/ube-vs-ubi/): the two compared, where they differ and where they are the same
 
 ## White paper
 
-- [White paper v2, working draft](https://ube-calculator.vercel.app/paper/): the case, the number and how it is built, how a person would own the plant, objections and limits, and an appendix on ownership in law
-- [PDF of the working draft](https://ube-calculator.vercel.app/paper/ube-white-paper-v2-draft.pdf)
-- [Version 1, 21 November 2026 (PDF)](https://ube-calculator.vercel.app/paper/ube-white-paper-v1.pdf): the earlier count of 7,543 kWh, which stopped short of the whole chain
+- [White paper v2, working draft](https://universalbasicenergy.org/paper/): the case, the number and how it is built, how a person would own the plant, objections and limits, and an appendix on ownership in law
+- [PDF of the working draft](https://universalbasicenergy.org/paper/ube-white-paper-v2-draft.pdf)
+- [Version 1, 21 November 2026 (PDF)](https://universalbasicenergy.org/paper/ube-white-paper-v1.pdf): the earlier count of 7,543 kWh, which stopped short of the whole chain
 
 ## Code
 
