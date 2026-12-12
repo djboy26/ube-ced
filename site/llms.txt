@@ -17,5 +17,5 @@
 
 ## Code
 
-- [Whole-chain model, v0.3.0](https://github.com/djboy26/ube-ced): the model behind these figures, DOI 10.5281/zenodo.25060686. Code under the MIT licence; results derived from EXIOBASE under CC BY-SA 4.0.
+- [Whole-chain model, v0.3.1](https://github.com/djboy26/ube-ced): the model behind these figures, DOI 10.5281/zenodo.25087846. Code under the MIT licence; results derived from EXIOBASE under CC BY-SA 4.0.
 - [Earlier model, v5](https://doi.org/10.5281/zenodo.23651855): the count of 7,543 kWh, kept for the record.
