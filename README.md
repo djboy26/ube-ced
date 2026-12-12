@@ -9,7 +9,7 @@ Code MIT · data and documents CC-BY-4.0 · results derived from EXIOBASE CC-BY-
 
 The public site, [ube-calculator.vercel.app](https://ube-calculator.vercel.app/), is built from the branch
 [`calculator-site`](https://github.com/djboy26/ube-ced/tree/calculator-site) (see its README); since 10 Dec 2026 it leads with the
-v0.3.1 range, rounded (about 11,400 to 13,700 kWh a year), with 12,151 shown as the middle estimate.
+v0.3.1 range, rounded (about 11,400 to 13,700 kWh a year), with 12,151 shown as the middle estimate, and since 12 Dec it cites the v0.3.1 archive.
 
 ![core block diagram](docs/core_block_diagram.svg)
 
