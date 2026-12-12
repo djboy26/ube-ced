@@ -652,6 +652,7 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
       <li><a href="paper/ube-white-paper-v2-draft.pdf">Download the draft (PDF)</a></li>
       <li><a href="https://github.com/djboy26/ube-ced" target="_blank" rel="noopener">Code and data</a></li>
       <li><a href="calculator/index.html">Calculate your energy here</a></li>
+      <li><a href="https://universalbasicenergy.substack.com/" target="_blank" rel="noopener">Follow on Substack</a></li>
     </ul>
     <details class="fine">
       <summary>Sources and credits</summary>
@@ -1170,7 +1171,7 @@ async function startSun() {
   const begin = () => { try { sunv.currentTime = SUN_START; } catch (e) {} go(); };
   sunv.addEventListener('ended', () => { sunv.currentTime = 0; go(); });
   const saver = (navigator.connection || {}).saveData;
-  const want = !saver && heroR > 520 ? 2160 : 1080;      // the first 4-second piece is timed: a slow line falls back to 1080
+  const want = 1080;                                     // only the 1080 rung is uploaded (2160 is not on the site)
   try { await stream(sunv, 'sun', want, { slow: want === 2160 ? 3.2 : 0, started: begin }); }
   catch (e1) {
     try { if (want === 2160) await stream(sunv, 'sun', 1080, { started: begin }); else throw e1; }
