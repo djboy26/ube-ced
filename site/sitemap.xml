@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ube-calculator.vercel.app/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
-  <url><loc>https://ube-calculator.vercel.app/preprint/</loc><lastmod>2026-12-11</lastmod><priority>0.95</priority></url>
-  <url><loc>https://ube-calculator.vercel.app/preprint/universal-basic-energy-denmark-2023.pdf</loc><lastmod>2026-12-11</lastmod><priority>0.90</priority></url>
-  <url><loc>https://ube-calculator.vercel.app/paper/</loc><lastmod>2026-12-11</lastmod><priority>0.90</priority></url>
-  <url><loc>https://ube-calculator.vercel.app/paper/ube-white-paper-v2-draft.pdf</loc><lastmod>2026-12-11</lastmod><priority>0.80</priority></url>
-  <url><loc>https://ube-calculator.vercel.app/ube-vs-ubi/</loc><lastmod>2026-12-11</lastmod><priority>0.85</priority></url>
-  <url><loc>https://ube-calculator.vercel.app/calculator/</loc><lastmod>2026-12-11</lastmod><priority>0.85</priority></url>
-  <url><loc>https://ube-calculator.vercel.app/tomato/</loc><lastmod>2026-12-11</lastmod><priority>0.80</priority></url>
-  <url><loc>https://ube-calculator.vercel.app/llms.txt</loc><lastmod>2026-12-11</lastmod><priority>0.70</priority></url>
-  <url><loc>https://ube-calculator.vercel.app/llms-full.txt</loc><lastmod>2026-12-11</lastmod><priority>0.70</priority></url>
+  <url><loc>https://universalbasicenergy.org/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
+  <url><loc>https://universalbasicenergy.org/preprint/</loc><lastmod>2026-12-11</lastmod><priority>0.95</priority></url>
+  <url><loc>https://universalbasicenergy.org/preprint/universal-basic-energy-denmark-2023.pdf</loc><lastmod>2026-12-11</lastmod><priority>0.90</priority></url>
+  <url><loc>https://universalbasicenergy.org/paper/</loc><lastmod>2026-12-11</lastmod><priority>0.90</priority></url>
+  <url><loc>https://universalbasicenergy.org/paper/ube-white-paper-v2-draft.pdf</loc><lastmod>2026-12-11</lastmod><priority>0.80</priority></url>
+  <url><loc>https://universalbasicenergy.org/ube-vs-ubi/</loc><lastmod>2026-12-11</lastmod><priority>0.85</priority></url>
+  <url><loc>https://universalbasicenergy.org/calculator/</loc><lastmod>2026-12-11</lastmod><priority>0.85</priority></url>
+  <url><loc>https://universalbasicenergy.org/tomato/</loc><lastmod>2026-12-11</lastmod><priority>0.80</priority></url>
+  <url><loc>https://universalbasicenergy.org/llms.txt</loc><lastmod>2026-12-11</lastmod><priority>0.70</priority></url>
+  <url><loc>https://universalbasicenergy.org/llms-full.txt</loc><lastmod>2026-12-11</lastmod><priority>0.70</priority></url>
 </urlset>

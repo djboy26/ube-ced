@@ -4,17 +4,17 @@
 
 ## Academic preprint and full reference
 
-- [Academic preprint (HTML)](https://ube-calculator.vercel.app/preprint/): *Universal Basic Energy vs. Universal Basic Income: Whole-Chain Primary Energy Accounting for Decent Living in Denmark (2023)*, with abstract, tables and questions and answers
-- [Academic preprint (PDF, 30 pages)](https://ube-calculator.vercel.app/preprint/universal-basic-energy-denmark-2023.pdf): the full working paper with the 59-line Appendix Table A1
-- [Full machine-readable reference (llms-full.txt)](https://ube-calculator.vercel.app/llms-full.txt): tables, stated conventions, comparisons and citation
+- [Academic preprint (HTML)](https://universalbasicenergy.org/preprint/): *Universal Basic Energy vs. Universal Basic Income: Whole-Chain Primary Energy Accounting for Decent Living in Denmark (2023)*, with abstract, tables and questions and answers
+- [Academic preprint (PDF, 30 pages)](https://universalbasicenergy.org/preprint/universal-basic-energy-denmark-2023.pdf): the full working paper with the 59-line Appendix Table A1
+- [Full machine-readable reference (llms-full.txt)](https://universalbasicenergy.org/llms-full.txt): tables, stated conventions, comparisons and citation
 
 ## Pages
 
-- [Home](https://ube-calculator.vercel.app/): the idea, UBI or UBE, how much, a kilo of tomatoes, ownership, and the white paper
-- [Calculator](https://ube-calculator.vercel.app/calculator/): six quick questions, or the full basket with your own amounts; it shows your survival floor and your decent-living total
-- [UBE vs UBI](https://ube-calculator.vercel.app/ube-vs-ubi/): the two compared, where they differ and where they are the same
-- [One kilo of tomatoes](https://ube-calculator.vercel.app/tomato/): 10.4 kWh for Denmark's mix, 3.4 from Almería, 15.3 from a heated glasshouse, step by step
-- [White paper v2, working draft](https://ube-calculator.vercel.app/paper/): the case, the number and how it is built, how a person would own the plant, objections and limits, and an appendix on ownership in law
+- [Home](https://universalbasicenergy.org/): the idea, UBI or UBE, how much, a kilo of tomatoes, ownership, and the white paper
+- [Calculator](https://universalbasicenergy.org/calculator/): six quick questions, or the full basket with your own amounts; it shows your survival floor and your decent-living total
+- [UBE vs UBI](https://universalbasicenergy.org/ube-vs-ubi/): the two compared, where they differ and where they are the same
+- [One kilo of tomatoes](https://universalbasicenergy.org/tomato/): 10.4 kWh for Denmark's mix, 3.4 from Almería, 15.3 from a heated glasshouse, step by step
+- [White paper v2, working draft](https://universalbasicenergy.org/paper/): the case, the number and how it is built, how a person would own the plant, objections and limits, and an appendix on ownership in law
 
 ## Code and archived data
 

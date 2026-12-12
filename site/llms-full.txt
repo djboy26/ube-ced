@@ -1,8 +1,8 @@
 # Universal Basic Energy (UBE): full machine-readable reference (`ube-ced` v0.3.1)
 
 **Author:** Sourabh Jogalekar (independent researcher; MSc Electrical Engineering, Technical University of Denmark)
-**Site:** https://ube-calculator.vercel.app/
-**Academic preprint:** https://ube-calculator.vercel.app/preprint/ (PDF, 30 pages: https://ube-calculator.vercel.app/preprint/universal-basic-energy-denmark-2023.pdf)
+**Site:** https://universalbasicenergy.org/
+**Academic preprint:** https://universalbasicenergy.org/preprint/ (PDF, 30 pages: https://universalbasicenergy.org/preprint/universal-basic-energy-denmark-2023.pdf)
 **Code:** https://github.com/djboy26/ube-ced
 **Zenodo:** https://doi.org/10.5281/zenodo.23651855 (all versions) | https://doi.org/10.5281/zenodo.25087846 (v0.3.1)
 **Licences:** code MIT; data and documents CC BY 4.0; results derived from EXIOBASE CC BY-SA 4.0
@@ -73,4 +73,4 @@ The paper argues, without testing it empirically, that four concerns weaken even
 
 ## 6. Citation
 
-Jogalekar, S. (2026). Universal Basic Energy vs. Universal Basic Income: Whole-Chain Primary Energy Accounting for Decent Living in Denmark (2023). Working paper / preprint, based on ube-ced v0.3.1. https://ube-calculator.vercel.app/preprint/
+Jogalekar, S. (2026). Universal Basic Energy vs. Universal Basic Income: Whole-Chain Primary Energy Accounting for Decent Living in Denmark (2023). Working paper / preprint, based on ube-ced v0.3.1. https://universalbasicenergy.org/preprint/
