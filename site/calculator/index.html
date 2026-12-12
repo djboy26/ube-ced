@@ -144,7 +144,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:44px}
 .foot{display:none}
 @media(max-width:900px){.read{position:static}
  .foot{display:flex;position:fixed;inset:auto 0 0 0;z-index:7;justify-content:space-between;align-items:center;gap:10px;padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom));border-width:1px 0 0}
- .foot .num{font-size:26px}.foot #fsurv{color:rgba(255,244,214,.88)}.foot a{font-weight:600;text-underline-offset:.22em}}
+ .foot .num{font-size:26px;white-space:nowrap}.foot #fsurv{color:rgba(255,244,214,.88)}.foot a{font-weight:600;text-underline-offset:.22em}}
 
 /* every line */
 .presets{margin:4px 0 18px}
@@ -185,6 +185,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:44px}
   #bar.open{background:rgba(var(--sea),.95);padding-bottom:.6em}
 }
 @media (min-width:600px){ #bar .mbtn{display:none} }
+@media (max-width:359.98px){ .foot{gap:8px} .foot .num{font-size:21px} .foot a{font-size:12px} }
 @media (max-width:374.98px){ #bar{column-gap:10px} #bar .mbtn{padding:.4em .7em} #bar > .mark{font-size:14px} }
 </style>
 </head>
@@ -225,7 +226,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:44px}
     <ul class="needs" id="needs"></ul>
     <div class="grid3" id="gridwrap"><div class="small">Electricity and district heat made in Denmark</div><div class="chips" id="grid" role="group" aria-label="Electricity and district heat"></div></div>
     <p class="sr" id="live" role="status" aria-live="polite"></p>
-    <p class="note">Things bought rarely, like the home, a phone or a hospital stay, are spread evenly over every week of their life. It is counted the whole way back, through farms, factories, ships and power plants and the machines and buildings worn out on the way. Healthcare is provisional. Model of 8 December 2026.</p>
+    <p class="note">Things bought rarely, like the home, a phone or a hospital stay, are spread evenly over every week of their life. It is counted the whole way back, through farms, factories, ships and power plants and the machines and buildings worn out on the way. Healthcare is provisional. Model v0.3.1 (DOI 10.5281/zenodo.25087846). New posts on <a href="https://universalbasicenergy.substack.com/" target="_blank" rel="noopener">Substack</a>.</p>
   </aside>
 </div>
 </main>
@@ -395,7 +396,9 @@ function showQ(focus) {
   } else {
     const r = compute();
     const nr = needRound(r), surv = survOf(nr);
-    el.append(Object.assign(document.createElement("h2"), {textContent: `Survival takes ${fk(surv)} kWh a ${S.per}. Decent living takes ${fk(nr.__T)}.`}),
+    const rr = x => S.per === 'year' ? Math.round(x / 100) * 100 : S.per === 'month' ? Math.round(x / 10) * 10 : Math.round(x);
+    const lo = r.total * D() * M.range.p05 / M.central, hi = r.total * D() * M.range.p95 / M.central;
+    el.append(Object.assign(document.createElement("h2"), {textContent: `Survival takes ${fmt(rr(surv * FLR[0]))} to ${fmt(rr(surv * FLR[1]))} kWh a ${S.per}. Decent living takes ${fmt(rr(lo))} to ${fmt(rr(hi))}.`}),
       Object.assign(document.createElement("p"), {className: "why", textContent: "The survival floor is food, water, a warm home, clothes, hygiene and healthcare. Decent living adds travel, a phone and internet. Both are counted back through every supply chain."}));
     const full = Object.assign(document.createElement("button"), {className: "btn", textContent: "Choose your survival basket"}); full.onclick = () => mode("full");
     const again = Object.assign(document.createElement("button"), {className: "btn ghost", textContent: "Start again"}); again.onclick = () => { reset(); S.grid = "dk2023"; S.step = 0; showQ("heading"); };
