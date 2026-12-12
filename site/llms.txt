@@ -19,4 +19,4 @@
 ## Code and archived data
 
 - [ube-ced repository (GitHub)](https://github.com/djboy26/ube-ced): the whole-chain model behind these figures, rebuilt with `bash model/fullchain/run.sh`; the accounting core's regression tests cover the recipe layer
-- [Zenodo, all versions](https://doi.org/10.5281/zenodo.23651855) and [Zenodo v0.3.0 release](https://doi.org/10.5281/zenodo.25060686): code under MIT, data and documents under CC BY 4.0, results derived from EXIOBASE under CC BY-SA 4.0
+- [Zenodo, all versions](https://doi.org/10.5281/zenodo.23651855) and [Zenodo v0.3.1 release](https://doi.org/10.5281/zenodo.25087846): code under MIT, data and documents under CC BY 4.0, results derived from EXIOBASE under CC BY-SA 4.0

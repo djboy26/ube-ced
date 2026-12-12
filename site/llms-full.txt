@@ -4,7 +4,7 @@
 **Site:** https://ube-calculator.vercel.app/
 **Academic preprint:** https://ube-calculator.vercel.app/preprint/ (PDF, 30 pages: https://ube-calculator.vercel.app/preprint/universal-basic-energy-denmark-2023.pdf)
 **Code:** https://github.com/djboy26/ube-ced
-**Zenodo:** https://doi.org/10.5281/zenodo.23651855 (all versions) | https://doi.org/10.5281/zenodo.25060686 (v0.3.0)
+**Zenodo:** https://doi.org/10.5281/zenodo.23651855 (all versions) | https://doi.org/10.5281/zenodo.25087846 (v0.3.1)
 **Licences:** code MIT; data and documents CC BY 4.0; results derived from EXIOBASE CC BY-SA 4.0
 
 All figures are kWh of primary energy per person per year, Denmark 2023, 20,000 model draws. Healthcare is a first estimate, and no one outside the project has checked the numbers yet.
