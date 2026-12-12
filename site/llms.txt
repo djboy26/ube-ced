@@ -5,6 +5,8 @@
 ## Pages
 
 - [Home](https://universalbasicenergy.org/): the idea, UBI or UBE, how much, a kilo of tomatoes, ownership, and the white paper
+- [What is Universal Basic Energy?](https://universalbasicenergy.org/what-is-universal-basic-energy/): the definition, how much it comes to, what it is not, other proposals with the same name, and common questions
+- [About](https://universalbasicenergy.org/about/): who runs the project, how the numbers are made, how to cite it and how to get in touch
 - [Calculator](https://universalbasicenergy.org/calculator/): six quick questions, or the full basket with your own amounts; it shows your survival floor and your decent-living total
 - [One kilo of tomatoes](https://universalbasicenergy.org/tomato/): 10.4 kWh for Denmark's mix, 3.4 from Almería, 15.3 from a heated glasshouse, step by step
 - [UBE vs UBI](https://universalbasicenergy.org/ube-vs-ubi/): the two compared, where they differ and where they are the same
