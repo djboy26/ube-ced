@@ -141,6 +141,12 @@ input[type=range]{width:100%;accent-color:var(--gold);height:44px}
 .per{margin:0 0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:340px}.per button{min-height:40px;padding:6px 10px;font-size:14px;text-align:center}
 .grid3{margin-top:22px}.grid3 .chips{margin:8px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.grid3 .chips button{min-height:44px;padding:8px 10px;font-size:14px;text-align:center}
 .note{font-size:13.5px;line-height:1.52;color:var(--dim);margin:18px 0 0}
+.subbox{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule);max-width:30rem}
+.subbox h3{margin:0 0 10px;font:500 15.5px/1.4 "Inter Tight",system-ui,sans-serif;color:var(--light)}
+.subbox iframe{display:block;width:100%;max-width:100%;height:150px;border:0;border-radius:10px;background:transparent}
+.subbox .subfall{margin:8px 0 0;font-size:13.5px;line-height:1.4;color:var(--dim)}
+.subbox .subfall a{text-underline-offset:.24em;text-decoration-color:rgba(255,244,214,.45)}
+.subbox .subfall a:hover{color:#fff;text-decoration-color:var(--gold)}
 .foot{display:none}
 @media(max-width:900px){.read{position:static}
  .foot{display:flex;position:fixed;inset:auto 0 0 0;z-index:7;justify-content:space-between;align-items:center;gap:10px;padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom));border-width:1px 0 0}
@@ -209,7 +215,14 @@ input[type=range]{width:100%;accent-color:var(--gold);height:44px}
 </div>
 
 <div class="wrap">
-  <section id="guided" class="pane card q"></section>
+  <section id="guided" class="pane card q">
+    <div id="qbody"></div>
+    <div id="sub-done" class="subbox" hidden>
+      <h3>Follow the work: one email when there’s something new.</h3>
+      <iframe src="https://universalbasicenergy.substack.com/embed" width="100%" height="150" style="border:none;background:transparent" loading="lazy" title="Subscribe to Universal Basic Energy"></iframe>
+      <p class="subfall"><a href="https://universalbasicenergy.substack.com/" target="_blank" rel="noopener">Subscribe on Substack</a></p>
+    </div>
+  </section>
   <section id="full" class="pane card" hidden></section>
 
 <aside class="pane read" aria-label="Your two numbers">
@@ -380,7 +393,7 @@ const QS = [
 ];
 function showQ(focus) {
   if (S.step > 0 || S.hhPick !== "avg") S.preset = null;
-  const el = $("guided"); const keep = focusIndex(el); el.innerHTML = ""; const last = S.step >= QS.length;
+  const el = $("qbody"); const keep = focusIndex(el); el.innerHTML = ""; const last = S.step >= QS.length;
   const st = document.createElement("div"); st.className = "steps"; st.setAttribute("aria-hidden", "true");
   for (let i = 0; i < QS.length; i++) st.append(Object.assign(document.createElement("i"), {className: i <= Math.min(S.step, QS.length - 1) ? "on" : ""}));
   el.append(st, Object.assign(document.createElement("div"), {className: "small", textContent: last ? "Done" : `Question ${S.step + 1} of ${QS.length}`}));
@@ -406,6 +419,7 @@ function showQ(focus) {
   }
   el.append(nav); }
   $("gridwrap").hidden = S.step === QS.length - 1;            // question 6 is the switch; the panel's copy hides meanwhile
+  $("sub-done").hidden = !last;
   const h = el.querySelector("h2"); if (h) h.tabIndex = -1;
   renderReading();
   if (focus === "heading" && h) h.focus(); else refocus(el, keep);

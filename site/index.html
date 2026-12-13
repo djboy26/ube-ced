@@ -247,6 +247,11 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 .fine summary:hover{color:var(--light)}
 .fine p{margin:.9em 0 0}
 .fine a{color:inherit}
+.subbox{margin-top:2.1em;padding-top:1.5em;border-top:1px solid rgba(255,255,255,.14);max-width:30rem}
+.subbox h3{margin:0 0 .75em;font:500 clamp(15px,1.1vw,17px)/1.4 "Inter Tight",system-ui,sans-serif;color:var(--light)}
+.subbox iframe{display:block;width:100%;max-width:100%;height:150px;border:0;border-radius:10px;background:transparent}
+.subbox .subfall{margin:.55em 0 0;font-size:13.5px;line-height:1.4;color:rgba(255,255,255,.86)}
+.subbox+.fine{margin-top:1.6em}
 
 @media (max-width:760px){
   .cap{height:clamp(9.4rem,27svh,12rem)}
@@ -655,6 +660,11 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
       <li><a href="what-is-universal-basic-energy/index.html">What is Universal Basic Energy?</a></li>
       <li><a href="about/index.html">About this project</a></li>
     </ul>
+    <div class="subbox">
+      <h3>Follow the work: one email when there’s something new.</h3>
+      <iframe src="https://universalbasicenergy.substack.com/embed" width="100%" height="150" style="border:none;background:transparent" loading="lazy" title="Subscribe to Universal Basic Energy"></iframe>
+      <p class="subfall"><a href="https://universalbasicenergy.substack.com/" target="_blank" rel="noopener">Subscribe on Substack</a></p>
+    </div>
     <details class="fine">
       <summary>Sources and credits</summary>
       <p>This page was built on 7 December 2026. Its figures come from the whole-chain model of 8 December 2026, published on 11 December 2026 as version 0.3.1 (DOI 10.5281/zenodo.25087846).</p>
