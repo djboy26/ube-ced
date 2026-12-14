@@ -592,7 +592,7 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
           <div class="c"><h2>Each step uses things that had to be made first.</h2><p>The lorry needs diesel, the tomatoes need a cardboard box, and the plants need a greenhouse.</p></div>
           <div class="c"><h2>Those have supply chains of their own.</h2><p>The diesel comes from a refinery, the box from a paper mill, and the greenhouse needs plastic film and fertiliser.</p></div>
           <div class="c"><h2>Every branch leads back to steel and energy.</h2><p>Go far enough back on any chain and you reach one of the two.</p></div>
-          <div class="c"><h2>Steel is made with energy, and energy with steel.</h2><p>Leontief’s method adds up every turn of that loop at once. For everything a person needs in a year, it comes to 11,400 to 13,700&nbsp;kWh. <a href="tomato/index.html">See the tomato’s chain step by step</a>.</p></div>
+          <div class="c"><h2>Steel is made with energy, and energy with steel.</h2><p>Leontief’s method adds up every turn of that loop at once. The kilo from Almería comes to about 3.4&nbsp;kWh. Do the same for everything one person uses in a year and the total is 11,400 to 13,700&nbsp;kWh. <a href="tomato/index.html">See the tomato’s chain step by step</a>.</p></div>
         </div>
         <div class="stage"><svg id="tree" role="img" aria-label="A tree of supply chains for one kilo of tomatoes. Six steps open into the things they are made of, and those into theirs, until every branch reaches steel or energy, which loop into each other."><g id="tg"></g></svg></div>
       </div>
@@ -1553,8 +1553,8 @@ const lc1 = el('g', { class: 'loopc' }, loop), lc2 = el('g', { class: 'loopc' },
 el('circle', { r: 40 }, lc1); el('text', { 'text-anchor': 'middle', dy: 5 }, lc1).textContent = 'Steel';
 el('circle', { r: 40 }, lc2); el('text', { 'text-anchor': 'middle', dy: 5 }, lc2).textContent = 'Energy';
 const la1 = el('path', { class: 'loopa', 'marker-end': 'url(#ah)' }, loop), la2 = el('path', { class: 'loopa', 'marker-end': 'url(#ah)' }, loop);
-const tot = el('text', { class: 'tot', 'text-anchor': 'middle' }, loop); tot.textContent = '11,400–13,700';
-const tots = el('text', { class: 'tots', 'text-anchor': 'middle' }, loop); tots.textContent = 'kWh, one person, one year';
+const tot = el('text', { class: 'tot', 'text-anchor': 'middle' }, loop); tot.textContent = '3.4';
+const tots = el('text', { class: 'tots', 'text-anchor': 'middle' }, loop); tots.textContent = 'kWh, one kilo, whole chain';
 let W = 0, H = 0, colW = 230, X0 = 46, needW = 0;
 function layout() {
   const r = svg.getBoundingClientRect(); W = r.width; H = r.height; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
@@ -1582,7 +1582,7 @@ function layout() {
   lc1.setAttribute('transform', `translate(${lx},${ly - sp})`); lc2.setAttribute('transform', `translate(${lx},${ly + sp})`);
   la1.setAttribute('d', `M${lx + 31 * tk},${ly - sp + 27 * tk} C${lx + 72 * tk},${ly - 20 * tk} ${lx + 72 * tk},${ly + 20 * tk} ${lx + 33 * tk},${ly + sp - 31 * tk}`);
   la2.setAttribute('d', `M${lx - 31 * tk},${ly + sp - 27 * tk} C${lx - 72 * tk},${ly + 20 * tk} ${lx - 72 * tk},${ly - 20 * tk} ${lx - 33 * tk},${ly - sp + 31 * tk}`);
-  tot.setAttribute('x', lx); tot.style.fontSize = narrow() ? '24px' : ''; tot.setAttribute('y', ly + sp + 84 * tk); tots.setAttribute('x', lx); tots.setAttribute('y', ly + sp + 106 * tk);
+  tot.setAttribute('x', lx); tot.style.fontSize = ''; tot.setAttribute('y', ly + sp + 84 * tk); tots.setAttribute('x', lx); tots.setAttribute('y', ly + sp + 106 * tk);
 }
 const START = [0, 0, 0.12, 0.3, 0.46, 0.62], LEN = 0.14, CAPS = [0, 0.12, 0.32, 0.6, 0.8];
 const capEls = [...$('tcap').querySelectorAll('.c')];
