@@ -127,6 +127,10 @@ input[type=range]{width:100%;accent-color:var(--gold);height:44px}
 .read .u{font-size:clamp(16px,1.2vw,19px);color:rgba(255,244,214,.88);margin-top:8px}
 .nb{white-space:nowrap}
 .read .rng{margin:10px 0 0;font-size:15px;color:var(--dim)}
+.read .more{margin-top:10px;font-size:14px;color:var(--dim)}
+.read .more summary{width:fit-content;cursor:pointer;font-weight:500;color:rgba(255,244,214,.88)}
+.read .more summary:hover{color:#fff}
+.read .more .rng{margin-top:8px}
 .ruler{position:relative;height:2px;background:rgba(255,244,214,.2);margin:24px 0 9px}
 .ruler b{position:absolute;inset:0 auto 0 0;background:var(--gold)}
 .ruler b::after{content:"";position:absolute;right:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
@@ -232,8 +236,10 @@ input[type=range]{width:100%;accent-color:var(--gold);height:44px}
       <div class="own"><div class="small">Decent living</div><div class="num" id="tot">–</div></div>
     </div>
     <div class="u" id="unit">kWh of primary energy a week</div>
-    <p class="rng" id="rng"></p>
-    <p class="rng mid" id="mid"></p>
+    <details class="more"><summary>Details</summary>
+      <p class="rng" id="rng"></p>
+      <p class="rng mid" id="mid"></p>
+    </details>
     <div class="ruler" aria-hidden="true"><b id="rbar"></b></div>
     <div class="rul"><span>0</span><span id="rpct"></span><span>What Danes use today: <span id="dk">–</span></span></div>
     <ul class="needs" id="needs"></ul>
