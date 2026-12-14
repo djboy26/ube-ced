@@ -360,12 +360,15 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 .beat.tv.act{font-size:clamp(24px,2.35vw,50px);line-height:1.16}
 .beat .ey{display:block;margin:0 0 .9em;font:600 calc(var(--small) + 1px)/1 "Inter Tight",system-ui,sans-serif;letter-spacing:.01em;color:var(--gold)}
 @media (max-aspect-ratio:11/10){ .beat.tv.act{top:calc(60*var(--svh));font-size:clamp(21px,5.9vw,38px)} }
-.js h1,.js #escale,.js #cue{opacity:0;transition:opacity 1s ease}
+.hsub{margin:.85em 0 0;max-width:19em;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:400;font-size:clamp(17px,1.62vw,34px);line-height:1.28;letter-spacing:-.005em;color:#fff;text-wrap:balance;text-shadow:0 1px 12px rgba(0,0,0,.85),0 0 3px rgba(0,0,0,.6)}
+@media (max-width:599.98px){ .hsub{margin-top:.5em;max-width:none;font-size:clamp(15.5px,4.2vw,22px);line-height:1.26} }
+.js h1,.js .hsub,.js #escale,.js #cue{opacity:0;transition:opacity 1s ease}
+.js.ready .hsub{transition-delay:.45s}
 .js #bar{opacity:0}
-.js.ready h1,.js.ready #escale,.js.ready #cue,.js.ready #bar{opacity:1}
+.js.ready h1,.js.ready .hsub,.js.ready #escale,.js.ready #cue,.js.ready #bar{opacity:1}
 .js.ready #escale{transition-delay:.9s}
 .js.ready #cue{transition-delay:1.1s}
-@media (prefers-reduced-motion:reduce){ #gl,#still,.js h1,.js #escale,.js #cue,#bar{transition:none} }
+@media (prefers-reduced-motion:reduce){ #gl,#still,.js h1,.js .hsub,.js #escale,.js #cue,#bar{transition:none} }
 @media (max-aspect-ratio:11/10) and (max-width:380px){ #bar nav{gap:clamp(6px,2.2vw,9px);font-size:12.5px} }
 @media (max-aspect-ratio:11/10) and (max-width:430px){ #bar nav{gap:clamp(6px,2.6vw,11px);font-size:12.5px} }
 @media (max-aspect-ratio:11/10) and (max-width:380px){ #bar nav{gap:clamp(5px,1.7vw,7px);font-size:12px} }
@@ -499,6 +502,7 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 <div class="col" id="col">
   <div id="hero">
     <h1>Who owns the&nbsp;sun?</h1>
+    <p class="hsub">If AI and robots do all the work, and they run on energy not dollars, then who owns the&nbsp;energy?</p>
   </div>
 
   <p class="beat" data-a="99" data-b="99.5" hidden>This light spent about 170,000 years climbing out of the Sun.</p>
@@ -919,6 +923,13 @@ function layout() {
   } else {      // just above the limb, to the right
     const dx = Math.min(0.27 * W, 0.6 * heroR), limbY = hero[1] - Math.sqrt(Math.max(heroR * heroR - dx * dx, 0));
     escale.style.left = 'auto'; escale.style.right = ((W / 2 - dx) / dpr - ed / 2).toFixed(1) + 'px'; escale.style.top = ((limbY - 0.045 * H) / dpr - ed / 2).toFixed(1) + 'px';
+    // DJ's line sits under the title: when it would run into the label, the label drops just inside the limb
+    const above = (limbY - 0.045 * H) / dpr - ed / 2;
+    if (heroEl.getBoundingClientRect().bottom + 10 > above) {
+      const dxl = Math.max(0, (W / 2 + dx) / dpr - (escale.offsetWidth || 120) - W / 2 / dpr) * dpr;
+      const limbL = hero[1] - Math.sqrt(Math.max(heroR * heroR - dxl * dxl, 0));
+      escale.style.top = Math.max(limbL / dpr + 14, heroEl.getBoundingClientRect().bottom + 8).toFixed(1) + 'px';
+    }
   }
 }
 
@@ -1458,7 +1469,7 @@ function draw(now) {
 /* ---------- start ---------- */
 let ready = false;
 const arrive = () => { if (ready) return; document.documentElement.classList.add('ready'); setTimeout(() => { ready = true; }, 700); };
-(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(arrive, 250));
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => { layout(); setTimeout(arrive, 250); });
 setTimeout(arrive, 2600);
 layout();
 addEventListener('resize', layout);
