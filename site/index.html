@@ -147,7 +147,7 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
   border:1px solid var(--hair);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
   scroll-margin-top:calc(var(--barh) + 5*var(--lvh))}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ .pane,.stick{background:rgba(var(--sea),.82)} }
-.pane h2{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;font-weight:350;font-size:clamp(33px,4.1vw,70px);line-height:1.02;letter-spacing:-.021em;text-wrap:balance}
+.pane h2{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:430;font-size:clamp(29px,3.6vw,62px);line-height:1.2;letter-spacing:.006em;word-spacing:.07em;text-wrap:balance}
 .lede{margin:1.45em 0 0;max-width:33em;font-size:clamp(17px,1.32vw,21px);line-height:1.55;color:#FFFFFF;text-wrap:pretty}
 .lede + .lede{margin-top:.8em}
 #claim .lede.hook{margin-top:1.6em;font-family:"Fraunces",Georgia,serif;font-weight:420;font-size:clamp(19px,1.6vw,25px);line-height:1.35;max-width:30em}
@@ -178,12 +178,12 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 .gap{display:flex;align-items:flex-end;box-sizing:border-box;height:calc(150*var(--lvh));padding:0 8vw 0 var(--tx);pointer-events:none}
 .say{position:sticky;bottom:calc(12*var(--svh));margin:0 0 calc(12*var(--svh));max-width:min(100%,50rem);will-change:opacity;text-shadow:0 1px 26px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.35)}
 .say blockquote,.say p{margin:0}
-.say .q{position:relative;font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:380;font-variation-settings:"opsz" 96,"SOFT" 60,"WONK" 1;font-size:clamp(25px,2.7vw,58px);line-height:1.14;letter-spacing:-.006em;color:#FFFFFF;max-width:16em;text-wrap:balance}
+.say .q{position:relative;font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:420;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-size:clamp(23px,2.5vw,53px);line-height:1.32;letter-spacing:.008em;word-spacing:.06em;color:#FFFFFF;max-width:16em;text-wrap:balance}
 .say .q::before{content:"\201C";position:absolute;margin-left:-.5em;color:var(--gold);opacity:.9}
 .say .q.el::before{margin-left:-.52em}
 .say figcaption{display:flex;align-items:center;gap:.65em;margin-top:1.1em;font:500 calc(var(--small) - 1px)/1.25 "Inter Tight",system-ui,sans-serif;letter-spacing:.012em;color:#FFFFFF;font-variant-numeric:tabular-nums}
 .say figcaption::before{content:"";flex:none;width:1.6em;height:1px;background:currentColor;opacity:.8}
-.say .big{font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 72,"SOFT" 0,"WONK" 0;font-weight:360;font-size:clamp(27px,3vw,64px);line-height:1.1;letter-spacing:-.014em;max-width:13em;text-wrap:balance}
+.say .big{font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:430;font-size:clamp(27px,3vw,64px);line-height:1.2;letter-spacing:.006em;word-spacing:.07em;max-width:13em;text-wrap:balance}
 .say .sm{margin-top:.95em;max-width:31em;font:400 calc(var(--small) + 2px)/1.5 "Inter Tight",system-ui,sans-serif;color:#FFFFFF;text-wrap:pretty}
 
 /* the number: ten needs, each row underlined as far as its share of the largest */
@@ -204,7 +204,7 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 .tiers .own{border-top:2px solid var(--gold)}
 .tiers dt{font-size:clamp(14px,1vw,16px);font-weight:500;color:var(--dim)}
 .tiers dd{margin:.5em 0 0;max-width:22em;font-size:clamp(15px,1.1vw,17px);line-height:1.45;color:#FFFFFF;text-wrap:pretty}
-.tiers .n{margin:.2em 0 0;max-width:none;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;font-weight:350;font-size:clamp(34px,3.5vw,58px);line-height:1.04;letter-spacing:-.02em;font-variant-numeric:lining-nums;color:inherit}
+.tiers .n{margin:.2em 0 0;max-width:none;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:430;font-size:clamp(30px,3.1vw,51px);line-height:1.2;letter-spacing:.006em;word-spacing:.07em;font-variant-numeric:lining-nums;color:inherit}
 .tiers .n small{display:block;margin-top:.35em;font-family:"Inter Tight",system-ui,sans-serif;font-size:clamp(14px,1vw,16px);letter-spacing:0;color:var(--dim)}
 @media (max-width:640px){ .tiers{grid-template-columns:1fr;gap:1.6em} }
 
@@ -216,7 +216,7 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 .cap{position:relative;flex:none;height:clamp(7rem,17svh,9.4rem);margin:0 var(--tx)}
 .cap .c{position:absolute;left:0;right:0;top:0;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
 .cap .c.on{opacity:1;transform:none;pointer-events:auto}
-.cap h2{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;font-weight:350;font-size:clamp(27px,2.9vw,54px);line-height:1.04;letter-spacing:-.018em;text-wrap:balance}
+.cap h2{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:430;font-size:clamp(24px,2.55vw,48px);line-height:1.2;letter-spacing:.006em;word-spacing:.07em;text-wrap:balance}
 .cap p{margin:.55em 0 0;max-width:62em;font-size:clamp(15px,1.1vw,19px);line-height:1.45;color:#FFFFFF}
 .cap a{color:var(--light);font-weight:500;text-underline-offset:.22em;text-decoration-thickness:1px;text-decoration-color:rgba(255,255,255,.55)}
 .cap a:hover{text-decoration-color:var(--gold)}
@@ -252,7 +252,7 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 .pin b{position:absolute;left:0;bottom:6px;width:1px;height:calc(var(--pl) - 6px);background:rgba(255,255,255,.5)}
 .pin span{position:absolute;left:6px;bottom:0;font:400 12.5px/1 "Inter Tight",system-ui,sans-serif;color:#FFFFFF;white-space:nowrap;transform:translateY(calc(-1*var(--pl) + 3px))}
 .map figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35em 1.6em;margin-top:clamp(14px,2.4*var(--lvh),26px)}
-.map figcaption b{font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;font-weight:320;font-size:clamp(27px,2.7vw,50px);line-height:1;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.map figcaption b{font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:430;font-size:clamp(27px,2.7vw,50px);line-height:1;letter-spacing:.006em;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
 .map figcaption span{max-width:30em;font-size:clamp(14.5px,1.05vw,17px);line-height:1.5;color:#FFFFFF}
 
 /* the paper */
@@ -280,9 +280,9 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 @media (max-aspect-ratio:11/10){
   #ground{--tx:7vw;--edge:2.6vw}
   .pane{padding-top:calc(6*var(--lvh));padding-bottom:calc(6*var(--lvh));background:linear-gradient(180deg,rgba(var(--sea),.58),rgba(var(--sea),.62))}
-  .pane h2{font-size:clamp(31px,8.6vw,54px)}
+  .pane h2{font-size:clamp(27px,7.6vw,48px)}
   .gap{padding-right:7vw}
-  .say .q{font-size:clamp(24px,6.6vw,42px);max-width:none}
+  .say .q{font-size:clamp(22px,6.07vw,38.6px);max-width:none}
   .say .big{font-size:clamp(26px,7.2vw,46px);max-width:none}
   .say .sm{font-size:16px}
 }
