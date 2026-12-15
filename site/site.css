@@ -239,3 +239,5 @@ table.steps tr.sum th,table.steps tr.sum td{font-weight:700;border-bottom:1.5px 
 }
 @media (min-width:600px){ .top .mbtn{display:none} }
 @media (max-width:374.98px){ .top{column-gap:10px;padding-left:5vw;padding-right:5vw} .top .mbtn{padding:.4em .7em} .top > .mark{font-size:14px} .top nav[aria-label=Stops] a.go{font-size:13px} }
+.paper h4{font:600 1.05rem/1.3 var(--sans);color:var(--ink);margin:1.6rem 0 .4rem}
+.paper h4[id]{scroll-margin-top:calc(var(--barh,72px) + 18px)}

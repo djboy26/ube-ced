@@ -13,9 +13,8 @@
 
 ## White paper
 
-- [White paper v2, working draft](https://universalbasicenergy.org/paper/): the case, the number and how it is built, how a person would own the plant, objections and limits, and an appendix on ownership in law
-- [PDF of the working draft](https://universalbasicenergy.org/paper/ube-white-paper-v2-draft.pdf)
-- [Version 1, 21 November 2026 (PDF)](https://universalbasicenergy.org/paper/ube-white-paper-v1.pdf): the earlier count of 7,543 kWh, which stopped short of the whole chain
+- [White paper](https://universalbasicenergy.org/paper/): the case, the number and how it is built, how a person would own the plant, objections and limits, and an appendix on ownership in law
+- [PDF of the white paper](https://universalbasicenergy.org/paper/universal-basic-energy-white-paper.pdf)
 
 ## Code
 
