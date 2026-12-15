@@ -161,6 +161,10 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 .sp summary:hover{color:var(--light)}
 .sp .needs{margin-top:1.1em}
 .note.tiny,.mxn.tiny{margin-top:1.1em;font-size:12.5px;line-height:1.5}
+.lgm{display:inline-block;box-sizing:border-box;width:.95em;height:.95em;border-radius:50%;vertical-align:-.14em;margin-right:.4em}
+.lgm.y{background:var(--gold)}
+.lgm.p{border:1.5px solid var(--gold);background:linear-gradient(90deg,var(--gold) 50%,transparent 50%)}
+.lgm.n{border:1.5px solid rgba(255,255,255,.6)}
 .tiers .n sup{margin-left:.15em;font-family:"Inter Tight",system-ui,sans-serif;font-size:.32em;vertical-align:1.7em;letter-spacing:0;color:var(--dim)}
 .note{margin:1.7em 0 0;max-width:38em;font-size:clamp(13.5px,.98vw,15.5px);line-height:1.52;color:var(--dim);text-wrap:pretty}
 .pane a{color:var(--light);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.26em;text-decoration-color:rgba(255,255,255,.5);transition:text-decoration-color .2s ease,color .2s ease}
@@ -463,7 +467,7 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 .mx .mk{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;font-size:1em;font-weight:700;line-height:1}
 .mx .mk.y{background:var(--gold);color:#17120A;box-shadow:0 0 10px rgba(var(--gold-rgb),.6)}
 .mx .mk.n{border:1.5px solid rgba(255,255,255,.55);color:rgba(255,255,255,.8);font-size:.85em}
-.mx .mk.p{box-sizing:border-box;border:2px solid var(--gold);background:linear-gradient(90deg,var(--gold) 50%,transparent 50%);box-shadow:0 0 10px rgba(var(--gold-rgb),.5)}
+.mx .mk.p{vertical-align:middle;box-sizing:border-box;border:2px solid var(--gold);background:linear-gradient(90deg,var(--gold) 50%,transparent 50%);box-shadow:0 0 10px rgba(var(--gold-rgb),.5)}
 .mx small{display:block;margin-top:.35em;font-size:.78em;color:rgba(255,255,255,.82)}
 .mx sup a{text-decoration:none;color:inherit}
 .mx .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -635,33 +639,33 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 
   <section id="claim" class="pane" data-film="wind" aria-labelledby="h-claim">
     <h2 id="h-claim"><span class="row">UBI gives you a claim.</span> <span class="row">UBE gives you the thing&nbsp;claimed.</span></h2>
-    <p class="lede">Both guarantee everyone a minimum. The difference is who can take it away from you.</p>
+    <p class="lede">Money is a claim on what energy makes. An energy share is a stake in the energy itself.</p>
     <table class="mx">
       <thead><tr><th scope="col">Criterion</th><th scope="col">UBI</th><th scope="col" class="ube">UBE</th></tr></thead>
       <tbody>
         <tr><th scope="row"><div class="cr"><span class="no">1</span><span>Grounded in physical law<sup>*</sup></span></div></th><td><span class="mk n" role="img" aria-label="Weak or absent">✕</span></td><td class="ube"><span class="mk y" role="img" aria-label="Strong">✓</span></td></tr>
         <tr><th scope="row"><div class="cr"><span class="no">2</span><span>Asset ownership</span></div></th><td><span class="mk n" role="img" aria-label="Weak or absent">✕</span></td><td class="ube"><span class="mk y" role="img" aria-label="Strong">✓</span></td></tr>
-        <tr><th scope="row"><div class="cr"><span class="no">3</span><span>Resilience to energy shortages and geopolitical events</span></div></th><td><span class="mk n" role="img" aria-label="Weak or absent">✕</span></td><td class="ube"><span class="mk y" role="img" aria-label="Strong">✓</span></td></tr>
-        <tr><th scope="row"><div class="cr"><span class="no">4</span><span>Durability under budget cuts<sup><a href="ube-vs-ubi/index.html#sources" aria-label="Source 1, on the comparison page">1</a></sup></span></div></th><td><span class="mk n" role="img" aria-label="Weak or absent">✕</span></td><td class="ube"><span class="mk y" role="img" aria-label="Strong">✓</span></td></tr>
-        <tr><th scope="row"><div class="cr"><span class="no">5</span><span>Value retained under inflation</span></div></th><td><span class="mk n" role="img" aria-label="Weak or absent">✕</span></td><td class="ube"><span class="mk y" role="img" aria-label="Strong">✓</span></td></tr>
+        <tr><th scope="row"><div class="cr"><span class="no">3</span><span>Resilience to energy shortages and geopolitical events</span></div></th><td><span class="mk n" role="img" aria-label="Weak or absent">✕</span></td><td class="ube"><span class="mk p" role="img" aria-label="Partial"></span></td></tr>
+        <tr><th scope="row"><div class="cr"><span class="no">4</span><span>Durability under budget cuts<sup><a href="ube-vs-ubi/index.html#sources" aria-label="Source 1, on the comparison page">1</a></sup></span></div></th><td><span class="mk p" role="img" aria-label="Partial"></span></td><td class="ube"><span class="mk y" role="img" aria-label="Strong">✓</span></td></tr>
+        <tr><th scope="row"><div class="cr"><span class="no">5</span><span>Value retained under inflation</span></div></th><td><span class="mk p" role="img" aria-label="Partial"></span></td><td class="ube"><span class="mk p" role="img" aria-label="Partial"></span></td></tr>
       </tbody>
     </table>
-    <p class="mxn tiny">✓ strong · ✕ weak or absent. Neither scheme is immune.</p>
+    <p class="mxn tiny"><span class="lgm y" aria-hidden="true"></span>strong · <span class="lgm p" aria-hidden="true"></span>partial · <span class="lgm n" aria-hidden="true"></span>weak or absent. Marks grade each scheme as designed. Neither scheme is immune.</p>
     <div class="sp">
       <details>
         <summary>Details</summary>
         <ul class="mxn why">
           <li><b>Physical law.</b> Need is counted in kWh from first principles; cash rests on an agreement.</li>
           <li><b>Ownership.</b> UBE holds an energy share of generation; UBI holds a payment.</li>
-          <li><b>Shortages.</b> Wind and sun need no imported fuel; cash buys less in a price spike.</li>
-          <li><b>Budget cuts.</b> Owned property, against a yearly appropriation.</li>
-          <li><b>Inflation.</b> Energy arrives in kind; cash loses purchasing power.</li>
+          <li><b>Shortages.</b> Wind and sun need no imported fuel, though turbines and minerals come from a few suppliers. A fixed payment buys less in a price spike.</li>
+          <li><b>Budget cuts.</b> Owned property needs a law to remove; a yearly appropriation needs only a budget vote. A UBI can be locked in by law or a fund, but Ontario's pilot was cut after one year.</li>
+          <li><b>Inflation.</b> Energy arrives in kind, but what a kWh buys in goods still moves with prices. Cash keeps its value only if indexed.</li>
         </ul>
-        <p class="mxn"><sup>*</sup> The amount follows physics and comes to 11,400 to 13,700 kWh a year for a decent life in Denmark, with healthcare still provisional. Who owns the generation is a political choice. <sup>1</sup> Ontario, 2018.</p>
-        <p class="lede hook">Paid as cash in a world without wages, a basic income can end in dystopia, with everyone living off one payer while the pot shrinks and groups fight over who gets it.</p>
+        <p class="lede hook">If wages fall away and cash is the only support, everyone depends on one payer, and the taxes that fund it capture a shrinking share of the economy.<sup>2</sup></p>
+        <p class="mxn"><sup>*</sup> The amount follows physics and comes to 11,400 to 13,700 kWh a year for a decent life in Denmark, with healthcare still provisional. Who owns the generation is a political choice. <sup>1</sup> Ontario, 2018: a pilot for about 4,000 people, ended one year into three. <sup>2</sup> Anthropic, &ldquo;Economic Policy Framework&rdquo;, June 2026, p. 13. A US policy document, not research evidence.</p>
       </details>
     </div>
-    <p class="lede"><a href="ube-vs-ubi/index.html#warning">How a UBI rollout goes wrong</a> · <a href="ube-vs-ubi/index.html">The full comparison, with facts and figures</a></p>
+    <p class="lede"><a href="ube-vs-ubi/index.html">The full comparison, with sources</a></p>
   </section>
 
   <div class="air" aria-hidden="true"></div>
