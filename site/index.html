@@ -76,7 +76,7 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 #escale{filter:opacity(var(--o,1));position:fixed;z-index:5;margin:0;left:calc(58vw + 2.6*var(--lvh));top:calc(79*var(--lvh));display:flex;align-items:center;gap:.8em;font-size:var(--small);line-height:1.2;color:var(--dim);pointer-events:none;white-space:nowrap}
 #edot{flex:none;display:block;width:calc(1.4652*var(--lvh));height:calc(1.4652*var(--lvh));border-radius:50%;background:radial-gradient(circle at 36% 34%,#dcebff 0,#86b4ee 42%,#2c5aa6 100%);box-shadow:0 0 calc(1.2*var(--lvh)) rgba(110,160,235,.35)}
 
-.beat{position:absolute;top:calc(26*var(--svh));left:0;right:0;margin:0;opacity:0;max-width:13.2em;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 72,"SOFT" 0,"WONK" 0;font-weight:400;font-size:clamp(25px,2.6vw,56px);line-height:1.12;letter-spacing:-.014em;will-change:opacity,transform}
+.beat{position:absolute;top:calc(26*var(--svh));left:0;right:0;margin:0;opacity:0;max-width:13.2em;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:430;font-size:clamp(25px,2.6vw,56px);line-height:1.24;letter-spacing:.004em;word-spacing:.05em;will-change:opacity,transform}
 .beat{text-wrap:balance}
 .beat .ln{display:block;will-change:opacity}
 .beat sup{font-size:.5em;line-height:0;vertical-align:.9em;margin-left:.15em;color:var(--dim)}
@@ -165,7 +165,7 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 .lgm.y{background:var(--gold)}
 .lgm.p{border:1.5px solid var(--gold);background:linear-gradient(90deg,var(--gold) 50%,transparent 50%)}
 .lgm.n{border:1.5px solid rgba(255,255,255,.6)}
-.tiers .n sup{margin-left:.15em;font-family:"Inter Tight",system-ui,sans-serif;font-size:.32em;vertical-align:1.7em;letter-spacing:0;color:var(--dim)}
+.tiers .n sup{margin-left:.15em;font-family:"Inter Tight",system-ui,sans-serif;font-size:.4em;vertical-align:1.15em;letter-spacing:0;color:var(--gold)}
 .note{margin:1.7em 0 0;max-width:38em;font-size:clamp(13.5px,.98vw,15.5px);line-height:1.52;color:var(--dim);text-wrap:pretty}
 .pane a{color:var(--light);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.26em;text-decoration-color:rgba(255,255,255,.5);transition:text-decoration-color .2s ease,color .2s ease}
 .pane a:hover{color:#fff;text-decoration-color:var(--gold)}
@@ -199,14 +199,17 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 .needs .g2{margin-top:1.5em}
 .needs .sum{font-weight:500}
 .needs .sum::before{background:var(--gold);height:2px}
-.tiers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.6vw,44px);margin:calc(4*var(--lvh)) 0 0;max-width:46rem}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,2.8vw,48px);margin:calc(4*var(--lvh)) 0 0;max-width:46rem}
 .tiers div{border-top:1px solid rgba(255,255,255,.3);padding-top:.9em}
 .tiers .own{border-top:2px solid var(--gold)}
-.tiers dt{font-size:clamp(14px,1vw,16px);font-weight:500;color:var(--dim)}
+.tiers dt{font-size:clamp(15px,1.05vw,17px);font-weight:500;letter-spacing:.02em;color:var(--dim)}
 .tiers dd{margin:.5em 0 0;max-width:22em;font-size:clamp(15px,1.1vw,17px);line-height:1.45;color:#FFFFFF;text-wrap:pretty}
 .tiers .n{margin:.2em 0 0;max-width:none;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:430;font-size:clamp(30px,3.1vw,51px);line-height:1.2;letter-spacing:.006em;word-spacing:.07em;font-variant-numeric:lining-nums;color:inherit}
-.tiers .n small{display:block;margin-top:.35em;font-family:"Inter Tight",system-ui,sans-serif;font-size:clamp(14px,1vw,16px);letter-spacing:0;color:var(--dim)}
-@media (max-width:640px){ .tiers{grid-template-columns:1fr;gap:1.6em} }
+.tiers .n .nb{font-size:min(1.2em,calc((100vw - 52px)/8.7));font-weight:460;letter-spacing:.004em}
+@media (min-width:641px) and (max-width:1000px){.tiers .n .nb{font-size:min(1.2em,calc((50vw - 66px)/8.4))}}
+.tiers .n .u{font-family:"Inter Tight",system-ui,sans-serif;font-size:.5em;font-weight:420;letter-spacing:.03em;color:var(--dim)}
+.tiers .n small{display:block;margin-top:.55em;font-family:"Inter Tight",system-ui,sans-serif;font-size:clamp(16px,1.05vw,17px);font-weight:450;letter-spacing:0;color:#FFFFFF}
+@media (max-width:640px){ .tiers{grid-template-columns:1fr;gap:2.1em} }
 
 /* one tomato: the tree across the whole width of one sheet of glass, opening as you scroll */
 #tomato{position:relative}
@@ -226,19 +229,22 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 #tree .e1{stroke-opacity:.5}#tree .e2{stroke-opacity:.36}#tree .e3{stroke-opacity:.26}#tree .e4{stroke-opacity:.18}#tree .e5{stroke-opacity:.16}
 #tree .nd circle{fill:#FFFFFF}
 #tree text{font-family:"Inter Tight",system-ui,sans-serif;fill:#FFFFFF}
-#tree .d0 text{font:350 calc(26px*var(--tk,1)) "Fraunces",Georgia,serif;font-variation-settings:"opsz" 72,"SOFT" 0,"WONK" 0}
+#tree .d0 text{font:430 calc(26px*var(--tk,1)) "Fraunces",Georgia,serif;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0}
 #tree .d1 text{font-size:calc(16px*var(--tk,1));font-weight:600}
 #tree .d2 text{font-size:calc(13.5px*var(--tk,1));font-weight:500}
 #tree .d3 text{font-size:calc(11.5px*var(--tk,1));fill:#FFFFFF}
-#tree .d4 text,#tree .d5 text{font-size:calc(10px*var(--tk,1));fill:rgba(255,255,255,.86)}
+#tree .d4 text,#tree .d5 text{font-size:calc(10px*var(--tk,1));fill:rgba(255,255,255,.94)}
 #tree .se circle,#tree .se text{transition:fill .5s ease}
 #tree .se.lit circle{fill:var(--gold)}
-#tree .se.lit text{fill:var(--gold-hi);font-weight:700}
+#tree .se.lit text{fill:var(--gold-hi);font-weight:600}
+#tree .nd text{paint-order:stroke;stroke:rgba(8,12,20,.6);stroke-width:2.6px;stroke-linejoin:round}
+#tree .br{fill:none;stroke:rgba(255,255,255,.45);stroke-width:1.2}
+#tree .se.lit .br{stroke:var(--gold);stroke-opacity:.8}
 #tree .hd{font:500 calc(12px*var(--tk,1)) "Inter Tight",system-ui,sans-serif;fill:rgba(255,255,255,.82)}
 #tree .loopc circle{fill:rgba(9,15,24,.3);stroke:var(--gold);stroke-width:1.5}
 #tree .loopc text{font:600 calc(15px*var(--tk,1)) "Inter Tight",system-ui,sans-serif;fill:#FFFFFF}
 #tree .loopa{fill:none;stroke:var(--gold);stroke-width:1.5}
-#tree .tot{font:350 calc(34px*var(--tk,1)) "Fraunces",Georgia,serif;font-variation-settings:"opsz" 72,"SOFT" 0,"WONK" 0;fill:#FFFFFF;font-variant-numeric:lining-nums}
+#tree .tot{font:430 calc(34px*var(--tk,1)) "Fraunces",Georgia,serif;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;fill:#FFFFFF;font-variant-numeric:lining-nums}
 #tree .tots{font:500 calc(12.5px*var(--tk,1)) "Inter Tight",system-ui,sans-serif;fill:rgba(255,255,255,.9)}
 
 /* the owners: one sheet as wide as the page, the world drawn in gold points */
@@ -319,7 +325,7 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 
 /* ---------- Tesla: a second voice. True italic, warmer than the ride's own words, always on the left ---------- */
 .tcol{position:fixed;z-index:5;top:0;left:var(--padx);width:30vw;height:calc(100*var(--svh));pointer-events:none}
-.beat.tv{top:calc(26*var(--svh));max-width:none;font-style:italic;font-weight:380;font-variation-settings:"opsz" 96,"SOFT" 60,"WONK" 1;font-size:clamp(23px,2.15vw,46px);line-height:1.17;letter-spacing:-.004em;color:var(--tv,#FFFFFF)}
+.beat.tv{top:calc(26*var(--svh));max-width:none;font-style:italic;font-weight:420;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-size:clamp(23px,2.15vw,46px);line-height:1.32;letter-spacing:.008em;word-spacing:.06em;color:var(--tv,#FFFFFF)}
 .beat.tv .s{display:block}
 .beat.tv .s + .s{margin-top:0}
 .beat.tv .w{display:inline;will-change:opacity}
@@ -335,8 +341,8 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 }
 
 /* B: Tesla's dated line set above the ride's measured line, inside the words column */
-.beat.ep{top:calc(15.5*var(--svh));max-width:21em;font-style:italic;font-weight:380;font-variation-settings:"opsz" 72,"SOFT" 60,"WONK" 1;font-size:clamp(18px,1.42vw,30px);line-height:1.24;letter-spacing:0;color:#FFFFFF}
-.beat.ep .yr{display:block;margin:0 0 .32em;font-style:normal;font-weight:260;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;font-size:2.05em;line-height:1;letter-spacing:-.02em;color:var(--gold);font-variant-numeric:lining-nums}
+.beat.ep{top:calc(15.5*var(--svh));max-width:21em;font-style:italic;font-weight:420;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-size:clamp(18px,1.42vw,30px);line-height:1.32;letter-spacing:.006em;word-spacing:.05em;color:#FFFFFF}
+.beat.ep .yr{display:block;margin:0 0 .32em;font-style:normal;font-weight:400;font-variation-settings:"opsz" 72,"SOFT" 0,"WONK" 0;font-size:2.05em;line-height:1.05;letter-spacing:-.005em;color:var(--gold);font-variant-numeric:lining-nums}
 .beat.ep cite{margin-top:.85em}
 .beat.low{top:calc(43*var(--svh))}
 .beat.onfilm.ep{top:auto;bottom:calc(10.2*var(--svh) + 2.6em);max-width:20em;font-size:clamp(18px,1.5vw,32px);color:#FFFFFF;text-shadow:0 1px 22px rgba(0,0,0,.55)}
@@ -361,7 +367,7 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 }
 
 #read,#tag{display:none}
-.beat.tv.act{font-size:clamp(24px,2.35vw,50px);line-height:1.16}
+.beat.tv.act{font-size:clamp(24px,2.35vw,50px);line-height:1.3}
 .beat .ey{display:block;margin:0 0 .9em;font:600 calc(var(--small) + 1px)/1 "Inter Tight",system-ui,sans-serif;letter-spacing:.01em;color:var(--gold)}
 @media (max-aspect-ratio:11/10){ .beat.tv.act{top:calc(60*var(--svh));font-size:clamp(21px,5.9vw,38px)} }
 .hsub{margin:1.3em 0 0;max-width:21em;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:320;font-size:clamp(15px,1.3vw,28px);line-height:1.5;letter-spacing:0;color:rgba(255,255,255,.92);text-wrap:balance;text-shadow:0 1px 12px rgba(0,0,0,.85),0 0 3px rgba(0,0,0,.6)}
@@ -442,14 +448,14 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 .posx .beat{isolation:isolate;text-shadow:0 0 1px rgba(0,0,0,.9),0 1px 3px rgba(0,0,0,.85),0 2px 24px rgba(0,0,0,.75)}
 .posx .beat::after{content:"";position:absolute;z-index:-1;inset:-22px -26px;border-radius:28px;pointer-events:none;background:rgba(0,0,0,.66);filter:blur(16px)}
 /* glow on the gold (DJ, 10 Dec) */
-:root{--glow:0 0 4px rgba(var(--gold-rgb),.85),0 0 14px rgba(var(--gold-rgb),.55),0 0 32px rgba(255,170,20,.35)}
+:root{--glow:0 0 3px rgba(var(--gold-rgb),.55),0 0 12px rgba(var(--gold-rgb),.28)}
 .beat.law,.posx .beat.law,.beat .ey,.posx .beat .ey,#bar nav a.go,.vs thead th.ube,.beat.onfilm .ledger{text-shadow:var(--glow)}
 .beat.law{color:var(--gold-hi)}
 .beat.tv .s.oq::before,.beat.ep .s.oq::before,.say .q::before{text-shadow:var(--glow);opacity:1}
-#tree .se.lit circle,#tree .se.lit text{filter:drop-shadow(0 0 3px rgba(var(--gold-rgb),.9)) drop-shadow(0 0 10px rgba(var(--gold-rgb),.45))}
-#tree .loopc circle,#tree .loopa{filter:drop-shadow(0 0 4px rgba(var(--gold-rgb),.9)) drop-shadow(0 0 14px rgba(var(--gold-rgb),.5))}
+#tree .se.lit circle{filter:drop-shadow(0 0 2px rgba(var(--gold-rgb),.85))}
+#tree .loopc circle,#tree .loopa{filter:drop-shadow(0 0 3px rgba(var(--gold-rgb),.8))}
 /* What it is: a definition, then four facts across the pane's width */
-#idea .def{margin:1.1em 0 0;max-width:30em;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:380;font-size:clamp(20px,1.75vw,29px);line-height:1.38;letter-spacing:-.004em;color:#FFFFFF;text-wrap:pretty}
+#idea .def{margin:1.1em 0 0;max-width:30em;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:420;font-size:clamp(20px,1.75vw,29px);line-height:1.42;letter-spacing:0;word-spacing:.03em;color:#FFFFFF;text-wrap:pretty}
 #idea .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5em clamp(24px,3.4vw,56px);margin:2.1em 0 0}
 #idea .facts div{border-top:1px solid rgba(255,255,255,.28);padding-top:.85em}
 #idea .facts dt{font-size:clamp(12px,.82vw,13.5px);font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-hi);text-shadow:var(--glow)}
@@ -585,8 +591,8 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
   <section id="numbers" class="pane" data-film="wind" aria-labelledby="h-num">
     <h2 id="h-num">What one person in Denmark needs for a&nbsp;year.</h2>
     <dl class="tiers">
-      <div><dt>Survival floor</dt><dd class="n"><span class="nb">8,300–10,200 kWh</span><sup>*</sup><small>23 to 28&nbsp;kWh a day</small></dd></div>
-      <div class="own"><dt>Decent living</dt><dd class="n"><span class="nb">11,400–13,700 kWh</span><sup>*</sup><small>31 to 38&nbsp;kWh a day</small></dd><dd>Your energy share is sized to&nbsp;this.</dd></div>
+      <div><dt>Survival floor</dt><dd class="n"><span class="nb">8,300&#8201;–&#8201;10,200 <span class="u">kWh</span></span><sup>*</sup><small>23 to 28&nbsp;kWh a day</small></dd></div>
+      <div class="own"><dt>Decent living</dt><dd class="n"><span class="nb">11,400&#8201;–&#8201;13,700 <span class="u">kWh</span></span><sup>*</sup><small>31 to 38&nbsp;kWh a day</small></dd><dd>Your energy share is sized to&nbsp;this.</dd></div>
     </dl>
     <p class="note tiny">* Healthcare is a first estimate. No one outside the project has checked these numbers yet.</p>
     <div class="sp">
@@ -1590,6 +1596,7 @@ nodes.forEach((n) => {
   if (n.p) n.path = el('path', { class: 'ed e' + n.d, pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 }, edges);
   n.g = el('g', { class: 'nd d' + n.d + (/^(Steel|Energy)$/.test(n.n) ? ' se' : '') }, dots);
   n.dot = el('circle', { r: 3 }, n.g);
+  n.br = el('path', { class: 'br', fill: 'none' }, n.g); n.br.style.display = 'none';
   n.t = el('text', {}, n.g);
   if (n.d === 0) {
     n.t.setAttribute('text-anchor', 'end');
@@ -1619,11 +1626,27 @@ function layout() {
   nodes.forEach((n) => {
     n.g.setAttribute('transform', `translate(${n.x.toFixed(1)},${n.yy.toFixed(1)})`);
     n.dot.setAttribute('r', ([8, 5.5, 4.5, 3.5, 2.6, 2.6][n.d] * tk).toFixed(2));
+    n.t.style.display = ''; n.br.style.display = 'none';
     if (n.d > 0) { n.t.setAttribute('x', 9 * tk); n.t.setAttribute('y', (n.d < 3 ? 5 : 3.5) * tk); }
     else n.t.querySelectorAll('tspan').forEach((s, i) => { s.setAttribute('x', -16 * tk); s.setAttribute('y', [-4, 28][i] * tk); });
     // a branch leaves from the end of its parent's word, so no line runs under a word
     n.ex = n.x;
     if (n.d > 0 && n.c && n.c.length) { let w = 0; try { w = n.t.getComputedTextLength(); } catch (e) {} n.ex = Math.min(n.x + (9 + 7) * tk + w, n.x + colW - 26 * tk); }
+  });
+  // ends that are the same word in neighbouring rows (Energy, Energy, Energy) share one label, joined by a thin bracket
+  [4, 5].forEach((d) => {
+    const col = nodes.filter((n) => n.d === d && !n.c).sort((a, b) => a.y - b.y);
+    for (let i = 0; i < col.length;) {
+      let j = i; while (j + 1 < col.length && col[j + 1].n === col[i].n && col[j + 1].y - col[j].y === 1 && /^(Steel|Energy)$/.test(col[i].n)) j++;
+      const len = j - i + 1;
+      if (len > 1) {
+        const a = col[i], span = col[j].yy - a.yy;
+        a.br.setAttribute('d', `M${(6 * tk).toFixed(1)},0 L${(10 * tk).toFixed(1)},0 L${(10 * tk).toFixed(1)},${span.toFixed(1)} L${(6 * tk).toFixed(1)},${span.toFixed(1)}`); a.br.style.display = '';
+        a.t.setAttribute('x', 15 * tk); a.t.setAttribute('y', (span / 2 + 3.5 * tk).toFixed(1));
+        for (let k = i + 1; k <= j; k++) col[k].t.style.display = 'none';
+      }
+      i = j + 1;
+    }
   });
   nodes.forEach((n) => { if (n.p) { const a = n.p, mx = (a.ex + n.x) / 2; n.path.setAttribute('d', `M${a.ex.toFixed(1)},${a.yy.toFixed(1)} C${mx.toFixed(1)},${a.yy.toFixed(1)} ${mx.toFixed(1)},${n.yy.toFixed(1)} ${n.x.toFixed(1)},${n.yy.toFixed(1)}`); } });
   heads.forEach((h, d) => { h.setAttribute('x', d ? X0 - 4 + d * colW : X0); h.setAttribute('text-anchor', d ? 'start' : 'end'); h.setAttribute('y', 26 * tk); });
