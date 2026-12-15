@@ -117,3 +117,4 @@ See `docs/CANONICAL_FIGURES.md` for the project's figures and withdrawals.
 `CITATION.cff`. Concept DOI https://doi.org/10.5281/zenodo.23651855 resolves to the latest release.
 
 Sourabh Jogalekar, Universal Basic Energy project. sourabhrj26@gmail.com
+- 15 Dec 2026: white paper clothing row corrected (site-paper4).
