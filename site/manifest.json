@@ -1,5 +1,5 @@
 {
-  "about/index.html": "ea3480053a76ef065c1b2b44a1678c4912e4a88dcbe8a91441542de629d3d508",
+  "about/index.html": "f9f672e4426704a8b0f0c44dfb085c224deffad89d3af3d28fefc2fee781a29d",
   "archive/2026-11-28/index.html": "0a53347d720df4c4fb23731d4fc4afed31d9f86b6c98ac69f8b7917950fdb0a5",
   "archive/2026-11-28/ube-vs-ubi.html": "501b3bd41c2a4ae3c0bd3ec8a037c0b904c98b2d6266f81b207236200c4ac013",
   "bar.js": "32251c27f3d871e5783284377d94a94b3e8a4d3f3d2f522aca4dd894cc79deda",
@@ -15,15 +15,16 @@
   "fonts/intertight-500.woff2": "6c0019f88d5bc179f2c972998ed8c14e779254566da9081c5e29f364a0a0aeb6",
   "fonts/intertight-600.woff2": "db1a039d03ed646ef6a899f9ff92bf2f6fe382a49f1b0992066e85caf88b5be9",
   "index.html": "99c137f1e0cbb7336169d3dddd6590afc604828ab91604a1c71a5502dac6b451",
-  "llms.txt": "e7097c6a0dce3d755c63df011c4e185f5ae6f76c71f1a3d8ff7dda90d6c1fc1f",
+  "llms.txt": "d88a6fae1afdc571650c986ff1fac184f666d714d8154ca893778ff4e481fbf4",
   "og.jpg": "66c9ca18525395c0646698b69f84b6a72f5aeed75fa40ac44fb6c1244a040118",
-  "paper/index.html": "860551ef430c6166e3c51c9b311da007281bcdf647ee587c7bf454cb19b2802a",
+  "paper/index.html": "9d3232b97729a912b1f8d4b0f6ca8dc4ba1171343b241b311d0f213c159b1757",
   "paper/ube-white-paper-v1.pdf": "c431e2a18f3c5de0c42aaf691c5205cc978ab70948978c0350640ee88c2ba8c2",
   "paper/ube-white-paper-v2-draft.pdf": "2919f6ddb9028aaa6820b773f4eab877766a70526b0838cfbc14c59595d6483f",
   "paper/universal-basic-energy-white-paper.pdf": "2919f6ddb9028aaa6820b773f4eab877766a70526b0838cfbc14c59595d6483f",
+  "questions/index.html": "03f72bd3259c4c826f6303fb52b98a08abb24411cb6636f8ad9c4e0f4ab230ee",
   "robots.txt": "a6e74fb544b280d471a5a58cf9047b450a31244d3904ca64ff8d22af5e57127b",
   "site.css": "5c355bb269ff01e55e5b6ecce2a832061a32e7777f5ed85d1efee9f37e5a0ff7",
-  "sitemap.xml": "ef60b7300b715831eb3954f90c7fd0a9ea8063abf23fd49ad2f2429bc89b07f6",
+  "sitemap.xml": "a61625b17a7d81dc8dde1021304d1106971b5ed2a33e4176e43b25cbfdbb07b8",
   "sky.js": "3af1f939337e4595b29b9f4dfc7f39b4e1f0405d4b4b8b67cdbb4f8930f9c7f6",
   "stars.csv": "0e86c3e45779e12ca9efc9b3196f0030b03a54f4a7fe0135da90853c111a9e5e",
   "sun/1080/index.json": "0eec427317d7635359708e3d7ba98f427bbf9dff10d520b0be948bbfda4eac36",
@@ -39,7 +40,7 @@
   "sun/1080/seg_008.mp4": "4b344f355b005cca384235f0559977c2dbb9971731d8c50f68c7711d351337ff",
   "sun/poster_1080.jpg": "a7d8c4ebe8e5fdbdd9114a8ec3ccba459106a05705f9b876b2d17aa0ed3a60da",
   "sun/sun.json": "5eeefc19ce887b3f022bfce95e2b2288efa3b31b13920c05ed8c063fb1a5a424",
-  "tomato/index.html": "81c32997fe4078d99a889a9a2f353043ac1a2dc1155108c149ec53160b84d91b",
-  "ube-vs-ubi/index.html": "5e3fb27df0076e080dfc9898542b0a63c3dbe1032e1872bca283fe1b36c5bb12",
-  "what-is-universal-basic-energy/index.html": "606cd1f3a2ddfa273fa01b9022bfa22330e6734467eeccad60be48e3827d79b6"
+  "tomato/index.html": "07c8aa2c19544974e1e91bc28729539a10af1d20e476e398689ef6b726845756",
+  "ube-vs-ubi/index.html": "ae8d5480bffe7e50f0e340243ea5adde508d7df1fac4634bf25d258bc7b70a54",
+  "what-is-universal-basic-energy/index.html": "373d46a8326cc098f4487ff779aa1149fc3bcf4eeb36a56d9b129d0858f2e683"
 }
