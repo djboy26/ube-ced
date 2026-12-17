@@ -121,3 +121,4 @@ Sourabh Jogalekar, Universal Basic Energy project. sourabhrj26@gmail.com
 - 17 Dec 2026: grid cases on the paper page and calculator now say Danish electricity only; rounding fixes (site 36bdd55).
 - 17 Dec 2026: white paper PDF rebuilt from the corrected source and swapped on /paper/ (site 0016390).
 - 17 Dec 2026: new /questions/ page (ten objections answered, each with white paper page numbers) and a "Questions" link in the footer (site 9bd9282).
+- 17 Dec 2026: Vercel Web Analytics script added to the eight live pages (site 4ed1ccf); cookieless, first-party, no change to content.
