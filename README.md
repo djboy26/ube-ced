@@ -118,3 +118,4 @@ See `docs/CANONICAL_FIGURES.md` for the project's figures and withdrawals.
 
 Sourabh Jogalekar, Universal Basic Energy project. sourabhrj26@gmail.com
 - 15 Dec 2026: white paper clothing row corrected (site-paper4).
+- 17 Dec 2026: grid cases on the paper page and calculator now say Danish electricity only; rounding fixes (site 36bdd55).
