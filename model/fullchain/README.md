@@ -5,6 +5,8 @@ chain behind it: the goods and services themselves, the industries that make and
 capital those industries wear out. Published in release v0.3.0 of `ube-ced`; v0.3.1 adds DJ's uncertainty
 rulings of 10 Dec 2026 (`out_1210/RULINGS_2026-12-10.md`), which change the ranges and leave every central value as it was.
 
+> Draft on branch `claude/project-thread-wfi8aw`, not released: the figures below are v0.3.1's. The v0.3.2 draft (reference period of the home 80 years, telecom band) is described in `notes/UBE_v0.3.2_Changes_2026-12-19.md` and stored in `out_1219/`. Remove this note when DJ rules.
+
 This model replaces model v5 (`../wave4/ube_model_v5/`, 6,761 kWh) as the source of the project's figures.
 v5 stays in the repository unchanged: it counts each good's own recipe only, and it is still the core's
 conformance target.
@@ -59,7 +61,8 @@ Three layers, each a published method.
    unit, status and source (`matrix_dk/stage3/system_full.yaml`, changes in `stage5_changes.csv`).
 2. **World table (`worldtable/prep_money.py`, `capital.py`).** EXIOBASE 3.8.2, 2011, product by product,
    with the capital-use matrix for EXIOBASE 3.8.2 (Zenodo 7073276) closed into the inter-industry matrix. Energy is the
-   table's "Energy Inputs from Nature". World 549.6 EJ, spectral radius 0.861.
+   table's "Energy Carrier Net Total" (energy counted where it is used), world 537.8 EJ (about 149,400 billion kWh); the "Energy Inputs from Nature" row (549.6 EJ)
+   is loaded but not used for the chain. Spectral radius 0.861.
 3. **Danish block and whole chain (`worldtable/dk_*.py`, `basket_full_chain.py`).** Statistics Denmark's
    2023 input-output table (69 industries) with Danish energy accounts, linked to the world table for
    imports, with capital. Each line receives the chain its recipe leaves out, by one of seven declared
