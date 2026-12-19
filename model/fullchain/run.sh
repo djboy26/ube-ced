@@ -24,4 +24,4 @@ bash "$F/worldtable/run_all.sh" "$OUT/basket" > "$L/run_all.log"
 echo "5/5 20,000 draws (seed 20260907), every draw kept"
 python3 -I "$F/tools/keep_draws.py" "$OUT/intervals" 20000 "$OUT/draws_20000_seed20260907.npz" > "$L/intervals.log"
 python3 -I "$F/tools/survival_floor.py" "$OUT/basket/basket_full_chain_lines.csv" "$OUT/draws_20000_seed20260907.npz" | tee "$OUT/survival_floor.txt"
-python3 -I "$F/tools/check_release.py" "$OUT"
+python3 -I "$F/tools/check_release.py" "$OUT" "${UBE_REF:-out_1210}"      # UBE_REF=out_1219 checks a v0.3.2 run
