@@ -5,7 +5,7 @@ chain behind it: the goods and services themselves, the industries that make and
 capital those industries wear out. Published in release v0.3.0 of `ube-ced`; v0.3.1 adds DJ's uncertainty
 rulings of 10 Dec 2026 (`out_1210/RULINGS_2026-12-10.md`), which change the ranges and leave every central value as it was.
 
-> Draft on branch `claude/project-thread-wfi8aw`, not released: the figures below are v0.3.1's. The v0.3.2 draft (reference period of the home 80 years, telecom band) is described in `notes/UBE_v0.3.2_Changes_2026-12-19.md` and stored in `out_1219/`. Remove this note when DJ rules.
+> Draft on branch `claude/project-thread-wfi8aw`, not released: the figures below are v0.3.1's. The v0.3.2 draft (reference period of the home 80 years, telecom band) is described in `notes/UBE_v0.3.2_Changes_2026-12-19.md` and stored in `out_1219/`. On this branch the stored matrix stages are the 80-year ones, so `run.sh` gives 11,869.86 and must be checked with `UBE_REF=out_1219 bash model/fullchain/run.sh`; without it the check against `out_1210/` fails, as it should. Remove this note when DJ rules.
 
 This model replaces model v5 (`../wave4/ube_model_v5/`, 6,761 kWh) as the source of the project's figures.
 v5 stays in the repository unchanged: it counts each good's own recipe only, and it is still the core's
@@ -62,7 +62,8 @@ Three layers, each a published method.
 2. **World table (`worldtable/prep_money.py`, `capital.py`).** EXIOBASE 3.8.2, 2011, product by product,
    with the capital-use matrix for EXIOBASE 3.8.2 (Zenodo 7073276) closed into the inter-industry matrix. Energy is the
    table's "Energy Carrier Net Total" (energy counted where it is used), world 537.8 EJ (about 149,400 billion kWh); the "Energy Inputs from Nature" row (549.6 EJ)
-   is loaded but not used for the chain. Spectral radius 0.861.
+   is loaded but not used for the chain. The "Energy Carrier Supply: Total" row is read once, for the energy content of five imported fuels
+   behind their upstream tails (`dk_world_link.py` line 60). Spectral radius 0.861.
 3. **Danish block and whole chain (`worldtable/dk_*.py`, `basket_full_chain.py`).** Statistics Denmark's
    2023 input-output table (69 industries) with Danish energy accounts, linked to the world table for
    imports, with capital. Each line receives the chain its recipe leaves out, by one of seven declared
@@ -85,7 +86,7 @@ bash model/fullchain/run.sh out_run --with-matrix   # also rebuilds matrix stage
 ```
 
 `run.sh` ends with `tools/check_release.py`, which compares the run with the stored outputs (`out_1210/`)
-to 1e-9 relative and fails if 12,151, 11,449 or 13,688 does not come out. `out_1208/` keeps the outputs of 8 Dec,
+to 1e-9 relative and fails if 12,151, 11,449 or 13,688 does not come out (on the v0.3.2 draft branch: `UBE_REF=out_1219`, see the note at the top). `out_1208/` keeps the outputs of 8 Dec,
 before the rulings.
 `tools/survival_floor.py` prints the survival floor and decent-living split from the same lines and draws.
 
