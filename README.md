@@ -122,3 +122,4 @@ Sourabh Jogalekar, Universal Basic Energy project. sourabhrj26@gmail.com
 - 17 Dec 2026: white paper PDF rebuilt from the corrected source and swapped on /paper/ (site 0016390).
 - 17 Dec 2026: new /questions/ page (ten objections answered, each with white paper page numbers) and a "Questions" link in the footer (site 9bd9282).
 - 17 Dec 2026: Vercel Web Analytics script added to the eight live pages (site 4ed1ccf); cookieless, first-party, no change to content.
+- 19 Dec 2026: white paper revised for UBE beside UBI (summary, sections 1, 4, 12, 15, 18, A7) and swapped on /paper/, both PDF addresses; /questions/ page numbers moved to the 37-page PDF (site bf1c012).
