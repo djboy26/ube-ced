@@ -11,6 +11,8 @@
 - [Calculator](https://universalbasicenergy.org/calculator/): six quick questions, or the full basket with your own amounts; it shows your survival floor and your decent-living total
 - [One kilo of tomatoes](https://universalbasicenergy.org/tomato/): 10.4 kWh for Denmark's mix, 3.4 from Almería, 15.3 from a heated glasshouse, step by step
 - [UBI and UBE](https://universalbasicenergy.org/ube-vs-ubi/): the two side by side, where they differ, where they are the same and how they fit together
+- [Alternatives to universal basic income](https://universalbasicenergy.org/alternatives-to-ubi/): seven proposals compared side by side, with sources and evidence
+- [Basic income and energy prices](https://universalbasicenergy.org/basic-income-and-energy-prices/): what happens to cash floors, pensions and dividends when energy prices jump, and how an energy share sits beside cash
 
 ## White paper
 
