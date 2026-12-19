@@ -9,4 +9,4 @@ steps, kWh/kg: MilkAtDairy 1.094 | CarcassPig 5.565 | CarcassCattle 8.620 | Carc
   F_16 demersal_fish                v5    78.4  recipe    89.4    +11.0  | v5 14.00 kWh/kg
   F_17 pelagic_fish                 v5    36.1  recipe    50.7    +14.6  | v5  3.00 kWh/kg
   F_18 crustaceans_and_shellfish    v5   108.6  recipe   206.6    +98.0  | v5 12.00 kWh/kg
-  nine goods: v5 728.8  recipe 752.3  +23.5 | whole system so far 5944.1 | gap 2.2e-10
+  nine goods: v5 728.8  recipe 752.3  +23.5 | whole system so far 5812.2 | gap 2.2e-10

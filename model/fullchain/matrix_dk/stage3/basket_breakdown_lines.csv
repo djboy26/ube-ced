@@ -2,10 +2,10 @@ line,need,name,kWh,statistic,published,assumed qty,assumed kWh,carried
 TR_01L,Transport,passenger_propulsion_liquid_fuel_component,1309.51,1309.51,0,0,0,0
 HC_02,Healthcare,"healthcare, PROVISIONAL",817.85,817.85,0,0,0,0
 H_01,Heat,space_heating,579.71,0,0,579.71,0,0
-C_01,Home,the home's structure and envelope,462.32,0,0,399.68,62.65,0
 H_02,Heat,domestic_hot_water,455.58,0,0,455.58,0,0
 T_01,Clothing and bedding,clothing,455.42,0,455.42,0,0,0
 F_25,Food,food_retail_and_cold_chain,343.46,231.29,0,0,112.18,0
+C_01,Home,the home's structure and envelope,328.69,0,0,272.37,56.32,0
 F_01,Food,grains_and_cereals,210.38,0,123.81,76.79,9.77,0
 F_03,Food,vegetables_excluding_fresh_tomato,206.73,0,62.34,124.02,20.37,0
 TR_01E,Transport,passenger_propulsion_electric_component,206.69,206.69,0,0,0,0
@@ -36,8 +36,8 @@ F_21,Food,fats_and_oils,41.77,0,23.65,18.12,0,0
 W_02,Water,wastewater_collection_and_treatment,36.74,36.74,0,0,0,0
 F_08,Food,yoghurt_and_fermented_milk,33.85,0,28.35,1.83,3.67,0
 F_02,Food,potatoes,33.79,0,0,0,0,33.79
+C_03,Home,envelope extras of the reference dwelling,32.61,0,10.36,18.49,3.76,0
 F_12,Food,beef,31.83,0,0,31.83,0,0
-C_03,Home,envelope extras of the reference dwelling,30.23,0,12.43,14.79,3.01,0
 T_02,Clothing and bedding,bedding,29.27,0,0,0,0,29.27
 A_02,Home electricity,artificial_lighting,25.91,0,25.91,0,0,0
 F_20,Food,eggs,25.34,0,0,0,0,25.34

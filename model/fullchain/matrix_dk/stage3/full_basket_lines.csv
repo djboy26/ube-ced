@@ -33,7 +33,7 @@ A_02,artificial_lighting,120.00,113.40,-6.60,measured energy route
 A_03,cold_storage,156.80,148.18,-8.62,measured energy route
 A_04,laundry,132.80,125.50,-7.30,measured energy route
 A_05,other_household_electronics,64.00,60.48,-3.52,measured energy route
-C_01,dwelling_structure_and_envelope,520.49,465.92,-54.57,recipe
+C_01,dwelling_structure_and_envelope,520.49,331.00,-189.49,recipe
 C_02,maintenance_fittings_and_furnishings,70.00,70.00,0.00,"kept sum behind a tick (DJ ruling A, 28 Nov)"
 T_01,clothing,132.05,540.81,408.76,recipe
 T_02,bedding,30.00,29.27,-0.73,carried from v5
@@ -56,5 +56,5 @@ CM_05,laptop_in_use,33.60,31.75,-1.85,measured energy route
 CM_06,laptop_embodied,25.00,24.48,-0.52,carried from v5
 H_03,vulnerable_group_plus_2K_uplift,75.47,83.69,8.22,measured energy route
 V_01,ventilation_fan_electricity,77.23,72.98,-4.25,measured energy route
-C_03,reference_envelope_embodied_uplift,76.53,32.96,-43.57,recipe
+C_03,reference_envelope_embodied_uplift,76.53,36.02,-40.51,recipe
 HC_02,healthcare_service_footprint,782.15,817.85,35.69,"input-output, provisional"
