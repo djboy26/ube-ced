@@ -81,6 +81,14 @@ for k in ("A_01", "A_02", "A_03", "A_04", "CM_02", "CM_05"):
     r = S5[f"Electricity -> L_{k}"]; v, lo, hi = float(r["new_value"]), float(r["new_low"]), float(r["new_high"])
     band[k] = [lo / v, hi / v, r["new_status"], band[k][3]]
 
+# v0.3.2 (19 Dec 2026): telecom network, upper end of the recipe band. The central 30 kWh of operating electricity stays: it is the Danish national
+# energy account (30.2) and a Swedish operator inventory (30.0), which agree to 1 %. The operators' own European figure is higher: Lunden, Malmodin,
+# Bergmark and Lovehagen (2022), Sustainability 14(5):2637, ETNO members in Europe 2018, Table 8, overhead included, 28 kWh per mobile subscription
+# and 65 per fixed line; with one fixed line shared by 2.13 persons (ASSUMED) that is 28 + 65 / 2.13 = 58.5 kWh a person, 1.95 times the recipe.
+# The band's upper bound now reaches that figure (it was 1.38). Only the recipe part (45.4 of the line's 334 kWh) is scaled; the purchases-and-capital
+# tail of the line is a count from household spending and is not touched.
+band["CM_01"][1] = max(band["CM_01"][1], (28.0 + 65.0 / 2.13) / 30.0)
+
 # DJ ruling 3, 10 Dec 2026: hot water's recipe band takes the pedigree scheme's default for an assumed quantity, x/÷ 1.27 at 5 and 95 %
 # (was 0.94 to 1.18). PERT bounds solved so that the 5th and 95th percentiles of the draw are 1/1.27 and 1.27 (mode 1, lambda 4).
 band["H_02"] = [0.67053771, 1.45192614, band["H_02"][2], band["H_02"][3]]

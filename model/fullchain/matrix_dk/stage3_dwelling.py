@@ -7,11 +7,15 @@ Inventory: Birgisdottir & Madsen (2017) Bygningers indlejrede energi og miljoepa
            (https://vbn.aau.dk/ws/portalfiles/portal/682589838/SBi_2017-08.pdf): mass and service life of every material.
 Energy per kg: University of Bath Inventory of Carbon and Energy, as printed in Hammond & Jones (2008) Proc. ICE Energy 161(2), Table 2,
            and ICE summary rows; cradle to gate or site, calorific value of timber excluded, fossil feedstock included.
-Reference period 50 years (model v5's choice and the Danish building regulation's). Replacements = ceil(period / life) - 1.
+Reference period 80 years since v0.3.2 (19 Dec 2026; 50 years in v0.3.0 and v0.3.1). 50 years is the Danish building regulation's cut-off for the
+climate declaration (BR18) and model v5's choice; it is a convention, not a service life: the LCAbyg paper (Birgisdottir and Rasmussen 2019, IOP
+Conf. Ser. 290, 012039, p. 3) gives "from 80 to 120 years depending on building type" as the recommended reference study period for building LCA in
+Denmark, and the source report of the inventory below used 120 years. 80 is the low end of that range, so it is the side that keeps more energy
+in the home. Replacements = ceil(period / life) - 1. To rerun another period: UBE_DWELLING_PERIOD=<years> (the scenarios 50, 100, 120 in the notes).
 Not inside: transport to site, the building site itself, demolition and waste treatment.
 Nothing here is fitted to a target.
 """
-import math, sys, json
+import math, os, sys, json
 from pathlib import Path
 import yaml
 from build_stage1 import build, ACCESSED
@@ -172,7 +176,7 @@ laminate 14358.50 30
 equip 98.80 30
 equip 1720 30""")),
 }
-PERIOD = 50
+PERIOD = int(os.environ.get("UBE_DWELLING_PERIOD", "80"))       # years; 50 up to v0.3.1
 REPORT_120 = {"Flats": 13.9, "Terraced": 20.8}     # the report's own PEtot, kWh/m2/yr over 120 years (its Table 8), for a cross-check
 
 
@@ -191,7 +195,7 @@ def kwh_m2_yr(b, period, pick=lambda g: True):
 if __name__ == "__main__":
     v5dir, out = Path(sys.argv[1]), Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
     res = {}
-    print("building     kg/m2  kWh/m2/yr@50  of which first build  assumed-coefficient share  kWh/m2/yr@120  report@120")
+    print("building     kg/m2  kWh/m2/yr@period  of which first build  assumed-coefficient share  kWh/m2/yr@120  report@120")
     for n, b in BUILDINGS.items():
         mass = sum(kg for _, kg, _ in b["rows"]) / b["area"]
         e50 = kwh_m2_yr(b, PERIOD); first = sum(kg * COEF[g][0] / 3.6 for g, kg, _ in b["rows"]) / b["area"] / PERIOD
@@ -202,7 +206,7 @@ if __name__ == "__main__":
         print(f"{n:10s} {mass:7.0f} {e50:10.2f} {first:14.2f} {100 * assumed:18.1f} % {e120:14.2f} {str(REPORT_120.get(n)):>10s}   top: "
               + ", ".join(f"{g} {x:.1f}" for x, g in top))
     mix50 = sum(BUILDINGS[n]["share"] * res[n]["e50"] for n in res)
-    print(f"reference mix (21 % detached, 24 % terraced, 55 % flats): {mix50:.2f} kWh/m2/yr; model v5 uses 22.67")
+    print(f"reference period {PERIOD} years; reference mix (21 % detached, 24 % terraced, 55 % flats): {mix50:.2f} kWh/m2/yr; model v5 uses 22.67 (over 50 years)")
 
     # ---- into the matrix: materials -> building types -> Dwelling -> line C_01 ----------------------------------
     d = build(v5dir, "base")
@@ -233,7 +237,7 @@ if __name__ == "__main__":
                               year=2026, locator="line C_01", accessed=ACCESSED), note="m2 of gross floor area per person; band = net-to-gross 1.10 to 1.25"))
     d["name"] = "Denmark 2023 matrix model, stages 1 to 3a :: base + dwelling recipe"
     d["declaration"]["conventions"] += [
-        dict(name="dwelling_reference_period", value=f"{PERIOD} years", reason="model v5's choice and the Danish building regulation's; the source report used 120 years"),
+        dict(name="dwelling_reference_period", value=f"{PERIOD} years", reason="80 years since v0.3.2: the low end of the 80 to 120 years recommended for Danish building life cycle assessment (Birgisdottir and Rasmussen 2019, p. 3); 50 years (v5, BR18 cut-off) is a regulatory convention; the source report used 120"),
         dict(name="timber_heat_value", value="not counted", reason="the wood's own stored energy is left out, as the materials database does"),
         dict(name="dwelling_boundary", value="materials to factory gate or site, with replacements", reason="site work, transport, demolition and waste are not inside yet")]
     (out / "system_stage3a.yaml").write_text(yaml.safe_dump(d, sort_keys=False, allow_unicode=True, width=220), encoding="utf-8")

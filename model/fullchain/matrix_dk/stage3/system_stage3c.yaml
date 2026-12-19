@@ -50,8 +50,9 @@ declaration:
     value: not applicable in stage 1
     reason: no food goods in this stage
   - name: dwelling_reference_period
-    value: 50 years
-    reason: model v5's choice and the Danish building regulation's; the source report used 120 years
+    value: 80 years
+    reason: '80 years since v0.3.2: the low end of the 80 to 120 years recommended for Danish building life cycle assessment (Birgisdottir and Rasmussen 2019, p. 3); 50 years (v5, BR18 cut-off) is a regulatory convention;
+      the source report used 120'
   - name: timber_heat_value
     value: not counted
     reason: the wood's own stored energy is left out, as the materials database does
@@ -770,181 +771,181 @@ coefficients:
     year: 2017
     locator: pp. 47-53, material tables
     accessed: '2026-11-28'
-  value: 7.296
-  low: 6.2016
-  high: 8.3904
-  note: concrete per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 4.56
+  low: 3.876
+  high: 5.244
+  note: concrete per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_aac
   output: DwellingDetached
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 1.02580267
-  low: 0.87193227
-  high: 1.17967307
-  note: aac per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.76462667
+  low: 0.64993267
+  high: 0.87932067
+  note: aac per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_eps
   output: DwellingDetached
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.14237467
-  low: 0.12101847
-  high: 0.16373087
-  note: eps per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.08958167
+  low: 0.07614442
+  high: 0.10301892
+  note: eps per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_steel
   output: DwellingDetached
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.07306667
-  low: 0.06210667
-  high: 0.08402667
-  note: steel per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.04566667
+  low: 0.03881667
+  high: 0.05251667
+  note: steel per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_gravel
   output: DwellingDetached
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 9.864
-  low: 8.3844
-  high: 11.3436
-  note: gravel per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 6.165
+  low: 5.24025
+  high: 7.08975
+  note: gravel per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_minwool
   output: DwellingDetached
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.27777467
-  low: 0.23610847
-  high: 0.31944087
-  note: minwool per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.1834525
+  low: 0.15593462
+  high: 0.21097037
+  note: minwool per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_brick
   output: DwellingDetached
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 2.0088
-  low: 1.70748
-  high: 2.31012
-  note: brick per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 1.2555
+  low: 1.067175
+  high: 1.443825
+  note: brick per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_mortar
   output: DwellingDetached
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.4224
-  low: 0.35904
-  high: 0.48576
-  note: mortar per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.528
+  low: 0.4488
+  high: 0.6072
+  note: mortar per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_paint
   output: DwellingDetached
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.048
-  low: 0.0408
-  high: 0.0552
-  note: paint per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.045
+  low: 0.03825
+  high: 0.05175
+  note: paint per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_gypsum
   output: DwellingDetached
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.272
-  low: 0.2312
-  high: 0.3128
-  note: gypsum per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.34
+  low: 0.289
+  high: 0.391
+  note: gypsum per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_timber
   output: DwellingDetached
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.392212
-  low: 0.3333802
-  high: 0.4510438
-  note: timber per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.2742275
+  low: 0.23309337
+  high: 0.31536162
+  note: timber per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_claytile
   output: DwellingDetached
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.68
-  low: 0.578
-  high: 0.782
-  note: claytile per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.85
+  low: 0.7225
+  high: 0.9775
+  note: claytile per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_pe
   output: DwellingDetached
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.08452267
-  low: 0.07184427
-  high: 0.09720107
-  note: pe per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.05282667
+  low: 0.04490267
+  high: 0.06075067
+  note: pe per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_rubber
   output: DwellingDetached
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.00453333
-  low: 0.00385333
-  high: 0.00521333
-  note: rubber per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.00566667
+  low: 0.00481667
+  high: 0.00651667
+  note: rubber per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_alu
   output: DwellingDetached
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.012
-  low: 0.0102
-  high: 0.0138
-  note: alu per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.0075
+  low: 0.006375
+  high: 0.008625
+  note: alu per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_glass
   output: DwellingDetached
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.288
-  low: 0.2448
-  high: 0.3312
-  note: glass per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.24
+  low: 0.204
+  high: 0.276
+  note: glass per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_ceramic
   output: DwellingDetached
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.09333333
-  low: 0.07933333
-  high: 0.10733333
-  note: ceramic per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.0875
+  low: 0.074375
+  high: 0.100625
+  note: ceramic per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_adhesive
   output: DwellingDetached
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.03266667
-  low: 0.02776667
-  high: 0.03756667
-  note: adhesive per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.030625
+  low: 0.02603125
+  high: 0.03521875
+  note: adhesive per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_laminate
   output: DwellingDetached
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.17333333
-  low: 0.14733333
-  high: 0.19933333
-  note: laminate per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.1625
+  low: 0.138125
+  high: 0.186875
+  note: laminate per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_equip
   output: DwellingDetached
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.03612533
-  low: 0.03070653
-  high: 0.04154413
-  note: equip per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.0338675
+  low: 0.02878737
+  high: 0.03894762
+  note: equip per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: DwellingFlats
   output: Dwelling
   unit: m2-year/m2-year
@@ -957,145 +958,145 @@ coefficients:
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 17.02754743
-  low: 14.47341531
-  high: 19.58167954
-  note: concrete per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 10.64221714
+  low: 9.04588457
+  high: 12.23854971
+  note: concrete per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_steel
   output: DwellingFlats
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 1.71817671
-  low: 1.46045021
-  high: 1.97590322
-  note: steel per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 1.08200143
+  low: 0.91970121
+  high: 1.24430164
+  note: steel per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_pe
   output: DwellingFlats
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.00063543
-  low: 0.00054011
-  high: 0.00073074
-  note: pe per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.00039714
+  low: 0.00033757
+  high: 0.00045671
+  note: pe per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_eps
   output: DwellingFlats
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.02717114
-  low: 0.02309547
-  high: 0.03124681
-  note: eps per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.01698196
+  low: 0.01443467
+  high: 0.01952926
+  note: eps per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_minwool
   output: DwellingFlats
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.36794471
-  low: 0.31275301
-  high: 0.42313642
-  note: minwool per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.28869214
+  low: 0.24538832
+  high: 0.33199596
+  note: minwool per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_brick
   output: DwellingFlats
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 1.14001714
-  low: 0.96901457
-  high: 1.31101971
-  note: brick per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.71251071
+  low: 0.60563411
+  high: 0.81938732
+  note: brick per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_mortar
   output: DwellingFlats
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.22518857
-  low: 0.19141029
-  high: 0.25896686
-  note: mortar per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.28148571
+  low: 0.23926286
+  high: 0.32370857
+  note: mortar per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_paint
   output: DwellingFlats
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.05674286
-  low: 0.04823143
-  high: 0.06525429
-  note: paint per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.05319643
+  low: 0.04521696
+  high: 0.06117589
+  note: paint per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_gypsum
   output: DwellingFlats
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.22595429
-  low: 0.19206114
-  high: 0.25984743
-  note: gypsum per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.28244286
+  low: 0.24007643
+  high: 0.32480929
+  note: gypsum per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_timber
   output: DwellingFlats
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.14563629
-  low: 0.12379084
-  high: 0.16748173
-  note: timber per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.11050455
+  low: 0.09392887
+  high: 0.12708024
+  note: timber per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_claytile
   output: DwellingFlats
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.00163686
-  low: 0.00139133
-  high: 0.00188239
-  note: claytile per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.00204607
+  low: 0.00173916
+  high: 0.00235298
+  note: claytile per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_alu
   output: DwellingFlats
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.01042714
-  low: 0.00886307
-  high: 0.01199121
-  note: alu per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.00651696
+  low: 0.00553942
+  high: 0.00749451
+  note: alu per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_glass
   output: DwellingFlats
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.25025143
-  low: 0.21271371
-  high: 0.28778914
-  note: glass per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.20854286
+  low: 0.17726143
+  high: 0.23982429
+  note: glass per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_laminate
   output: DwellingFlats
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.18127571
-  low: 0.15408436
-  high: 0.20846707
-  note: laminate per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.16994598
+  low: 0.14445408
+  high: 0.19543788
+  note: laminate per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_ceramic
   output: DwellingFlats
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.09297143
-  low: 0.07902571
-  high: 0.10691714
-  note: ceramic per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.08716071
+  low: 0.07408661
+  high: 0.10023482
+  note: ceramic per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_adhesive
   output: DwellingFlats
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.03254
-  low: 0.027659
-  high: 0.037421
-  note: adhesive per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.03050625
+  low: 0.02593031
+  high: 0.03508219
+  note: adhesive per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: DwellingTerraced
   output: Dwelling
   unit: m2-year/m2-year
@@ -1108,163 +1109,163 @@ coefficients:
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 6.0336876
-  low: 5.12863446
-  high: 6.93874074
-  note: concrete per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 3.77105475
+  low: 3.20539654
+  high: 4.33671296
+  note: concrete per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_aac
   output: DwellingTerraced
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.25631
-  low: 0.2178635
-  high: 0.2947565
-  note: aac per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.2277625
+  low: 0.19359812
+  high: 0.26192687
+  note: aac per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_pe
   output: DwellingTerraced
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.0037426
-  low: 0.00318121
-  high: 0.00430399
-  note: pe per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.00308825
+  low: 0.00262501
+  high: 0.00355149
+  note: pe per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_plywood
   output: DwellingTerraced
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.2323923
-  low: 0.19753345
-  high: 0.26725114
-  note: plywood per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.20736494
+  low: 0.1762602
+  high: 0.23846968
+  note: plywood per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_timber
   output: DwellingTerraced
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 2.0316765
-  low: 1.72692502
-  high: 2.33642797
-  note: timber per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 1.49140203
+  low: 1.26769173
+  high: 1.71511234
+  note: timber per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_eps
   output: DwellingTerraced
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.0328005
-  low: 0.02788043
-  high: 0.03772057
-  note: eps per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.02050031
+  low: 0.01742527
+  high: 0.02357536
+  note: eps per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_cellulose
   output: DwellingTerraced
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.11895525
-  low: 0.10111196
-  high: 0.13679854
-  note: cellulose per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.14176828
+  low: 0.12050304
+  high: 0.16303352
+  note: cellulose per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_alu
   output: DwellingTerraced
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.0013922
-  low: 0.00118337
-  high: 0.00160103
-  note: alu per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.00174025
+  low: 0.00147921
+  high: 0.00200129
+  note: alu per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_gypsum
   output: DwellingTerraced
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.0922
-  low: 0.07837
-  high: 0.10603
-  note: gypsum per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.11525
+  low: 0.0979625
+  high: 0.1325375
+  note: gypsum per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_ceramic
   output: DwellingTerraced
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.11976
-  low: 0.101796
-  high: 0.137724
-  note: ceramic per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.112275
+  low: 0.09543375
+  high: 0.12911625
+  note: ceramic per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_adhesive
   output: DwellingTerraced
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.0227544
-  low: 0.01934124
-  high: 0.02616756
-  note: adhesive per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.02133225
+  low: 0.01813241
+  high: 0.02453209
+  note: adhesive per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_laminate
   output: DwellingTerraced
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.2794025
-  low: 0.23749212
-  high: 0.32131287
-  note: laminate per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.23950469
+  low: 0.20357898
+  high: 0.27543039
+  note: laminate per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_minwool
   output: DwellingTerraced
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.1245891
-  low: 0.10590073
-  high: 0.14327746
-  note: minwool per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.07786819
+  low: 0.06618796
+  high: 0.08954842
+  note: minwool per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_cembonded
   output: DwellingTerraced
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.4110467
-  low: 0.3493897
-  high: 0.4727037
-  note: cembonded per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.25690419
+  low: 0.21836856
+  high: 0.29543982
+  note: cembonded per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_steel
   output: DwellingTerraced
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.057055
-  low: 0.04849675
-  high: 0.06561325
-  note: steel per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.04662188
+  low: 0.03962859
+  high: 0.05361516
+  note: steel per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_bitumen
   output: DwellingTerraced
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.112344
-  low: 0.0954924
-  high: 0.1291956
-  note: bitumen per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.070215
+  low: 0.05968275
+  high: 0.08074725
+  note: bitumen per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_glass
   output: DwellingTerraced
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.2577
-  low: 0.219045
-  high: 0.296355
-  note: glass per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.21475
+  low: 0.1825375
+  high: 0.2469625
+  note: glass per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: M_equip
   output: DwellingTerraced
   unit: kg/m2-year
   status: DATABASE
   source: *id002
-  value: 0.018188
-  low: 0.0154598
-  high: 0.0209162
-  note: equip per m2 and year over 50 years, replacements by service life included; band +/-15 % assumed
+  value: 0.01705125
+  low: 0.01449356
+  high: 0.01960894
+  note: equip per m2 and year over 80 years, replacements by service life included; band +/-15 % assumed
 - input: L_C_01
   output: PersonYear
   unit: line-year/person-year
@@ -1299,33 +1300,33 @@ coefficients:
     year: 2017
     locator: pp. 47-53, material tables
     accessed: '2026-11-28'
-  value: 0.12998314
-  low: 0.10398651
-  high: 0.16897809
-  note: 'third pane: 0.217 m2 of window per m2 of floor (reference mix) x 10 kg x 3 panes in 50 years; heavier frames not counted'
+  value: 0.10831929
+  low: 0.08665543
+  high: 0.14081507
+  note: 'third pane: 0.217 m2 of window per m2 of floor (reference mix) x 10 kg x 4 panes in 80 years; heavier frames not counted'
 - input: M_equip
   output: EnvelopeExtras
   unit: kg/m2-year
   status: ASSUMED
-  value: 0.01934413
-  low: 0.00967206
-  high: 0.03868825
+  value: 0.02418016
+  low: 0.01209008
+  high: 0.04836031
   note: 'heat-recovery unit for the flats only (the other two homes have one in line C_01): 43 kg, one per dwelling of 2.13 people, 25-year life'
 - input: M_steel
   output: EnvelopeExtras
   unit: kg/m2-year
   status: ASSUMED
-  value: 0.03
-  low: 0.015
-  high: 0.06
+  value: 0.0375
+  low: 0.01875
+  high: 0.075
   note: ventilation ducts, 1.5 kg of galvanised steel per m2 of floor (0.8 to 3), no source; 50-year life
 - input: M_alu
   output: EnvelopeExtras
   unit: kg/m2-year
   status: ASSUMED
-  value: 0.01299831
+  value: 0.01624789
   low: 0.0
-  high: 0.02599663
+  high: 0.03249579
   note: solar shading, 1.5 kg of aluminium per m2 of window, no source; 25-year life
 - input: L_C_03
   output: PersonYear
