@@ -125,3 +125,4 @@ Sourabh Jogalekar, Universal Basic Energy project. sourabhrj26@gmail.com
 - 19 Dec 2026: white paper revised for UBE beside UBI (summary, sections 1, 4, 12, 15, 18, A7) and swapped on /paper/, both PDF addresses; /questions/ page numbers moved to the 37-page PDF (site bf1c012).
 - 19 Dec 2026: /ube-vs-ubi/ reworked as "UBI and UBE" (how the two fit together, each warning paired with what an energy share changes), the home UBI and UBE block and the top-bar label to match (site f740bf1).
 - 19 Dec 2026: one address per page: internal links drop "index.html" (site f09f657), and vercel.json sends /x/index.html and /x to /x/ with a permanent redirect.
+- 19 Dec 2026: new pages /alternatives-to-ubi/ and /basic-income-and-energy-prices/ (Gemini briefs 002 and 016, checked), linked from home (site 0b86740).
