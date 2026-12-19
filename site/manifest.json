@@ -19,14 +19,14 @@
   "index.html": "792af0e39090b6fb37fe2541e09fb5933c47a0a203aae6b21abcb2772d6c1f8f",
   "llms.txt": "5c8e2b489e242cb12735cce52579c5c5db4b4422d4ed13ca8a16a46f2d5f346b",
   "og.jpg": "66c9ca18525395c0646698b69f84b6a72f5aeed75fa40ac44fb6c1244a040118",
-  "paper/index.html": "e15554e6c6b2d2b25e350501928d33df6e4029066cf5e05c09b53dd309a97816",
+  "paper/index.html": "4b24b1b291cacebd81a6183e9230944c9bf70803e987c59fd9cc6d7223e19308",
   "paper/ube-white-paper-v1.pdf": "c431e2a18f3c5de0c42aaf691c5205cc978ab70948978c0350640ee88c2ba8c2",
-  "paper/ube-white-paper-v2-draft.pdf": "3b5581573bb93d9f7c5a18acb97b0d4e450604d988c5f82cc027cae96b6c3c88",
-  "paper/universal-basic-energy-white-paper.pdf": "3b5581573bb93d9f7c5a18acb97b0d4e450604d988c5f82cc027cae96b6c3c88",
-  "questions/index.html": "eb0a2721e475ff55826306433c06263c0009299f9c3cd8d361dd973e26e7aea6",
+  "paper/ube-white-paper-v2-draft.pdf": "61aa36b28f13de5446cc19245ac5d0f192fc5cf113759c7350e798deaf5d9a51",
+  "paper/universal-basic-energy-white-paper.pdf": "61aa36b28f13de5446cc19245ac5d0f192fc5cf113759c7350e798deaf5d9a51",
+  "questions/index.html": "cef9b511d515736d08d070fc69285c306972a8149feaff01b6ca8ae02ac71df8",
   "robots.txt": "a6e74fb544b280d471a5a58cf9047b450a31244d3904ca64ff8d22af5e57127b",
   "site.css": "5c355bb269ff01e55e5b6ecce2a832061a32e7777f5ed85d1efee9f37e5a0ff7",
-  "sitemap.xml": "27523418a9de8a1796a655e951eb4d6b4de801c75fe99866dfc5855a12925d19",
+  "sitemap.xml": "08dd4944dc19b1207e7347a705671b1125dd4b82ccae3491cffb02b417d43b6b",
   "sky.js": "3af1f939337e4595b29b9f4dfc7f39b4e1f0405d4b4b8b67cdbb4f8930f9c7f6",
   "stars.csv": "0e86c3e45779e12ca9efc9b3196f0030b03a54f4a7fe0135da90853c111a9e5e",
   "sun/1080/index.json": "0eec427317d7635359708e3d7ba98f427bbf9dff10d520b0be948bbfda4eac36",
@@ -44,5 +44,5 @@
   "sun/sun.json": "5eeefc19ce887b3f022bfce95e2b2288efa3b31b13920c05ed8c063fb1a5a424",
   "tomato/index.html": "9e80036862da7ca8ff6f11f9986934062af1713fb45304dc693db42f96adcb9e",
   "ube-vs-ubi/index.html": "9d03e05959c9a25f1b881a396dddcd06dc37df94252732eff7ec7b7a7255d73c",
-  "what-is-universal-basic-energy/index.html": "a86bdffcc1de1f160da9f67e682a123eaadc760b9e58cb602835d549069e59ef"
+  "what-is-universal-basic-energy/index.html": "0e0b6ae946b90345db16ecbec9d9389ee373bfa73a6a5470cf3a2e3e4b8d63a8"
 }
