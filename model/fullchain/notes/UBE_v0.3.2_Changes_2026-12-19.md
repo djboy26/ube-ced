@@ -1,6 +1,6 @@
 # Model v0.3.2, changes on the branch and the lines left as they are (19 Dec 2026)
 
-Status: DRAFT on branch `claude/project-thread-wfi8aw`. Nothing is merged, tagged, released or published. DJ ruled the reference period of the home on 19 Dec 2026 (13:35 UTC, decision card): 80 years, as drafted. The telecom band still waits for his ruling, and nothing is merged until he says so. An independent check in a separate session (branch and inputs only, not this reasoning) re-ran the model from the raw inputs and got the same figures as section 1; its small corrections to these notes and the README are applied.
+Status: DRAFT on branch `claude/project-thread-wfi8aw`. Nothing is merged, tagged, released or published. DJ ruled the reference period of the home on 19 Dec 2026 (13:35 UTC, decision card): 80 years, as drafted. He kept the wider telecom band the same day (13:58 UTC, decision card). Nothing is merged until he says so. An independent check in a separate session (branch and inputs only, not this reasoning) re-ran the model from the raw inputs and got the same figures as section 1; its small corrections to these notes and the README are applied.
 Scope: the open lines of brief 027 (items A1 to A5) and the README line on the energy row. No figure was fitted to a target. A line with no source for a change is left as it is and listed as UNVERIFIED.
 
 ## 1. Result
@@ -31,7 +31,7 @@ The stored outputs of the draft are in `out_1219/`. `UBE_REF=out_1219 bash model
 ## 2. What changed
 
 1. **Reference period of the home, 50 to 80 years (`matrix_dk/stage3_dwelling.py`; ruled 80 years by DJ, section 3).** The matrix stages 3 to 4 were rebuilt at 80 years and stage 5 and the rest re-run. `UBE_DWELLING_PERIOD=<years>` reruns another period; `tools/period_scenarios.py` gives the central figure for other periods in about two minutes. The script's convention text calls the 50 years the BR18 cut-off; the source read for the 50-year cut-off is the Realdania report below, and BR18 itself was not opened.
-2. **Telecom network CM_01, upper end of the recipe band (`worldtable/basket_intervals.py`; one choice for DJ, section 4).** The central value is unchanged (334.03 kWh whole chain).
+2. **Telecom network CM_01, upper end of the recipe band (`worldtable/basket_intervals.py`; kept by DJ, section 4).** The central value is unchanged (334.03 kWh whole chain).
 3. **README, line 62.** The README named the "Energy Inputs from Nature" row (about 152,700 billion kWh). The code reads "Energy Carrier Net Total" in `capital.py` line 30, `dk_world_link.py` line 11 and `money_test.py` line 43 (about 149,400 billion kWh, energy counted where it is used; the 1 Dec step-2 note lists it under that name). Both rows are loaded by `prep_money.py`. The net total drives the chain; the "Energy Carrier Supply: Total" row is read once, in `dk_world_link.py` line 60, for the energy content of five imported fuels behind their upstream tails. The README now says both. The spectral radius 0.861 belongs to the matrix with capital and was left. Whether the Origin axis of the sovereignty index should use the net total or the nature row is a separate question for that design.
 4. **`tools/check_release.py` and `run.sh`** take a stored folder (default `out_1210`), so a v0.3.2 run can be checked against `out_1219`.
 
@@ -66,7 +66,7 @@ Findings behind the table:
 - Only the 80-year case has a full 20,000-draw range. A rerun at 100 or 120 years takes about 20 minutes (stage 4 alone is about 19 minutes).
 - The v5 band on C_01 (0.602 to 1.739 of the recipe) is a band on the material energy per m², left as it was. The period is a stated choice and is held at its central value in the draws. It is not listed under `conventions` in the interval output, where the three scope choices of 10 Dec are; listing it needs a re-run.
 
-## 4. Choice for DJ: telecom network CM_01
+## 4. Telecom network CM_01: wider band kept by DJ, 19 Dec 2026
 
 - Central 30 kWh of operating electricity stays. Two independent routes agree to 1 % (the Danish national energy account, 30.2, and a Swedish operator inventory, 30.0).
 - The operators' own European figure is higher. Lundén, Malmodin, Bergmark and Lövehagen (2022), Sustainability 14(5), 2637, ETNO members in Europe 2018, Table 8, overhead included: 28 kWh per mobile subscription and 65 per fixed line. With one fixed line shared by 2.13 persons (assumed) that is 28 + 65 ÷ 2.13 = 58.5 kWh a person, 1.95 times the recipe. The paper's source table reads the same.
@@ -92,7 +92,7 @@ Findings behind the table:
 Source of the figures in sections 1 and 3: `out_1219/` (this draft) and `out_1210/` (v0.3.1), the dwelling-only range in section 1 from a second interval run with the telecom line switched off (not stored), and the period table from `tools/period_scenarios.py`.
 
 
-- That the 80-year choice is the right central value. It is a convention inside a sourced range. DJ rules.
+- That the 80-year choice is the right central value. It is a convention inside a sourced range, ruled by DJ on 19 Dec 2026.
 - That the telecom tail (286.5 kWh), the waste and wastewater tail (288.4 kWh) or provisional healthcare (1,855 kWh) are right. They are counts from household spending and the world table cannot test them.
 - Ranges for periods other than 80 years.
 - The sovereignty-index design: a separate piece of work, not touched.

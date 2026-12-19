@@ -5,7 +5,7 @@ chain behind it: the goods and services themselves, the industries that make and
 capital those industries wear out. Published in release v0.3.0 of `ube-ced`; v0.3.1 adds DJ's uncertainty
 rulings of 10 Dec 2026 (`out_1210/RULINGS_2026-12-10.md`), which change the ranges and leave every central value as it was.
 
-> Draft on branch `claude/project-thread-wfi8aw`, not released: the figures below are v0.3.1's. The v0.3.2 draft (reference period of the home 80 years, telecom band) is described in `notes/UBE_v0.3.2_Changes_2026-12-19.md` and stored in `out_1219/`. On this branch the stored matrix stages are the 80-year ones, so `run.sh` gives 11,869.86 and must be checked with `UBE_REF=out_1219 bash model/fullchain/run.sh`; without it the check against `out_1210/` fails, as it should. Remove this note when DJ rules.
+> Draft on branch `claude/project-thread-wfi8aw`, not released: the figures below are v0.3.1's. The v0.3.2 draft (reference period of the home 80 years, telecom band) is described in `notes/UBE_v0.3.2_Changes_2026-12-19.md` and stored in `out_1219/`. On this branch the stored matrix stages are the 80-year ones, so `run.sh` gives 11,869.86 and must be checked with `UBE_REF=out_1219 bash model/fullchain/run.sh`; without it the check against `out_1210/` fails, as it should. Remove this note when the draft is merged.
 
 This model replaces model v5 (`../wave4/ube_model_v5/`, 6,761 kWh) as the source of the project's figures.
 v5 stays in the repository unchanged: it counts each good's own recipe only, and it is still the core's
