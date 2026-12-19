@@ -127,3 +127,4 @@ Sourabh Jogalekar, Universal Basic Energy project. sourabhrj26@gmail.com
 - 19 Dec 2026: one address per page: internal links drop "index.html" (site f09f657), and vercel.json sends /x/index.html and /x to /x/ with a permanent redirect.
 - 19 Dec 2026: new pages /alternatives-to-ubi/ and /basic-income-and-energy-prices/ (Gemini briefs 002 and 016, checked), linked from home (site 0b86740).
 - 19 Dec 2026: last UBE-beside-UBI lines on the what-is and Questions pages; district heating counts in the white paper and on what-is updated from Dansk Fjernvarme (site 3e929db).
+- 19 Dec 2026: six Questions answers corrected after an outside check (upkeep provisions, method error, electrification, dilution, energy price spikes, land rent and housing); one wording for the definition (site 1e199af).
