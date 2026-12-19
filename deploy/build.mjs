@@ -8,8 +8,8 @@ import { createHash } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
-const COMMIT = '3e929db899bfd4a85edf137866222a09ab6f804f';
-const MANIFEST = '5389237b1071bd253f28fd97289db983966279c0b4557f829b0a775b6d3c205b';
+const COMMIT = '1e199af9fd0a68c80b39928df0a31e13b67ffd4c';
+const MANIFEST = 'b3ffe0ae2fcf506882cd10802d2cf24d8c68651c387d49c255aca10672fd57d6';
 const base = `https://raw.githubusercontent.com/djboy26/ube-ced/${COMMIT}/site/`;
 console.log('commit', COMMIT, '| VERCEL_ENV =', process.env.VERCEL_ENV);
 
