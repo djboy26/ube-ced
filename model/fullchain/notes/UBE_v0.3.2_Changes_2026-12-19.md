@@ -1,6 +1,6 @@
 # Model v0.3.2, changes on the branch and the lines left as they are (19 Dec 2026)
 
-Status: DRAFT on branch `claude/project-thread-wfi8aw`. Nothing is merged, tagged, released or published. Two choices wait for DJ's ruling (the reference period of the home, and the telecom band).
+Status: DRAFT on branch `claude/project-thread-wfi8aw`. Nothing is merged, tagged, released or published. DJ ruled the reference period of the home on 19 Dec 2026 (13:35 UTC, decision card): 80 years, as drafted. The telecom band still waits for his ruling, and nothing is merged until he says so.
 Scope: the open lines of brief 027 (items A1 to A5) and the README line on the energy row. No figure was fitted to a target. A line with no source for a change is left as it is and listed as UNVERIFIED.
 
 ## 1. Result
@@ -35,7 +35,7 @@ The stored outputs of the draft are in `out_1219/`. `UBE_REF=out_1219 bash model
 3. **README, line 62.** The README named the "Energy Inputs from Nature" row (about 152,700 billion kWh). The code reads "Energy Carrier Net Total" in `capital.py` line 30, `dk_world_link.py` line 11 and `money_test.py` line 43 (about 149,400 billion kWh, energy counted where it is used; the 1 Dec step-2 note lists it under that name). Both rows are loaded by `prep_money.py`; only the net total drives the chain. The README now says so. The spectral radius 0.861 belongs to the matrix with capital and was left. Whether the Origin axis of the sovereignty index should use the net total or the nature row is a separate question for that design.
 4. **`tools/check_release.py` and `run.sh`** take a stored folder (default `out_1210`), so a v0.3.2 run can be checked against `out_1219`.
 
-## 3. Choice for DJ: the reference period of the home (lines C_01 and C_03)
+## 3. Reference period of the home (lines C_01 and C_03): ruled 80 years by DJ, 19 Dec 2026
 
 The recipe is a stock of Danish material inventories (SBi 2017:08, Bilag 1) with replacements by service life, spread over a reference period. Replacements = ceil(period / life) − 1, so the first build of a long-lived part is charged in full to the period, with no credit for the years it stands after the period.
 
