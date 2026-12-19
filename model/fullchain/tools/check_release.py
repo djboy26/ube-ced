@@ -1,9 +1,9 @@
-# Compares a run's outputs with the stored outputs (out_1210/: the 8 Dec 2026 model with DJ's uncertainty rulings of 10 Dec, v0.3.1; out_1219/: v0.3.2
-# on the branch, 19 Dec 2026) and the published figures.
-# Usage: python3 -I check_release.py <out folder of run.sh> [stored folder, default out_1210]
+# Compares a run's outputs with the stored outputs (out_1210/: the 8 Dec 2026 model with DJ's uncertainty rulings of 10 Dec, v0.3.1; out_1219/: v0.3.2,
+# 19 Dec 2026) and the published figures.
+# Usage: python3 -I check_release.py <out folder of run.sh> [stored folder, default out_1219]
 import csv, json, os, sys
 
-F = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); out = sys.argv[1]; REF = sys.argv[2] if len(sys.argv) > 2 else "out_1210"
+F = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); out = sys.argv[1]; REF = sys.argv[2] if len(sys.argv) > 2 else "out_1219"
 REF_B = F + "/" + REF + "/basket/"; REF_I = F + "/" + REF + "/intervals/"
 TOL = 1e-9   # relative; the 10 Dec rerun on a second machine agreed to 1e-13
 bad = []
