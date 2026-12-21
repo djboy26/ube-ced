@@ -131,3 +131,4 @@ Sourabh Jogalekar, Universal Basic Energy project. sourabhrj26@gmail.com
 - 19 Dec 2026: six Questions answers corrected after an outside check (upkeep provisions, method error, electrification, dilution, energy price spikes, land rent and housing); one wording for the definition (site 1e199af).
 - 19 Dec 2026: shorter answers on the Questions page, about 900 words in place of 1,540; the upkeep answer now uses Middelgrunden's 2025 annual report (site c327a74).
 - 20 Dec 2026: the site and white paper carry model v0.3.2 (about 11,200 to 13,400 kWh a year, DOI 10.5281/zenodo.25420002), the share image shows the new range, and the cash-trial evidence cites the published QJE article (Vivalt et al. 2026) (site 643ac28).
+- 21 Dec 2026: "energy share" wording on the /paper/ table and body lines and on the Middelgrunden line of /what-is-universal-basic-energy/ (site 3a70351).
