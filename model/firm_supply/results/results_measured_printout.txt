@@ -1,0 +1,26 @@
+measured yield by year
+ HourUTC   2016   2017   2018   2019   2020   2021   2022   2023   2024   2025   2026
+on       0.240  0.271  0.241  0.258  0.247  0.210  0.249  0.258  0.254  0.230  0.234
+of       0.417  0.467  0.399  0.416  0.409  0.388  0.433  0.422  0.426  0.400  0.392
+pv       0.108  0.105  0.114  0.109  0.113  0.118  0.129  0.126  0.116  0.114  0.127
+hours filled by interpolation in the heat file: 7
+heat profile, 2016-2018, the two sources: daily correlation 0.992; COP scaled by 0.999
+
+=== heat after 2022 taken from 2010 ; need TWh a year 17.01
+lean: generation/need 1.48, hydrogen store 4397 GWh (741 kWh a person), refills False, need met from hydrogen 8.6 %, turbine 3.27 GW
+   battery alone 103 kWh a person; worst 7 days short 48.2 kWh a person, week to 2024-11-12
+    2024/25 4397 GWh on 2025-04-27; 2025/26 4156 GWh on 2026-03-23; 2020/21 3957 GWh on 2021-03-10; 2026/27 3941 GWh on 2026-07-01; 2018/19 3869 GWh on 2019-03-02
+full energy share: generation/need 3.54, hydrogen store 400 GWh (67 kWh a person), refills True, need met from hydrogen 2.2 %, turbine 1.89 GW
+   battery alone 29 kWh a person; worst 7 days short 31.3 kWh a person, week to 2024-11-11
+    2024/25 400 GWh on 2024-11-12; 2020/21 258 GWh on 2021-02-02; 2025/26 220 GWh on 2025-11-10; 2015/16 180 GWh on 2016-03-19; 2021/22 117 GWh on 2022-03-08
+
+=== heat after 2022 taken from 2012 ; need TWh a year 16.77
+lean: generation/need 1.50, hydrogen store 2943 GWh (496 kWh a person), refills False, need met from hydrogen 8.6 %, turbine 3.27 GW
+   battery alone 103 kWh a person; worst 7 days short 44.6 kWh a person, week to 2024-11-11
+    2020/21 2943 GWh on 2021-03-10; 2018/19 2854 GWh on 2019-03-02; 2021/22 2791 GWh on 2021-12-29; 2017/18 2771 GWh on 2018-03-27; 2016/17 2719 GWh on 2017-02-18
+full energy share: generation/need 3.59, hydrogen store 393 GWh (66 kWh a person), refills True, need met from hydrogen 2.2 %, turbine 1.88 GW
+   battery alone 28 kWh a person; worst 7 days short 27.9 kWh a person, week to 2024-11-11
+    2024/25 393 GWh on 2024-11-12; 2020/21 258 GWh on 2021-02-02; 2025/26 212 GWh on 2025-11-10; 2015/16 180 GWh on 2016-03-19; 2021/22 117 GWh on 2022-03-08
+onshore 2016-2018: model yield 0.301, measured 0.251, daily correlation 0.894
+offshore 2016-2018: model yield 0.498, measured 0.428, daily correlation 0.837
+solar 2016-2018: model yield 0.113, measured 0.109, daily correlation 0.919

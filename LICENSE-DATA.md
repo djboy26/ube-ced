@@ -17,6 +17,7 @@ Its stored results and every table it writes (CSV, JSON, YAML and logs under `mo
 adaptations of that database and are licensed under the Creative Commons Attribution-ShareAlike 4.0
 International License (SPDX: CC-BY-SA-4.0), https://creativecommons.org/licenses/by-sa/4.0/legalcode.
 The Markdown notes and documents under `model/fullchain/` stay CC BY 4.0; the code stays MIT.
+The same licence, CC BY-SA 4.0, holds for `model/firm_supply/demand_inputs_*.json`, which are read out of that model.
 Neither EXIOBASE nor the capital-use matrix is redistributed here.
 
 Attribution: Stadler, K. et al. (2018). EXIOBASE 3. Journal of Industrial Ecology 22(3), 502-515.

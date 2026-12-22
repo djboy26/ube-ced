@@ -1,0 +1,35 @@
+kWh a person; 0 unserved hours in every row
+lean fleet, base                                           hydrogen  283.6   battery only   66.1
+   = 1683.4 GWh hydrogen (author 1683.399)
+FULL FLEET, base                                           hydrogen   88.2   battery only   29.4
+   = 523.5 GWh hydrogen (author 523.523)
+need x0.9                                                  hydrogen   72.3   battery only   24.7
+need x1.1                                                  hydrogen  104.6   battery only   35.7
+need x1.2                                                  hydrogen  121.6   battery only   42.8
+count 11196, fleet scaled, need kept (author's way)        hydrogen   92.1   battery only   31.5
+count 11196, fleet and need scaled                         hydrogen   82.8   battery only   27.8
+count 13356, fleet scaled, need kept (author's way)        hydrogen   80.3   battery only   27.0
+count 13356, fleet and need scaled                         hydrogen  100.1   battery only   33.0
+2024 yields, need x1.0                                     hydrogen   99.0   battery only   35.2
+2024 yields, need x1.1                                     hydrogen  116.6   battery only   43.6
+2024 yields, need x1.2                                     hydrogen  141.8   battery only   52.0
+10 % of the fleet always out                               hydrogen   95.2   battery only   33.0
+no pit heat stores                                         hydrogen  167.4   battery only   43.1
+heat pump efficiency x0.8                                  hydrogen   88.9   battery only   30.3
+battery 0.92 each way                                      hydrogen   88.6   battery only   31.1
+pit loses heat four times as fast                          hydrogen   88.2   battery only   29.4
+vehicles need 45 % of the diesel energy, not 33 %          hydrogen   97.3   battery only   32.9
+Danish industry and shop fuel x1.5                         hydrogen  110.4   battery only   37.8
+second weather dataset, own yields, need x1.0              hydrogen   95.6   battery only   38.5
+second weather dataset, own yields, need x1.1              hydrogen  112.9   battery only   46.6
+
+worst 7 days, full fleet: net shortfall 40.6 kWh a person (the note's 43 leaves out the hours with surplus)
+primary energy used inside Denmark 5062, so abroad 6808 kWh a person = 40.4 TWh
+full fleet makes 11840 kWh a person at the model's 2030 yields, 10216 at 2024 yields
+
+measured output, 2016 to 11 December 2026; 36 % of the hours have borrowed heat
+each of the 37 heat years in turn for 2023 to 2026: hydrogen 63.9 to 69.5, battery only 26.9 to 30.0
+measured, cold heat year 2010, need x1.1                   hydrogen   80.7   battery only   34.8
+measured, cold heat year 2010, need x1.2                   hydrogen  117.9   battery only   40.8
+measured, cold heat year 2010, need x1.3                   hydrogen  254.7   battery only   46.9
+full fleet's yearly output at measured yields, kWh a person: 2016 9900, 2017 10727, 2018 9916, 2019 10221, 2020 10092, 2021 9384, 2022 10691, 2023 10678, 2024 10428, 2025 9722; mean 10176

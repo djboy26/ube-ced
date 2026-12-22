@@ -1,0 +1,62 @@
+                                           design  need_TWh  generation_TWh  ratio  hydrogen_store_GWh  store_kWh_per_person  turbine_GW  hydrogen_power_TWh  share_of_need_pct  surplus_TWh  store_refills
+0                                       reference    16.882          29.281  1.734            1683.399               283.639       2.007               1.094              6.482        9.007           True
+1                         full energy share fleet    16.882          70.273  4.163             523.523                88.210       1.984               0.291              1.725       52.247           True
+2                    reference, no pit heat store    16.882          29.281  1.734            7218.419              1216.246       4.238               1.809             10.717        7.046           True
+3                   full fleet, no pit heat store    16.882          70.273  4.163             993.439               167.387       3.981               0.544              3.225       51.763           True
+4          reference, combined cycle turbine 58 %    16.882          29.281  1.734            1012.504               170.599       2.007               1.094              6.482       10.266           True
+5                            reference, need x0.9    15.194          29.281  1.927            1160.795               195.585       1.805               0.804              5.289       11.489           True
+6                           full fleet, need x0.9    15.194          70.273  4.625             428.933                72.272       1.782               0.207              1.361       54.170           True
+7                            reference, need x1.1    18.570          29.281  1.577            3586.205               604.247       3.382               1.450              7.810        6.347           True
+8                           full fleet, need x1.1    18.570          70.273  3.784             621.055               104.643       2.187               0.391              2.107       50.287           True
+9                            reference, need x1.2    20.258          29.281  1.445           75116.167             12656.473       5.293               1.921              9.482        4.968          False
+10                          full fleet, need x1.2    20.258          70.273  3.469             721.680               121.597       2.389               0.509              2.510       48.290           True
+11   full fleet, low end of the count (11196 kWh)    16.882          66.283  3.926             546.672                92.110       1.986               0.318              1.885       48.180           True
+12  full fleet, high end of the count (13356 kWh)    16.882          79.071  4.684             476.636                80.309       1.979               0.243              1.439       61.182           True
+   days  shortfall_kWh_per_person  need_kWh_per_person        ends
+0     3                      26.6                 31.9  1996-02-02
+1     7                      54.7                 64.8  2007-12-19
+2    14                      88.1                128.6  2007-12-23
+3    28                      81.1                305.8  1985-03-03
+reference gas fuel TWh a year: mean 2.67, highest 3.68 in 1985
+full fleet gas fuel TWh a year: mean 0.71, highest 1.18 in 1996
+    turbines_4MW                  yield_  pit_m3  battery_MWh  import_kWh_per_person_year  import_worst_year  import_worst_week_kWh_per_person   week_ends  imported_pct
+0              2        2030 fleet yield   14200          2.0                        33.5               56.4                               8.5  1982-02-26           4.2
+1              2        2030 fleet yield   14200        216.0                         0.0                0.0                               0.0  1982-01-07           0.0
+2              2        2030 fleet yield   28400          2.0                        33.5               56.1                               8.5  1982-02-26           4.2
+3              2        2030 fleet yield   28400        216.0                         0.0                0.0                               0.0  1982-01-07           0.0
+4              2  yield measured in 2024   14200          2.0                        42.9               78.2                              19.4  1997-01-11           5.4
+5              2  yield measured in 2024   14200        216.0                         0.2                5.7                               4.0  1985-03-18           0.0
+6              2  yield measured in 2024   28400          2.0                        42.1               67.0                               9.1  1982-02-26           5.3
+7              2  yield measured in 2024   28400        216.0                         0.0                0.0                               0.0  1982-01-07           0.0
+8              3        2030 fleet yield   14200          2.0                        21.0               38.9                               7.2  2007-12-19           2.6
+9              3        2030 fleet yield   14200        216.0                         0.0                0.0                               0.0  1982-01-07           0.0
+10             3        2030 fleet yield   28400          2.0                        21.1               38.9                               7.2  2007-12-19           2.7
+11             3        2030 fleet yield   28400        216.0                         0.0                0.0                               0.0  1982-01-07           0.0
+12             3  yield measured in 2024   14200          2.0                        26.9               47.4                               7.9  1982-02-26           3.4
+13             3  yield measured in 2024   14200        216.0                         0.0                0.0                               0.0  1982-01-07           0.0
+14             3  yield measured in 2024   28400          2.0                        26.9               47.4                               7.9  1982-02-26           3.4
+15             3  yield measured in 2024   28400        216.0                         0.0                0.0                               0.0  1982-01-07           0.0
+    mean_yield  turbines_4MW  pit_m3  battery_MWh  import_kWh_per_person_year  import_worst_year  import_worst_week_kWh_per_person   week_ends  years_with_import  hours_at_zero_pct
+0         0.31             2   14200          2.0                       97.07             144.09                             25.22  1997-01-11                 37              12.76
+1         0.31             2   14200        216.0                        1.00              11.32                             11.32  2003-02-28                  4              12.76
+2         0.31             2   28400          2.0                       95.06             124.93                             11.56  1982-02-26                 37              12.76
+3         0.31             2   28400        216.0                        0.16               3.80                              3.80  2008-05-27                  2              12.76
+4         0.31             3   14200          2.0                       80.65             110.56                             12.35  1997-01-11                 37              12.76
+5         0.31             3   14200        216.0                        0.05               1.85                              1.85  2003-02-28                  1              12.76
+6         0.31             3   28400          2.0                       80.53             109.88                             11.26  1982-02-26                 37              12.76
+7         0.31             3   28400        216.0                        0.00               0.00                              0.00  1982-01-07                  0              12.76
+8         0.25             2   14200          2.0                      121.46             191.68                             27.87  1985-02-22                 37              15.28
+9         0.25             2   14200        216.0                        4.82              51.62                             22.73  1997-01-11                 13              15.28
+10        0.25             2   28400          2.0                      115.22             157.69                             13.62  1985-03-12                 37              15.28
+11        0.25             2   28400        216.0                        1.14              18.56                             12.27  1985-03-18                  5              15.28
+12        0.25             3   14200          2.0                       99.17             141.53                             24.86  1997-01-11                 37              15.28
+13        0.25             3   14200        216.0                        0.53               9.48                              9.48  2003-02-28                  3              15.28
+14        0.25             3   28400          2.0                       97.81             128.56                             11.62  1982-02-26                 37              15.28
+15        0.25             3   28400        216.0                        0.08               1.74                              1.74  2008-05-27                  2              15.28
+reference battery alone, no hydrogen: 392 GWh = 66 kWh per person
+full fleet battery alone, no hydrogen: 175 GWh = 29 kWh per person
+reference with 21.6 kWh of battery per person (128 GWh): hydrogen store 618 GWh, hydrogen power 0.054 TWh a year
+full fleet with 21.6 kWh of battery per person (128 GWh): hydrogen store 109 GWh, hydrogen power 0.001 TWh a year
+full fleet at 11196 kWh a person: battery alone 187 GWh = 31.5 kWh per person
+full fleet at 13356 kWh a person: battery alone 160 GWh = 27.0 kWh per person
+full fleet, yields of 2024: battery alone 35.2 kWh per person
