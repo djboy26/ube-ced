@@ -5,7 +5,7 @@ F_25,Food,food_retail_and_cold_chain,343.5,706.3,578.7,697.7,837.8,701.3,0.714,1
 C_01,Home,the home's structure and envelope,328.7,705.7,499.9,722.7,1007.6,733.7,0.602,1.739,ESTIMATED
 H_01,Heat,space_heating,579.7,613.9,476.2,642.8,848.0,650.0,1.000,1.000,DERIVED
 H_02,Heat,domestic_hot_water,455.6,482.4,379.5,489.0,613.9,492.1,0.671,1.452,DERIVED
-T_01,Clothing and bedding,clothing,240.0,378.4,292.1,394.1,524.7,400.0,0.583,1.898,DERIVED
+T_01,Clothing and bedding,clothing,240.0,390.8,302.6,408.5,544.9,414.6,0.583,1.898,DERIVED
 CM_01,Communication,telecommunications_network_share,45.4,335.8,269.4,347.4,447.1,351.7,0.885,1.951,ACCEPTABLE
 TR_01E,Transport,passenger_propulsion_electric_component,206.7,314.3,275.6,314.7,359.0,315.6,0.842,1.176,DERIVED
 TR_02,Transport,vehicle_manufacture,226.4,303.2,252.3,305.1,367.9,306.9,0.777,1.317,DERIVED
@@ -21,7 +21,7 @@ CM_06,Communication,laptop_embodied,95.9,142.4,108.5,148.1,199.4,150.2,0.662,1.6
 C_02,Home,fittings and furnishings,70.0,138.2,87.8,140.7,202.1,142.1,0.464,1.714,ESTIMATED
 A_01,Home electricity,cooking,128.5,134.8,123.7,150.7,205.0,155.8,0.882,2.052,DERIVED
 F_13,Food,poultry,108.2,134.7,89.5,138.4,195.5,140.0,0.500,1.750,ASSUMED
-T_02,Clothing and bedding,bedding,90.0,131.5,93.5,139.0,200.0,141.9,0.583,1.898,ASSUMED
+T_02,Clothing and bedding,bedding,90.0,131.5,99.3,137.9,188.1,140.1,0.583,1.898,ASSUMED
 HY_01,Hygiene and waste,toilet paper,86.6,117.7,81.6,119.0,159.2,119.5,0.515,1.536,ESTIMATED
 F_16,Food,demersal_fish,86.6,102.8,67.5,104.4,144.1,104.8,0.464,1.643,ASSUMED
 A_03,Home electricity,cold_storage,86.8,91.0,91.0,96.8,111.1,98.4,1.000,1.481,DERIVED

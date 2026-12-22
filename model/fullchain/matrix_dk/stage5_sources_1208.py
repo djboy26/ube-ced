@@ -56,7 +56,7 @@ IDF2022 = dict(citation="International Dairy Federation (2022) The IDF global Ca
 PRYSMIAN = dict(citation="Prysmian Group, Energy consumption of telecommunication access networks (white paper), sec. on customer premises equipment "
                          "(https://www.prysmian.com/staticres/energy-consumption-whitepaper/18/)", year=2020,
                 locator="measured AVM Fritzbox 7490 9-11 W; average VDSL2-vectoring router set to 10 W, cable modem router 13 W", accessed="2026-12-08")
-GARMENT = dict(citation="Five routes on one boundary (field or well to the garment factory's gate, primary energy, energy held in the fibre counted, no capital goods): "
+GARMENT = dict(citation="Five routes on one boundary (field or well to the garment factory's gate, primary energy, energy held in the fibre counted; no source states that it counts capital goods): "
                         "National Bureau of Statistics of China, Statistical Yearbook 2012, table 7-9 (year 2010); Allwood, Laursen, Malvido de Rodriguez and Bocken (2006) "
                         "Well dressed?, University of Cambridge, cotton T-shirt and viscose blouse; Apparel Impact Institute (2026) Taking Stock; Zamani, Svanstroem, Peters "
                         "and Rydberg (2014) J. Industrial Ecology, https://doi.org/10.1111/jiec.12208, Table 1",

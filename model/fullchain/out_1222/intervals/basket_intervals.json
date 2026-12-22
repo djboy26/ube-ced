@@ -1,7 +1,7 @@
 {
  "draws": 20000,
  "seed": 20260907,
- "central_total": 11875.305394407074,
+ "central_total": 11887.775629818212,
  "recipe_total": 7452.485001611081,
  "lines": {
   "A_01": {
@@ -1953,29 +1953,29 @@
    "name": "clothing",
    "rule": "G",
    "recipe": 240.0,
-   "central": 378.36481879497654,
+   "central": 390.8350542061133,
    "band": [
     0.5833333333333334,
     1.8975842666666667,
     "DERIVED"
    ],
    "whole": [
-    292.1483015256877,
-    394.0545528466366,
-    524.7269260150568,
-    399.96925310191165
+    302.58539949679175,
+    408.45748183797156,
+    544.9038256905908,
+    414.63237203092893
    ],
    "recipes_only": [
-    300.4476635756783,
-    394.6770673771675,
-    518.6028460140444,
-    400.5419939111507
+    309.409306050979,
+    407.8818398742899,
+    537.3879699789476,
+    414.01086280332777
    ],
    "chain_only": [
-    337.8982754692784,
-    376.55306110420116,
-    422.96751771041875,
-    377.92768579221286
+    352.24732058247565,
+    390.1286818560718,
+    435.55524992404304,
+    391.51214818589517
    ],
    "recipe_energy": [
     172.47422547864528,
@@ -1996,16 +1996,16 @@
     "ASSUMED"
    ],
    "whole": [
-    93.4989042080604,
-    138.9562967516727,
-    199.99178535683063,
-    141.92966334541813
+    99.29264319068139,
+    137.90378857653135,
+    188.13603390530554,
+    140.08621452795137
    ],
    "recipes_only": [
-    94.26540758417565,
-    139.5146896780248,
-    197.92246789762075,
-    142.01375930479375
+    100.77328404243777,
+    138.11532856217042,
+    186.3164436660783,
+    140.17768988465872
    ],
    "chain_only": [
     120.2908253806205,
@@ -2132,30 +2132,30 @@
  "needs": {
   "Clothing and bedding": {
    "recipe": 330.0,
-   "central": 509.8716441222791,
+   "central": 522.3418795334159,
    "recipes_and_chain": [
-    418.0998123207499,
-    536.8128240585445,
-    682.7151515915515,
-    541.8989164473298
+    430.83775434343556,
+    549.5125819921034,
+    696.2177285729509,
+    554.7185865588802
    ],
    "recipes_only": [
-    427.89022294012835,
-    538.3988084520719,
-    671.9023845881334,
-    542.5557532159446
+    439.5638025334411,
+    549.2644642865582,
+    684.8825469245934,
+    554.1885526879865
    ],
    "chain_only": [
-    459.8113441494973,
-    507.7213855278813,
-    564.7337810976928,
-    509.3583892171896
+    473.45252049637065,
+    521.1986369021633,
+    577.4901315079709,
+    522.9428516108719
    ],
    "recipes_and_chain_status_correlated": [
-    419.71426008947526,
-    530.8168860156884,
-    693.0325657299594,
-    540.502702895444
+    432.7588398533514,
+    542.7128982375951,
+    707.2686043563547,
+    553.3537203084169
    ],
    "recipe_energy_itself": [
     261.35274910631347,
@@ -2473,28 +2473,28 @@
  },
  "totals": {
   "recipes_and_chain": [
-   11241.765628945841,
-   12264.099144865642,
-   13415.609155328348,
-   12287.588906502016
+   11255.194755696786,
+   12275.303679655171,
+   13425.920259437586,
+   12300.408576613567
   ],
   "recipes_only": [
-   11711.231508783936,
-   12186.994989755181,
-   12698.516269882033,
-   12193.516716416168
+   11722.601443344696,
+   12198.128307016817,
+   12710.143036866655,
+   12205.149515888212
   ],
   "chain_only": [
-   11045.927220041693,
-   11947.65672027792,
-   12965.339291327304,
-   11969.93854313516
+   11056.95841212227,
+   11961.469104415059,
+   12978.207640614792,
+   11983.523005528843
   ],
   "recipes_and_chain_status_correlated": [
-   10794.828998347875,
-   12231.039247851768,
-   13886.799224811013,
-   12271.635735794438
+   10807.512527501285,
+   12243.451333917263,
+   13899.744531284407,
+   12284.486753207411
   ],
   "recipe_energy_itself": [
    7339.468269885911,
@@ -2504,45 +2504,45 @@
   ]
  },
  "drivers": {
-  "chain: one shared draw on every tail and ratio: error of the proportional-tail method itself": 0.4525366049785146,
-  "chain: energy per unit of output abroad, 2023 against 2011": 0.1144736580909256,
-  "chain: fit of industry 86000's tail to the basket line": 0.061291071176471694,
-  "recipe: C_01 the home's structure and envelope": 0.04637950968131188,
-  "chain: Danish capital consumption and its product mix": 0.04507357236042061,
-  "recipe: heating calibration factor (H_01, H_03 together)": 0.04154274712473651,
-  "recipe: TR_01L passenger_propulsion_liquid_fuel_component": 0.032294997651413145,
-  "chain: imported medicines: place between Danish-made (0) and world chemicals (1)": 0.024391898788717597,
-  "chain: capital abroad (open 2011 matrix)": 0.01840265796634701,
-  "chain: level of the world figures, all 69 classes together": 0.017447095959719022,
-  "recipe: H_02 domestic_hot_water": 0.01282527079353454,
-  "chain: price rise of goods imports 2011 to 2023": 0.010691375551541349,
-  "recipe: T_01 clothing": 0.009575362887308767,
-  "chain: bus and rail: fit of land transport's average tail": 0.008094272353651967,
-  "recipe: F_03 vegetables_excluding_fresh_tomato": 0.00766646667213834,
-  "recipe: HY_07 waste_collection_and_treatment_service": 0.007570290783999685,
-  "recipe: F_18 crustaceans_and_shellfish": 0.006429328915820025,
-  "recipe: F_01 grains_and_cereals": 0.00622818944313238,
-  "recipe: F_05 fruits_and_berries": 0.0059685968023224685,
-  "chain: trade margins on non-food goods": 0.00596110061573178,
-  "chain: fit of industry 47000's tail to the basket line": 0.003798572258957215,
-  "recipe: F_07 drinking_milk": 0.0034475514069838083,
-  "chain: fit of industry 37390's tail to the basket line": 0.0032370707519887116,
-  "chain: fit of industry 61000's tail to the basket line": 0.003076244236283262,
-  "recipe: C_02 fittings and furnishings": 0.0029808916946766073
+  "chain: one shared draw on every tail and ratio: error of the proportional-tail method itself": 0.4521077700997007,
+  "chain: energy per unit of output abroad, 2023 against 2011": 0.1145757596393752,
+  "chain: fit of industry 86000's tail to the basket line": 0.0613227669289908,
+  "recipe: C_01 the home's structure and envelope": 0.046419048065891894,
+  "chain: Danish capital consumption and its product mix": 0.0447926350561042,
+  "recipe: heating calibration factor (H_01, H_03 together)": 0.041533740763702066,
+  "recipe: TR_01L passenger_propulsion_liquid_fuel_component": 0.03227806022006598,
+  "chain: imported medicines: place between Danish-made (0) and world chemicals (1)": 0.024405287828599895,
+  "chain: capital abroad (open 2011 matrix)": 0.01934105907110305,
+  "chain: level of the world figures, all 69 classes together": 0.017486251344782464,
+  "recipe: H_02 domestic_hot_water": 0.012832496015756555,
+  "chain: price rise of goods imports 2011 to 2023": 0.010739455484228605,
+  "recipe: T_01 clothing": 0.010546962482461338,
+  "chain: bus and rail: fit of land transport's average tail": 0.008077303306297847,
+  "recipe: F_03 vegetables_excluding_fresh_tomato": 0.007668979281030802,
+  "recipe: HY_07 waste_collection_and_treatment_service": 0.007584359396036047,
+  "recipe: F_18 crustaceans_and_shellfish": 0.006447584392036453,
+  "recipe: F_01 grains_and_cereals": 0.006237090259876008,
+  "recipe: F_05 fruits_and_berries": 0.005973657464542683,
+  "chain: trade margins on non-food goods": 0.00586949489533573,
+  "chain: fit of industry 47000's tail to the basket line": 0.0037861249808875787,
+  "recipe: F_07 drinking_milk": 0.0034293448648717315,
+  "chain: fit of industry 37390's tail to the basket line": 0.00323819379493923,
+  "chain: fit of industry 61000's tail to the basket line": 0.003094096968479249,
+  "recipe: C_02 fittings and furnishings": 0.0029513018821889538
  },
- "drivers_sum_all": 1.0018703247766165,
+ "drivers_sum_all": 1.001719523327025,
  "halves_total": [
   [
-   11256.53828697015,
-   12272.174770383928,
-   13427.391014355126,
-   12296.616891299334
+   11272.522896372682,
+   12285.107525809079,
+   13440.405724787446,
+   12309.450551851885
   ],
   [
-   11224.979589310165,
-   12253.201284419323,
-   13405.885515169208,
-   12278.560921704697
+   11234.90581236349,
+   12267.136687481183,
+   13417.230462831629,
+   12291.366601375248
   ]
  ],
  "conventions": {
@@ -2551,16 +2551,16 @@
    "food_loss_regime": "cascade_central"
   },
   "scenarios_central_kWh": {
-   "imported medicines at the world chemicals figure (pharma_world_share 1)": 12850.821802092863,
-   "imported medicines made the Danish way (pharma_world_share 0, held so until v0.3.2)": 11694.503055358095,
-   "buses and trains keep 30 % of land transport's sea-freight purchases (sea_share 0.3)": 12133.383707062456,
-   "buses and trains keep all of land transport's sea-freight purchases": 12735.566436591673,
-   "food-loss regime household_only": 11458.799516033687,
-   "food-loss regime cascade_central (held)": 11875.305394407074,
-   "food-loss regime cascade_high": 12098.431656262252
+   "imported medicines at the world chemicals figure (pharma_world_share 1)": 12863.396992477283,
+   "imported medicines made the Danish way (pharma_world_share 0, held so until v0.3.2)": 11706.952309076883,
+   "buses and trains keep 30 % of land transport's sea-freight purchases (sea_share 0.3)": 12145.853942473592,
+   "buses and trains keep all of land transport's sea-freight purchases": 12748.03667200281,
+   "food-loss regime household_only": 11471.269751444823,
+   "food-loss regime cascade_central (held)": 11887.775629818212,
+   "food-loss regime cascade_high": 12110.90189167339
   }
  },
- "central_rank_pct": 28.02,
+ "central_rank_pct": 28.015,
  "chain_bands": {
   "phi": {
    "low": 0.667,

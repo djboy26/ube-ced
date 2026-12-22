@@ -90,8 +90,8 @@ figures:
 
 | kWh primary energy per person per year | 5–95 % range (20,000 draws) | Central point |
 |---|---|---:|
-| Decent living | **11,242 to 13,416** | 11,875 |
-| Survival floor (8 of the 10 needs) | **8,130 to 9,887** | 8,623 |
+| Decent living | **11,255 to 13,426** | 11,888 |
+| Survival floor (8 of the 10 needs) | **8,141 to 9,900** | 8,635 |
 
 The range is the headline (DJ's ruling of 10 Dec 2026). The central point is every input at its most likely value; it is kept
 because reproducing the run needs a single number to check against. Until 19 Dec 2026 (v0.3.1) the figures were 11,449 to 13,688 (12,151)

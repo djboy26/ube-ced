@@ -58,11 +58,13 @@ def test_v033_stored():
     b = json.load(open(F / "out_1222/basket/basket_full_chain.json"))
     i = json.load(open(F / "out_1222/intervals/basket_intervals.json"))
     p5, p50, p95, mean = i["totals"]["recipes_and_chain"]
-    assert (round(b["total_full"]), round(p5), round(p95)) == (11875, 11242, 13416) and i["draws"] == 20000
+    assert (round(b["total_full"]), round(p5), round(p95)) == (11888, 11255, 13426) and i["draws"] == 20000
     assert b["lines"]["T_01"]["recipe_kWh"] == 4.0 * 60.0 and b["lines"]["T_02"]["recipe_kWh"] == 1.5 * 60.0
     top = 6000 * 0.691 / 10.1152 / 3.6 / 60
     for k in ("T_01", "T_02"):
         assert abs(i["lines"][k]["band"][0] - 35 / 60) < 1e-6 and abs(i["lines"][k]["band"][1] - top) < 1e-6
+    t = b["lines"]["T_02"]; assert abs(t["const_kWh"] - t["parts"]["trade_kWh"]) < 1e-9      # shops' part of bedding does not follow the recipe's draws
+    c = b["lines"]["T_01"]; assert abs(c["full_kWh"] - c["recipe_kWh"] * c["parts"]["U"] - c["const_kWh"]) < 1e-9      # no capital taken off clothing
     m = i["chain_bands"]["pharma_world_share"]
     assert (m["low"], m["central"], m["high"]) == (0.0, 0.15, 0.45)
     assert i["conventions"]["held"] == {"sea_share": 0.0, "food_loss_regime": "cascade_central"}

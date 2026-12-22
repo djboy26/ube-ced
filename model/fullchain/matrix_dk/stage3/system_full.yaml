@@ -2922,9 +2922,9 @@ coefficients:
   distribution: fixed
   value: 1.0
   source: &id027
-    citation: 'Five routes on one boundary (field or well to the garment factory''s gate, primary energy, energy held in the fibre counted, no capital goods): National Bureau of Statistics of China, Statistical Yearbook 2012,
-      table 7-9 (year 2010); Allwood, Laursen, Malvido de Rodriguez and Bocken (2006) Well dressed?, University of Cambridge, cotton T-shirt and viscose blouse; Apparel Impact Institute (2026) Taking Stock; Zamani, Svanstroem,
-      Peters and Rydberg (2014) J. Industrial Ecology, https://doi.org/10.1111/jiec.12208, Table 1'
+    citation: 'Five routes on one boundary (field or well to the garment factory''s gate, primary energy, energy held in the fibre counted; no source states that it counts capital goods): National Bureau of Statistics of China,
+      Statistical Yearbook 2012, table 7-9 (year 2010); Allwood, Laursen, Malvido de Rodriguez and Bocken (2006) Well dressed?, University of Cambridge, cotton T-shirt and viscose blouse; Apparel Impact Institute (2026) Taking
+      Stock; Zamani, Svanstroem, Peters and Rydberg (2014) J. Industrial Ecology, https://doi.org/10.1111/jiec.12208, Table 1'
     year: 2026
     locator: 'model/fullchain/proposals/2026-12-22_healthcare_clothing/clothing_evidence.py: 43.6, 44.4, 61.1, 67.8, 75.3 kWh/kg; mean 58.5, median 61.1'
     accessed: '2026-12-22'

@@ -22,21 +22,21 @@ kWh of primary energy per person per year, Danish 2023 grid, 20,000 draws, seed 
 
 | | Lines | 5–95 % range | Central point | Mean ± standard deviation |
 |---|---:|---|---:|---:|
-| **Decent living** | 59 | **11,242 to 13,416** | 11,875 | 12,288 ± 663 |
-| Survival floor | 49 | **8,130 to 9,887** | 8,623 | 8,972 ± 536 |
+| **Decent living** | 59 | **11,255 to 13,426** | 11,888 | 12,300 ± 663 |
+| Survival floor | 49 | **8,141 to 9,900** | 8,635 | 8,985 ± 536 |
 | Decent living adds (transport, communication) | 10 | 2,985 to 3,667 | 3,253 | 3,315 ± 207 |
 | Recipes alone, before the whole-chain step | 59 | | 7,452 | |
 
 - **The range is the headline** (DJ's ruling of 10 Dec 2026). The central point is kept for reproduction: `run.sh` checks it to 1e-9.
 
 - **Central point** is every input at its most likely value. It sits near the 28th percentile of the draws, because more bands reach up than down.
-- **Stated conventions, held at central** (ruling 2): no sea freight in bus and rail; the central food-loss regime. As scenarios: bus and rail keep all sea freight 12,736; food loss household-only 11,459, cascade high 12,098.
-- **Imported medicines** are drawn since v0.3.3 (0.15, band 0 to 0.45, between Danish-made and world chemicals). The two ends give 11,695 and 12,851.
+- **Stated conventions, held at central** (ruling 2): no sea freight in bus and rail; the central food-loss regime. As scenarios: bus and rail keep all sea freight 12,748; food loss household-only 11,471, cascade high 12,111.
+- **Imported medicines** are drawn since v0.3.3 (0.15, band 0 to 0.45, between Danish-made and world chemicals). The two ends give 11,707 and 12,863.
 - **Least supported line:** the telecom network (336 kWh), whole chain 7.4 times its operating recipe, not confirmed by outside data (ruling 4). Since v0.3.2 the top of its band reaches the operators' European 58.5 kWh a person (Lundén et al. 2022); the central value is unchanged.
 - **Proportional rule for goods:** measured slope 0.36, not 1; sized at −486 to +537 kWh on the 962 kWh it added in v0.3.1, not corrected (ruling 5).
 - **Healthcare is PROVISIONAL** (1,692 to 2,582 kWh, central point 2,027). It is carried by the health industry's whole chain per krone, not by a recipe.
-- 11,875 kWh a year is 32.5 kWh a day.
-- The home's materials are spread over 80 years (ruling of 19 Dec 2026); 100 and 120 years give 11,770 and 11,684 (`tools/period_scenarios.py`).
+- 11,888 kWh a year is 32.6 kWh a day.
+- The home's materials are spread over 80 years (ruling of 19 Dec 2026); 100 and 120 years give 11,783 and 11,697 (`tools/period_scenarios.py`).
 - The survival floor holds eight needs: food, water, heat and hot water, the home, home electricity (kitchen, light, laundry), clothing and bedding, hygiene and waste, healthcare. Decent living adds getting around, and phone and internet.
 
 ### By need
@@ -48,12 +48,12 @@ kWh of primary energy per person per year, Danish 2023 grid, 20,000 draws, seed 
 | Healthcare (PROVISIONAL) | 818 | 2,027 | 1,692 | 2,582 |
 | Heat and hot water | 1,119 | 1,185 | 998 | 1,498 |
 | Home | 562 | 1,113 | 885 | 1,438 |
-| Clothing and bedding | 330 | 510 | 418 | 683 |
+| Clothing and bedding | 330 | 522 | 431 | 696 |
 | Communication | 282 | 658 | 587 | 808 |
 | Home electricity | 395 | 414 | 387 | 503 |
 | Hygiene and waste | 171 | 398 | 303 | 537 |
 | Water | 51 | 218 | 167 | 292 |
-| **Total** | **7,452** | **11,875** | | |
+| **Total** | **7,452** | **11,888** | | |
 
 All 59 lines with their ranges: `out_1222/intervals/basket_intervals_lines.csv` (v0.3.2: `out_1219/`; v0.3.1: `out_1210/`; recipe basis per line: `out_1208/UBE_Floor_lines_2026-12-08.csv`, whose ranges are those of 8 Dec).
 
@@ -93,7 +93,7 @@ bash model/fullchain/run.sh out_run --with-matrix   # also rebuilds matrix stage
 ```
 
 `run.sh` ends with `tools/check_release.py`, which compares the run with the stored outputs (`out_1222/`, v0.3.3)
-to 1e-9 relative and fails if their rounded central, 5 % and 95 % (11,875, 11,242 and 13,416) do not come out. A checkout of the
+to 1e-9 relative and fails if their rounded central, 5 % and 95 % (11,888, 11,255 and 13,426) do not come out. A checkout of the
 v0.3.2 tag reproduces 11,870, 11,196 and 13,356 against `out_1219/`, and one of the v0.3.1 tag reproduces 12,151, 11,449 and 13,688 against `out_1210/` with a plain `run.sh`. `out_1208/` keeps the outputs of 8 Dec,
 before the rulings.
 `tools/survival_floor.py` prints the survival floor and decent-living split from the same lines and draws.
@@ -108,7 +108,9 @@ before the rulings.
 | 10 Dec 2026 | v0.3.1 code with the rulings, from raw data | 12,151.355385; 11,449 to 13,688 (`RELEASE_CHECK.md`) |
 | 19 Dec 2026 | cloud workspace, v0.3.1 then v0.3.2 from raw data | 12,151.355385 against `out_1210/`; then 11,869.861275, 11,195.7 to 13,355.9 (`out_1219/`) |
 | 19 Dec 2026 | independent check in a separate session, v0.3.2 from raw data | 11,869.861275; PASSED against `out_1219/` (`notes/UBE_v0.3.2_Changes_2026-12-19.md`) |
-| 22 Dec 2026 | cloud workspace, v0.3.2 then v0.3.3 from raw data | 11,869.861275 against `out_1219/`; then 11,875.305394, 11,241.8 to 13,415.6 (`out_1222/`), run twice |
+| 22 Dec 2026 | cloud workspace, v0.3.2 then v0.3.3 from raw data | 11,869.861275 against `out_1219/`; then the first draft of v0.3.3, 11,875.305394, 11,241.8 to 13,415.6, run twice |
+| 22 Dec 2026 | independent check in a separate session, first draft of v0.3.3 from raw data | 11,875.305394; PASSED |
+| 22 Dec 2026 | cloud workspace, v0.3.3 with the ruling on clothing's capital | 11,887.775630, 11,255.2 to 13,425.9 (`out_1222/`), run twice |
 
 ## Inputs and provenance
 
@@ -128,7 +130,7 @@ carried from model v5 4 %. Inventory of every assumed input: `review_1208/assume
 - Every recipe record and every chain input has a low and a high; draws are PERT (rulings of 4 Dec).
 - One shared draw of ±25 % carries the error of the proportional-tail method itself: 46 % of the variance (45 % in v0.3.3).
 - Three choices of scope are taken out of the draws by ruling 2, when they were 18.5 % of the variance. Two are still held and reported as scenarios; imported medicines are drawn again since v0.3.3 (2.4 % of the variance).
-- Statistics in the JCGM 101:2008 form: mean 12,288 ± 663 (5.4 %). The headline stays the central value (ruling 1).
+- Statistics in the JCGM 101:2008 form: mean 12,300 ± 663 (5.4 %). The headline stays the central value (ruling 1).
   Monte Carlo error on the interval ends 8 to 15 kWh; the two halves of the run agree within 32 kWh at the interval ends (v0.3.3).
 - Full treatment, its tests and its limits: `notes/UBE_Uncertainty_To_Scientific_Standard_2026-12-10.md`.
 
@@ -150,8 +152,8 @@ carried from model v5 4 %. Inventory of every assumed input: `review_1208/assume
 | Proportional rule for goods (slope 0.36) | kept, sized, not corrected |
 | Cold-storage band starts at its central value | not ruled |
 | Waste service HY_07 (216) | blind and red team both point near 50, a physical route without purchases and capital; the model's own money route gives 286 for waste and wastewater together against 289 by ratios; kept, flagged |
-| Home reference period (80 years, ruled 19 Dec) | 50 years gives 12,157, 100 gives 11,770, 120 gives 11,684; ranges only for 80 |
-| Capital taken off clothing's recipe | the correction was read from the source used until v0.3.2; no source of v0.3.3 states that it counts capital, and one rests on databases that may include some. Leaving it out gives 11,888 (+12.5); not ruled |
+| Home reference period (80 years, ruled 19 Dec) | 50 years gives 12,170, 100 gives 11,783, 120 gives 11,697; ranges only for 80 |
+| Capital taken off clothing's recipe | dropped in v0.3.3 (ruled 22 Dec): no source of the new recipe states that it counts capital, and one rests on databases that may include some. At most 12.5 kWh could be counted twice |
 | Clothing's high end (113.9 kWh per kg) | one report, about 1.5 times a step build from the same group; the process behind the gap is unresolved |
 | World table is 2011 | Danish block is 2023; ratio 2023/2011 is a band input (9 % of variance) |
 

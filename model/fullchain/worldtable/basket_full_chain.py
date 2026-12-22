@@ -45,7 +45,7 @@ PACKAGING_PE_LINES = ("HY_01",)                              # besides the food 
 SOURCE_CAPITAL = [("farm_gate_primary_energy", None, "own", "01000"),               # Williams, Audsley and Sandars: farm machinery and farm buildings are inside
                   ("heated_greenhouse", ("F_04",), "all", "01000"),                  # EUPHOROS: greenhouse structure, equipment and background plant are inside
                   ("unheated_greenhouse", None, "all_abroad", "01000"),              # EUPHOROS, Almeria (the cucumber line uses the same value as a stand-in)
-                  ("clothing_production_abroad", None, "upstream_abroad", "13150")]  # read from Sandin and others: the background database carries plant and equipment; the mills' own machines are out. Kept in v0.3.3, whose sources carry no capital: see the change note, open point
+                  ("clothing_production_abroad", None, "upstream_abroad", "13150")]  # read from Sandin and others: the background database carries plant and equipment; the mills' own machines are out. Off since v0.3.3 (DJ's ruling of 22 Dec 2026): no source of the new recipe states that it counts capital. clothing_source_capital=True puts it back
 
 # line -> (rule, Danish class, spending group for the trade margin or None)
 FOOD = {"F_01": "10120", "F_02": "01000", "F_03": "01000", "F_04": "01000", "F_05": "01000", "F_06": "01000", "F_07": "10120", "F_08": "10120", "F_09": "10120",
@@ -97,7 +97,7 @@ def run(P=None, data=None, opts=None):
              source_capital=1.0, appliances="lca",     # "lca": published recipe (batch 1, 8 Dec 2026); "share": the frozen rule D; False: no line
              # clean-up sheet of 4 Dec 2026, approved by DJ (+31.1), and his ruling B on burned waste; the frozen 11,920.83 had the opposite of each
              f25_trace_share=TRACE_FOOD_SHARE, nonfood_retail=True, hospital_food=False, tau_fuel_delivery=False, tau_capital_output=False, freight_goods_only=True,
-             pe_feedstock=False, addons_in_floor=False, clothing_source_capital=True, line_scale=None, tail_physical_share=True, health_goods=True,   # health_goods: DJ ruling R3, 8 Dec 2026    # line_scale: {line: factor} on its recipe (the page's typed quantities; 8 Dec 2026)
+             pe_feedstock=False, addons_in_floor=False, clothing_source_capital=False, line_scale=None, tail_physical_share=True, health_goods=True,   # health_goods: DJ ruling R3, 8 Dec 2026    # line_scale: {line: factor} on its recipe (the page's typed quantities; 8 Dec 2026)
              lca_devices=True); o.update(opts or {})    # DJ's request of 4 Dec 2026: vehicle making, phone and laptop from published life-cycle studies (lca_recipes.py)
     # multipliers for the uncertainty run; every one is neutral unless given
     u = dict(tail={}, ratio={}, constr=1.0, margin=1.0, clothing_kg=CLOTHING_ACTUAL_KG, water_sold=WATER_SOLD_M3_PER_PERSON, food_trade=1.0, sea_share=None, appliance_share=APPLIANCE_SHARE); u.update(o.get("u") or {})
@@ -257,8 +257,9 @@ def run(P=None, data=None, opts=None):
             tr = trade(grp)[0] / pop / GJ * CLOTHING_BASKET_KG / u["clothing_kg"] * u["margin"]
             put(ln, goods + tr, "G", f"class {cls} made abroad: whole chain over physical chain; Danish clothing trade per kg bought", dict(U=U_w[cls], trade_kWh=tr), const=tr); continue
         if ln == "T_02":
-            put(ln, goods + R * Uw * BEDDING_TRADE_RECIPE_KWH * LS.get(ln, 1.0), "G", f"class {cls} made abroad: whole chain over physical chain; trade margin of {grp} on the recipe of v0.3.2",
-                dict(U=U_w[cls], margin=R)); continue
+            tr = R * Uw * BEDDING_TRADE_RECIPE_KWH * LS.get(ln, 1.0)      # const: in the draws the shops' part does not follow the recipe either
+            put(ln, goods + tr, "G", f"class {cls} made abroad: whole chain over physical chain; trade margin of {grp} on the recipe of v0.3.2",
+                dict(U=U_w[cls], margin=R, trade_kWh=tr), const=tr); continue
         put(ln, goods * (1 + R), "G", f"class {cls} made abroad: whole chain over physical chain" + (f"; trade margin of {grp}" if grp else ""), dict(U=U_w[cls], margin=R))
 
     # ---- M: the home's materials -> the construction industry's whole chain over its materials part

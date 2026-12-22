@@ -25,7 +25,7 @@ abstract: >
   Reference implementation of ε = e (I − A)⁻¹ for the primary cumulative energy demand of survival
   goods, and the Universal Basic Energy project's whole-chain model for Denmark 2023 (v0.3.3, 22 Dec 2026):
   a 59-line basket solved with the core, carried through every supply chain with a Danish 2023
-  input-output block linked to EXIOBASE 3.8.2 and its capital-use matrix. Decent living 11,242 to 13,416 kWh
-  of primary energy per person per year (5-95 %, 20,000 draws; central point 11,875), survival floor
-  8,130 to 9,887 (central point 8,623). The home's materials are spread over a reference period of 80 years. Two choices of scope are stated conventions, reported as scenarios. Healthcare is provisional. Every figure regenerates from the raw inputs with
+  input-output block linked to EXIOBASE 3.8.2 and its capital-use matrix. Decent living 11,255 to 13,426 kWh
+  of primary energy per person per year (5-95 %, 20,000 draws; central point 11,888), survival floor
+  8,141 to 9,900 (central point 8,635). The home's materials are spread over a reference period of 80 years. Two choices of scope are stated conventions, reported as scenarios. Healthcare is provisional. Every figure regenerates from the raw inputs with
   model/fullchain/run.sh. Model v5 (6,761 kWh, recipes only) is kept, superseded.
