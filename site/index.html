@@ -383,9 +383,11 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 @media (max-aspect-ratio:11/10) and (max-width:430px){ #bar nav{gap:clamp(6px,2.6vw,11px);font-size:12.5px} }
 @media (max-aspect-ratio:11/10) and (max-width:380px){ #bar nav{gap:clamp(5px,1.7vw,7px);font-size:12px} }
 
-/* the menu (DJ, 9 Dec 2026): full names from 1,100 px, short names below, and below 600 px the tabs wrap onto two or three lines */
+/* the menu (DJ, 9 Dec 2026): full names from 1,200 px, short names below, and below 600 px the tabs wrap onto two or three lines */
 #bar nav[aria-label=Stops] .ns{display:none}
-@media (max-width:1099.98px){#bar nav[aria-label=Stops] .nl{display:none}#bar nav[aria-label=Stops] .ns{display:inline}}
+@media (max-width:1199.98px){#bar nav[aria-label=Stops] .nl{display:none}#bar nav[aria-label=Stops] .ns{display:inline}}
+@media (min-width:600px){#bar nav[aria-label=Stops]{gap:clamp(13px,1.8vw,44px)}}
+@media (min-width:600px) and (max-width:879.98px){#bar .mark .full{display:none}#bar .mark .short{display:inline}#bar nav[aria-label=Stops]{font-size:13px}}
 @media (max-width:599.98px){
   #bar{height:auto;min-height:54px;align-items:flex-start}
   #bar nav[aria-label=Stops]{flex:1 1 0;min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:0}
@@ -413,7 +415,7 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
   .vs td[data-l]::before{content:attr(data-l);display:block;font-size:.68em;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#FFFFFF;margin-bottom:2px}
 }
 
-/* the menu on phones (DJ, 10 Dec 2026): one quiet row, Universal Basic Energy, Calculate and a Menu button; the six stops open under it */
+/* the menu on phones (DJ, 10 Dec 2026): one quiet row, Universal Basic Energy, Calculate and a Menu button; the seven stops open under it */
 @media (max-width:599.98px){
   #bar{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;row-gap:0;height:auto;min-height:54px}
   #bar nav[aria-label=Stops]{display:contents}
@@ -548,7 +550,7 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 </div>
 <div class="ground">
   <p class="beat onfilm tv" data-a="7.5" data-b="8.4" data-f="0.2">
-    <span class="s oq" data-pa="7.54" data-st="0.012">How can we so organize political institutions that bad or incompetent rulers can be prevented from doing too much damage?”</span>
+    <span class="s oq" data-pa="7.54" data-st="0.012">How can we organize political institutions so that bad or incompetent rulers can be prevented from doing too much damage?”</span>
     <cite data-pa="7.86">Karl Popper, 1945</cite>
   </p>
   <p class="beat onfilm" data-a="8.5" data-b="9.2">Who owns the sunlight when it lands?</p>
@@ -563,6 +565,7 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
     <a href="#tomato"><span class="nl">Tomato example</span><span class="ns">Tomato</span></a>
     <a href="#owners"><span class="nl">Ownership</span><span class="ns">Ownership</span></a>
     <a href="#paper"><span class="nl">Our white paper</span><span class="ns">Paper</span></a>
+    <a href="energy-resilience/"><span class="nl">Energy resilience</span><span class="ns">Resilience</span></a>
     <a class="go" href="calculator/"><span class="nl">Calculate your energy here</span><span class="ns">Calculate</span></a>
   </nav>
 </header>
@@ -696,7 +699,7 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 
   <div class="gap" data-film="sea">
     <div class="say">
-      <p class="big">Nikola Tesla imagined energy gathered in small amounts all over the globe, for food, clothing, heat and&nbsp;light.</p>
+      <p class="big">Nikola Tesla imagined energy sent all over the globe and received in small amounts, for food, clothing, heat and&nbsp;light.</p>
       <p class="sm">Universal Basic Energy builds on his&nbsp;idea.</p>
     </div>
   </div>
@@ -724,7 +727,7 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
       <summary>Sources and credits</summary>
       <p>The white paper uses the same figures as this page and the calculator. The whole-chain model behind them is public on GitHub.</p>
       <p>This page was built on 7 December 2026. Its figures come from the whole-chain model, version 0.3.3, published on 22 December 2026 (DOI 10.5281/zenodo.25518884).</p>
-      <p>Nikola Tesla is quoted from The Century Magazine, June 1900, page 193, checked against a scanned copy of the original issue. His picture of energy collected all over the globe in small amounts is from Electrical World and Engineer, 5 March 1904, page 430, and his list of food, clothing, heat and light from the same journal, 7 January 1905, page 24. Rudolf Clausius’s line is the first of the two that close his 1865 paper on the mechanical theory of heat. In German it reads “Die Energie der Welt ist constant”. Jean-Jacques Rousseau is quoted from the Discourse on Inequality, 1755, in G. D. H. Cole’s translation. Thomas Paine is quoted from Agrarian Justice, 1797. Karl Popper is quoted from The Open Society and Its Enemies, 1945.</p>
+      <p>Nikola Tesla is quoted from The Century Magazine, June 1900, page 193, checked against a scanned copy of the original issue. His picture of energy sent all over the globe and received in small amounts is from Electrical World and Engineer, 5 March 1904, page 430, and his list of food, clothing, heat and light from the same journal, 7 January 1905, page 24. Rudolf Clausius’s line is the first of the two that close his 1865 paper on the mechanical theory of heat. In German it reads “Die Energie der Welt ist constant”. Jean-Jacques Rousseau is quoted from the Discourse on Inequality, 1755, in G. D. H. Cole’s translation. Thomas Paine is quoted from Agrarian Justice, 1797. Karl Popper is quoted from The Open Society and Its Enemies, 1945.</p>
       <p>11,255 to 13,426 kWh is the primary energy one person in Denmark takes in a year, every supply chain included, counted with Leontief’s method on Statistics Denmark’s 2023 tables and the EXIOBASE world tables. Nine in ten model runs fall in that range, and the middle estimate is 11,888. Spread over 365 days it is 30.8 to 36.8 kWh a day. The tenth through your own meters is the 1,210 kWh of heat and electricity delivered to the home, 10% of the middle estimate. The survival floor, middle estimate 8,635 kWh, is the part of it for food, water, heat and hot water, the home, kitchen, light and laundry, clothes and bedding, hygiene and waste, and healthcare; nine in ten model runs put it between 8,141 and 9,900 kWh. Getting around and phone and internet are the other 3,253 kWh. DOI of the white paper: <a href="https://doi.org/10.5281/zenodo.23651855" target="_blank" rel="noopener">10.5281/zenodo.23651855</a>. In the tomato tree, each material at the end of a branch is joined to the loop sector its supply chain reaches first, found by following every path through the EXIOBASE 2011 world tables, capital goods included, and weighting each first touch of steel or energy by the energy it carries. Every material reaches energy first, 83 to 98% of it, except drilling rigs, which split about evenly between steel and energy.</p>
       <p>Middelgrunden’s twenty turbines, built in 2000, are from power-technology.com and Wikipedia, and its 40,500 shares and 7,763 members from the cooperative’s newsletter of March 2026. The cooperative owns ten of the twenty. The map of owners places one point for every million people from NASA SEDAC’s Gridded Population of the World, version 4 (2015, CC BY 4.0), scaled to 8.3 billion. The gold lights on the Earth stand for shares and mark no real places.</p>
       <p>The Sun is real. It is 145 photographs taken on 21 November 2026 by NASA’s Solar Dynamics Observatory in extreme ultraviolet light at 17.1 nanometres, coloured gold by NASA. Between two photographs the picture is a blend of its neighbours, turned with the Sun’s own rotation. Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams. From far away the Sun is drawn as a point of light.</p>
