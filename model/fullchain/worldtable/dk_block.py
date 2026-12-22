@@ -23,10 +23,11 @@ BASE = dict(
     capital=True,     # count capital consumption inside the chain
     world_capital=True,   # imports carry the world table's capital too
     imports="world",  # "world" = world-table intensities; "danish" = imports made the Danish way (model v5's closure)
-    pharma_danish=True,   # imported pharmaceuticals at the Danish pharmaceutical industry's figure (the world table has no such product)
     cap_scale=1.0,    # multiplies Danish capital consumption (sensitivity)
     tau_scale=1.0,    # multiplies the energy-supply industry's own chain per kWh sold (uncertainty runs)
-    pharma_world_share=None,   # share of imported medicines carried at the world chemicals figure (None: 0 if pharma_danish else 1)
+    # imported medicines: their place between the Danish pharmaceutical industry's figure (0) and the world chemicals figure (1); the world table has no such product.
+    # v0.3.3, DJ's ruling of 22 Dec 2026: 0.15, from five readings of 0.115 to 0.436 (proposals/2026-12-22_healthcare_clothing/healthcare_evidence.py). Was 0, held as a convention.
+    pharma_world_share=0.15,
     freight_share=0.055 / 1.055,   # freeze of 4 Dec 2026, change B: share of the value of imported goods that is freight and insurance to the border (OECD estimate for Denmark, 5.5 % on top of the value before freight, 2007 to 2011), carried at transport's intensity instead of the good's
     # clean-up sheet of 4 Dec 2026 (double-counting audit); each default keeps the frozen figure
     freight_goods_only=False,   # True: change B's freight is put on imported goods only, not on imported water, waste or construction services
@@ -57,7 +58,7 @@ def build(P=None, data=None):
     for c in ("01000", "02000", "16000"): Ad[ci[c], ci["35000"]] = 0.0; Am[ci[c], ci["35000"]] = 0.0
     for c in P["tau_drop_transport"]: Ad[ci[c], ci["35000"]] = 0.0; Am[ci[c], ci["35000"]] = 0.0
     Kdd = d["Kdd"] * P["cap_scale"]; Kmd = d["Kmd"] * P["cap_scale"]
-    ws = P["pharma_world_share"] if P["pharma_world_share"] is not None else (0.0 if P["pharma_danish"] else 1.0)
+    ws = P["pharma_world_share"]
     if ws < 1.0:                                 # imported pharmaceuticals: the share 1 - ws is treated as made by the Danish pharmaceutical industry
         k = ci["21000"]; Ad = Ad.copy(); Ad[k, :] += (1.0 - ws) * Am[k, :]; Am[k, :] = ws * Am[k, :]
         Kdd = Kdd.copy(); Kmd = Kmd.copy(); Kdd[k, :] += (1.0 - ws) * Kmd[k, :]; Kmd[k, :] = ws * Kmd[k, :]
@@ -110,7 +111,7 @@ def checks(data=None):
     # 1. the Danish table adds up: output = sales to Danish industries + final demand, product by product
     y = fd["AIAE__dom"]; gap = np.abs(d["Zd"].sum(axis=1) + y - x); res["row_balance_max_gap_pct"] = float(100 * (gap / np.where(x > 0, x, 1)).max()); res["row_balance_total_gap_mDKK"] = float(gap.sum())
     # 2. the block reproduces frozen model v5's healthcare multiplier when given v5's own conventions
-    B = build(dict(fE=1.6, fH=1.08, fF=1.0, tail_fuel=0.0, capital=False, imports="danish", pharma_danish=False), d)
+    B = build(dict(fE=1.6, fH=1.08, fF=1.0, tail_fuel=0.0, capital=False, imports="danish", pharma_world_share=1.0), d)
     # v5 keeps energy purchases inside the money matrix; this block removes them. So the comparison is made on a matrix with the rows put back.
     xs = np.where(x > 0, x, 1.0); A = (d["Zd"] + d["Zi"]) / xs[None, :]; dd = (d["CF"] * 1.0 + d["CE"] * 1.6 + d["CH"] * 1.08) / xs
     m = np.linalg.solve((np.eye(len(codes)) - A).T, dd); k = ci["86000"]

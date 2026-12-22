@@ -2921,20 +2921,23 @@ coefficients:
   status: DERIVED
   distribution: fixed
   value: 1.0
-  source:
-    citation: 'UBE model v5, survival_goods_results_v5.csv and basket_denmark_v5.csv, line T_02: No source; F-9 recommends reflagging ILLUSTRATIVE and gives no reason for differing from the 27.8 clothing value'
+  source: &id027
+    citation: 'Five routes on one boundary (field or well to the garment factory''s gate, primary energy, energy held in the fibre counted; no source states that it counts capital goods): National Bureau of Statistics of China,
+      Statistical Yearbook 2012, table 7-9 (year 2010); Allwood, Laursen, Malvido de Rodriguez and Bocken (2006) Well dressed?, University of Cambridge, cotton T-shirt and viscose blouse; Apparel Impact Institute (2026) Taking
+      Stock; Zamani, Svanstroem, Peters and Rydberg (2014) J. Industrial Ecology, https://doi.org/10.1111/jiec.12208, Table 1'
     year: 2026
-    locator: github.com/djboy26/ube-ced, main 8ccad95, model/wave4/ube_model_v5
-    accessed: '2026-11-28'
-  note: 'bedding: once per person-year (carried from model v5, no recipe yet)'
+    locator: 'model/fullchain/proposals/2026-12-22_healthcare_clothing/clothing_evidence.py: 43.6, 44.4, 61.1, 67.8, 75.3 kWh/kg; mean 58.5, median 61.1'
+    accessed: '2026-12-22'
+  note: 'bedding: once per person-year'
 - input: Electricity
   output: L_T_02
   unit: kWh/line-year
-  status: ASSUMED
-  value: 8.338111
-  low: 4.169056
-  high: 12.507167
-  note: 'CARRIED from model v5 line T_02 (v5 status ILLUSTRATIVE): electricity at the socket implied by v5''s grid columns'
+  status: DERIVED
+  value: 0.0
+  low: 0.0
+  high: 0.0
+  note: 'bedding: its energy is one figure made abroad since v0.3.3 (record L_T_02), so no Danish grid electricity'
+  source: *id027
 - input: L_HY_02
   output: PersonYear
   unit: line-year/person-year
@@ -3571,7 +3574,7 @@ external:
     source_class: stock
     carrier: material_concrete
   note: '0.95 MJ/kg: concrete general 1:2:4; high = precast 2.0; low = -20 % assumed'
-  source: &id027
+  source: &id028
     citation: Hammond & Jones (2008) Embodied energy and carbon in construction materials, Proc. ICE Energy 161(2):87-98 (https://core.ac.uk/download/161909861.pdf)
     year: 2008
     locator: Table 2, p. 93
@@ -3586,7 +3589,7 @@ external:
     source_class: stock
     carrier: material_steel
   note: '24.4 MJ/kg: steel general, 42.3 % recycled; low = secondary 9.5, high = primary 35.3'
-  source: *id027
+  source: *id028
 - process: M_brick
   unit: kWh/kg
   status: DATABASE
@@ -3597,7 +3600,7 @@ external:
     source_class: stock
     carrier: material_brick
   note: '3.0 MJ/kg: bricks general; band assumed'
-  source: *id027
+  source: *id028
 - process: M_mortar
   unit: kWh/kg
   status: DATABASE
@@ -3608,7 +3611,7 @@ external:
     source_class: stock
     carrier: material_mortar
   note: '1.4 MJ/kg: mortar 1:3; band assumed'
-  source: *id027
+  source: *id028
 - process: M_aac
   unit: kWh/kg
   status: DATABASE
@@ -3619,7 +3622,7 @@ external:
     source_class: stock
     carrier: material_aac
   note: '3.5 MJ/kg: autoclaved aerated blocks; band assumed'
-  source: *id027
+  source: *id028
 - process: M_glass
   unit: kWh/kg
   status: DATABASE
@@ -3630,7 +3633,7 @@ external:
     source_class: stock
     carrier: material_glass
   note: '15.0 MJ/kg: glass general; high = toughened 23.5'
-  source: *id027
+  source: *id028
 - process: M_timber
   unit: kWh/kg
   status: DATABASE
@@ -3641,7 +3644,7 @@ external:
     source_class: mixed
     carrier: material_timber
   note: '7.4 MJ/kg: sawn softwood; includes about 4.2 MJ of bio-energy; the wood''s own heat value is not counted'
-  source: *id027
+  source: *id028
 - process: M_plywood
   unit: kWh/kg
   status: DATABASE
@@ -3652,7 +3655,7 @@ external:
     source_class: mixed
     carrier: material_plywood
   note: '15.0 MJ/kg: plywood; band assumed'
-  source: *id027
+  source: *id028
 - process: M_minwool
   unit: kWh/kg
   status: DATABASE
@@ -3663,7 +3666,7 @@ external:
     source_class: stock
     carrier: material_minwool
   note: '16.6 MJ/kg: mineral wool 16.6'
-  source: &id028
+  source: &id029
     citation: University of Bath, Inventory of Carbon and Energy, summary table row (v1.5 beta / v1.6a)
     year: 2008
     locator: summary table; row text seen in search results on 2026-11-28, full table not read back
@@ -3678,7 +3681,7 @@ external:
     source_class: stock
     carrier: material_eps
   note: '88.6 MJ/kg: expanded polystyrene 88.6, of which 46.2 is the plastic''s own feedstock energy'
-  source: *id028
+  source: *id029
 - process: M_gypsum
   unit: kWh/kg
   status: DATABASE
@@ -3689,7 +3692,7 @@ external:
     source_class: stock
     carrier: material_gypsum
   note: '6.75 MJ/kg: plasterboard 6.75'
-  source: *id028
+  source: *id029
 - process: M_laminate
   unit: kWh/kg
   status: ASSUMED
@@ -3881,7 +3884,7 @@ external:
     source_class: mixed
     carrier: farm_gate_primary_energy
   note: 'animal at the farm gate: 17 GJ primary per tonne of carcass. English and Welsh farms, 2006, not Danish. Band 35 % either way (covers the organic variants)'
-  source: &id029
+  source: &id030
     citation: Williams, Audsley & Sandars 2006, Determining the environmental burdens and resource use in the production of agricultural and horticultural commodities, Defra project IS0205 (Cranfield University)
     year: 2006
     accessed: '2026-11-28'
@@ -3896,7 +3899,7 @@ external:
     source_class: mixed
     carrier: farm_gate_primary_energy
   note: 'animal at the farm gate: 28 GJ primary per tonne of carcass. English and Welsh farms, 2006, not Danish. Band 35 % either way (covers the organic variants)'
-  source: *id029
+  source: *id030
 - process: CarcassPoultry
   unit: kWh/kg
   status: DATABASE
@@ -3907,7 +3910,7 @@ external:
     source_class: mixed
     carrier: farm_gate_primary_energy
   note: 'animal at the farm gate: 12 GJ primary per tonne of carcass. English and Welsh farms, 2006, not Danish. Band 35 % either way (covers the organic variants)'
-  source: *id029
+  source: *id030
 - process: G_Wheat
   unit: kWh/kg
   status: DATABASE
@@ -3918,7 +3921,7 @@ external:
     source_class: mixed
     carrier: food_delivered_to_scandinavia
   note: '2 MJ per kg (1.7 to 2.9): wheat, Sweden (UK 2.9; Brentrup 1.7)'
-  source: &id030
+  source: &id031
     citation: 'Gonzalez, Frostell & Carlsson-Kanyama 2011, Protein efficiency per unit energy and per unit greenhouse gas emissions, Food Policy 36:562, Table 1: energy use for 1 kg of food delivered to the port of Gothenburg'
     year: 2011
     accessed: '2026-11-29'
@@ -3933,7 +3936,7 @@ external:
     source_class: mixed
     carrier: food_delivered_to_scandinavia
   note: '2.1 MJ per kg (1.5 to 2.7): rye, Sweden'
-  source: *id030
+  source: *id031
 - process: G_Oats
   unit: kWh/kg
   status: DATABASE
@@ -3944,7 +3947,7 @@ external:
     source_class: mixed
     carrier: food_delivered_to_scandinavia
   note: '2.9 MJ per kg (2 to 3.8): oats, Sweden'
-  source: *id030
+  source: *id031
 - process: G_Rice
   unit: kWh/kg
   status: DATABASE
@@ -3955,7 +3958,7 @@ external:
     source_class: mixed
     carrier: food_delivered_to_scandinavia
   note: '7.4 MJ per kg (6.6 to 9.6): rice, Japan 7.4 (USA 6.6 and 9.6)'
-  source: *id030
+  source: *id031
 - process: G_Carrot
   unit: kWh/kg
   status: DATABASE
@@ -3966,7 +3969,7 @@ external:
     source_class: mixed
     carrier: food_delivered_to_scandinavia
   note: '0.97 MJ per kg (0.97 to 1.7): carrots, Sweden (Switzerland 1.7)'
-  source: *id030
+  source: *id031
 - process: G_Onion
   unit: kWh/kg
   status: DATABASE
@@ -3977,7 +3980,7 @@ external:
     source_class: mixed
     carrier: food_delivered_to_scandinavia
   note: '1 MJ per kg (0.7 to 1.3): onions, Sweden'
-  source: *id030
+  source: *id031
 - process: G_Cabbage
   unit: kWh/kg
   status: DATABASE
@@ -3988,7 +3991,7 @@ external:
     source_class: mixed
     carrier: food_delivered_to_scandinavia
   note: '1.1 MJ per kg (0.8 to 1.4): white cabbage, Sweden; used for all cabbages'
-  source: *id030
+  source: *id031
 - process: G_Lettuce
   unit: kWh/kg
   status: DATABASE
@@ -3999,7 +4002,7 @@ external:
     source_class: mixed
     carrier: food_delivered_to_scandinavia
   note: '1.35 MJ per kg (1.3 to 3.9): lettuce, Sweden 1.4 and Holland 1.3 (USA 3.9)'
-  source: *id030
+  source: *id031
 - process: G_Broccoli
   unit: kWh/kg
   status: DATABASE
@@ -4010,7 +4013,7 @@ external:
     source_class: mixed
     carrier: food_delivered_to_scandinavia
   note: '3.6 MJ per kg (2.5 to 4.7): broccoli, Sweden; used for cauliflower and broccoli'
-  source: *id030
+  source: *id031
 - process: G_RootLeek
   unit: kWh/kg
   status: DATABASE
@@ -4021,7 +4024,7 @@ external:
     source_class: mixed
     carrier: food_delivered_to_scandinavia
   note: '1.1 MJ per kg (0.8 to 1.4): beetroot, Sweden; used for beetroot, celeriac and leeks'
-  source: *id030
+  source: *id031
 - process: TomatoProcessed
   unit: kWh/kg
   status: DATABASE
@@ -4032,7 +4035,7 @@ external:
     source_class: mixed
     carrier: food_delivered_to_scandinavia
   note: open-field tomatoes, Spain 3.0 MJ per kg fresh (USA 3.7)
-  source: *id030
+  source: *id031
 - process: TomatoProcessed
   unit: kWh/kg
   status: ASSUMED
@@ -4053,7 +4056,7 @@ external:
     source_class: mixed
     carrier: heated_greenhouse
   note: 'cucumbers in heated greenhouses, Sweden: 35 MJ per kg with oil, 41 with electricity; low end 20 ASSUMED for gas and combined heat and power'
-  source: *id030
+  source: *id031
 - process: CucumberSpain
   unit: kWh/kg
   status: ASSUMED
@@ -4074,7 +4077,7 @@ external:
     source_class: mixed
     carrier: food_delivered_to_scandinavia
   note: '2.3 MJ per kg (0.63 to 6.1): apples, European Union 2.3 (Sweden 0.63, New Zealand 6.1); used for apples and pears'
-  source: *id030
+  source: *id031
 - process: G_Citrus
   unit: kWh/kg
   status: DATABASE
@@ -4085,7 +4088,7 @@ external:
     source_class: mixed
     carrier: food_delivered_to_scandinavia
   note: '3.7 MJ per kg (2.6 to 4.8): oranges shipped from the USA; used for all citrus'
-  source: *id030
+  source: *id031
 - process: G_BerryOther
   unit: kWh/kg
   status: DATABASE
@@ -4096,7 +4099,7 @@ external:
     source_class: mixed
     carrier: food_delivered_to_scandinavia
   note: '4 MJ per kg (2.8 to 5.4): strawberries 2.8 to 5.4 and cherries 3.0 to 5.0; midpoint used for berries, grapes, stone fruit and other fruit'
-  source: *id030
+  source: *id031
 - process: G_Banana
   unit: kWh/kg
   status: ASSUMED
@@ -4157,7 +4160,7 @@ external:
     source_class: mixed
     carrier: unheated_greenhouse
   note: unheated greenhouse, Almeria, per kg harvested (the route note's value; the deliverable reads 3.1)
-  source: &id031
+  source: &id032
     citation: 'EUPHOROS deliverable (Torrellas et al.): tomato CED at the farm gate, Almeria unheated 3.1 GJ/t; Netherlands Venlo glasshouse with CHP 31 GJ/t (energy allocation) or 12 GJ/t (credit for electricity sold)'
     year: 2012
     locator: edepot.wur.nl/159905, as read in the project's verification note of 1 Nov 2026
@@ -4172,7 +4175,7 @@ external:
     source_class: mixed
     carrier: heated_greenhouse
   note: heated glasshouse, Netherlands, per kg harvested; used for Danish and Dutch tomatoes alike. Low end credits the electricity the grower sells; high end 49 is Gonzalez et al. 2011
-  source: *id031
+  source: *id032
 - process: P_TomatoAlmeria
   unit: kWh/kg
   status: ASSUMED
@@ -4185,24 +4188,20 @@ external:
   note: Spanish packhouse, 0.03 kWh of electricity per kg at the EU default factor 1.9 (route note estimate)
 - process: P_Clothing
   unit: kWh/kg
-  status: DATABASE
-  value: 113.855056
-  low: 69.444444
-  high: 138.888889
+  status: DERIVED
+  value: 60.0
+  low: 35.0
+  high: 113.855056
   tags:
     source_class: mixed
     carrier: clothing_production_abroad
-  note: 'making 1 kg of clothing, fibre to finished garment, primary energy with renewables: Swedish consumption 6,000 MJ per person per year, 69.1 % of it in production, over 10.1 kg per person (101,152 t; a population of
-    10.0 million is implied by the report''s own totals). Fibre mix 49 % cotton, 30 % polyester. One line of the reading was inconsistent (600 million MJ for the nation against 6,000 per person). Band 250 to 500 ASSUMED'
-  source:
-    citation: Sandin, Roos, Spak, Zamani & Peters 2019, Environmental assessment of Swedish clothing consumption, Mistra Future Fashion report 2019:05
-    year: 2019
-    accessed: '2026-11-29'
-    locator: https://web-test.research.chalmers.se/publication/514322/file/514322_Fulltext.pdf ; Table 4.1 (6,000 MJ primary energy per person per year), Figure 4.14 (phase shares), Table 2.2 (101,152 tonnes)
+  note: 'making 1 kg of clothing, fibre to finished garment: 60 kWh of primary energy, between the mean (58.5) and the median (61.1) of five routes put on one boundary. Low 35: just under the lowest end of any route (37, China
+    2010). High 113.9: Sandin and others 2019, the value used until v0.3.2, about 1.5 times the step build from the same group; the process behind that gap is unresolved'
+  source: *id027
 - process: P_Tissue
   unit: kWh/kg
   status: DATABASE
-  source: &id032
+  source: &id033
     citation: 'EU Ecolabel criteria for tissue paper and tissue products, Annex, Table 3: reference values for fuel and electricity'
     year: 2019
     accessed: '2026-11-29'
@@ -4218,7 +4217,7 @@ external:
 - process: P_Tissue
   unit: kWh/kg
   status: DATABASE
-  source: *id032
+  source: *id033
   value: 3.2775
   low: 1.725
   high: 4.3125
@@ -4319,13 +4318,14 @@ external:
 - process: L_T_02
   unit: kWh/line-year
   status: ASSUMED
-  value: 16.659022
-  low: 8.329511
-  high: 24.988533
+  value: 90.0
+  low: 52.5
+  high: 170.782585
   tags:
     source_class: mixed
-    carrier: carried_from_v5
-  note: 'CARRIED from model v5 line T_02 (v5 status ILLUSTRATIVE): everything except its electricity, as one sum'
+    carrier: bedding_production_abroad
+  note: 'bedding: 1.5 kg a year (model v5''s quantity, no source) at clothing''s energy per kg, ASSUMED to hold for bed textiles. Was 19.5 kWh/kg, which model v5 marks as having no source'
+  source: *id027
 - process: L_HY_02
   unit: kWh/line-year
   status: ASSUMED

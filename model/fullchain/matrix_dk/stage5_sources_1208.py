@@ -1,4 +1,5 @@
 """Stage 5, batch 1 of the source review (8 Dec 2026): replace assumed or recalled numbers with published ones.
+Since v0.3.3 (22 Dec 2026) also the clothing and bedding values DJ adopted that day.
 
     python3 -B stage5_sources_1208.py <out dir>     (reads <out dir>/system_full.yaml, keeps the stage-4 copy as system_full_stage4.yaml,
                                                       writes the changed system_full.yaml and stage5_changes.csv)
@@ -55,6 +56,12 @@ IDF2022 = dict(citation="International Dairy Federation (2022) The IDF global Ca
 PRYSMIAN = dict(citation="Prysmian Group, Energy consumption of telecommunication access networks (white paper), sec. on customer premises equipment "
                          "(https://www.prysmian.com/staticres/energy-consumption-whitepaper/18/)", year=2020,
                 locator="measured AVM Fritzbox 7490 9-11 W; average VDSL2-vectoring router set to 10 W, cable modem router 13 W", accessed="2026-12-08")
+GARMENT = dict(citation="Five routes on one boundary (field or well to the garment factory's gate, primary energy, energy held in the fibre counted; no source states that it counts capital goods): "
+                        "National Bureau of Statistics of China, Statistical Yearbook 2012, table 7-9 (year 2010); Allwood, Laursen, Malvido de Rodriguez and Bocken (2006) "
+                        "Well dressed?, University of Cambridge, cotton T-shirt and viscose blouse; Apparel Impact Institute (2026) Taking Stock; Zamani, Svanstroem, Peters "
+                        "and Rydberg (2014) J. Industrial Ecology, https://doi.org/10.1111/jiec.12208, Table 1",
+               year=2026, locator="model/fullchain/proposals/2026-12-22_healthcare_clothing/clothing_evidence.py: 43.6, 44.4, 61.1, 67.8, 75.3 kWh/kg; mean 58.5, median 61.1",
+               accessed="2026-12-22")
 TRACES = dict(citation="UBE project, Supply Chain Traces sec 3.5 (laptop electricity, T2 divided by 2.13)", year=2026, locator="sec 3.5", accessed="2026-11-28")
 
 # ---- the changes: (kind, key, new fields, why)
@@ -157,6 +164,30 @@ CHANGES += [
                "fridge-freezer, washing, light, phone and laptop only) and the 40 kWh had no published source. The line stays in the model with its 40 kWh "
                "at the socket as an add-on the visitor can tick or type on the page"),
      "DJ ruling 8 Dec: out of the floor, an add-on on the page"),
+]
+# ---- v0.3.3: DJ's ruling of 22 Dec 2026 (decision card, "Adopt all three"); the medicines part of it is in worldtable/dk_block.py and basket_intervals.py
+GARMENT_KG = (35.0, 60.0, 6000.0 * 0.691 / 10.1152 / MJ)      # kWh of primary energy per kg of garment; the top is the value used until v0.3.2 (Sandin and others 2019)
+BEDDING_KG = 1.5                                              # kg of bedding a person a year, model v5's quantity, kept (ASSUMED, no source)
+CHANGES += [
+    ("ext", "P_Clothing",
+     dict(value=GARMENT_KG[1], low=GARMENT_KG[0], high=GARMENT_KG[2], status="DERIVED", source=GARMENT,
+          note="making 1 kg of clothing, fibre to finished garment: 60 kWh of primary energy, between the mean (58.5) and the median (61.1) of five routes put on one "
+               "boundary. Low 35: just under the lowest end of any route (37, China 2010). High 113.9: Sandin and others 2019, the value used until v0.3.2, about 1.5 times "
+               "the step build from the same group; the process behind that gap is unresolved"),
+     "DJ ruling 22 Dec: clothing from five sources on one boundary instead of one report"),
+    ("coef", ("Electricity", "L_T_02"),
+     dict(value=0.0, low=0.0, high=0.0, status="DERIVED", source=GARMENT,
+          note="bedding: its energy is one figure made abroad since v0.3.3 (record L_T_02), so no Danish grid electricity"),
+     "DJ ruling 22 Dec: bedding on clothing's energy per kg"),
+    ("ext", "L_T_02",
+     dict(value=BEDDING_KG * GARMENT_KG[1], low=BEDDING_KG * GARMENT_KG[0], high=BEDDING_KG * GARMENT_KG[2], status="ASSUMED", source=GARMENT,
+          tags=dict(source_class="mixed", carrier="bedding_production_abroad"),
+          note="bedding: 1.5 kg a year (model v5's quantity, no source) at clothing's energy per kg, ASSUMED to hold for bed textiles. Was 19.5 kWh/kg, "
+               "which model v5 marks as having no source"),
+     "DJ ruling 22 Dec: bedding on clothing's energy per kg"),
+    ("coef", ("L_T_02", "PersonYear"),
+     dict(note="bedding: once per person-year", source=GARMENT),
+     "label only: the line has a recipe since v0.3.3; value unchanged"),
 ]
 
 

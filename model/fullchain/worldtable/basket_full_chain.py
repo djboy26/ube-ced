@@ -45,7 +45,7 @@ PACKAGING_PE_LINES = ("HY_01",)                              # besides the food 
 SOURCE_CAPITAL = [("farm_gate_primary_energy", None, "own", "01000"),               # Williams, Audsley and Sandars: farm machinery and farm buildings are inside
                   ("heated_greenhouse", ("F_04",), "all", "01000"),                  # EUPHOROS: greenhouse structure, equipment and background plant are inside
                   ("unheated_greenhouse", None, "all_abroad", "01000"),              # EUPHOROS, Almeria (the cucumber line uses the same value as a stand-in)
-                  ("clothing_production_abroad", None, "upstream_abroad", "13150")]  # Sandin and others: the background database carries plant and equipment; the mills' own machines are out
+                  ("clothing_production_abroad", None, "upstream_abroad", "13150")]  # read from Sandin and others: the background database carries plant and equipment; the mills' own machines are out. Off since v0.3.3 (DJ's ruling of 22 Dec 2026): no source of the new recipe states that it counts capital. clothing_source_capital=True puts it back
 
 # line -> (rule, Danish class, spending group for the trade margin or None)
 FOOD = {"F_01": "10120", "F_02": "01000", "F_03": "01000", "F_04": "01000", "F_05": "01000", "F_06": "01000", "F_07": "10120", "F_08": "10120", "F_09": "10120",
@@ -55,6 +55,9 @@ GOODS = {"T_01": ("13150", "ACP0310"), "T_02": ("13150", "ACP0520"), "HY_01": ("
          "HY_04": ("20000", "ACP1310"), "HY_05": ("20000", "ACP0560"), "HY_06": ("20000", "ACP0560"), "CM_04": ("26000", "ACP0810"), "CM_06": ("26000", "ACP0810"),
          "TR_04": ("30000", "ACP0710"), "C_02": ("31320", "ACP0510"), "TR_02": ("29000", None),
          "C_04": ("27000", "ACP0530")}      # C_04: electrical equipment (NACE 27, domestic appliances 27.5); batch 1 of 8 Dec 2026
+# v0.3.3 (22 Dec 2026): bedding's recipe went from 29.27 to 90 kWh because its energy per kg was too low, not because more is bought. The shops' part was set
+# as a margin on the old recipe, so it stays at that many kWh; quantities typed on the page still scale it.
+BEDDING_TRADE_RECIPE_KWH = 29.27
 # DJ's ruling of 8 Dec 2026: lines outside the floor, computed so the page can offer them as add-ons (A_05: no row in Millward-Hopkins Table 2)
 ADDONS = ("A_05",)
 ENERGY_LINES = ["A_01", "A_02", "A_03", "A_04", "A_05", "V_01", "CM_02", "CM_03", "CM_05", "H_01", "H_02", "H_03"]
@@ -94,7 +97,7 @@ def run(P=None, data=None, opts=None):
              source_capital=1.0, appliances="lca",     # "lca": published recipe (batch 1, 8 Dec 2026); "share": the frozen rule D; False: no line
              # clean-up sheet of 4 Dec 2026, approved by DJ (+31.1), and his ruling B on burned waste; the frozen 11,920.83 had the opposite of each
              f25_trace_share=TRACE_FOOD_SHARE, nonfood_retail=True, hospital_food=False, tau_fuel_delivery=False, tau_capital_output=False, freight_goods_only=True,
-             pe_feedstock=False, addons_in_floor=False, line_scale=None, tail_physical_share=True, health_goods=True,   # health_goods: DJ ruling R3, 8 Dec 2026    # line_scale: {line: factor} on its recipe (the page's typed quantities; 8 Dec 2026)
+             pe_feedstock=False, addons_in_floor=False, clothing_source_capital=False, line_scale=None, tail_physical_share=True, health_goods=True,   # health_goods: DJ ruling R3, 8 Dec 2026    # line_scale: {line: factor} on its recipe (the page's typed quantities; 8 Dec 2026)
              lca_devices=True); o.update(opts or {})    # DJ's request of 4 Dec 2026: vehicle making, phone and laptop from published life-cycle studies (lca_recipes.py)
     # multipliers for the uncertainty run; every one is neutral unless given
     u = dict(tail={}, ratio={}, constr=1.0, margin=1.0, clothing_kg=CLOTHING_ACTUAL_KG, water_sold=WATER_SOLD_M3_PER_PERSON, food_trade=1.0, sea_share=None, appliance_share=APPLIANCE_SHARE); u.update(o.get("u") or {})
@@ -211,7 +214,7 @@ def run(P=None, data=None, opts=None):
     # subsidies, its purchases of class 21000 and the pharmacies' margin 47000) were not in HC_02. Option health_goods adds them, whole chain, per person.
     # imported medicines follow the block's own rule (dk_block: share ws at the world chemicals figure, the rest as made by the Danish pharmaceutical industry)
     dK = V["K"]["dd"]; wc = lambda i: dK[i] + (mK[i] - dK[i]) * ut(codes[i])
-    ws = PP["pharma_world_share"] if PP["pharma_world_share"] is not None else (0.0 if PP["pharma_danish"] else 1.0); k21 = ci["21000"]
+    ws = PP["pharma_world_share"]; k21 = ci["21000"]
     miH = miK.copy(); miH[k21] = ws * miK[k21] + (1.0 - ws) * wc(k21)
     hg = (sum(fd["ACP0610__dom"][i] * wc(i) for i in range(len(codes))) + float(fd["ACP0610__imp"] @ miH)
           + sum(fd["ACO__dom"][ci[c]] * wc(ci[c]) + fd["ACO__imp"][ci[c]] * miH[ci[c]] for c in ("21000", "47000"))) / pop / GJ
@@ -234,6 +237,7 @@ def run(P=None, data=None, opts=None):
     cs = {c: cap_split(c) for c in {r[3] for r in SC}}
     def inside_source(ln, s):
         for lab, only, kind, c in SC:
+            if lab == "clothing_production_abroad" and not o["clothing_source_capital"]: continue
             if s == lab and (only is None or ln in only): return o["source_capital"] * cs[c][kind]
         return 0.0
     for ln, cls in FOOD.items():
@@ -252,6 +256,10 @@ def run(P=None, data=None, opts=None):
         if ln == "T_01" and o["margins"] and o["clothing_margin"] == "mass":     # clothing: the trade serves kilograms, and the recipe's kWh per kg is far above the table's
             tr = trade(grp)[0] / pop / GJ * CLOTHING_BASKET_KG / u["clothing_kg"] * u["margin"]
             put(ln, goods + tr, "G", f"class {cls} made abroad: whole chain over physical chain; Danish clothing trade per kg bought", dict(U=U_w[cls], trade_kWh=tr), const=tr); continue
+        if ln == "T_02":
+            tr = R * Uw * BEDDING_TRADE_RECIPE_KWH * LS.get(ln, 1.0)      # const: in the draws the shops' part does not follow the recipe either
+            put(ln, goods + tr, "G", f"class {cls} made abroad: whole chain over physical chain; trade margin of {grp} on the recipe of v0.3.2",
+                dict(U=U_w[cls], margin=R, trade_kWh=tr), const=tr); continue
         put(ln, goods * (1 + R), "G", f"class {cls} made abroad: whole chain over physical chain" + (f"; trade margin of {grp}" if grp else ""), dict(U=U_w[cls], margin=R))
 
     # ---- M: the home's materials -> the construction industry's whole chain over its materials part

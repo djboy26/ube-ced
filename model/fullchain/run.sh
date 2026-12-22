@@ -16,7 +16,7 @@ if [[ "${2:-}" == "--with-matrix" ]]; then
   for s in stage3_dwelling stage3_home_extras stage3_food_animal_sea stage3_plants_and_goods stage4_full_basket; do
     PYTHONPATH="$F/matrix_dk:$REPO" python3 -B $s.py "$V5" rerun_stage3 > "$L/m_$s.log"; done
 else echo "2/5 matrix stages 1-4 skipped (stored in matrix_dk/stage3/system_full_stage4.yaml)"; fi
-echo "3/5 matrix stage 5: source overlay of 8 Dec, line breakdown"
+echo "3/5 matrix stage 5: source overlay of 8 and 22 Dec, line breakdown"
 PYTHONPATH="$F/matrix_dk:$REPO" python3 -B stage5_sources_1208.py stage3 > "$L/m_stage5.log"
 PYTHONPATH="$F/matrix_dk:$REPO" python3 -B explain_basket.py stage3 > "$L/m_explain.log"
 echo "4/5 Danish block, whole-chain basket, sensitivity"
@@ -24,4 +24,4 @@ bash "$F/worldtable/run_all.sh" "$OUT/basket" > "$L/run_all.log"
 echo "5/5 20,000 draws (seed 20260907), every draw kept"
 python3 -I "$F/tools/keep_draws.py" "$OUT/intervals" 20000 "$OUT/draws_20000_seed20260907.npz" > "$L/intervals.log"
 python3 -I "$F/tools/survival_floor.py" "$OUT/basket/basket_full_chain_lines.csv" "$OUT/draws_20000_seed20260907.npz" | tee "$OUT/survival_floor.txt"
-python3 -I "$F/tools/check_release.py" "$OUT" "${UBE_REF:-out_1219}"      # v0.3.2 (out_1219); the v0.3.1 tag checks out_1210
+python3 -I "$F/tools/check_release.py" "$OUT" "${UBE_REF:-out_1222}"      # v0.3.3 (out_1222); the v0.3.2 tag checks out_1219, the v0.3.1 tag out_1210

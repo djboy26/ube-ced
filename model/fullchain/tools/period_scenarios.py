@@ -5,7 +5,7 @@ energies of that small system are then set to the ones of the stored stage-5 sys
 33.91 kWh/kg from European Aluminium 2018), the system is solved, and the change in the two recipes is carried through the whole chain
 with rule M of the stored run. The chain reads recipes rounded to 0.01 kWh, so this does too. The stored 80-year recipes are checked first.
 
-    python3 tools/period_scenarios.py [out folder of the 80-year run, default out_1219] [periods, default 50 80 100 120 1200000]
+    python3 tools/period_scenarios.py [out folder of the 80-year run, default out_1222] [periods, default 50 80 100 120 1200000]
 
 1200000 years stands for "each material over its own service life": ceil(P / life) / P is then 1 / life to better than 1e-6.
 """
@@ -18,7 +18,7 @@ sys.path.insert(0, str(REPO))
 from ube_ced.system import load_system
 from ube_ced.solve import solve
 
-ref = F / (sys.argv[1] if len(sys.argv) > 1 else "out_1219")
+ref = F / (sys.argv[1] if len(sys.argv) > 1 else "out_1222")
 periods = [int(p) for p in sys.argv[2:]] or [50, 80, 100, 120, 1_200_000]
 final = yaml.safe_load(open(M / "stage3" / "system_full.yaml", encoding="utf-8"))
 ext = {e["process"]: e["value"] for v in final.values() if isinstance(v, list) for e in v if isinstance(e, dict) and "process" in e}

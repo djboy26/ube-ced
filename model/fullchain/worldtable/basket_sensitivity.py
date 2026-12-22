@@ -17,7 +17,8 @@ CASES = [
  ("no efficiency gain abroad since 2011", dict(phi=1.0), {}),
  ("efficiency gain abroad twice as large", dict(phi=0.8165 ** 2), {}),
  ("imports made the Danish way (model v5's rule)", dict(imports="danish"), {}),
- ("imported medicines at the world chemicals figure", dict(pharma_danish=False), {}),
+ ("imported medicines at the world chemicals figure", dict(pharma_world_share=1.0), {}),
+ ("imported medicines made the Danish way (held so until v0.3.2)", dict(pharma_world_share=0.0), {}),
  ("import prices: one deflator 1.246 for goods and services", dict(Dp_goods=1.246, Dp_serv=1.246), {}),
  ("import prices: goods deflator 1.10", dict(Dp_goods=1.10), {}),
  ("import prices: goods deflator 1.30", dict(Dp_goods=1.30), {}),
@@ -25,6 +26,7 @@ CASES = [
  ("fuel supply tail doubled", dict(tail_fuel=0.028), {}),
  ("services by the ratio rule only", {}, dict(service_method="ratio")),
  ("trade margins on non-food goods left out", {}, dict(margins=False)),
+ ("clothing: 5.2 % of capital taken off its recipe, as until v0.3.2 (ruled out 22 Dec 2026)", {}, dict(clothing_source_capital=True)),
  ("clothing trade by embodied energy, not by kilograms", {}, dict(clothing_margin="energy")),
  ("bus and rail keep the industry's sea-freight purchases", {}, dict(transport_drop_sea=False)),
  ("pump fuel upstream at the world table's 1.187", {}, dict(pump_upstream=1.187)),
@@ -58,12 +60,12 @@ rows = []
 for name, P, o in CASES:
     R = bf.run(P, data, o); rows.append(dict(case=name, total=R["total_full"], delta=R["total_full"] - c0, needs={k: v[1] for k, v in R["needs"].items()}, tau=R["meta"]["tau"]))
     print(f"{name:<58} {R['total_full']:9.1f}  {R['total_full']-c0:+8.1f}  ({100*(R['total_full']/c0-1):+5.1f} %)   health {R['needs']['Healthcare'][1]:7.1f}  food {R['needs']['Food'][1]:7.1f}  transport {R['needs']['Transport'][1]:7.1f}  home {R['needs']['Home'][1]:7.1f}")
-lo = bf.run(dict(capital=True, cap_scale=0.75, phi=0.8165 ** 2, tail_fuel=0.0, Dp_goods=1.30), data, dict(margins=False, transport_method="spend", site_energy_scale=0.5))
-hi = bf.run(dict(cap_scale=1.25, phi=1.0, pharma_danish=False, tail_fuel=0.028, Dp_goods=1.10), data, dict(clothing_margin="energy", service_method="ratio", pump_upstream=1.187))
+lo = bf.run(dict(capital=True, cap_scale=0.75, phi=0.8165 ** 2, tail_fuel=0.0, Dp_goods=1.30, pharma_world_share=0.0), data, dict(margins=False, transport_method="spend", site_energy_scale=0.5))
+hi = bf.run(dict(cap_scale=1.25, phi=1.0, pharma_world_share=1.0, tail_fuel=0.028, Dp_goods=1.10), data, dict(clothing_margin="energy", service_method="ratio", pump_upstream=1.187))
 print(f"all low choices together {lo['total_full']:.1f} | all high choices together {hi['total_full']:.1f} | central {c0:.1f} | recipes {C['total_recipe']:.1f}")
 # ---- what the block says Danes actually use, whole chain, per person (2023)
 B = C["B"]; ci = B["ci"]; V = B["var"]["K"]; m = V["m"]; mi = V["mi"].copy(); pop = B["pop"]; fd = np.load(D + "fd.npz"); P = B["P"]
-if P["pharma_danish"]: mi[ci["21000"]] = m[ci["21000"]]
+ws = P["pharma_world_share"]; k21 = ci["21000"]; mi[k21] = ws * mi[k21] + (1.0 - ws) * m[k21]
 kwh = lambda u: float((fd[u + "__dom"] * m).sum() + (fd[u + "__imp"] * mi).sum()) / pop / 3.6e-3
 meta = json.load(open(D + "dk_meta.json")); hd = meta["hh_direct"]; tau = V["tau"]
 direct = (hd["fuel_excl_ambient_plus_gasworks"] * (P["fF"] + P["tail_fuel"]) + hd["delivered_electricity_EEL"] * (P["fE"] + tau) + hd["delivered_district_heat_EFJV"] * (P["fH"] + tau)) / pop / 3.6e-3
