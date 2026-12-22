@@ -16,3 +16,4 @@ python3 -I dk_capital.py | head -2
 python3 -I dk_block.py | head -5
 python3 -I basket_full_chain.py "$OUT" | head -18
 python3 -I basket_sensitivity.py "$OUT"
+python3 -I basket_scenarios.py "$OUT"

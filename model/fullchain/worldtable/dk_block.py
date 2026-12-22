@@ -32,6 +32,9 @@ BASE = dict(
     # clean-up sheet of 4 Dec 2026 (double-counting audit); each default keeps the frozen figure
     freight_goods_only=False,   # True: change B's freight is put on imported goods only, not on imported water, waste or construction services
     tau_drop_transport=(),      # transport classes bought by energy supply that are left out of its own chain: fuel delivery is already inside the EN 52000-1 supply mark-ups of the plant fuels
+    # 22 Dec 2026, conventions the paper's appendix left out, so that their size can be shown; the defaults keep every figure
+    freight_land=0.5,           # share of imported goods' freight that goes by land, the rest by sea (ASSUMED)
+    mining_imports=False,       # True: industries other than energy supply and refining also carry the chain of the mining products (06090) they import
     tau_capital_out=0.0,        # energy supply's own output of capital goods (mDKK); it reaches users through their capital, so it is taken out of the output that carries the chain per kWh sold
 )
 ENERGY = ["19000", "35000"]
@@ -53,7 +56,10 @@ def build(P=None, data=None):
     x = d["x"]; xs = np.where(x > 0, x, 1.0); svc = np.array([is_service(c) for c in codes]); en = np.array([c in ENERGY for c in codes])
     Ad = d["Zd"] / xs[None, :]; Am = d["Zi"] / xs[None, :]
     # energy carriers are counted physically (delivered energy times a primary factor), never through money purchases
-    Ad[en, :] = 0.0; Am[en, :] = 0.0; Am[ci["06090"], :] = 0.0; Ad[ci["06090"], [ci[c] for c in ENERGY]] = 0.0
+    Ad[en, :] = 0.0; Am[en, :] = 0.0
+    if P["mining_imports"]: Am[ci["06090"], [ci[c] for c in ENERGY]] = 0.0
+    else: Am[ci["06090"], :] = 0.0
+    Ad[ci["06090"], [ci[c] for c in ENERGY]] = 0.0
     # wood chips, pellets and straw bought by energy supply are fuels: already inside the measured primary factors
     for c in ("01000", "02000", "16000"): Ad[ci[c], ci["35000"]] = 0.0; Am[ci[c], ci["35000"]] = 0.0
     for c in P["tau_drop_transport"]: Ad[ci[c], ci["35000"]] = 0.0; Am[ci[c], ci["35000"]] = 0.0
@@ -77,7 +83,7 @@ def build(P=None, data=None):
             if P["imports"] == "world":
                 mi = d["mimp"][:, col] * g
                 if P["freight_share"]:           # imported goods are valued with their freight to the border; that part is transport, half by land and half by sea (assumed)
-                    gd_ = np.array([not is_service(c) and c not in TRANSPORT and c not in ENERGY and not (P["freight_goods_only"] and c in ("36000", "37390", "41430")) for c in codes]); fr = 0.5 * (mi[ci["49000"]] + mi[ci["50000"]])
+                    gd_ = np.array([not is_service(c) and c not in TRANSPORT and c not in ENERGY and not (P["freight_goods_only"] and c in ("36000", "37390", "41430")) for c in codes]); fr = P["freight_land"] * mi[ci["49000"]] + (1.0 - P["freight_land"]) * mi[ci["50000"]]
                     mi = np.where(gd_, (1.0 - P["freight_share"]) * mi + P["freight_share"] * fr, mi)
                 m = np.linalg.solve((I - A1).T, dd + mi @ A2)
             else:

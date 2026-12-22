@@ -5,7 +5,7 @@ REPO = _os.path.dirname(_os.path.dirname(WORK)); KBAR = _os.environ.get("UBE_KBA
 import json, sys
 import numpy as np
 sys.path.insert(0, WORK + "/worldtable")
-import dk_block as db, basket_full_chain as bf
+import dk_block as db, basket_full_chain as bf, comparator as cmp
 D = WORK + "/worldtable/dk/"; out = sys.argv[1] if len(sys.argv) > 1 else WORK + "/worldtable/out_basket"
 data = db.load(); C = bf.run(None, data); c0 = C["total_full"]
 CASES = [
@@ -55,26 +55,35 @@ CASES = [
  ("re-sourcing undone: vehicles, phone, laptop and bicycle at model v5's figures, appliance making left out", {}, dict(lca_devices=False)),
  ("ruling A instead of B: waste-fired heat and power carry no waste fuel, plastics keep feedstock", dict(fE=db.BASE["fE"] - 0.067344 * db.BASE["fE"] / 1.40540536,
    fH=(0.89576093 - 0.10147 + 0.058192 * (db.BASE["fE"] - 0.067344 * db.BASE["fE"] / 1.40540536)) / 0.8), dict(pe_feedstock=True)),
+ # 22 Dec 2026: conventions of the code that the paper's appendix did not state, each set the other way
+ ("freight on imported goods all by land (assumed half)", dict(freight_land=1.0), {}),
+ ("freight on imported goods all by sea (assumed half)", dict(freight_land=0.0), {}),
+ ("freight also on imported water, waste and construction services", {}, dict(freight_goods_only=False)),
+ ("imports of mining products kept in the purchases of industries (energy industries excepted)", dict(mining_imports=True), {}),
+ ("energy supply: transport of fuel to the plants kept in tau", {}, dict(tau_fuel_delivery=True)),
+ ("energy supply: its own output of capital goods kept in tau", {}, dict(tau_capital_output=True)),
+ ("shops that sell no food at the retail trade's average energy", {}, dict(nonfood_retail=False)),
+ ("bus and rail fuel not put on the industries' fuel factor before the tail is added", {}, dict(same_basis_pass_tail=False)),
 ]
-rows = []
+rows = []; FD, META = cmp.load(D)
 for name, P, o in CASES:
-    R = bf.run(P, data, o); rows.append(dict(case=name, total=R["total_full"], delta=R["total_full"] - c0, needs={k: v[1] for k, v in R["needs"].items()}, tau=R["meta"]["tau"]))
+    R = bf.run(P, data, o); rows.append(dict(case=name, total=R["total_full"], delta=R["total_full"] - c0, needs={k: v[1] for k, v in R["needs"].items()}, tau=R["meta"]["tau"], danish_consumption=cmp.danish_actual(R["B"], FD, META)["all_consumption"]))
     print(f"{name:<58} {R['total_full']:9.1f}  {R['total_full']-c0:+8.1f}  ({100*(R['total_full']/c0-1):+5.1f} %)   health {R['needs']['Healthcare'][1]:7.1f}  food {R['needs']['Food'][1]:7.1f}  transport {R['needs']['Transport'][1]:7.1f}  home {R['needs']['Home'][1]:7.1f}")
 lo = bf.run(dict(capital=True, cap_scale=0.75, phi=0.8165 ** 2, tail_fuel=0.0, Dp_goods=1.30, pharma_world_share=0.0), data, dict(margins=False, transport_method="spend", site_energy_scale=0.5))
 hi = bf.run(dict(cap_scale=1.25, phi=1.0, pharma_world_share=1.0, tail_fuel=0.028, Dp_goods=1.10), data, dict(clothing_margin="energy", service_method="ratio", pump_upstream=1.187))
 print(f"all low choices together {lo['total_full']:.1f} | all high choices together {hi['total_full']:.1f} | central {c0:.1f} | recipes {C['total_recipe']:.1f}")
-# ---- what the block says Danes actually use, whole chain, per person (2023)
-B = C["B"]; ci = B["ci"]; V = B["var"]["K"]; m = V["m"]; mi = V["mi"].copy(); pop = B["pop"]; fd = np.load(D + "fd.npz"); P = B["P"]
-ws = P["pharma_world_share"]; k21 = ci["21000"]; mi[k21] = ws * mi[k21] + (1.0 - ws) * m[k21]
-kwh = lambda u: float((fd[u + "__dom"] * m).sum() + (fd[u + "__imp"] * mi).sum()) / pop / 3.6e-3
-meta = json.load(open(D + "dk_meta.json")); hd = meta["hh_direct"]; tau = V["tau"]
-direct = (hd["fuel_excl_ambient_plus_gasworks"] * (P["fF"] + P["tail_fuel"]) + hd["delivered_electricity_EEL"] * (P["fE"] + tau) + hd["delivered_district_heat_EFJV"] * (P["fH"] + tau)) / pop / 3.6e-3
-act = dict(household_direct_energy=direct, household_purchases=kwh("ACPT"), non_profits=kwh("ANPISH"), government_individual=kwh("ACOI"), government_collective=kwh("ACOKOL"))
-act["all_consumption"] = sum(act.values()); print("Danes' actual consumption 2023, whole chain with capital, kWh per person:", {k: round(v) for k, v in act.items()})
+# ---- what the block says Danes actually use, whole chain, per person (2023); energy carriers counted once (comparator.py)
+B = C["B"]; ci = B["ci"]; m = B["var"]["K"]["m"]; pop = B["pop"]; fd, meta = cmp.load(D); mult = cmp.multipliers(B)
+act = cmp.danish_actual(B, fd, meta); twice = cmp.counted_twice(B, fd, mult); other = cmp.money_route(B, fd, meta)
+print("Danes' actual consumption 2023, whole chain with capital, kWh per person:", {k: round(v) for k, v in act.items()})
+print("   energy bought, left out because the energy itself is counted:", {k: round(v) for k, v in twice.items()}, "| same total by the money route:", round(other))
+print(f"   the basket is {100 * c0 / act['all_consumption']:.2f} % of it")
+# by group: what is bought, less the energy carriers and home fuels
+kwh = lambda u: cmp.purchases(B, fd, u, mult=mult) - cmp.purchases(B, fd, u, cmp.CARRIERS + (cmp.SOLID_FUELS + cmp.WASTE_HEAT if u == cmp.HOME_ENERGY else ()), mult)
 grp = {"food and drink": ["ACP0113", "ACP0120", "ACP0212", "ACP0290"], "clothing and footwear": ["ACP0310", "ACP0320"], "housing, water, upkeep": ["ACP0410", "ACP0420", "ACP0430", "ACP0440"],
        "furnishings and household goods": ["ACP0510", "ACP0520", "ACP0530", "ACP0540", "ACP0550", "ACP0560"], "health": ["ACP0610", "ACP0620", "ACP0634"], "vehicles and transport": ["ACP0710", "ACP0720", "ACP0730", "ACP0740"],
        "communication": ["ACP0810", "ACP0820", "ACP0830"], "recreation and culture": ["ACP0910", "ACP0920", "ACP0930", "ACP0940", "ACP0950", "ACP0960", "ACP0970", "ACP0980"], "education": ["ACP1000"],
-       "restaurants and hotels": ["ACP1110", "ACP1120"], "insurance, finance, other": ["ACP1210", "ACP1220", "ACP1310", "ACP1320", "ACP1330", "ACP1390"], "energy bought (chain of ACP0450 purchases)": ["ACP0450"]}
+       "restaurants and hotels": ["ACP1110", "ACP1120"], "insurance, finance, other": ["ACP1210", "ACP1220", "ACP1310", "ACP1320", "ACP1330", "ACP1390"], "energy bought: margins of shops and hauliers only (ACP0450)": ["ACP0450"]}
 byg = {g: sum(kwh(u) for u in us) for g, us in grp.items()}; print("household purchases by spending group:", {k: round(v) for k, v in byg.items()})
 gov = {c: float(fd["ACO__dom"][ci[c]] * m[ci[c]]) / pop / 3.6e-3 for c in ("86000", "87880", "85202", "84202")}; print("government consumption by industry:", {k: round(v) for k, v in gov.items()})
-json.dump(dict(cases=rows, low=lo["total_full"], high=hi["total_full"], central=c0, recipes=C["total_recipe"], danish_actual=act, danish_actual_by_group=byg, government_by_industry=gov), open(out + "/basket_sensitivity.json", "w"), indent=1)
+json.dump(dict(cases=rows, low=lo["total_full"], high=hi["total_full"], central=c0, recipes=C["total_recipe"], danish_actual=act, energy_purchases_left_out=twice, household_energy_supply_by_factors=cmp.supply_by_factors(B, meta), danish_actual_money_route=other, danish_actual_by_group=byg, government_by_industry=gov), open(out + "/basket_sensitivity.json", "w"), indent=1)

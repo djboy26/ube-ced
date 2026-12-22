@@ -1,0 +1,10 @@
+shared_method_half_width,recipe_errors,decent_living_p05,median,p95,survival_floor_p05,median,p95,headline
+0.0,independent,11513.8,12291.5,13119.3,8321.0,8976.4,9685.4,
+0.0,linked within each evidence status,10976.7,12254.8,13713.7,7900.6,8944.4,10142.7,
+0.0,all linked (a bound),10213.3,12063.3,14756.8,7281.0,8777.7,10985.5,
+0.25,independent,11255.2,12275.3,13425.9,8140.7,8963.9,9900.5,yes
+0.25,linked within each evidence status,10807.5,12243.5,13899.7,7791.0,8934.9,10277.6,
+0.25,all linked (a bound),10081.6,12086.1,14861.0,7194.1,8790.9,11057.0,
+0.5,independent,10673.9,12276.3,14011.9,7734.7,8960.2,10321.3,
+0.5,linked within each evidence status,10356.4,12237.0,14336.6,7478.3,8923.4,10607.5,
+0.5,all linked (a bound),9753.8,12102.9,15202.3,6971.3,8807.3,11290.9,

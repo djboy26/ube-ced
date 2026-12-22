@@ -2,6 +2,7 @@
 
 Status: adopted by DJ on 22 Dec 2026, in two rulings: the three values (03:22 UTC, decision card, "Adopt all three") and dropping the old capital correction on clothing (03:51 UTC, decision card, "Drop the correction"). An independent check in a separate session on the same day reproduced every model result of the first draft (commit 374fa2c: 11,875.3, 11,241.8 to 13,415.6) and of this version (commit 3f815be) from the raw inputs, and passed this version. Not checked there: matrix stages 1 to 4, which this version does not touch, and the source passages named in section 4.
 Evidence, scripts and the tables behind each value: `proposals/2026-12-22_healthcare_clothing/`. No value was fitted to a target.
+The comparison with what Danes use now was corrected later the same day: `UBE_v0.3.3_Paper_Review_Fixes_2026-12-22.md`.
 
 ## 1. Result
 

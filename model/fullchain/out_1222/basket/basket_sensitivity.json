@@ -16,7 +16,8 @@
     "Clothing and bedding": 522.3418795334159,
     "Home": 1113.1570074481056
    },
-   "tau": 0.0742687489253381
+   "tau": 0.0742687489253381,
+   "danish_consumption": 40533.94009877948
   },
   {
    "case": "capital left out everywhere",
@@ -34,7 +35,8 @@
     "Clothing and bedding": 460.08037518290166,
     "Home": 1003.9699858411852
    },
-   "tau": 0.038233317846290506
+   "tau": 0.038233317846290506,
+   "danish_consumption": 34869.97488696817
   },
   {
    "case": "capital counted in Denmark only, not abroad",
@@ -52,7 +54,8 @@
     "Clothing and bedding": 473.91275855552396,
     "Home": 1024.5380141065007
    },
-   "tau": 0.06855548268972622
+   "tau": 0.06855548268972622,
+   "danish_consumption": 38418.65338937855
   },
   {
    "case": "Danish capital consumption x0.75",
@@ -70,7 +73,8 @@
     "Clothing and bedding": 516.8921822074462,
     "Home": 1094.7997614811281
    },
-   "tau": 0.06478727569719077
+   "tau": 0.06478727569719077,
+   "danish_consumption": 39030.64476142452
   },
   {
    "case": "Danish capital consumption x1.25",
@@ -88,7 +92,8 @@
     "Clothing and bedding": 527.9917454779462,
     "Home": 1132.1828275175026
    },
-   "tau": 0.08409996154883187
+   "tau": 0.08409996154883187,
+   "danish_consumption": 42102.2364080054
   },
   {
    "case": "no efficiency gain abroad since 2011",
@@ -106,7 +111,8 @@
     "Clothing and bedding": 534.7710146599476,
     "Home": 1094.523216064439
    },
-   "tau": 0.08537226905227654
+   "tau": 0.08537226905227654,
+   "danish_consumption": 44754.18569668807
   },
   {
    "case": "efficiency gain abroad twice as large",
@@ -124,7 +130,8 @@
     "Clothing and bedding": 512.8304444919778,
     "Home": 1134.0820661456362
    },
-   "tau": 0.06520272474169288
+   "tau": 0.06520272474169288,
+   "danish_consumption": 37088.10956808711
   },
   {
    "case": "imports made the Danish way (model v5's rule)",
@@ -142,7 +149,8 @@
     "Clothing and bedding": 518.9587828727908,
     "Home": 1312.618149956448
    },
-   "tau": 0.04202332935414753
+   "tau": 0.04202332935414753,
+   "danish_consumption": 29588.62635640416
   },
   {
    "case": "imported medicines at the world chemicals figure",
@@ -160,7 +168,8 @@
     "Clothing and bedding": 524.4974509207414,
     "Home": 1118.3446725973051
    },
-   "tau": 0.07560468749321696
+   "tau": 0.07560468749321696,
+   "danish_consumption": 42077.33257817101
   },
   {
    "case": "imported medicines made the Danish way (held so until v0.3.2)",
@@ -178,7 +187,8 @@
     "Clothing and bedding": 521.9420859798641,
     "Home": 1112.189960232139
    },
-   "tau": 0.0740211564890218
+   "tau": 0.0740211564890218,
+   "danish_consumption": 40247.89977148132
   },
   {
    "case": "import prices: one deflator 1.246 for goods and services",
@@ -196,7 +206,8 @@
     "Clothing and bedding": 521.706312738595,
     "Home": 1128.3081733607678
    },
-   "tau": 0.07260790950989902
+   "tau": 0.07260790950989902,
+   "danish_consumption": 39854.185268126974
   },
   {
    "case": "import prices: goods deflator 1.10",
@@ -214,7 +225,8 @@
     "Clothing and bedding": 524.8841783546701,
     "Home": 1103.7146254485094
    },
-   "tau": 0.07698333803355159
+   "tau": 0.07698333803355159,
+   "danish_consumption": 41585.483371491326
   },
   {
    "case": "import prices: goods deflator 1.30",
@@ -232,7 +244,8 @@
     "Clothing and bedding": 518.7018149656158,
     "Home": 1129.3102199620184
    },
-   "tau": 0.0701852644548631
+   "tau": 0.0701852644548631,
+   "danish_consumption": 38952.131415042
   },
   {
    "case": "fuel supply tail left out",
@@ -250,7 +263,8 @@
     "Clothing and bedding": 522.0913533014811,
     "Home": 1110.130713348922
    },
-   "tau": 0.07411223599797576
+   "tau": 0.07411223599797576,
+   "danish_consumption": 40392.80308768593
   },
   {
    "case": "fuel supply tail doubled",
@@ -268,7 +282,8 @@
     "Clothing and bedding": 522.5923945539703,
     "Home": 1116.1832423013047
    },
-   "tau": 0.07442526185270047
+   "tau": 0.07442526185270047,
+   "danish_consumption": 40675.07710987303
   },
   {
    "case": "services by the ratio rule only",
@@ -286,7 +301,8 @@
     "Clothing and bedding": 522.3418795334159,
     "Home": 1113.1570074481056
    },
-   "tau": 0.0742687489253381
+   "tau": 0.0742687489253381,
+   "danish_consumption": 40533.94009877948
   },
   {
    "case": "trade margins on non-food goods left out",
@@ -304,7 +320,8 @@
     "Clothing and bedding": 397.9294881348846,
     "Home": 1032.5385892774268
    },
-   "tau": 0.0742687489253381
+   "tau": 0.0742687489253381,
+   "danish_consumption": 40533.94009877948
   },
   {
    "case": "clothing: 5.2 % of capital taken off its recipe, as until v0.3.2 (ruled out 22 Dec 2026)",
@@ -322,7 +339,8 @@
     "Clothing and bedding": 509.8716441222791,
     "Home": 1113.1570074481056
    },
-   "tau": 0.0742687489253381
+   "tau": 0.0742687489253381,
+   "danish_consumption": 40533.94009877948
   },
   {
    "case": "clothing trade by embodied energy, not by kilograms",
@@ -340,7 +358,8 @@
     "Clothing and bedding": 544.0467752016903,
     "Home": 1113.1570074481056
    },
-   "tau": 0.0742687489253381
+   "tau": 0.0742687489253381,
+   "danish_consumption": 40533.94009877948
   },
   {
    "case": "bus and rail keep the industry's sea-freight purchases",
@@ -358,7 +377,8 @@
     "Clothing and bedding": 522.3418795334159,
     "Home": 1113.1570074481056
    },
-   "tau": 0.0742687489253381
+   "tau": 0.0742687489253381,
+   "danish_consumption": 40533.94009877948
   },
   {
    "case": "pump fuel upstream at the world table's 1.187",
@@ -376,7 +396,8 @@
     "Clothing and bedding": 522.3418795334159,
     "Home": 1113.1570074481056
    },
-   "tau": 0.0742687489253381
+   "tau": 0.0742687489253381,
+   "danish_consumption": 40533.94009877948
   },
   {
    "case": "healthcare with residential care added",
@@ -394,7 +415,8 @@
     "Clothing and bedding": 522.3418795334159,
     "Home": 1113.1570074481056
    },
-   "tau": 0.0742687489253381
+   "tau": 0.0742687489253381,
+   "danish_consumption": 40533.94009877948
   },
   {
    "case": "bus and rail tail by cost of the pass, 2.5 DKK per passenger-km (assumed)",
@@ -412,7 +434,8 @@
     "Clothing and bedding": 522.3418795334159,
     "Home": 1113.1570074481056
    },
-   "tau": 0.0742687489253381
+   "tau": 0.0742687489253381,
+   "danish_consumption": 40533.94009877948
   },
   {
    "case": "home: site energy of house building at half the construction average",
@@ -430,7 +453,8 @@
     "Clothing and bedding": 522.3418795334159,
     "Home": 1049.856899036386
    },
-   "tau": 0.0742687489253381
+   "tau": 0.0742687489253381,
+   "danish_consumption": 40533.94009877948
   },
   {
    "case": "A off: capital inside the sources not taken off",
@@ -448,7 +472,8 @@
     "Clothing and bedding": 522.3418795334159,
     "Home": 1113.1570074481056
    },
-   "tau": 0.0742687489253381
+   "tau": 0.0742687489253381,
+   "danish_consumption": 40533.94009877948
   },
   {
    "case": "A at its bound: no capital at all on life-cycle sourced steps",
@@ -466,7 +491,8 @@
     "Clothing and bedding": 493.5215685243237,
     "Home": 1113.1570074481056
    },
-   "tau": 0.0742687489253381
+   "tau": 0.0742687489253381,
+   "danish_consumption": 40533.94009877948
   },
   {
    "case": "B off: freight to the border left out",
@@ -484,7 +510,8 @@
     "Clothing and bedding": 521.3623652937008,
     "Home": 1126.8676749965325
    },
-   "tau": 0.07222990286034138
+   "tau": 0.07222990286034138,
+   "danish_consumption": 39693.859266650135
   },
   {
    "case": "B high: freight 8 % of the value of imported goods",
@@ -502,7 +529,8 @@
     "Clothing and bedding": 522.8898475184751,
     "Home": 1106.3726495962198
    },
-   "tau": 0.07535860482189997
+   "tau": 0.07535860482189997,
+   "danish_consumption": 40983.00148904499
   },
   {
    "case": "C off: v5's assumed 60 % food share of retail's energy kept (as on 3 Dec)",
@@ -520,7 +548,8 @@
     "Clothing and bedding": 522.3418795334159,
     "Home": 1113.1570074481056
    },
-   "tau": 0.0742687489253381
+   "tau": 0.0742687489253381,
+   "danish_consumption": 40533.94009877948
   },
   {
    "case": "C low: none of the hypermarkets' energy is food",
@@ -538,7 +567,8 @@
     "Clothing and bedding": 522.3418795334159,
     "Home": 1113.1570074481056
    },
-   "tau": 0.0742687489253381
+   "tau": 0.0742687489253381,
+   "danish_consumption": 40533.94009877948
   },
   {
    "case": "C high: all of the hypermarkets' energy is food",
@@ -556,7 +586,8 @@
     "Clothing and bedding": 522.3418795334159,
     "Home": 1113.1570074481056
    },
-   "tau": 0.0742687489253381
+   "tau": 0.0742687489253381,
+   "danish_consumption": 40533.94009877948
   },
   {
    "case": "C_04 off: making of household appliances left out",
@@ -574,7 +605,8 @@
     "Clothing and bedding": 522.3418795334159,
     "Home": 913.8356976855825
    },
-   "tau": 0.0742687489253381
+   "tau": 0.0742687489253381,
+   "danish_consumption": 40533.94009877948
   },
   {
    "case": "C_04 by the money route of 4 Dec: half of what Danes buy in appliances (ASSUMED share)",
@@ -592,7 +624,8 @@
     "Clothing and bedding": 522.3418795334159,
     "Home": 1037.0089891566613
    },
-   "tau": 0.0742687489253381
+   "tau": 0.0742687489253381,
+   "danish_consumption": 40533.94009877948
   },
   {
    "case": "C_04 money route, the full Danish purchase",
@@ -610,7 +643,8 @@
     "Clothing and bedding": 522.3418795334159,
     "Home": 1160.1822806277398
    },
-   "tau": 0.0742687489253381
+   "tau": 0.0742687489253381,
+   "danish_consumption": 40533.94009877948
   },
   {
    "case": "other household electronics back inside the floor (ruled out 8 Dec)",
@@ -628,7 +662,8 @@
     "Clothing and bedding": 522.3418795334159,
     "Home": 1113.1570074481056
    },
-   "tau": 0.0742687489253381
+   "tau": 0.0742687489253381,
+   "danish_consumption": 40533.94009877948
   },
   {
    "case": "healthcare: services only, medical goods bought outside the health industry left out (before ruling R3)",
@@ -646,7 +681,8 @@
     "Clothing and bedding": 522.3418795334159,
     "Home": 1113.1570074481056
    },
-   "tau": 0.0742687489253381
+   "tau": 0.0742687489253381,
+   "danish_consumption": 40533.94009877948
   },
   {
    "case": "grid case: every kWh from fossil plants at 40 %",
@@ -664,7 +700,8 @@
     "Clothing and bedding": 540.0881578663655,
     "Home": 1122.0511879612195
    },
-   "tau": 0.08505019023164748
+   "tau": 0.08505019023164748,
+   "danish_consumption": 45909.952429852616
   },
   {
    "case": "grid case: every kWh from wind and sun",
@@ -682,7 +719,8 @@
     "Clothing and bedding": 516.9756969339342,
     "Home": 1110.4726817489177
    },
-   "tau": 0.07101805329052882
+   "tau": 0.07101805329052882,
+   "danish_consumption": 38912.97282444772
   },
   {
    "case": "clean-up undone: the six double counts of the audit kept",
@@ -700,7 +738,8 @@
     "Clothing and bedding": 532.7424642403194,
     "Home": 1120.451759170423
    },
-   "tau": 0.08462455100283392
+   "tau": 0.08462455100283392,
+   "danish_consumption": 40681.777655643
   },
   {
    "case": "ruling B undone: packaging polyethylene with its feedstock",
@@ -718,7 +757,8 @@
     "Clothing and bedding": 522.3418795334159,
     "Home": 1113.1570074481056
    },
-   "tau": 0.0742687489253381
+   "tau": 0.0742687489253381,
+   "danish_consumption": 40533.94009877948
   },
   {
    "case": "re-sourcing undone: vehicles, phone, laptop and bicycle at model v5's figures, appliance making left out",
@@ -736,7 +776,8 @@
     "Clothing and bedding": 522.3418795334159,
     "Home": 913.8356976855825
    },
-   "tau": 0.0742687489253381
+   "tau": 0.0742687489253381,
+   "danish_consumption": 40533.94009877948
   },
   {
    "case": "ruling A instead of B: waste-fired heat and power carry no waste fuel, plastics keep feedstock",
@@ -754,7 +795,160 @@
     "Clothing and bedding": 520.4117048009402,
     "Home": 1111.300533409411
    },
-   "tau": 0.07359965241697519
+   "tau": 0.07359965241697519,
+   "danish_consumption": 39708.88717810984
+  },
+  {
+   "case": "freight on imported goods all by land (assumed half)",
+   "total": 11812.43269965045,
+   "delta": -75.34293016776246,
+   "needs": {
+    "Home electricity": 413.7136711865681,
+    "Communication": 654.6763139467598,
+    "Heat": 1183.2179100688345,
+    "Transport": 2574.8440441284038,
+    "Water": 213.72423742986598,
+    "Hygiene and waste": 395.078373860409,
+    "Food": 2748.9250856071844,
+    "Healthcare": 1978.6954611077385,
+    "Clothing and bedding": 521.4269558597936,
+    "Home": 1128.1306464548916
+   },
+   "tau": 0.07237513983534298,
+   "danish_consumption": 39765.302623648844
+  },
+  {
+   "case": "freight on imported goods all by sea (assumed half)",
+   "total": 11965.130787395286,
+   "delta": 77.35515757707435,
+   "needs": {
+    "Home electricity": 414.7025935051744,
+    "Communication": 660.8554147101916,
+    "Heat": 1186.5799020568409,
+    "Transport": 2615.6832951136294,
+    "Water": 222.3375882853386,
+    "Hygiene and waste": 401.61424746964263,
+    "Food": 2765.9288682374927,
+    "Healthcare": 2074.6167698609984,
+    "Clothing and bedding": 523.3251808016314,
+    "Home": 1099.4869273543466
+   },
+   "tau": 0.07616235801533323,
+   "danish_consumption": 41302.57757391011
+  },
+  {
+   "case": "freight also on imported water, waste and construction services",
+   "total": 11894.78897954577,
+   "delta": 7.013349727558307,
+   "needs": {
+    "Home electricity": 414.2906363761582,
+    "Communication": 658.7241398506203,
+    "Heat": 1185.1793910752438,
+    "Transport": 2596.481651667127,
+    "Water": 218.54639074470117,
+    "Hygiene and waste": 398.7695712916083,
+    "Food": 2758.23376832579,
+    "Healthcare": 2028.5314270828494,
+    "Clothing and bedding": 522.463433265377,
+    "Home": 1113.5685698662949
+   },
+   "tau": 0.07458470980269552,
+   "danish_consumption": 40575.53423293237
+  },
+  {
+   "case": "imports of mining products kept in the purchases of industries (energy industries excepted)",
+   "total": 11889.753594551094,
+   "delta": 1.9779647328814463,
+   "needs": {
+    "Home electricity": 414.2508276243575,
+    "Communication": 658.1950647149458,
+    "Heat": 1185.0440551625147,
+    "Transport": 2596.1034030346395,
+    "Water": 218.36325454502196,
+    "Hygiene and waste": 398.65311575959305,
+    "Food": 2758.023733059941,
+    "Healthcare": 2028.5061440881213,
+    "Clothing and bedding": 522.4544953420466,
+    "Home": 1110.159501219913
+   },
+   "tau": 0.0744322565455429,
+   "danish_consumption": 40570.021938392965
+  },
+  {
+   "case": "energy supply: transport of fuel to the plants kept in tau",
+   "total": 11903.40210349785,
+   "delta": 15.626473679638366,
+   "needs": {
+    "Home electricity": 415.9914125629348,
+    "Communication": 658.3429078345341,
+    "Heat": 1190.9614386696317,
+    "Transport": 2596.540514252513,
+    "Water": 218.33992536403616,
+    "Hygiene and waste": 398.5049520108426,
+    "Food": 2759.601389836165,
+    "Healthcare": 2029.068007939591,
+    "Clothing and bedding": 522.4835431416199,
+    "Home": 1113.5680118859823
+   },
+   "tau": 0.08109807326255934,
+   "danish_consumption": 40588.09217721976
+  },
+  {
+   "case": "energy supply: its own output of capital goods kept in tau",
+   "total": 11894.259160062062,
+   "delta": 6.4835302438496,
+   "needs": {
+    "Home electricity": 414.97238805927236,
+    "Communication": 657.8761249056952,
+    "Heat": 1187.4971097203943,
+    "Transport": 2595.765044335159,
+    "Water": 218.15442319990493,
+    "Hygiene and waste": 398.3895843407015,
+    "Food": 2758.288702418122,
+    "Healthcare": 2027.5943969407401,
+    "Clothing and bedding": 522.3996100048495,
+    "Home": 1113.3217761372223
+   },
+   "tau": 0.07719557449848626,
+   "danish_consumption": 40556.518509873946
+  },
+  {
+   "case": "shops that sell no food at the retail trade's average energy",
+   "total": 11909.023699286352,
+   "delta": 21.248069468139875,
+   "needs": {
+    "Home electricity": 414.20813234587126,
+    "Communication": 660.1330036870138,
+    "Heat": 1184.8989060628378,
+    "Transport": 2595.241406278171,
+    "Water": 218.03091285760223,
+    "Hygiene and waste": 400.70729115124385,
+    "Food": 2757.3833230459395,
+    "Healthcare": 2026.6561154843694,
+    "Clothing and bedding": 532.3565091741182,
+    "Home": 1119.408099199184
+   },
+   "tau": 0.0742687489253381,
+   "danish_consumption": 40533.94009877948
+  },
+  {
+   "case": "bus and rail fuel not put on the industries' fuel factor before the tail is added",
+   "total": 11901.609131992638,
+   "delta": 13.83350217442603,
+   "needs": {
+    "Home electricity": 414.20813234587126,
+    "Communication": 657.548419675375,
+    "Heat": 1184.8989060628378,
+    "Transport": 2609.06684206598,
+    "Water": 218.03091285760223,
+    "Hygiene and waste": 398.3175934731411,
+    "Food": 2757.3833230459395,
+    "Healthcare": 2026.6561154843694,
+    "Clothing and bedding": 522.3418795334159,
+    "Home": 1113.1570074481056
+   },
+   "tau": 0.0742687489253381,
+   "danish_consumption": 40533.94009877948
   }
  ],
  "low": 10308.552104292776,
@@ -763,25 +957,32 @@
  "recipes": 7452.485001611082,
  "danish_actual": {
   "household_direct_energy": 13508.309183199972,
-  "household_purchases": 20853.51064385916,
+  "household_purchases": 19656.17598805544,
   "non_profits": 430.2662408015707,
   "government_individual": 4438.052709326824,
   "government_collective": 2501.1359773956806,
-  "all_consumption": 41731.2747545832
+  "all_consumption": 40533.94009877948
  },
+ "energy_purchases_left_out": {
+  "energy_carriers": 1071.9573531808994,
+  "firewood_pellets_straw": 72.49980659669711,
+  "heat_from_waste_plants": 52.87749602612757
+ },
+ "household_energy_supply_by_factors": 1041.2947142165394,
+ "danish_actual_money_route": 40689.98004036667,
  "danish_actual_by_group": {
-  "food and drink": 4167.626186139714,
+  "food and drink": 4167.503753389598,
   "clothing and footwear": 1277.179843791671,
   "housing, water, upkeep": 3318.7477549485393,
-  "furnishings and household goods": 1194.7364016945562,
+  "furnishings and household goods": 1194.6322685373225,
   "health": 485.6423124033884,
-  "vehicles and transport": 3302.2309405310953,
-  "communication": 1040.8658365420038,
+  "vehicles and transport": 2799.3316343986294,
+  "communication": 1040.5733905834882,
   "recreation and culture": 2096.9940608809234,
   "education": 94.10009052482609,
   "restaurants and hotels": 1309.9804053160126,
   "insurance, finance, other": 1841.056124619948,
-  "energy bought (chain of ACP0450 purchases)": 724.3506129342844
+  "energy bought: margins of shops and hauliers only (ACP0450)": 30.434245791538615
  },
  "government_by_industry": {
   "86000": 1431.5087165794046,
