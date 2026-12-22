@@ -13,6 +13,7 @@
 - [UBI and UBE](https://universalbasicenergy.org/ube-vs-ubi/): the two side by side, where they differ, where they are the same and how they fit together
 - [Alternatives to universal basic income](https://universalbasicenergy.org/alternatives-to-ubi/): seven proposals compared side by side, with sources and evidence
 - [Basic income and energy prices](https://universalbasicenergy.org/basic-income-and-energy-prices/): what happens to cash floors, pensions and dividends when energy prices jump, and how an energy share sits beside cash
+- [Energy resilience of Denmark](https://universalbasicenergy.org/energy-resilience/): a 3D map and the Basic Energy Resilience Index (BERI) in five levels, with yearly and hourly figures for all 98 municipalities. It describes Denmark today and holds no UBE figures
 
 ## White paper
 

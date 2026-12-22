@@ -28,9 +28,11 @@ a{color:inherit}
 .nav a[aria-current]{border-bottom-color:var(--ink)}
 .nav a.go{border-bottom-color:rgba(14,28,42,.45)}
 
-/* the menu (DJ, 9 Dec 2026): full names from 1,100 px, short names below, and below 600 px the tabs wrap onto two or three lines */
+/* the menu (DJ, 9 Dec 2026): full names from 1,200 px, short names below, and below 600 px the tabs wrap onto two or three lines */
 .top nav[aria-label=Stops] .ns{display:none}
-@media (max-width:1099.98px){.top nav[aria-label=Stops] .nl{display:none}.top nav[aria-label=Stops] .ns{display:inline}}
+@media (max-width:1199.98px){.top nav[aria-label=Stops] .nl{display:none}.top nav[aria-label=Stops] .ns{display:inline}}
+@media (min-width:600px){.top nav[aria-label=Stops]{gap:clamp(13px,1.8vw,32px)}}
+@media (min-width:600px) and (max-width:879.98px){.top .mark .full{display:none}.top .mark .short{display:inline}}
 @media (max-width:599.98px){
   .top{height:auto;min-height:54px;align-items:flex-start}
   .top nav[aria-label=Stops]{flex:1 1 0;min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:0}
@@ -220,7 +222,7 @@ table.steps tr.sum th,table.steps tr.sum td{font-weight:700;border-bottom:1.5px 
   table.steps td.n{text-align:left}
 }
 
-/* the menu on phones (DJ, 10 Dec 2026): one quiet row, Universal Basic Energy, Calculate and a Menu button; the six stops open under it */
+/* the menu on phones (DJ, 10 Dec 2026): one quiet row, Universal Basic Energy, Calculate and a Menu button; the seven stops open under it */
 @media (max-width:599.98px){
   .top{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;row-gap:0;height:auto;min-height:54px}
   .top nav[aria-label=Stops]{display:contents}
