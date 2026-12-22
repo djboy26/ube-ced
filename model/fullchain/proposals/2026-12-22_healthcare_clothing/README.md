@@ -1,6 +1,6 @@
 # Proposal, 22 Dec 2026: healthcare (HC_02), clothing (T_01) and bedding (T_02)
 
-**A proposal. The released model is v0.3.2 and nothing here changes it.** No file outside this folder is touched. DJ decides whether any of it is taken.
+**DJ adopted all three on 22 Dec 2026.** They are built into the model as v0.3.3 (`../../notes/UBE_v0.3.3_Changes_2026-12-22.md`). This folder is the record of the proposal as he read it: its scripts patch v0.3.2, so run them on commit 177283f, not on v0.3.3.
 
 | Case | Decent living, central | 5 to 95 % | Survival floor, central | 5 to 95 % |
 |---|---|---|---|---|

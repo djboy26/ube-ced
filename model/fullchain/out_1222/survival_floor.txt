@@ -1,0 +1,7 @@
+lines 59 | survival floor 49 lines
+decent living   central 11,875.3 kWh/person/yr
+survival floor  central 8,622.5 kWh/person/yr
+decent adds     central 3,252.8 kWh/person/yr
+decent living   draws 20000: 5 % 11,241.8 | median 12,264.1 | 95 % 13,415.6 | mean 12,287.6 | sd 663.3
+survival floor  draws 20000: 5 % 8,130.0 | median 8,951.1 | 95 % 9,887.2 | mean 8,972.4 | sd 535.6
+decent adds     draws 20000: 5 % 2,984.7 | median 3,307.5 | 95 % 3,667.4 | mean 3,315.2 | sd 207.0

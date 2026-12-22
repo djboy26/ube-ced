@@ -18,3 +18,7 @@ MilkAtDairy -> P_Yoghurt,1.0,0.95,1.2,ASSUMED,1.0,0.95,1.2,DERIVED,dairy allocat
 MilkAtDairy -> P_Cheese,4.38,4.38,10.0,ASSUMED,4.38,4.38,10.0,DERIVED,dairy allocation by dry matter is the IDF 2022 standard's recommendation; value unchanged
 MilkAtDairy -> P_Butter,6.461538,6.461538,20.0,ASSUMED,6.461538,6.461538,20.0,DERIVED,dairy allocation by dry matter is the IDF 2022 standard's recommendation; value unchanged
 L_A_05 -> PersonYear,1.0,,,DERIVED,0.0,,,DERIVED,"DJ ruling 8 Dec: out of the floor, an add-on on the page"
+P_Clothing,113.855056,69.444444,138.888889,DATABASE,60.0,35.0,113.855056,DERIVED,DJ ruling 22 Dec: clothing from five sources on one boundary instead of one report
+Electricity -> L_T_02,8.338111,4.169056,12.507167,ASSUMED,0.0,0.0,0.0,DERIVED,DJ ruling 22 Dec: bedding on clothing's energy per kg
+L_T_02,16.659022,8.329511,24.988533,ASSUMED,90.0,52.5,170.782585,ASSUMED,DJ ruling 22 Dec: bedding on clothing's energy per kg
+L_T_02 -> PersonYear,1.0,,,DERIVED,1.0,,,DERIVED,label only: the line has a recipe since v0.3.3; value unchanged

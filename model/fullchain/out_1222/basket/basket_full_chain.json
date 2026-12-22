@@ -1,0 +1,1031 @@
+{
+ "total_recipe": 7452.485001611082,
+ "total_full": 11875.305394407076,
+ "needs": {
+  "Home electricity": [
+   394.81,
+   414.20813234587126
+  ],
+  "Communication": [
+   282.33295838263547,
+   657.548419675375
+  ],
+  "Heat": [
+   1118.98,
+   1184.8989060628378
+  ],
+  "Transport": [
+   1770.0006863570584,
+   2595.233339891555
+  ],
+  "Water": [
+   50.57,
+   218.03091285760223
+  ],
+  "Hygiene and waste": [
+   170.7931425701083,
+   398.3175934731411
+  ],
+  "Food": [
+   1954.7453626233114,
+   2757.3833230459395
+  ],
+  "Healthcare": [
+   817.8500000000001,
+   2026.6561154843694
+  ],
+  "Clothing and bedding": [
+   330.0,
+   509.8716441222791
+  ],
+  "Home": [
+   562.4028516779691,
+   1113.1570074481056
+  ]
+ },
+ "meta": {
+  "hh37": 17158.758,
+  "wastewater_and_waste_by_spending": 286.3884689627448,
+  "care_kWh": 1423.2565465653197,
+  "trade_clothing_kWh_actual": 276.4016280443419,
+  "goods_clothing_kWh_actual": 649.6157733478922,
+  "trade_food_kWh": 252.72195960611472,
+  "wholesale_food_kWh": 182.76796729885356,
+  "appliances_danish_purchase_kWh": 246.3465829421573,
+  "food_share_of_retail_energy": 0.45534893225707573,
+  "source_capital_fractions": {
+   "farm_gate_primary_energy:own": 0.06846741477196179,
+   "heated_greenhouse:all": 0.13533427314870797,
+   "unheated_greenhouse:all_abroad": 0.15539262362933284,
+   "clothing_production_abroad:upstream_abroad": 0.051959314213069784,
+   "rail_production_lca:upstream_abroad": 0.09019881262973797,
+   "phone_production_lca:upstream_abroad": 0.031142996504322118
+  },
+  "tau": 0.0742687489253381,
+  "cE": 1.0491195429400384,
+  "cH": 1.060395827376871,
+  "cF": 1.0127272727272727,
+  "cP": 1.0168858869534305,
+  "rho49": 0.47168547858212273,
+  "U_constr": 2.146861986903384,
+  "y86": 163115.36599999998,
+  "hh61": 15702.276,
+  "hh47": 26092.109,
+  "hh46": 11866.252,
+  "U_dk": {
+   "01000": 1.3396864673925721,
+   "03000": 1.1871983668689345,
+   "10120": 1.297522283582293
+  },
+  "U_w": {
+   "01000": 1.3528971913866092,
+   "03000": 1.2252149924853062,
+   "10120": 1.2831927897692081,
+   "13150": 1.2058469337420745,
+   "17000": 1.0972345149225777,
+   "20000": 1.1122104100414179,
+   "26000": 1.3816249784943921,
+   "29000": 1.3574314534672738,
+   "30000": 1.2833696708332396,
+   "31320": 1.2599579821105749
+  },
+  "margins": {
+   "ACP0310": 0.42548478559851577,
+   "ACP0520": 0.6510981810209527,
+   "ACP1310": 0.23812415347928378,
+   "ACP0560": 0.9162337574162465,
+   "ACP0810": 0.2607214428297158,
+   "ACP0710": 0.20057362663696476,
+   "ACP0510": 0.566656119594579
+  },
+  "mK": {
+   "36000": 675.4821277918159,
+   "37390": 503.77237795341813,
+   "46000": 329.08625143872763,
+   "47000": 313.27506127246073,
+   "49000": 835.89935378322,
+   "61000": 426.09919025652994,
+   "86000": 212.43203848847693,
+   "41430": 523.9945935427938,
+   "35000": 239.53950376278814
+  },
+  "addons": {
+   "A_05": {
+    "line": "A_05",
+    "need": "Home electricity",
+    "name": "other household electronics",
+    "recipe_kWh": 60.48,
+    "full_kWh": 63.45074995701352,
+    "added_kWh": 2.970749957013524,
+    "factor": 1.0491195429400384,
+    "rule": "E",
+    "basis": "energy carrier's own chain added",
+    "parts": {},
+    "const_kWh": 0.0
+   }
+  }
+ },
+ "lines": {
+  "A_01": {
+   "line": "A_01",
+   "need": "Home electricity",
+   "name": "cooking",
+   "recipe_kWh": 128.52,
+   "full_kWh": 134.83284365865376,
+   "added_kWh": 6.3128436586537475,
+   "factor": 1.0491195429400384,
+   "rule": "E",
+   "basis": "energy carrier's own chain added",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 134.83284365865376
+  },
+  "A_02": {
+   "line": "A_02",
+   "need": "Home electricity",
+   "name": "artificial_lighting",
+   "recipe_kWh": 25.910000000000004,
+   "full_kWh": 27.182687357576395,
+   "added_kWh": 1.272687357576391,
+   "factor": 1.0491195429400382,
+   "rule": "E",
+   "basis": "energy carrier's own chain added",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 27.182687357576395
+  },
+  "A_03": {
+   "line": "A_03",
+   "need": "Home electricity",
+   "name": "cold_storage",
+   "recipe_kWh": 86.76,
+   "full_kWh": 91.02266066502067,
+   "added_kWh": 4.262660665020661,
+   "factor": 1.0491316351431612,
+   "rule": "E",
+   "basis": "energy carrier's own chain added",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 91.02266066502067
+  },
+  "A_04": {
+   "line": "A_04",
+   "need": "Home electricity",
+   "name": "laundry",
+   "recipe_kWh": 80.64,
+   "full_kWh": 84.6009999426847,
+   "added_kWh": 3.960999942684694,
+   "factor": 1.0491195429400384,
+   "rule": "E",
+   "basis": "energy carrier's own chain added",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 84.6009999426847
+  },
+  "V_01": {
+   "line": "V_01",
+   "need": "Home electricity",
+   "name": "ventilation_fan_electricity",
+   "recipe_kWh": 72.98,
+   "full_kWh": 76.56894072193576,
+   "added_kWh": 3.5889407219357565,
+   "factor": 1.049177044696297,
+   "rule": "E",
+   "basis": "energy carrier's own chain added",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 76.56894072193576
+  },
+  "CM_02": {
+   "line": "CM_02",
+   "need": "Communication",
+   "name": "customer_premises_router",
+   "recipe_kWh": 43.85,
+   "full_kWh": 46.001793718834804,
+   "added_kWh": 2.151793718834803,
+   "factor": 1.049071692561797,
+   "rule": "E",
+   "basis": "energy carrier's own chain added",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 46.001793718834804
+  },
+  "CM_03": {
+   "line": "CM_03",
+   "need": "Communication",
+   "name": "smartphone_in_use",
+   "recipe_kWh": 5.9,
+   "full_kWh": 6.186657944717407,
+   "added_kWh": 0.28665794471740647,
+   "factor": 1.0485860923249841,
+   "rule": "E",
+   "basis": "energy carrier's own chain added",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 6.186657944717407
+  },
+  "CM_05": {
+   "line": "CM_05",
+   "need": "Communication",
+   "name": "laptop_in_use",
+   "recipe_kWh": 43.38,
+   "full_kWh": 45.51080577273887,
+   "added_kWh": 2.130805772738867,
+   "factor": 1.0491195429400384,
+   "rule": "E",
+   "basis": "energy carrier's own chain added",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 45.51080577273887
+  },
+  "H_01": {
+   "line": "H_01",
+   "need": "Heat",
+   "name": "space_heating",
+   "recipe_kWh": 579.71,
+   "full_kWh": 613.8634649637855,
+   "added_kWh": 34.153464963785495,
+   "factor": 1.0589147417912155,
+   "rule": "E",
+   "basis": "energy carrier's own chain added",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 613.8634649637855
+  },
+  "H_02": {
+   "line": "H_02",
+   "need": "Heat",
+   "name": "domestic_hot_water",
+   "recipe_kWh": 455.58,
+   "full_kWh": 482.41864248005913,
+   "added_kWh": 26.83864248005915,
+   "factor": 1.058910932174501,
+   "rule": "E",
+   "basis": "energy carrier's own chain added",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 482.41864248005913
+  },
+  "H_03": {
+   "line": "H_03",
+   "need": "Heat",
+   "name": "vulnerable_group_plus_2K_uplift",
+   "recipe_kWh": 83.69,
+   "full_kWh": 88.61679861899307,
+   "added_kWh": 4.926798618993075,
+   "factor": 1.058869621448119,
+   "rule": "E",
+   "basis": "energy carrier's own chain added",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 88.61679861899307
+  },
+  "TR_01L": {
+   "line": "TR_01L",
+   "need": "Transport",
+   "name": "passenger_propulsion_liquid_fuel_component",
+   "recipe_kWh": 1309.51,
+   "full_kWh": 1935.4655867080369,
+   "added_kWh": 625.9555867080369,
+   "factor": 1.4780074888378378,
+   "rule": "T",
+   "basis": "carrier's chain + land transport's purchases and capital per unit of its direct energy",
+   "parts": {
+    "carrier": 22.112237824386796,
+    "service_tail": 603.84334888365
+   },
+   "const_kWh": 0.0,
+   "lin_kWh": 1935.4655867080369
+  },
+  "TR_01E": {
+   "line": "TR_01E",
+   "need": "Transport",
+   "name": "passenger_propulsion_electric_component",
+   "recipe_kWh": 206.69,
+   "full_kWh": 314.3351898984155,
+   "added_kWh": 107.64518989841548,
+   "factor": 1.5208050215221611,
+   "rule": "T",
+   "basis": "carrier's chain + land transport's purchases and capital per unit of its direct energy",
+   "parts": {
+    "carrier": 10.152518330276536,
+    "service_tail": 97.49267156813895
+   },
+   "const_kWh": 0.0,
+   "lin_kWh": 314.3351898984155
+  },
+  "W_01": {
+   "line": "W_01",
+   "need": "Water",
+   "name": "water_supply_and_distribution",
+   "recipe_kWh": 13.83,
+   "full_kWh": 55.71276210673108,
+   "added_kWh": 41.88276210673108,
+   "factor": 4.02839928465156,
+   "rule": "S",
+   "basis": "water industry's purchases and capital per cubic metre sold",
+   "parts": {
+    "carrier": 0.6845688765754314,
+    "service_tail": 41.198193230155645
+   },
+   "const_kWh": 41.198193230155645,
+   "lin_kWh": 14.514568876575431
+  },
+  "W_02": {
+   "line": "W_02",
+   "need": "Water",
+   "name": "wastewater_collection_and_treatment",
+   "recipe_kWh": 36.74,
+   "full_kWh": 162.31815075087115,
+   "added_kWh": 125.57815075087115,
+   "factor": 4.418022611618703,
+   "rule": "S",
+   "basis": "industry 37390: purchases and capital per unit of direct energy",
+   "parts": {
+    "carrier": 1.806750246702883,
+    "service_tail": 123.77140050416828,
+    "extra": 0.0
+   },
+   "const_kWh": 0.0,
+   "lin_kWh": 162.31815075087115
+  },
+  "HY_07": {
+   "line": "HY_07",
+   "need": "Hygiene and waste",
+   "name": "waste_collection_and_treatment_service",
+   "recipe_kWh": 49.17,
+   "full_kWh": 215.5174252857356,
+   "added_kWh": 166.3474252857356,
+   "factor": 4.383108100177661,
+   "rule": "S",
+   "basis": "industry 37390: purchases and capital per unit of direct energy",
+   "parts": {
+    "carrier": 0.7012695211750426,
+    "service_tail": 165.64615576456058,
+    "extra": 0.0
+   },
+   "const_kWh": 0.0,
+   "lin_kWh": 215.5174252857356
+  },
+  "CM_01": {
+   "line": "CM_01",
+   "need": "Communication",
+   "name": "telecommunications_network_share",
+   "recipe_kWh": 45.36,
+   "full_kWh": 335.7855681824087,
+   "added_kWh": 290.4255681824087,
+   "factor": 7.402680074568094,
+   "rule": "S",
+   "basis": "industry 61000: purchases and capital per krone delivered, times household spending",
+   "parts": {
+    "carrier": 2.2280624677601395,
+    "service_tail": 288.19750571464857,
+    "extra": 0.0
+   },
+   "const_kWh": 288.19750571464857,
+   "lin_kWh": 47.58806246776015
+  },
+  "F_25": {
+   "line": "F_25",
+   "need": "Food",
+   "name": "food_retail_and_cold_chain",
+   "recipe_kWh": 343.46,
+   "full_kWh": 706.2838447819965,
+   "added_kWh": 362.82384478199657,
+   "factor": 2.0563787479822877,
+   "rule": "S",
+   "basis": "industry 47000: purchases and capital per krone delivered, times household spending",
+   "parts": {
+    "carrier": -73.09550423052201,
+    "service_tail": 253.151381713665,
+    "extra": 182.76796729885356
+   },
+   "const_kWh": 435.9193490125185,
+   "lin_kWh": 270.364495769478
+  },
+  "HC_02": {
+   "line": "HC_02",
+   "need": "Healthcare",
+   "name": "healthcare, PROVISIONAL",
+   "recipe_kWh": 817.8500000000001,
+   "full_kWh": 2026.6561154843694,
+   "added_kWh": 1208.8061154843692,
+   "factor": 2.478029119623854,
+   "rule": "H",
+   "basis": "whole chain of the health industry per krone, times all final demand for it, plus medical goods bought outside it (PROVISIONAL)",
+   "parts": {
+    "care_not_included": 1423.2565465653197,
+    "health_goods": 404.8771344783786,
+    "health_goods_not_included": 0.0
+   },
+   "const_kWh": 2026.6561154843694,
+   "lin_kWh": 0.0
+  },
+  "F_01": {
+   "line": "F_01",
+   "need": "Food",
+   "name": "grains_and_cereals",
+   "recipe_kWh": 210.38,
+   "full_kWh": 271.97180573533103,
+   "added_kWh": 61.591805735331036,
+   "factor": 1.2927645486041022,
+   "rule": "G",
+   "basis": "class 10120: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 271.97180573533103
+  },
+  "F_02": {
+   "line": "F_02",
+   "need": "Food",
+   "name": "potatoes",
+   "recipe_kWh": 33.79,
+   "full_kWh": 45.26264698732544,
+   "added_kWh": 11.47264698732544,
+   "factor": 1.339527877695337,
+   "rule": "G",
+   "basis": "class 01000: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 45.26264698732544
+  },
+  "F_03": {
+   "line": "F_03",
+   "need": "Food",
+   "name": "vegetables_excluding_fresh_tomato",
+   "recipe_kWh": 189.49387381683258,
+   "full_kWh": 254.39937433732834,
+   "added_kWh": 64.90550052049576,
+   "factor": 1.3425203106208823,
+   "rule": "G",
+   "basis": "class 01000: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 254.39937433732834
+  },
+  "F_04": {
+   "line": "F_04",
+   "need": "Food",
+   "name": "fresh tomato",
+   "recipe_kWh": 67.73,
+   "full_kWh": 82.57720326006016,
+   "added_kWh": 14.847203260060155,
+   "factor": 1.219211623505982,
+   "rule": "G",
+   "basis": "class 01000: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 82.57720326006016
+  },
+  "F_05": {
+   "line": "F_05",
+   "need": "Food",
+   "name": "fruits_and_berries",
+   "recipe_kWh": 159.13789264791546,
+   "full_kWh": 215.04218366943323,
+   "added_kWh": 55.904291021517764,
+   "factor": 1.351294654537139,
+   "rule": "G",
+   "basis": "class 01000: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 215.04218366943323
+  },
+  "F_06": {
+   "line": "F_06",
+   "need": "Food",
+   "name": "legumes_and_pulses",
+   "recipe_kWh": 22.2,
+   "full_kWh": 29.743718949049885,
+   "added_kWh": 7.543718949049886,
+   "factor": 1.339807159867112,
+   "rule": "G",
+   "basis": "class 01000: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 29.743718949049885
+  },
+  "F_07": {
+   "line": "F_07",
+   "need": "Food",
+   "name": "drinking_milk",
+   "recipe_kWh": 115.9,
+   "full_kWh": 146.428647496251,
+   "added_kWh": 30.528647496250983,
+   "factor": 1.2634050689926746,
+   "rule": "G",
+   "basis": "class 10120: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 146.428647496251
+  },
+  "F_08": {
+   "line": "F_08",
+   "need": "Food",
+   "name": "yoghurt_and_fermented_milk",
+   "recipe_kWh": 33.85,
+   "full_kWh": 42.721453333417564,
+   "added_kWh": 8.871453333417563,
+   "factor": 1.2620813392442412,
+   "rule": "G",
+   "basis": "class 10120: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 42.721453333417564
+  },
+  "F_09": {
+   "line": "F_09",
+   "need": "Food",
+   "name": "cheese",
+   "recipe_kWh": 47.015975609756104,
+   "full_kWh": 59.074727354916696,
+   "added_kWh": 12.058751745160592,
+   "factor": 1.2564820061429998,
+   "rule": "G",
+   "basis": "class 10120: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 59.074727354916696
+  },
+  "F_10": {
+   "line": "F_10",
+   "need": "Food",
+   "name": "butter_and_cream",
+   "recipe_kWh": 23.17,
+   "full_kWh": 30.060996266034568,
+   "added_kWh": 6.890996266034566,
+   "factor": 1.2974102833851777,
+   "rule": "G",
+   "basis": "class 10120: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 30.060996266034568
+  },
+  "F_11": {
+   "line": "F_11",
+   "need": "Food",
+   "name": "pork",
+   "recipe_kWh": 54.19997211708073,
+   "full_kWh": 67.27310544954419,
+   "added_kWh": 13.073133332463456,
+   "factor": 1.2412018460862557,
+   "rule": "G",
+   "basis": "class 10120: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 67.27310544954419
+  },
+  "F_12": {
+   "line": "F_12",
+   "need": "Food",
+   "name": "beef",
+   "recipe_kWh": 30.892199221989074,
+   "full_kWh": 38.209256216349395,
+   "added_kWh": 7.317056994360321,
+   "factor": 1.236857756282759,
+   "rule": "G",
+   "basis": "class 10120: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 38.209256216349395
+  },
+  "F_13": {
+   "line": "F_13",
+   "need": "Food",
+   "name": "poultry",
+   "recipe_kWh": 108.15567023274428,
+   "full_kWh": 134.68351726778508,
+   "added_kWh": 26.527847035040793,
+   "factor": 1.245274676565311,
+   "rule": "G",
+   "basis": "class 10120: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 134.68351726778508
+  },
+  "F_14": {
+   "line": "F_14",
+   "need": "Food",
+   "name": "other_meat_and_offal",
+   "recipe_kWh": 3.3,
+   "full_kWh": 4.279228491254402,
+   "added_kWh": 0.9792284912544025,
+   "factor": 1.296735906440728,
+   "rule": "G",
+   "basis": "class 10120: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 4.279228491254402
+  },
+  "F_15": {
+   "line": "F_15",
+   "need": "Food",
+   "name": "farmed_salmon_and_trout",
+   "recipe_kWh": 22.08,
+   "full_kWh": 26.20977834536547,
+   "added_kWh": 4.129778345365473,
+   "factor": 1.1870370627430016,
+   "rule": "G",
+   "basis": "class 03000: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 26.20977834536547
+  },
+  "F_16": {
+   "line": "F_16",
+   "need": "Food",
+   "name": "demersal_fish",
+   "recipe_kWh": 86.61235396262796,
+   "full_kWh": 102.82488657178008,
+   "added_kWh": 16.21253260915212,
+   "factor": 1.1871849899859275,
+   "rule": "G",
+   "basis": "class 03000: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 102.82488657178008
+  },
+  "F_17": {
+   "line": "F_17",
+   "need": "Food",
+   "name": "pelagic_fish",
+   "recipe_kWh": 44.60805999268382,
+   "full_kWh": 52.96507434030721,
+   "added_kWh": 8.357014347623391,
+   "factor": 1.187343147157577,
+   "rule": "G",
+   "basis": "class 03000: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 52.96507434030721
+  },
+  "F_18": {
+   "line": "F_18",
+   "need": "Food",
+   "name": "crustaceans_and_shellfish",
+   "recipe_kWh": 191.6571085650368,
+   "full_kWh": 227.53733866390633,
+   "added_kWh": 35.88023009886953,
+   "factor": 1.187210536397579,
+   "rule": "G",
+   "basis": "class 03000: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 227.53733866390633
+  },
+  "F_19": {
+   "line": "F_19",
+   "need": "Food",
+   "name": "other_and_processed_fish",
+   "recipe_kWh": 16.3,
+   "full_kWh": 21.148315700107794,
+   "added_kWh": 4.8483157001077934,
+   "factor": 1.2974426809882083,
+   "rule": "G",
+   "basis": "class 10120: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 21.148315700107794
+  },
+  "F_20": {
+   "line": "F_20",
+   "need": "Food",
+   "name": "eggs",
+   "recipe_kWh": 25.34,
+   "full_kWh": 33.94765508372778,
+   "added_kWh": 8.607655083727781,
+   "factor": 1.3396864673925724,
+   "rule": "G",
+   "basis": "class 01000: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 33.94765508372778
+  },
+  "F_21": {
+   "line": "F_21",
+   "need": "Food",
+   "name": "fats_and_oils",
+   "recipe_kWh": 39.21804913957143,
+   "full_kWh": 49.21557679826549,
+   "added_kWh": 9.997527658694061,
+   "factor": 1.2549215954907469,
+   "rule": "G",
+   "basis": "class 10120: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 49.21557679826549
+  },
+  "F_22": {
+   "line": "F_22",
+   "need": "Food",
+   "name": "sugar_and_sweeteners",
+   "recipe_kWh": 19.15,
+   "full_kWh": 24.847551730600912,
+   "added_kWh": 5.697551730600914,
+   "factor": 1.2975222835822933,
+   "rule": "G",
+   "basis": "class 10120: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 24.847551730600912
+  },
+  "F_23": {
+   "line": "F_23",
+   "need": "Food",
+   "name": "nuts_and_seeds",
+   "recipe_kWh": 65.91420731707318,
+   "full_kWh": 89.12749213148786,
+   "added_kWh": 23.213284814414678,
+   "factor": 1.3521742240295733,
+   "rule": "G",
+   "basis": "class 01000: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 89.12749213148786
+  },
+  "F_24": {
+   "line": "F_24",
+   "need": "Food",
+   "name": "salt_and_condiments",
+   "recipe_kWh": 1.19,
+   "full_kWh": 1.5479440843136756,
+   "added_kWh": 0.35794408431367564,
+   "factor": 1.3007933481627527,
+   "rule": "G",
+   "basis": "class 10120: whole chain with capital over physical chain (Danish for Danish steps, world for steps abroad); shops are line F_25",
+   "parts": {},
+   "const_kWh": 0.0,
+   "lin_kWh": 1.5479440843136756
+  },
+  "T_01": {
+   "line": "T_01",
+   "need": "Clothing and bedding",
+   "name": "clothing",
+   "recipe_kWh": 240.0,
+   "full_kWh": 378.36481879497654,
+   "added_kWh": 138.36481879497654,
+   "factor": 1.5765200783124023,
+   "rule": "G",
+   "basis": "class 13150 made abroad: whole chain over physical chain; Danish clothing trade per kg bought",
+   "parts": {
+    "U": 1.2058469337420745,
+    "trade_kWh": 101.43179010801538
+   },
+   "const_kWh": 101.43179010801538,
+   "lin_kWh": 276.93302868696117
+  },
+  "T_02": {
+   "line": "T_02",
+   "need": "Clothing and bedding",
+   "name": "bedding",
+   "recipe_kWh": 90.0,
+   "full_kWh": 131.50682532730255,
+   "added_kWh": 41.50682532730255,
+   "factor": 1.4611869480811395,
+   "rule": "G",
+   "basis": "class 13150 made abroad: whole chain over physical chain; trade margin of ACP0520 on the recipe of v0.3.2",
+   "parts": {
+    "U": 1.2058469337420745,
+    "margin": 0.6510981810209527
+   },
+   "const_kWh": 0.0,
+   "lin_kWh": 131.50682532730255
+  },
+  "HY_01": {
+   "line": "HY_01",
+   "need": "Hygiene and waste",
+   "name": "toilet paper",
+   "recipe_kWh": 86.60314257010826,
+   "full_kWh": 117.65145648020311,
+   "added_kWh": 31.048313910094848,
+   "factor": 1.3585125549567691,
+   "rule": "G",
+   "basis": "class 17000 made abroad: whole chain over physical chain; trade margin of ACP1310",
+   "parts": {
+    "U": 1.0972345149225777,
+    "margin": 0.23812415347928378
+   },
+   "const_kWh": 0.0,
+   "lin_kWh": 117.65145648020311
+  },
+  "HY_02": {
+   "line": "HY_02",
+   "need": "Hygiene and waste",
+   "name": "soap_and_body_wash",
+   "recipe_kWh": 7.8,
+   "full_kWh": 10.741025664902345,
+   "added_kWh": 2.9410256649023454,
+   "factor": 1.3770545724233776,
+   "rule": "G",
+   "basis": "class 20000 made abroad: whole chain over physical chain; trade margin of ACP1310",
+   "parts": {
+    "U": 1.1122104100414179,
+    "margin": 0.23812415347928378
+   },
+   "const_kWh": 0.0,
+   "lin_kWh": 10.741025664902345
+  },
+  "HY_03": {
+   "line": "HY_03",
+   "need": "Hygiene and waste",
+   "name": "shampoo",
+   "recipe_kWh": 3.41,
+   "full_kWh": 4.695756091963718,
+   "added_kWh": 1.2857560919637177,
+   "factor": 1.3770545724233776,
+   "rule": "G",
+   "basis": "class 20000 made abroad: whole chain over physical chain; trade margin of ACP1310",
+   "parts": {
+    "U": 1.1122104100414179,
+    "margin": 0.23812415347928378
+   },
+   "const_kWh": 0.0,
+   "lin_kWh": 4.695756091963718
+  },
+  "HY_04": {
+   "line": "HY_04",
+   "need": "Hygiene and waste",
+   "name": "toothpaste",
+   "recipe_kWh": 1.37,
+   "full_kWh": 1.8865647642200272,
+   "added_kWh": 0.5165647642200271,
+   "factor": 1.3770545724233774,
+   "rule": "G",
+   "basis": "class 20000 made abroad: whole chain over physical chain; trade margin of ACP1310",
+   "parts": {
+    "U": 1.1122104100414179,
+    "margin": 0.23812415347928378
+   },
+   "const_kWh": 0.0,
+   "lin_kWh": 1.8865647642200272
+  },
+  "HY_05": {
+   "line": "HY_05",
+   "need": "Hygiene and waste",
+   "name": "laundry_detergent",
+   "recipe_kWh": 15.61,
+   "full_kWh": 33.26889262724034,
+   "added_kWh": 17.65889262724034,
+   "factor": 2.13125513307113,
+   "rule": "G",
+   "basis": "class 20000 made abroad: whole chain over physical chain; trade margin of ACP0560",
+   "parts": {
+    "U": 1.1122104100414179,
+    "margin": 0.9162337574162465
+   },
+   "const_kWh": 0.0,
+   "lin_kWh": 33.26889262724034
+  },
+  "HY_06": {
+   "line": "HY_06",
+   "need": "Hygiene and waste",
+   "name": "dish_detergent",
+   "recipe_kWh": 6.83,
+   "full_kWh": 14.55647255887582,
+   "added_kWh": 7.72647255887582,
+   "factor": 2.1312551330711305,
+   "rule": "G",
+   "basis": "class 20000 made abroad: whole chain over physical chain; trade margin of ACP0560",
+   "parts": {
+    "U": 1.1122104100414179,
+    "margin": 0.9162337574162465
+   },
+   "const_kWh": 0.0,
+   "lin_kWh": 14.55647255887582
+  },
+  "CM_04": {
+   "line": "CM_04",
+   "need": "Communication",
+   "name": "smartphone_embodied",
+   "recipe_kWh": 47.99006323396568,
+   "full_kWh": 81.70699830186017,
+   "added_kWh": 33.71693506789449,
+   "factor": 1.7025815928500554,
+   "rule": "G",
+   "basis": "class 26000 made abroad: whole chain over physical chain; trade margin of ACP0810",
+   "parts": {
+    "U": 1.3816249784943921,
+    "margin": 0.2607214428297158
+   },
+   "const_kWh": 0.0,
+   "lin_kWh": 81.70699830186017
+  },
+  "CM_06": {
+   "line": "CM_06",
+   "need": "Communication",
+   "name": "laptop_embodied",
+   "recipe_kWh": 95.85289514866979,
+   "full_kWh": 142.35659575481515,
+   "added_kWh": 46.50370060614536,
+   "factor": 1.4851569744869695,
+   "rule": "GH",
+   "basis": "hybrid life-cycle figure (supply chain inside); capital part of class 26000 made abroad; trade margin of ACP0810",
+   "parts": {
+    "U": 1.1780215073946103,
+    "margin": 0.2607214428297158
+   },
+   "const_kWh": 0.0,
+   "lin_kWh": 142.35659575481515
+  },
+  "TR_04": {
+   "line": "TR_04",
+   "need": "Transport",
+   "name": "bicycle",
+   "recipe_kWh": 27.383603703703706,
+   "full_kWh": 42.19210289097064,
+   "added_kWh": 14.808499187266932,
+   "factor": 1.5407797800281504,
+   "rule": "G",
+   "basis": "class 30000 made abroad: whole chain over physical chain; trade margin of ACP0710",
+   "parts": {
+    "U": 1.2833696708332396,
+    "margin": 0.20057362663696476
+   },
+   "const_kWh": 0.0,
+   "lin_kWh": 42.19210289097064
+  },
+  "C_02": {
+   "line": "C_02",
+   "need": "Home",
+   "name": "fittings and furnishings",
+   "recipe_kWh": 70.0,
+   "full_kWh": 138.17446181738984,
+   "added_kWh": 68.17446181738984,
+   "factor": 1.9739208831055692,
+   "rule": "G",
+   "basis": "class 31320 made abroad: whole chain over physical chain; trade margin of ACP0510",
+   "parts": {
+    "U": 1.2599579821105749,
+    "margin": 0.566656119594579
+   },
+   "const_kWh": 0.0,
+   "lin_kWh": 138.17446181738984
+  },
+  "TR_02": {
+   "line": "TR_02",
+   "need": "Transport",
+   "name": "vehicle_manufacture",
+   "recipe_kWh": 226.41708265335453,
+   "full_kWh": 303.24046039413173,
+   "added_kWh": 76.8233777407772,
+   "factor": 1.3393002720487928,
+   "rule": "G",
+   "basis": "class 29000 made abroad: whole chain over physical chain",
+   "parts": {
+    "U": 1.3574314534672738,
+    "margin": 0.0
+   },
+   "const_kWh": 0.0,
+   "lin_kWh": 303.24046039413173
+  },
+  "C_04": {
+   "line": "C_04",
+   "need": "Home",
+   "name": "household appliances, making (cooker, fridge-freezer, washing machine)",
+   "recipe_kWh": 131.10285167796906,
+   "full_kWh": 199.32130976252304,
+   "added_kWh": 68.21845808455399,
+   "factor": 1.5203430528888917,
+   "rule": "G",
+   "basis": "class 27000 made abroad: whole chain over physical chain; trade margin of ACP0530",
+   "parts": {
+    "U": 1.2866256721541593,
+    "margin": 0.18165142029493805
+   },
+   "const_kWh": 0.0,
+   "lin_kWh": 199.32130976252304
+  },
+  "C_01": {
+   "line": "C_01",
+   "need": "Home",
+   "name": "the home's structure and envelope",
+   "recipe_kWh": 328.69,
+   "full_kWh": 705.6520664752733,
+   "added_kWh": 376.9620664752733,
+   "factor": 2.146861986903384,
+   "rule": "M",
+   "basis": "construction industry's whole chain over the materials it buys",
+   "parts": {
+    "U": 2.146861986903384
+   },
+   "const_kWh": 0.0,
+   "lin_kWh": 705.6520664752733
+  },
+  "C_03": {
+   "line": "C_03",
+   "need": "Home",
+   "name": "envelope extras of the reference dwelling",
+   "recipe_kWh": 32.61,
+   "full_kWh": 70.00916939291935,
+   "added_kWh": 37.39916939291935,
+   "factor": 2.146861986903384,
+   "rule": "M",
+   "basis": "construction industry's whole chain over the materials it buys",
+   "parts": {
+    "U": 2.146861986903384
+   },
+   "const_kWh": 0.0,
+   "lin_kWh": 70.00916939291935
+  }
+ }
+}

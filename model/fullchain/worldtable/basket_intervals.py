@@ -35,7 +35,7 @@ CHAIN = {
  "fH":           (1.2297 * 0.95, 1.2297, 1.2297 * 1.05, "district heat primary factor", "measured system; +/- 5 %"),
  "fF":           (1.05, 1.10, 1.20,     "fuel burned by industry, supply factor", "EN ISO 52000-1 default 1.1"),
  "tau_scale":    (0.70, 1.0, 1.30,      "energy supply's own chain per kWh sold", "block figure; allocation over carriers assumed"),
- "pharma_world_share": (0.0, 0.0, 1.0,  "share of imported medicines at the world chemicals figure", "central: none; up to all (DJ ruling R3, 8 Dec 2026: the band covers the world-chemicals case)"),
+ "pharma_world_share": (0.0, 0.15, 0.45,  "imported medicines: place between Danish-made (0) and world chemicals (1)", "five readings, 0.115 to 0.436 (DJ ruling 22 Dec 2026)"),
  "pump_upstream": (1.10, 1.1252, 1.187, "diesel and petrol at the pump", "EU standard; world table gives 1.187"),
  "sea_share":    (0.0, 0.0, 0.30,       "share of land transport's sea-freight purchases that belongs to buses and trains", "central: none"),
  "site_energy_scale": (0.50, 1.0, 1.0,  "site energy of house building against the construction average", "average includes earthworks"),
@@ -70,7 +70,6 @@ for k in ids:
     if k in NEW: continue
     r = v5[k]; i, lo, hi = float(r["intensity"]), float(r["intensity_low"]), float(r["intensity_high"]); f = WID.get(r["status"], 1.0)
     band[k] = [max(0.0, 1.0 - (1.0 - lo / i) * f), 1.0 + (hi / i - 1.0) * f, r["status"], r["loss_regime"]]
-band["T_01"][0] = min(band["T_01"][0], 0.50)       # clothing: the block's own figure is half the recipe's per kg, so the band reaches down to it
 band["HC_02"] = [1.0, 1.0, "DERIVED", "none"]      # healthcare is computed by the block; its spread comes from the chain side
 band.update(bf.lca.lines()[1])                     # 4 Dec 2026: vehicle making, phone and laptop re-sourced from life-cycle studies; their own ranges (lca_recipes.py)
 # DJ ruling R2, 8 Dec 2026: appliance making by the recipe, the money route (half of Danish appliance purchases) as the band's low end
@@ -80,6 +79,10 @@ S5 = {r["record"]: r for r in csv.DictReader(open(WORK + "/matrix_dk/stage3/stag
 for k in ("A_01", "A_02", "A_03", "A_04", "CM_02", "CM_05"):
     r = S5[f"Electricity -> L_{k}"]; v, lo, hi = float(r["new_value"]), float(r["new_low"]), float(r["new_high"])
     band[k] = [lo / v, hi / v, r["new_status"], band[k][3]]
+
+# v0.3.3 (DJ's ruling of 22 Dec 2026): clothing and bedding, 35 to 113.9 kWh per kg around 60, from their own matrix records
+for k, rec in (("T_01", "P_Clothing"), ("T_02", "L_T_02")):
+    r = S5[rec]; v = float(r["new_value"]); band[k] = [float(r["new_low"]) / v, float(r["new_high"]) / v, r["new_status"], band[k][3]]
 
 # v0.3.2 (19 Dec 2026): telecom network, upper end of the recipe band. The central 30 kWh of operating electricity stays: it is the Danish national
 # energy account (30.2) and a Swedish operator inventory (30.0), which agree to 1 %. The operators' own European figure is higher: Lunden, Malmodin,
@@ -94,7 +97,8 @@ band["CM_01"][1] = max(band["CM_01"][1], (28.0 + 65.0 / 2.13) / 30.0)
 band["H_02"] = [0.67053771, 1.45192614, band["H_02"][2], band["H_02"][3]]
 # DJ ruling 2, 10 Dec 2026: three choices of scope leave the band and become stated conventions, held at their central values;
 # each is reported beside the result as a scenario (res["conventions"]). Their draws are still taken, so every other input keeps its draws.
-CONVENTIONS = {"pharma_world_share": 0.0, "sea_share": 0.0}
+# v0.3.3, DJ ruling 22 Dec 2026: imported medicines are no longer held; they are drawn like any other input.
+CONVENTIONS = {"sea_share": 0.0}
 FOOD_LOSS_HELD = len(sys.argv) <= 3 or sys.argv[3] != "choices_drawn"
 if not FOOD_LOSS_HELD: CONVENTIONS = {}
 
@@ -162,14 +166,15 @@ if not FOOD_LOSS_HELD:
 res["drivers"] = dict(sorted(drv.items(), key=lambda t: -t[1])[:25]); res["drivers_sum_all"] = float(sum(drv.values()))
 # stability of the percentiles: the two halves of the run against each other
 h = N // 2; res["halves_total"] = [q(T[:h]), q(T[h:])]
-# ruling 2: the conventions as scenarios, each one at a time from the central model
+# ruling 2: the conventions (and, since v0.3.3, the two ends for medicines) as scenarios, each one at a time from the central model
 _sc = {}
 _sc["imported medicines at the world chemicals figure (pharma_world_share 1)"] = sum(r["full_kWh"] for r in bf.run(dict(pharma_world_share=1.0), data)["lines"].values())
+_sc["imported medicines made the Danish way (pharma_world_share 0, held so until v0.3.2)"] = sum(r["full_kWh"] for r in bf.run(dict(pharma_world_share=0.0), data)["lines"].values())
 _sc["buses and trains keep 30 % of land transport's sea-freight purchases (sea_share 0.3)"] = sum(r["full_kWh"] for r in bf.run(None, data, dict(u=dict(sea_share=0.3)))["lines"].values())
 _sc["buses and trains keep all of land transport's sea-freight purchases"] = sum(r["full_kWh"] for r in bf.run(None, data, dict(transport_drop_sea=False))["lines"].values())
 for nm in REG:
     fac = np.array([REG[nm][band[k][3]] / REG[REG0][band[k][3]] for k in ids]); _sc[f"food-loss regime {nm}" + (" (held)" if nm == REG0 else "")] = float((lin0 * fac + con0).sum())
-res["conventions"] = dict(held=dict(pharma_world_share=0.0, sea_share=0.0, food_loss_regime=REG0) if FOOD_LOSS_HELD else {}, scenarios_central_kWh=_sc)
+res["conventions"] = dict(held=dict(sea_share=0.0, food_loss_regime=REG0) if FOOD_LOSS_HELD else {}, scenarios_central_kWh=_sc)
 res["central_rank_pct"] = float(100 * (T < cen.sum()).mean())
 res["chain_bands"] = {k: dict(low=v[0], central=v[1], high=v[2], what=v[3], basis=v[4]) for k, v in CHAIN.items()}
 res["chain_bands"]["goods_ratio (14 independent)"] = dict(low=RATIO_BAND[0], central=1.0, high=RATIO_BAND[2], what="fit of each goods ratio, on the part above 1", basis="one average product per class")

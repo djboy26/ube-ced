@@ -83,21 +83,23 @@ is complete when `conform()` reproduces its 189 result cells with no edit to v5.
 stage. Its figures (6,761 kWh/person/yr on the DK-2023 grid) are specific-model outputs, not core outputs,
 and are **superseded** by the whole-chain model below.
 
-`model/fullchain/` is the **whole-chain model, Denmark 2023** (state of 8 Dec 2026, released in v0.3.0; uncertainty rulings of 10 Dec in v0.3.1; the home over 80 years and the telecom band of 19 Dec in v0.3.2): the
+`model/fullchain/` is the **whole-chain model, Denmark 2023** (state of 8 Dec 2026, released in v0.3.0; uncertainty rulings of 10 Dec in v0.3.1; the home over 80 years and the telecom band of 19 Dec in v0.3.2; clothing, bedding and imported medicines of 22 Dec in v0.3.3): the
 59-line basket solved with this core, then carried through every supply chain behind it with a Danish 2023
 input-output block linked to EXIOBASE 3.8.2 and its capital-use matrix. It is the source of the project's
 figures:
 
 | kWh primary energy per person per year | 5–95 % range (20,000 draws) | Central point |
 |---|---|---:|
-| Decent living | **11,196 to 13,356** | 11,870 |
-| Survival floor (8 of the 10 needs) | **8,094 to 9,822** | 8,621 |
+| Decent living | **11,242 to 13,416** | 11,875 |
+| Survival floor (8 of the 10 needs) | **8,130 to 9,887** | 8,623 |
 
 The range is the headline (DJ's ruling of 10 Dec 2026). The central point is every input at its most likely value; it is kept
 because reproducing the run needs a single number to check against. Until 19 Dec 2026 (v0.3.1) the figures were 11,449 to 13,688 (12,151)
-and 8,343 to 10,171 (8,902); v0.3.2 spreads the home's materials over 80 years instead of 50.
+and 8,343 to 10,171 (8,902); v0.3.2 spreads the home's materials over 80 years instead of 50
+and gave 11,196 to 13,356 (11,870) and 8,094 to 9,822 (8,621). v0.3.3 changes clothing, bedding and imported medicines, which nearly cancel in the total
+(`model/fullchain/notes/UBE_v0.3.3_Changes_2026-12-22.md`).
 
-Healthcare (1,855 kWh) is provisional. `bash model/fullchain/run.sh` rebuilds every figure from the raw
+Healthcare (2,027 kWh) is provisional. `bash model/fullchain/run.sh` rebuilds every figure from the raw
 inputs and checks it against the stored outputs; see `model/fullchain/README.md`.
 See `docs/CANONICAL_FIGURES.md` for the project's figures and withdrawals.
 
