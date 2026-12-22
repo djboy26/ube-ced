@@ -145,3 +145,4 @@ Sourabh Jogalekar, Universal Basic Energy project. sourabhrj26@gmail.com
 - 22 Dec 2026: energy receipt on the calculator. "Get your receipt" turns the answers into a picture to save or share: the ten needs as middle estimates, the 5 to 95 % range for decent living as the total (site 5fe2ffd).
 - 22 Dec 2026: two home page lines corrected against the printed sources. Popper's question about bad rulers now has the wording of the first edition, and the Tesla sentence says that the energy is sent out and received in small amounts (site 1cc4ae2).
 - 22 Dec 2026: new page /energy-resilience/ with its own menu tab: a 3D map of Denmark, its 98 municipalities and five regions, and what is known today at five levels of energy resilience. Local figures at level 1 only, the rest are for the whole country (site f36679b).
+- 22 Dec 2026: home page in the Sunrise look: centred text on the films, new lettering, ember colours, same words (site 998df3f).
