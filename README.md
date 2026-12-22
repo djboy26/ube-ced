@@ -142,3 +142,4 @@ Sourabh Jogalekar, Universal Basic Energy project. sourabhrj26@gmail.com
 - 22 Dec 2026: lighter home page, same look. A phone that opens it and does not scroll loads about 7 MB in the first 10 seconds, down from about 15.5 MB: the sun video streams as it plays, and the Earth and wind pictures load on scroll (site 50df356).
 - 22 Dec 2026: two limits back on /questions/. Question 3 says imports stay as exposed to a supply shock as they are today; question 7 says what plant that people own adds, resistance to energy price spikes and budget cuts (site deb0109).
 - 22 Dec 2026: "Rambøll" spelled correctly on the about page (site 515c24a).
+- 22 Dec 2026: energy receipt on the calculator. "Get your receipt" turns the answers into a picture to save or share: the ten needs as middle estimates, the 5 to 95 % range for decent living as the total (site 5fe2ffd).
