@@ -13,7 +13,7 @@ ADDS = ("Transport", "Communication"); FLOOR = {k for k, r in C["lines"].items()
 E1 = P["fE"] + B["var"]["K"]["tau"]; H1 = P["fH"] + B["var"]["K"]["tau"]; F1 = P["fF"] + P["tail_fuel"]      # primary kWh, whole chain, per kWh delivered to a home
 total = lambda **o: bf.run(None, data, o)["lines"]
 rows = []
-def add(group, name, lines, note, extra=0.0, extra_in_floor=True):
+def add(group, name, lines, note, extra=0.0, extra_in_floor=True, danes=danes):
     """lines: every line's kWh in this case; extra: kWh for something that is no line of the basket."""
     t = sum(lines.values()) + extra; f = sum(v for k, v in lines.items() if k in FLOOR) + (extra if extra_in_floor else 0.0)
     rows.append(dict(group=group, case=name, decent_living=t, change=t - C["total_full"], change_pct=100 * (t / C["total_full"] - 1), survival_floor=f, share_of_danish_consumption_pct=100 * t / danes, note=note))
@@ -58,10 +58,11 @@ def electric(P1):
     R = bf.run(P1, data); r = R["lines"]; t = R["B"]["var"]["K"]["tau"]; pp = R["B"]["P"]; q = full(r)
     q["TR_01E"] = EL * (pp["fE"] + t) + r["TR_01E"]["parts"]["service_tail"] + r["TR_01L"]["parts"]["service_tail"]; q["TR_01L"] = 0.0; return q
 ws = dict(fE=bf.GRID_CASES["wind_sun"][1], fH=bf.GRID_CASES["wind_sun"][2])
-note = "companies' purchases and capital per person kept as they are; the extra energy of making batteries is not counted; the comparator is not switched"
+danes_ws = cmp.danish_actual(bf.run(ws, data)["B"], FD, META)["all_consumption"]
+note = "companies' purchases and capital per person kept as they are; the extra energy of making batteries is not counted; Danes' own vehicles are not switched in the share"
 add("electric travel", "electric buses, trains and cars, Danish electricity of 2023", electric(None), note)
-add("electric travel", "Danish electricity from wind and sun, vehicles as now", full(bf.run(ws, data)["lines"]), "the published grid case, for comparison")
-add("electric travel", "electric vehicles and electricity from wind and sun", electric(ws), note)
+add("electric travel", "Danish electricity from wind and sun, vehicles as now", full(bf.run(ws, data)["lines"]), "the published grid case; what Danes use now is put on the same electricity and heat", danes=danes_ws)
+add("electric travel", "electric vehicles and electricity from wind and sun", electric(ws), note + "; electricity and heat are", danes=danes_ws)
 
 # ---- 3. how full buses and trains run
 def load(bus_occ, rail_load):
@@ -73,7 +74,7 @@ add("occupancy", f"buses and trains {x:.2f} times as full", load(tt.BUS_OCC * x,
 
 for r in rows: print(f"{r['group']:<18} {r['case']:<72} {r['decent_living']:8.0f} {r['change']:+7.0f} ({r['change_pct']:+5.1f} %)  floor {r['survival_floor']:6.0f}  share {r['share_of_danish_consumption_pct']:5.1f} %")
 print("through the home's own meters:", {k: round(v, 1) for k, v in meters.items()}, "%")
-json.dump(dict(cases=rows, danish_consumption=danes, own_meters=meters, travel=dict(intensities=tt.intensities(), floor=tt.travel(), extra_public_transport=x)), open(out + "/basket_scenarios.json", "w"), indent=1)
+json.dump(dict(cases=rows, danish_consumption=danes, danish_consumption_wind_sun=danes_ws, own_meters=meters, travel=dict(intensities=tt.intensities(), floor=tt.travel(), extra_public_transport=x)), open(out + "/basket_scenarios.json", "w"), indent=1)
 with open(out + "/basket_scenarios.csv", "w", newline="") as f:
     w = csv.writer(f); w.writerow(["group", "case", "decent_living_kWh", "change_kWh", "change_pct", "survival_floor_kWh", "share_of_danish_consumption_pct", "note"])
     for r in rows: w.writerow([r["group"], r["case"]] + [f"{r[c]:.1f}" for c in ("decent_living", "change", "change_pct", "survival_floor", "share_of_danish_consumption_pct")] + [r["note"]])

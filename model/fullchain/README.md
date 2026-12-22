@@ -12,7 +12,7 @@ v0.3.3 carries DJ's ruling of 22 Dec 2026 on three inputs: clothing at 60 kWh pe
 (`notes/UBE_v0.3.3_Changes_2026-12-22.md`, outputs in `out_1222/`). The released figures stay v0.3.2's (11,870; 11,196 to 13,356)
 until v0.3.3 is released.
 Corrections from the paper review of 22 Dec 2026 (`notes/UBE_v0.3.3_Paper_Review_Fixes_2026-12-22.md`) change no figure of the basket. They correct
-what it is compared with: Danes use 40,587 kWh a person today, not 41,731, because household energy had been counted twice.
+what it is compared with: Danes use 40,534 kWh a person today, not 41,731, because household energy had been counted twice.
 
 This model replaces model v5 (`../wave4/ube_model_v5/`, 6,761 kWh) as the source of the project's figures.
 v5 stays in the repository unchanged: it counts each good's own recipe only, and it is still the core's
@@ -38,7 +38,7 @@ kWh of primary energy per person per year, Danish 2023 grid, 20,000 draws, seed 
 - **Proportional rule for goods:** measured slope 0.36, not 1; sized at −486 to +537 kWh on the 962 kWh it added in v0.3.1, not corrected (ruling 5).
 - **Healthcare is PROVISIONAL** (1,692 to 2,582 kWh, central point 2,027). It is carried by the health industry's whole chain per krone, not by a recipe.
 - 11,888 kWh a year is 32.6 kWh a day.
-- **Against what Danes use now** (40,587 kWh, counted the same way): 29.3 %, 5–95 % range 27.5 to 32.7 % with both sides drawn together; survival floor 21.3 %, 19.9 to 24.1 %.
+- **Against what Danes use now** (40,534 kWh, counted the same way): 29.3 %, 5–95 % range 27.5 to 32.7 % with both sides drawn together; survival floor 21.3 %, 19.9 to 24.1 %.
 - **Other contents and electric travel**, each as one case beside the result: `out_1222/basket/basket_scenarios.csv`.
 - The home's materials are spread over 80 years (ruling of 19 Dec 2026); 100 and 120 years give 11,783 and 11,697 (`tools/period_scenarios.py`).
 - The survival floor holds eight needs: food, water, heat and hot water, the home, home electricity (kitchen, light, laundry), clothing and bedding, hygiene and waste, healthcare. Decent living adds getting around, and phone and internet.
@@ -116,7 +116,7 @@ before the rulings.
 | 22 Dec 2026 | independent check in a separate session, first draft of v0.3.3 from raw data | 11,875.305394; PASSED |
 | 22 Dec 2026 | cloud workspace, v0.3.3 with the ruling on clothing's capital | 11,887.775630, 11,255.2 to 13,425.9 (`out_1222/`), run twice |
 | 22 Dec 2026 | independent check in a separate session, the same version from raw data | 11,887.775630; PASSED against `out_1222/` (`notes/UBE_v0.3.3_Changes_2026-12-22.md`) |
-| 22 Dec 2026 | cloud workspace, with the corrections from the paper review, from raw data | 11,887.775630, 11,255.2 to 13,425.9, unchanged; Danish consumption 40,586.8 |
+| 22 Dec 2026 | cloud workspace, with the corrections from the paper review, from raw data | 11,887.775630, 11,255.2 to 13,425.9, unchanged; Danish consumption 40,533.9 |
 
 ## Inputs and provenance
 
@@ -139,6 +139,7 @@ carried from model v5 4 %. Inventory of every assumed input: `review_1208/assume
 - Three choices of scope are taken out of the draws by ruling 2, when they were 18.5 % of the variance. Two are still held and reported as scenarios; imported medicines are drawn again since v0.3.3 (2.4 % of the variance).
 - Statistics in the JCGM 101:2008 form: mean 12,300 ± 663 (5.4 %). The headline stays the central value (ruling 1).
   Monte Carlo error on the interval ends 8 to 15 kWh; the two halves of the run agree within 32 kWh at the interval ends (v0.3.3).
+- What the range is: the model's 5–95 % range with the errors of separate lines treated as independent, not a 90 % confidence statement about the true value.
 - Two assumptions carry much of the width: the ±25 % and the independence of recipe errors. With ±0 the range is 11,514 to 13,119, with ±50 % 10,674 to 14,012, with recipe errors linked by evidence status 10,808 to 13,900 (`out_1222/intervals/interval_variants.csv`).
 - Full treatment, its tests and its limits: `notes/UBE_Uncertainty_To_Scientific_Standard_2026-12-10.md`.
 

@@ -7,7 +7,7 @@
    "change": 0.0,
    "change_pct": 0.0,
    "survival_floor": 8634.993870251283,
-   "share_of_danish_consumption_pct": 29.289745622577797,
+   "share_of_danish_consumption_pct": 29.327954797506017,
    "note": ""
   },
   {
@@ -17,7 +17,7 @@
    "change": 1807.553195796414,
    "change_pct": 15.205142257753511,
    "survival_floor": 8634.993870251283,
-   "share_of_danish_consumption_pct": 33.74329311142489,
+   "share_of_danish_consumption_pct": 33.78731204575646,
    "note": "same split between bus, rail, car and bicycle; one bicycle a person as before; 8,540 km is the high-income figure of Kikstra and others 2021"
   },
   {
@@ -27,7 +27,7 @@
    "change": 273.7374160369145,
    "change_pct": 2.3026798667893367,
    "survival_floor": 8634.993870251283,
-   "share_of_danish_consumption_pct": 29.964194698062716,
+   "share_of_danish_consumption_pct": 30.00328370796927,
    "note": "land transport's purchases follow bus and rail only; the upkeep of private cars has no line in the model, so this is the low reading"
   },
   {
@@ -37,7 +37,7 @@
    "change": 1135.4444877908554,
    "change_pct": 9.551362030612442,
    "survival_floor": 8634.993870251283,
-   "share_of_danish_consumption_pct": 32.08731526483567,
+   "share_of_danish_consumption_pct": 32.12917393639019,
    "note": "land transport's purchases per kWh of fuel applied to private cars too: the high reading"
   },
   {
@@ -47,7 +47,7 @@
    "change": 1464.8635952227232,
    "change_pct": 12.322436432501238,
    "survival_floor": 8634.993870251283,
-   "share_of_danish_consumption_pct": 32.89895590816126,
+   "share_of_danish_consumption_pct": 32.941873384381395,
    "note": "schools, universities and courses, public and paid by households, whole chain; not in the basket"
   },
   {
@@ -57,7 +57,7 @@
    "change": 1423.2565465653206,
    "change_pct": 11.972437829288719,
    "survival_floor": 10058.250416816603,
-   "share_of_danish_consumption_pct": 32.79644220759774,
+   "share_of_danish_consumption_pct": 32.839225952239325,
    "note": "nursing homes, home care and social care"
   },
   {
@@ -67,7 +67,7 @@
    "change": -1013.3280577421847,
    "change_pct": -8.524118298468263,
    "survival_floor": 7621.665812509098,
-   "share_of_danish_consumption_pct": 26.79305305638884,
+   "share_of_danish_consumption_pct": 26.828005236045307,
    "note": "a plain halving, to show the weight of the choice"
   },
   {
@@ -77,7 +77,7 @@
    "change": 1629.6937442534327,
    "change_pct": 13.708988081552098,
    "survival_floor": 10362.386871941006,
-   "share_of_danish_consumption_pct": 33.30507335909391,
+   "share_of_danish_consumption_pct": 33.3485206252591,
    "note": "all appliances in Danish homes, routers and laptops included; an upper bound for a need"
   },
   {
@@ -87,7 +87,7 @@
    "change": 1929.808993843535,
    "change_pct": 16.233558353868816,
    "survival_floor": 10564.802864094818,
-   "share_of_danish_consumption_pct": 34.0445135699187,
+   "share_of_danish_consumption_pct": 34.088925453555426,
    "note": "today's fuels and heat sources"
   },
   {
@@ -97,7 +97,7 @@
    "change": 4345.802797757786,
    "change_pct": 36.55690461432641,
    "survival_floor": 12980.796668009069,
-   "share_of_danish_consumption_pct": 39.99716999160242,
+   "share_of_danish_consumption_pct": 40.04934725816307,
    "note": "the whole stock, old homes, today's floor space, today's fuels"
   },
   {
@@ -107,7 +107,7 @@
    "change": 7905.305535854752,
    "change_pct": 66.49945104974731,
    "survival_floor": 16637.998663542327,
-   "share_of_danish_consumption_pct": 48.76726567545943,
+   "share_of_danish_consumption_pct": 48.83088374196555,
    "note": "the three above together; the home itself unchanged"
   },
   {
@@ -117,7 +117,7 @@
    "change": -330.19694609608814,
    "change_pct": -2.7776175827869065,
    "survival_floor": 8304.796924155195,
-   "share_of_danish_consumption_pct": 28.47618849821152,
+   "share_of_danish_consumption_pct": 28.513336368378695,
    "note": "Rao and Min's area; structure, ventilation and heating in proportion to area"
   },
   {
@@ -127,8 +127,8 @@
    "change": -690.2933629860545,
    "change_pct": -5.806749592872407,
    "survival_floor": 8634.993870251283,
-   "share_of_danish_consumption_pct": 27.588963437885397,
-   "note": "companies' purchases and capital per person kept as they are; the extra energy of making batteries is not counted; the comparator is not switched"
+   "share_of_danish_consumption_pct": 27.624953901704032,
+   "note": "companies' purchases and capital per person kept as they are; the extra energy of making batteries is not counted; Danes' own vehicles are not switched in the share"
   },
   {
    "group": "electric travel",
@@ -137,8 +137,8 @@
    "change": -555.9302165370464,
    "change_pct": -4.676486450018469,
    "survival_floor": 8198.478662262092,
-   "share_of_danish_consumption_pct": 27.92001463729307,
-   "note": "the published grid case, for comparison"
+   "share_of_danish_consumption_pct": 29.120996394708104,
+   "note": "the published grid case; what Danes use now is put on the same electricity and heat"
   },
   {
    "group": "electric travel",
@@ -147,8 +147,8 @@
    "change": -1423.8748212188639,
    "change_pct": -11.977638757307519,
    "survival_floor": 8198.478662262092,
-   "share_of_danish_consumption_pct": 25.78152569897114,
-   "note": "companies' purchases and capital per person kept as they are; the extra energy of making batteries is not counted; the comparator is not switched"
+   "share_of_danish_consumption_pct": 26.890520176410753,
+   "note": "companies' purchases and capital per person kept as they are; the extra energy of making batteries is not counted; Danes' own vehicles are not switched in the share; electricity and heat are"
   },
   {
    "group": "occupancy",
@@ -157,7 +157,7 @@
    "change": 660.4440532140434,
    "change_pct": 5.555657120222279,
    "survival_floor": 8634.993870251283,
-   "share_of_danish_consumption_pct": 30.91698346075353,
+   "share_of_danish_consumption_pct": 30.957315406429228,
    "note": "scheduled buses only, Trafikstyrelsen 2023; the 11.1 includes coaches"
   },
   {
@@ -167,11 +167,12 @@
    "change": -762.4014652350234,
    "change_pct": -6.413323139466776,
    "survival_floor": 8634.993870251283,
-   "share_of_danish_consumption_pct": 27.411299589074062,
+   "share_of_danish_consumption_pct": 27.44705828614521,
    "note": "the basket's 4,000 km for everyone is that much more than Danish buses and trains carried in 2023; here today's services carry it all"
   }
  ],
- "danish_consumption": 40586.81759480561,
+ "danish_consumption": 40533.94009877948,
+ "danish_consumption_wind_sun": 38912.97282444772,
  "own_meters": {
   "central_basket_pct": 13.451692631190438,
   "danish_homes_now_pct": 48.512466307431936

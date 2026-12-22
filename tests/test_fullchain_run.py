@@ -105,35 +105,36 @@ def test_comparator_counts_household_energy_once(model):
     other = {k: v.copy() for k, v in fd.items()}
     for side in ("dom", "imp"):
         for c in cmp.CARRIERS: other[f"ACPT__{side}"][B["ci"][c]] *= 3.0
-        for c in cmp.SOLID_FUELS: more = 2.0 * other[f"ACP0450__{side}"][B["ci"][c]]; other[f"ACP0450__{side}"][B["ci"][c]] += more; other[f"ACPT__{side}"][B["ci"][c]] += more
+        for c in cmp.SOLID_FUELS + cmp.WASTE_HEAT: more = 2.0 * other[f"ACP0450__{side}"][B["ci"][c]]; other[f"ACP0450__{side}"][B["ci"][c]] += more; other[f"ACPT__{side}"][B["ci"][c]] += more
     assert abs(cmp.danish_actual(B, other, meta)["all_consumption"] - base) < 1e-6
     assert cmp.money_route(B, other, meta) > base + 1000                          # and the total before the correction would have moved
 
 
-def test_comparator_two_ways(model):
-    """Supply of household energy through primary factors, or through the money paid for it: the two totals must be close."""
-    a = model["cmp"].danish_actual(model["B"], model["fd"], model["meta"])["all_consumption"]; b = model["cmp"].money_route(model["B"], model["fd"], model["meta"])
-    assert abs(a / b - 1) < 0.005
+def test_supply_of_household_energy_two_ways(model):
+    """The supply chain of household energy from the primary factors (1,041 kWh) and from the money paid for that energy (1,197 kWh): same size, 13 % apart."""
+    c, B, fd, meta = (model[k] for k in ("cmp", "B", "fd", "meta")); factors = c.supply_by_factors(B, meta); money = sum(c.counted_twice(B, fd).values())
+    assert abs(factors / money - 1) < 0.2
+    assert abs(c.danish_actual(B, fd, meta)["all_consumption"] - factors + money - c.money_route(B, fd, meta)) < 1e-6
 
 
 def test_comparator_by_hand(model):
     """One person, two product classes with known multipliers: 1,000 kWh of power at 1.5 + 0.1, 100 kWh of heat at 0.8 + 0.1, 100 kWh of fuel at 1.1 + 0.05,
-    a chair that took 200 kWh, a power bill whose chain is 70 kWh, and pellets whose chain is 30 kWh. Right answer 1,600 + 90 + 115 + 200 = 2,005."""
-    cmp = model["cmp"]; codes = ["02000", "16000", "01000", "19000", "35000", "21000", "31000"]; ci = {c: i for i, c in enumerate(codes)}; z = np.zeros(len(codes)); G = cmp.GJ
+    a chair that took 200 kWh, a power bill whose chain is 70 kWh, pellets whose chain is 30 kWh, and heat from a waste plant whose chain is 20 kWh. Right answer 1,600 + 90 + 115 + 200 = 2,005."""
+    cmp = model["cmp"]; codes = ["02000", "16000", "01000", "19000", "35000", "21000", "31000", "37390"]; ci = {c: i for i, c in enumerate(codes)}; z = np.zeros(len(codes)); G = cmp.GJ
     B = dict(ci=ci, pop=1.0, P=dict(pharma_world_share=1.0, fF=1.1, tail_fuel=0.05, fE=1.5, fH=0.8), var=dict(K=dict(m=np.ones(len(codes)) * G, mi=2 * np.ones(len(codes)) * G, tau=0.1)))
     fd = {f"{g}__{s}": z.copy() for g in cmp.MONEY + (cmp.HOME_ENERGY,) for s in ("dom", "imp")}
-    fd["ACPT__imp"][ci["31000"]] = 100; fd["ACPT__dom"][ci["35000"]] = 70; fd["ACPT__imp"][ci["16000"]] = fd["ACP0450__imp"][ci["16000"]] = 15
+    fd["ACPT__imp"][ci["31000"]] = 100; fd["ACPT__dom"][ci["35000"]] = 70; fd["ACPT__imp"][ci["16000"]] = fd["ACP0450__imp"][ci["16000"]] = 15; fd["ACPT__dom"][ci["37390"]] = fd["ACP0450__dom"][ci["37390"]] = 20
     meta = dict(hh_direct=dict(delivered_electricity_EEL=1000 * G, delivered_district_heat_EFJV=100 * G, fuel_excl_ambient_plus_gasworks=100 * G))
     a = cmp.danish_actual(B, fd, meta)
     assert abs(a["all_consumption"] - 2005.0) < 1e-9 and abs(a["household_purchases"] - 200.0) < 1e-9
-    assert {k: round(v, 9) for k, v in cmp.counted_twice(B, fd).items()} == dict(energy_carriers=70.0, firewood_pellets_straw=30.0)
+    assert {k: round(v, 9) for k, v in cmp.counted_twice(B, fd).items()} == dict(energy_carriers=70.0, firewood_pellets_straw=30.0, heat_from_waste_plants=20.0)
 
 
 def test_share_of_danish_consumption():
     s = json.load(open(OUT / "basket/basket_sensitivity.json")); i = json.load(open(OUT / "intervals/basket_intervals.json"))["share_of_danish_consumption_pct"]["decent_living"]
-    assert round(s["danish_actual"]["all_consumption"]) == 40587 and round(sum(s["energy_purchases_left_out"].values()), 1) == 1144.5
+    assert round(s["danish_actual"]["all_consumption"]) == 40534 and round(sum(s["energy_purchases_left_out"].values()), 1) == 1197.3
     assert round(100 * s["central"] / s["danish_actual"]["all_consumption"], 1) == round(i["central"], 1) == 29.3
-    assert [round(i["both_drawn"][k], 1) for k in (0, 2)] == [27.5, 32.7] and [round(i["consumption_held"][k], 1) for k in (0, 2)] == [27.7, 33.1]
+    assert [round(i["both_drawn"][k], 1) for k in (0, 2)] == [27.5, 32.7] and [round(i["consumption_held"][k], 1) for k in (0, 2)] == [27.8, 33.1]
 
 
 # ---- the travel lines

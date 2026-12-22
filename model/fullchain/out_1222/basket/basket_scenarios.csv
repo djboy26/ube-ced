@@ -1,18 +1,18 @@
 group,case,decent_living_kWh,change_kWh,change_pct,survival_floor_kWh,share_of_danish_consumption_pct,note
 as published,central basket,11887.8,0.0,0.0,8635.0,29.3,
-contents,"travel of 8,540 km a person instead of 5,000",13695.3,1807.6,15.2,8635.0,33.7,"same split between bus, rail, car and bicycle; one bicycle a person as before; 8,540 km is the high-income figure of Kikstra and others 2021"
+contents,"travel of 8,540 km a person instead of 5,000",13695.3,1807.6,15.2,8635.0,33.8,"same split between bus, rail, car and bicycle; one bicycle a person as before; 8,540 km is the high-income figure of Kikstra and others 2021"
 contents,"5,000 km the way Danes travel (81 % car), cars' upkeep not counted",12161.5,273.7,2.3,8635.0,30.0,"land transport's purchases follow bus and rail only; the upkeep of private cars has no line in the model, so this is the low reading"
 contents,"5,000 km the way Danes travel (81 % car), upkeep as for buses",13023.2,1135.4,9.6,8635.0,32.1,land transport's purchases per kWh of fuel applied to private cars too: the high reading
 contents,"education added, all that Denmark provides",13352.6,1464.9,12.3,8635.0,32.9,"schools, universities and courses, public and paid by households, whole chain; not in the basket"
 contents,residential care added to healthcare,13311.0,1423.3,12.0,10058.3,32.8,"nursing homes, home care and social care"
 contents,healthcare at half of what Denmark provides,10874.4,-1013.3,-8.5,7621.7,26.8,"a plain halving, to show the weight of the choice"
 homes as they are,home electricity and cooking as Danes use them now,13517.5,1629.7,13.7,10362.4,33.3,"all appliances in Danish homes, routers and laptops included; an upper bound for a need"
-homes as they are,hot water as Danes use it now,13817.6,1929.8,16.2,10564.8,34.0,today's fuels and heat sources
+homes as they are,hot water as Danes use it now,13817.6,1929.8,16.2,10564.8,34.1,today's fuels and heat sources
 homes as they are,space heating as Danes use it now,16233.6,4345.8,36.6,12980.8,40.0,"the whole stock, old homes, today's floor space, today's fuels"
 homes as they are,all home energy as Danes use it now,19793.1,7905.3,66.5,16638.0,48.8,the three above together; the home itself unchanged
 contents,home of 15.39 m2 a person instead of 19.54,11557.6,-330.2,-2.8,8304.8,28.5,"Rao and Min's area; structure, ventilation and heating in proportion to area"
-electric travel,"electric buses, trains and cars, Danish electricity of 2023",11197.5,-690.3,-5.8,8635.0,27.6,companies' purchases and capital per person kept as they are; the extra energy of making batteries is not counted; the comparator is not switched
-electric travel,"Danish electricity from wind and sun, vehicles as now",11331.8,-555.9,-4.7,8198.5,27.9,"the published grid case, for comparison"
-electric travel,electric vehicles and electricity from wind and sun,10463.9,-1423.9,-12.0,8198.5,25.8,companies' purchases and capital per person kept as they are; the extra energy of making batteries is not counted; the comparator is not switched
-occupancy,buses at 7.5 passengers instead of 11.1,12548.2,660.4,5.6,8635.0,30.9,"scheduled buses only, Trafikstyrelsen 2023; the 11.1 includes coaches"
+electric travel,"electric buses, trains and cars, Danish electricity of 2023",11197.5,-690.3,-5.8,8635.0,27.6,companies' purchases and capital per person kept as they are; the extra energy of making batteries is not counted; Danes' own vehicles are not switched in the share
+electric travel,"Danish electricity from wind and sun, vehicles as now",11331.8,-555.9,-4.7,8198.5,29.1,the published grid case; what Danes use now is put on the same electricity and heat
+electric travel,electric vehicles and electricity from wind and sun,10463.9,-1423.9,-12.0,8198.5,26.9,companies' purchases and capital per person kept as they are; the extra energy of making batteries is not counted; Danes' own vehicles are not switched in the share; electricity and heat are
+occupancy,buses at 7.5 passengers instead of 11.1,12548.2,660.4,5.6,8635.0,31.0,"scheduled buses only, Trafikstyrelsen 2023; the 11.1 includes coaches"
 occupancy,buses and trains 1.64 times as full,11125.4,-762.4,-6.4,8635.0,27.4,"the basket's 4,000 km for everyone is that much more than Danish buses and trains carried in 2023; here today's services carry it all"
