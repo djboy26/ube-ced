@@ -8,7 +8,7 @@
 # The same holds for what the waste industry (37390) sells under ACP0450. That group is "electricity, gas and other fuels"; refuse collection is ACP0440, where the
 # same industry sells 15,210 mDKK. The 2,051 mDKK here are therefore read as heat and power from waste plants (INFERRED from the classification, no source
 # states it; found by the independent check of 22 Dec 2026), and household heat is in the energy accounts already.
-# Until v0.3.3's first draft these purchases were left in, so the supply chain of household energy was counted twice (1,198 kWh of 41,731, 2.9 %).
+# Until v0.3.3's first draft these purchases were left in, so the supply chain of household energy was counted twice (1,197 kWh of 41,731, 2.9 %).
 # The margins of shops, wholesalers and hauliers on those purchases are not in any primary factor and are kept.
 import numpy as np
 
