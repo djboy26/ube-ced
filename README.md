@@ -143,3 +143,4 @@ Sourabh Jogalekar, Universal Basic Energy project. sourabhrj26@gmail.com
 - 22 Dec 2026: two limits back on /questions/. Question 3 says imports stay as exposed to a supply shock as they are today; question 7 says what plant that people own adds, resistance to energy price spikes and budget cuts (site deb0109).
 - 22 Dec 2026: "Rambøll" spelled correctly on the about page (site 515c24a).
 - 22 Dec 2026: energy receipt on the calculator. "Get your receipt" turns the answers into a picture to save or share: the ten needs as middle estimates, the 5 to 95 % range for decent living as the total (site 5fe2ffd).
+- 22 Dec 2026: two home page lines corrected against the printed sources. Popper's question about bad rulers now has the wording of the first edition, and the Tesla sentence says that the energy is sent out and received in small amounts (site 1cc4ae2).
