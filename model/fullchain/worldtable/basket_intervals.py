@@ -96,8 +96,9 @@ band["CM_01"][1] = max(band["CM_01"][1], (28.0 + 65.0 / 2.13) / 30.0)
 # (was 0.94 to 1.18). PERT bounds solved so that the 5th and 95th percentiles of the draw are 1/1.27 and 1.27 (mode 1, lambda 4).
 band["H_02"] = [0.67053771, 1.45192614, band["H_02"][2], band["H_02"][3]]
 # DJ ruling 2, 10 Dec 2026: three choices of scope leave the band and become stated conventions, held at their central values;
-# each is reported beside the result as a scenario (res["conventions"]). Their draws are still taken, so every other input keeps its draws.
-# v0.3.3, DJ ruling 22 Dec 2026: imported medicines are no longer held; they are drawn like any other input.
+# each is reported beside the result as a scenario (res["conventions"]). Their draws are still taken, so holding or drawing them leaves every other input's draws as they are.
+# v0.3.3, DJ ruling 22 Dec 2026: imported medicines are no longer held; they are drawn like any other input. Their new band shifts the random
+# numbers of the inputs drawn after them, so v0.3.2 and v0.3.3 do not share their draws.
 CONVENTIONS = {"sea_share": 0.0}
 FOOD_LOSS_HELD = len(sys.argv) <= 3 or sys.argv[3] != "choices_drawn"
 if not FOOD_LOSS_HELD: CONVENTIONS = {}

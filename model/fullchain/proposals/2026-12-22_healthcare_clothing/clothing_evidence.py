@@ -1,5 +1,5 @@
 """Clothing: primary energy to make one kilogram of finished garment, every source put on one boundary (22 Dec 2026).
-Boundary: field or well to garment-factory gate, primary energy, energy held in the fibre counted; no shops, no use, no capital.
+Boundary: field or well to garment-factory gate, primary energy, energy held in the fibre counted; no shops, no use. No source states that it counts capital; 4 rests on databases that may include some.
 Prints the table in PROPOSAL.md. ASSUMED marks a choice made here."""
 KWH = 3.6
 def show(name, lo, c, hi): print(f"{name:66s} {c:5.0f} MJ/kg = {c/KWH:5.1f} kWh/kg   ({lo/KWH:.0f} to {hi/KWH:.0f})")
@@ -19,6 +19,7 @@ show("Step build, Zamani 2014 inventory, cotton and polyester", mix(2.5), mix(2.
 # 4 Apparel Impact Institute 2026: 1,003.75 Mt CO2e from 72.178 Mt of fibre, 20 % lost in cutting
 co2e = 1003.75 / (72.178 * .8); per = 15.7                  # MJ per kg CO2: world textiles, clothing and leather, FIGARO 2023 (this project's calculation)
 fs = lambda s, e: 1.25 * s * e                              # energy held in the polymer, not burned: synthetic part s, e MJ/kg (ASSUMED .6, 22)
+# CO2e over CO2 = 1.20 (1.10 to 1.30): ASSUMED
 show(f"World apparel, {co2e:.1f} kg CO2e/kg", co2e / 1.30 * per, co2e / 1.20 * per + fs(.6, 22), co2e / 1.10 * per + fs(.7, 40))
 
 # 5 China 2010: Statistical Yearbook 2012 table 7-9 (textile, wearing apparel, chemical fibre; 10,000 tce) over fibre processed

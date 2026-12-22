@@ -151,7 +151,7 @@ carried from model v5 4 %. Inventory of every assumed input: `review_1208/assume
 | Cold-storage band starts at its central value | not ruled |
 | Waste service HY_07 (216) | blind and red team both point near 50, a physical route without purchases and capital; the model's own money route gives 286 for waste and wastewater together against 289 by ratios; kept, flagged |
 | Home reference period (80 years, ruled 19 Dec) | 50 years gives 12,157, 100 gives 11,770, 120 gives 11,684; ranges only for 80 |
-| Capital taken off clothing's recipe | the correction was read from the source used until v0.3.2; the sources of v0.3.3 carry no capital. Leaving it out gives 11,888 (+12.5); not ruled |
+| Capital taken off clothing's recipe | the correction was read from the source used until v0.3.2; no source of v0.3.3 states that it counts capital, and one rests on databases that may include some. Leaving it out gives 11,888 (+12.5); not ruled |
 | Clothing's high end (113.9 kWh per kg) | one report, about 1.5 times a step build from the same group; the process behind the gap is unresolved |
 | World table is 2011 | Danish block is 2023; ratio 2023/2011 is a band input (9 % of variance) |
 
