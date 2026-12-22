@@ -136,3 +136,4 @@ Sourabh Jogalekar, Universal Basic Energy project. sourabhrj26@gmail.com
 - 21 Dec 2026: "energy share" wording on the /paper/ table and body lines and on the Middelgrunden line of /what-is-universal-basic-energy/ (site 3a70351).
 - 22 Dec 2026: the site and white paper carry model v0.3.3 (about 11,300 to 13,400 kWh a year, DOI 10.5281/zenodo.25518884). What Danes consume today is corrected from 41,444 to 40,534 kWh, because household energy had been counted twice (site 434ad99).
 - 22 Dec 2026: calculator fixes. On phones each question now opens below the bar, "see why" keeps the basket open, and the basket opens at its top; the item list is now called "Choose your basket". Totals unchanged (site 884e743).
+- 22 Dec 2026: the white paper (page and PDF) counts Denmark's district heating companies from Fjernvarmens Hus, June 2026: 286 of 354 are cooperatives owned by their users (site adac005).
