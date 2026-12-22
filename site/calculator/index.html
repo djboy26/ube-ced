@@ -273,15 +273,19 @@ const PER = {week: 7 / 365, month: 1 / 12, year: 1};
 const D = () => PER[S.per];
 const U = () => S.per === "week" ? 0.1 : 1;                                   // the rounding step shown
 const fk = n => S.per === "week" ? (Math.round(n * 10) / 10).toLocaleString("en-GB", {minimumFractionDigits: 1, maximumFractionDigits: 1}) : fmt(n);
-const isRate = f => / a year$/.test(f.unit);
+const isRate = f => / a year$/.test(f.unit) && f.id !== "clothes" && f.id !== "bedding";   // clothes and bedding are bought by the year, so their amounts stay yearly
 const toShow = (f, v) => isRate(f) ? v * D() : v, fromShow = (f, v) => isRate(f) ? v / D() : v;
 const unitOf = f => isRate(f) ? f.unit.replace(/ a year$/, " a " + S.per) : f.unit;
 const labOf = f => f.label.replace(/ a year$/, "");
 const rStep = f => isRate(f) && S.per !== "year" ? (f.step * D() < 0.01 ? 0.01 : +(f.step * D()).toPrecision(1)) : f.step;
-const shown = (f, v) => { const x = toShow(f, v); return Math.abs(x) >= 100 ? Math.round(x) : +x.toFixed(2); };
-const S = {per: "week", grid: "dk2023", vals: {}, ticks: {}, adult: false, preset: "floor", step: 0, areaTouched: false, hhPick: "avg"};
-function reset() { S.preset = "floor"; for (const f of M.fields) S.vals[f.id] = f.q0; for (const [k, t] of Object.entries(M.ticks)) S.ticks[k] = t.default; S.adult = false; S.areaTouched = false; S.hhPick = "avg"; }
-function setAdult(on) { S.adult = on; for (const k of FOOD) S.vals[k] = M.food_kg[k] * (on ? M.adult_factor : 1); }
+const shown = (f, v) => { const x = toShow(f, v); return f.id === "km" || Math.abs(x) >= 100 ? Math.round(x) : Math.abs(x) >= 10 ? +x.toFixed(1) : Math.abs(x) >= 0.1 ? +x.toFixed(2) : +x.toPrecision(2); };
+const S = {per: "week", grid: "dk2023", vals: {}, ticks: {}, step: 0, areaTouched: false};
+function reset() { for (const f of M.fields) S.vals[f.id] = f.q0; for (const [k, t] of Object.entries(M.ticks)) S.ticks[k] = t.default; S.areaTouched = false; }
+function setAdult(on) { for (const k of FOOD) S.vals[k] = M.food_kg[k] * (on ? M.adult_factor : 1); }
+// which answer or starting basket is showing is always worked out from the amounts themselves, so the questions and the basket agree
+const near = (a, b) => Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b));
+const eats = () => FOOD.every(k => near(S.vals[k], M.food_kg[k])) ? "average" : FOOD.every(k => near(S.vals[k], M.food_kg[k] * M.adult_factor)) ? "adult" : null;
+const presetNow = () => Object.keys(M.ticks).every(k => S.ticks[k] === M.ticks[k].default) ? Object.keys(M.presets).find(k => M.fields.every(f => near(S.vals[f.id], M.presets[k].values[f.id] ?? f.q0))) : undefined;
 function scales() {
   const s = {};
   for (const f of M.fields) { const v = Math.max(S.vals[f.id], 0); for (const [ln, how] of Object.entries(f.lines)) s[ln] = (s[ln] ?? 1) * (how === "prop" ? v / f.q0 : f.q0 / Math.max(v, 1e-9)); }
@@ -322,6 +326,10 @@ let liveT = null, liveOn = false;
 function announce(total, surv) { if (!liveOn) { liveOn = true; return; } clearTimeout(liveT); liveT = setTimeout(() => { $("live").textContent = `Survival floor ${fk(surv)} kWh a ${S.per}. Decent living ${fk(total)} kWh a ${S.per}.`; }, 800); }
 // M1: after a redraw, put keyboard focus back where the person was (same control), or on the new heading
 function focusIndex(root) { const a = document.activeElement; return root.contains(a) ? [...root.querySelectorAll("button,input,summary")].indexOf(a) : -1; }
+function toTop(el) {
+  const bar = document.getElementById("bar").getBoundingClientRect().bottom + 10, y = el.getBoundingClientRect().top;
+  if (y < bar || y > innerHeight * 0.6) scrollTo({top: Math.max(0, scrollY + y - bar), behavior: "instant"});
+}
 function refocus(root, i) { if (i < 0) return; const c = root.querySelectorAll("button,input,summary")[i]; if (c && !c.disabled) c.focus(); else { const h = root.querySelector("h2"); if (h) h.focus(); } }
 // the ten needs rounded so that they add up to the total shown (largest remainders), the same rule as the landing page
 function needRound(r) {
@@ -343,12 +351,12 @@ function renderReading() {
   const pr = (a, b) => fmt(rr(a)) + "–" + fmt(rr(b));
   const tR = pr(r.total * D() * M.range.p05 / M.central, r.total * D() * M.range.p95 / M.central), sR = pr(surv * FLR[0], surv * FLR[1]);
   $("tot").textContent = tR; $("ftot").textContent = tR; $("surv").textContent = sR; $("fsurv").textContent = sR;
-  $("mid").textContent = `Middle estimates: survival floor ${fk(surv)}, decent living ${fk(T)}. Nine in ten model runs fall inside each range.`;
+  $("mid").textContent = `Middle estimates: survival floor ${fk(surv)}, decent living ${fk(T)}. ${presetNow() === "floor" && S.grid === "dk2023" ? "Nine in ten model runs fall inside each range." : "The ranges are scaled from the average person’s, where nine in ten model runs fall inside."}`;
   $("unit").textContent = "kWh of primary energy a " + S.per; $("funit").textContent = "kWh a\u00a0" + S.per + " · see\u00a0why"; $("funit").parentElement.dataset.per = S.per;
   const lo = r.total * M.range.p05 / M.central, hi = r.total * M.range.p95 / M.central, dy = (x) => Math.round(x / 365);
   const yrs = `${fmt(Math.round(lo / 100) * 100)} to ${fmt(Math.round(hi / 100) * 100)}`;
   $("rng").textContent = S.per === "year" ? `Decent living is ${dy(lo)} to ${dy(hi)} kWh a day.` : `Over a year, decent living comes to ${yrs} kWh, ${dy(lo)} to ${dy(hi)} kWh a day.`;
-  const pct = Math.min(100, 100 * r.total / DANES); $("rbar").style.width = pct + "%"; $("rpct").textContent = Math.round(pct) + " % of today"; $("dk").textContent = fk(DANES * D());
+  const pct = 100 * r.total / DANES; $("rbar").style.width = Math.min(100, pct) + "%"; $("rpct").textContent = Math.round(pct) + " % of today"; $("dk").textContent = fmt(DANES * D());
   drawPer();
   const mx = Math.max(...rowsOf(r).map(n => nr[n]));
   const li = ([n, v]) => `<li${n === "Healthcare" ? ' class="p"' : ""}><span>${NEED_LABEL[n] ?? n}${n === "Healthcare" ? "<em>provisional</em>" : ""}</span><b>${fk(v)}</b><i style="--w:${(100 * v / mx).toFixed(1)}%"></i></li>`;
@@ -375,15 +383,15 @@ const AREA = n => (10 + 20 / n) * 1.175;
 const QS = [
   {h: "How many people share your home?", why: "A fridge, a washing machine, a router and the lights are shared, so each person carries a part.", body(el) {
     const c = document.createElement("div"); c.className = "chips";
-    const pick = (key, n) => { S.hhPick = key; S.vals.hh = n; if (!S.areaTouched) S.vals.area = key === "avg" ? F.area.q0 : AREA(n); showQ(); };
-    c.append(chip("Danish average", "2.13 people", S.hhPick === "avg", () => pick("avg", F.hh.q0)));
-    for (const n of [1, 2, 3, 4, 5]) c.append(chip(n === 1 ? "Just me" : n + " people", "", S.hhPick === n, () => pick(n, n)));
+    const pick = (key, n) => { S.vals.hh = n; if (!S.areaTouched) S.vals.area = key === "avg" ? F.area.q0 : AREA(n); showQ(); };
+    c.append(chip("Danish average", "2.13 people", near(S.vals.hh, F.hh.q0), () => pick("avg", F.hh.q0)));
+    for (const n of [1, 2, 3, 4, 5]) c.append(chip(n === 1 ? "Just me" : n + " people", "", near(S.vals.hh, n), () => pick(n, n)));
     el.append(c); }},
   {h: "How much floor space per person?", why: "Space follows a simple rule: 10 m² for each person plus 20 m² shared, then walls. You can change it.", body(el) {
     el.append(numBox("area", "m²", () => { S.areaTouched = true; })); }},
   {h: "Who is this for?", why: "Children eat less than adults, so the all-ages average sits a little below an adult.", body(el) {
     const c = document.createElement("div"); c.className = "chips";
-    c.append(chip("An average Dane", "all ages, as on this site", !S.adult, () => { setAdult(false); showQ(); }), chip("An adult", "10 MJ a day, about 1% more overall", S.adult, () => { setAdult(true); showQ(); }));
+    c.append(chip("An average Dane", "all ages, as on this site", eats() === "average", () => { setAdult(false); showQ(); }), chip("An adult", "10 MJ a day, about 1% more overall", eats() === "adult", () => { setAdult(true); showQ(); }));
     el.append(c); }},
   {get h() { return `How far do you travel in a ${S.per}?`; }, why: "The minimum is a bus and train pass, with a little car and a bicycle. Travel counts toward decent living only.", body(el) {
     const c = document.createElement("div"); c.className = "chips"; const km = v => fmt(v * D()) + " km";
@@ -400,7 +408,6 @@ const QS = [
     el.append(c); }},
 ];
 function showQ(focus) {
-  if (S.step > 0 || S.hhPick !== "avg") S.preset = null;
   const el = $("qbody"); const keep = focusIndex(el); el.innerHTML = ""; const last = S.step >= QS.length;
   const st = document.createElement("div"); st.className = "steps"; st.setAttribute("aria-hidden", "true");
   for (let i = 0; i < QS.length; i++) st.append(Object.assign(document.createElement("i"), {className: i <= Math.min(S.step, QS.length - 1) ? "on" : ""}));
@@ -421,7 +428,7 @@ function showQ(focus) {
     const lo = r.total * D() * M.range.p05 / M.central, hi = r.total * D() * M.range.p95 / M.central;
     el.append(Object.assign(document.createElement("h2"), {textContent: `Survival takes ${fmt(rr(surv * FLR[0]))} to ${fmt(rr(surv * FLR[1]))} kWh a ${S.per}. Decent living takes ${fmt(rr(lo))} to ${fmt(rr(hi))}.`}),
       Object.assign(document.createElement("p"), {className: "why", textContent: "The survival floor is food, water, a warm home, clothes, hygiene and healthcare. Decent living adds travel, a phone and internet. Both are counted back through every supply chain."}));
-    const full = Object.assign(document.createElement("button"), {className: "btn", textContent: "Choose your survival basket"}); full.onclick = () => mode("full");
+    const full = Object.assign(document.createElement("button"), {className: "btn", textContent: "Choose your survival basket"}); full.onclick = () => { mode("full"); $("full").querySelector("h2").focus({preventScroll: true}); toTop($("full")); };
     const again = Object.assign(document.createElement("button"), {className: "btn ghost", textContent: "Start again"}); again.onclick = () => { reset(); S.grid = "dk2023"; S.step = 0; showQ("heading"); };
     nav.append(again, full);
   }
@@ -430,7 +437,7 @@ function showQ(focus) {
   $("sub-done").hidden = !last;
   const h = el.querySelector("h2"); if (h) h.tabIndex = -1;
   renderReading();
-  if (focus === "heading" && h) h.focus(); else refocus(el, keep);
+  if (focus === "heading" && h) { h.focus({preventScroll: true}); toTop($("guided")); } else refocus(el, keep);
 }
 
 // ---------- every line
@@ -440,10 +447,9 @@ function lineBox(id) {
   n.setAttribute("aria-label", labOf(f) + " in " + unitOf(f));
   n.oninput = () => {
     if (n.value === "") return; const v = Math.min(f.max, Math.max(f.min, fromShow(f, +n.value))); S.vals[id] = v;
-    if (FOOD.includes(id)) S.adult = false;
     if (id === "area") S.areaTouched = true;
     if (id === "hh" && !S.areaTouched) { S.vals.area = Math.abs(v - F.hh.q0) < 1e-9 ? F.area.q0 : AREA(v); const a = $("f_area"); if (a) a.value = +S.vals.area.toFixed(2); }
-    S.preset = null; updateFull(); };
+    updateFull(); };
   n.onchange = () => { n.value = shown(f, S.vals[id]); };
   box.append(n, Object.assign(document.createElement("em"), {textContent: unitOf(f)})); return box;
 }
@@ -455,7 +461,7 @@ function buildFull() {
     Object.assign(document.createElement("p"), {className: "why", textContent: `${M.lines.length} items in ${NEEDS.length} needs. Eight needs make the survival floor. Getting around and phone and internet complete decent living. Type your own amounts.`}),
     Object.assign(document.createElement("span"), {className: "pcap", id: "pcap", textContent: "Start from"}));
   const pr = document.createElement("div"); pr.className = "chips presets"; pr.setAttribute("role", "group"); pr.setAttribute("aria-labelledby", "pcap");
-  for (const [k, p] of Object.entries(M.presets)) pr.append(chip(p.label, p.sub || "", S.preset === k, () => { applyPreset(k); buildFull(); }));
+  for (const [k, p] of Object.entries(M.presets)) { const b = chip(p.label, p.sub || "", presetNow() === k, () => { applyPreset(k); buildFull(); }); b.dataset.preset = k; pr.append(b); }
   el.append(pr);
   const sit = document.createElement("div"); sit.className = "sit";
   for (const id of ["hh", "area", "hotwater", "km"]) { const w = document.createElement("div"); w.append(Object.assign(document.createElement("label"), {className: "cap", textContent: labOf(F[id]), htmlFor: "f_" + id}), lineBox(id)); if (F[id].hint) w.append(Object.assign(document.createElement("p"), {className: "hint", textContent: F[id].hint})); sit.append(w); }
@@ -499,10 +505,10 @@ function updateFull() {
   for (const s of document.querySelectorAll("#full [data-line]")) s.textContent = lv(r.lines[s.dataset.line] ?? 0);
   const nr = needRound(r), sv = survOf(nr); for (const s of document.querySelectorAll("#full [data-need]")) if (s.classList.contains("v")) s.textContent = fk(nr[s.dataset.need] ?? 0) + " kWh";
   for (const s of document.querySelectorAll("#full [data-tier]")) s.textContent = fk(s.dataset.tier === "surv" ? sv : nr.__T - sv) + " kWh";
-  for (const b of document.querySelectorAll("#full .presets button")) b.setAttribute("aria-pressed", "false");
+  const now = presetNow(); for (const b of document.querySelectorAll("#full .presets button")) b.setAttribute("aria-pressed", b.dataset.preset === now ? "true" : "false");
   renderReading();
 }
-function applyPreset(k) { reset(); S.preset = k; Object.assign(S.vals, M.presets[k].values); S.adult = k === "alone"; }
+function applyPreset(k) { reset(); Object.assign(S.vals, M.presets[k].values); }
 function mode(m) {
   $("mGuided").setAttribute("aria-pressed", m === "guided"); $("mFull").setAttribute("aria-pressed", m === "full");
   $("guided").hidden = m !== "guided"; $("full").hidden = m !== "full"; $("gridwrap").hidden = false;
@@ -510,8 +516,9 @@ function mode(m) {
   try { history.replaceState(null, "", m === "full" ? "#every-line" : "#questions"); } catch (e) {}
 }
 $("mGuided").onclick = () => mode("guided"); $("mFull").onclick = () => mode("full");
-window.addEventListener("hashchange", () => mode(location.hash === "#every-line" ? "full" : "guided"));
-try { const foot = document.querySelector(".foot"); const io = new IntersectionObserver(es => { foot.style.visibility = es[0].isIntersecting ? "hidden" : "visible"; }); io.observe(document.querySelector(".read")); } catch (e) {}
+window.addEventListener("hashchange", () => { if (location.hash === "#every-line") mode("full"); else if (location.hash === "#questions") mode("guided"); });
+$("funit").onclick = e => { e.preventDefault(); toTop($("needs")); };
+try { const foot = document.querySelector(".foot"); const io = new IntersectionObserver(es => { const e = es[es.length - 1]; foot.style.visibility = e.isIntersecting || e.boundingClientRect.top < 0 ? "hidden" : "visible"; }, {rootMargin: "0px 0px -84px 0px"}); io.observe(document.querySelector(".read .two")); } catch (e) {}
 reset(); mode(location.hash === "#every-line" ? "full" : "guided");
 }
 </script>
