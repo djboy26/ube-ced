@@ -8,6 +8,8 @@ const ADDRESS = "universalbasicenergy.org/calculator";
 
 const picture = (() => { let p; return () => p ??= new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = window.UBE_POSTER || "../film/wind_poster.jpg"; }); })();
 
+const soon = (p, ms = 2000) => Promise.race([p, new Promise(ok => setTimeout(ok, ms, null))]);   // never wait long for a font or the photograph
+
 function lines(g, text, width) {
   const out = []; let row = "";
   for (const w of text.split(" ")) { const t = row ? row + " " + w : w; if (row && g.measureText(t).width > width) { out.push(row); row = w; } else row = t; }
@@ -22,13 +24,14 @@ function figure(g, text, right, y) {
 }
 
 async function draw(R) {
-  try { await Promise.all(["430 60px Fraunces", "400 30px 'Inter Tight'", "500 30px 'Inter Tight'", "600 30px 'Inter Tight'"].map(f => document.fonts.load(f))); } catch (e) {}
-  const film = await picture(), c = document.createElement("canvas"); c.width = W; c.height = H;
+  const photo = soon(picture());
+  try { await soon(Promise.all(["430 60px Fraunces", "400 30px 'Inter Tight'", "500 30px 'Inter Tight'", "600 30px 'Inter Tight'"].map(f => document.fonts.load(f)))); } catch (e) {}
+  const film = await photo, c = document.createElement("canvas"); c.width = W; c.height = H;
   const g = c.getContext("2d"), L = PX + IN, X = PX + PW - IN, IW = X - L; g.textBaseline = "alphabetic";
   g.fillStyle = "#0c1521"; g.fillRect(0, 0, W, H);
   if (film) { const s = H / film.height; g.drawImage(film, W * .937 - 1195 / 1920 * film.width * s, 0, film.width * s, H); }
 
-  const extra = R.rows.length - 10, step = extra ? 42 : 44;
+  let step = 44;
   const paper = y => {                                             // the paper, torn off at the foot
     g.save(); g.shadowColor = "rgba(9,15,24,.55)"; g.shadowBlur = 44; g.shadowOffsetY = 12; g.fillStyle = PAPER; g.beginPath(); g.moveTo(PX, -60); g.lineTo(PX, y);
     const n = 43, w = PW / n; for (let i = 0; i < n; i++) { g.lineTo(PX + (i + .5) * w, y + 13); g.lineTo(PX + (i + 1) * w, y); }
@@ -40,10 +43,10 @@ async function draw(R) {
     const text = (t, font, color, lead, width = IW) => { g.font = font; g.fillStyle = color; for (const row of lines(g, t, width)) { g.fillText(row, L, y); y += lead; } };
     text("Energy receipt", `430 68px ${SERIF}`, INK, 48);
     text(R.about, `500 29px ${SANS}`, INK, 38);
-    text(R.basis, `400 24px ${SANS}`, SOFT, 32);
+    text(R.kind + " " + R.basis, `400 24px ${SANS}`, SOFT, 32);
     y += 2; rule(y - 14); y += 24;
     g.font = `400 24px ${SANS}`; g.fillStyle = SOFT; g.textAlign = "right"; g.fillText(R.column, X, y); g.textAlign = "left";
-    g.font = `600 30px ${SANS}`; g.fillStyle = INK; g.fillText("Survival floor", L, y);
+    g.font = `600 30px ${SANS}`; g.fillStyle = INK; g.fillText(R.names.floor, L, y);
     const row = ([name, value, note], bold) => {
       y += step; g.font = `${bold ? 600 : 400} 31px ${SANS}`; g.fillStyle = INK; g.fillText(name, L, y); let from = L + g.measureText(name).width;
       if (note) { g.font = `400 23px ${SANS}`; g.fillStyle = SOFT; g.fillText(note, from + 12, y); from += 12 + g.measureText(note).width; g.fillStyle = INK; }
@@ -51,12 +54,12 @@ async function draw(R) {
       if (!bold) { g.strokeStyle = "rgba(23,18,10,.38)"; g.lineWidth = 2.4; g.lineCap = "round"; g.setLineDash([.1, 9]); g.beginPath(); g.moveTo(from + 14, y - 2); g.lineTo(to - 12, y - 2); g.stroke(); g.setLineDash([]); g.lineCap = "butt"; }
     };
     for (const r of R.rows.filter(r => r.floor)) row([r.name, r.value, r.note]);
-    row(["Survival floor, sum", R.floorSum], true);
+    row([R.names.floor + ", sum", R.floorSum], true);
     y += 14; for (const r of R.rows.filter(r => !r.floor)) row([r.name, r.value, r.note]);
-    row(["Decent living, sum", R.sum], true);
+    row([R.names.all + ", sum", R.sum], true);
     // the total: the range, marked in gold
     y += 26; g.fillStyle = GOLD; g.fillRect(PX, y, PW, 150);
-    g.fillStyle = INK; g.font = `600 30px ${SANS}`; g.fillText("Decent living", L, y + 64); g.font = `400 26px ${SANS}`; g.fillText(R.unit, L, y + 100);
+    g.fillStyle = INK; g.font = `600 30px ${SANS}`; g.fillText(R.names.all, L, y + 64); g.font = `400 26px ${SANS}`; g.fillText(R.unit, L, y + 100);
     let size = 104; const wide = () => { g.font = `430 ${size}px ${SERIF}`; return g.measureText(R.range).width; }; while (wide() > IW - 250) size -= 2;
     g.textAlign = "right"; g.fillText(R.range, X, y + 75 + size * .33); g.textAlign = "left"; y += 150;
     // the bar code: one bar for each need, as wide as its energy
@@ -67,7 +70,7 @@ async function draw(R) {
     y += 14; g.font = `600 29px ${SANS}`; g.fillStyle = INK; g.fillText(ADDRESS, L, y);
     return y + 34;
   };
-  g.save(); g.globalAlpha = 0; const foot = body(); g.restore();   // once unseen, to learn how long the paper is
+  g.save(); g.globalAlpha = 0; let foot = body(); while (foot > H - 38 && step > 34) { step--; foot = body(); } g.restore();   // unseen, until the paper is short enough for the picture
   paper(foot); body(); c.foot = foot + 13;
   return c;
 }
@@ -75,13 +78,14 @@ async function draw(R) {
 // ---------- the window that shows it
 const css = document.createElement("style");
 css.textContent = `.rc{margin:auto;width:min(1000px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--hair);border-radius:14px;background:#0c1521;color:var(--light);overflow:auto}
+html:has(.rc[open]){overflow:hidden}
 .rc::backdrop{background:rgba(9,15,24,.78)}
 .rc .in{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
-.rc img{display:block;height:min(82dvh,860px);aspect-ratio:4/5;width:auto;-webkit-touch-callout:default}
+.rc img{display:block;height:min(82dvh,860px,62vw);aspect-ratio:4/5;width:auto;-webkit-touch-callout:default}
 .rc .tx{padding:clamp(20px,3vw,40px)}
 .rc h2{font-size:clamp(26px,2.6vw,36px)}.rc p{margin:.7em 0 0;color:rgba(255,244,214,.88)}
 .rc .do{display:grid;gap:10px;margin-top:22px}.rc .do .btn{width:100%}.rc .said{min-height:1.5em;font-size:14px;color:var(--dim)}
-@media(max-width:760px){.rc .in{grid-template-columns:minmax(0,1fr)}.rc img{width:100%;height:auto}.rc .tx{padding:18px 18px 22px}.rc .do{margin-top:14px}}
+@media(max-width:900px) and (max-aspect-ratio:1/1){.rc .in{grid-template-columns:minmax(0,1fr)}.rc img{width:min(100%,56dvh);height:auto;margin:0 auto}.rc .tx{padding:18px 18px 22px}.rc .do{margin-top:14px}}
 @media(prefers-reduced-motion:no-preference){.rc[open] img.go{animation:rcprint 1.1s steps(22) both}@keyframes rcprint{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}}`;
 document.head.append(css);
 
@@ -90,6 +94,7 @@ box.innerHTML = `<div class="in"><img alt="" width="${W}" height="${H}"><div cla
 <div class="do"><button type="button" class="btn" data-do="share">Share</button><button type="button" class="btn" data-do="save">Save picture</button><button type="button" class="btn ghost" data-do="copy">Copy a caption</button><button type="button" class="btn ghost" data-do="close">Close</button></div><p class="said" role="status"></p></div></div>`;
 document.body.append(box);
 const img = box.querySelector("img"), said = box.querySelector(".said"), at = k => box.querySelector(`[data-do=${k}]`);
+const say = t => { said.textContent = t; said.scrollIntoView({block: "nearest"}); };
 let file = null, R = null, address = "";
 
 async function open() {
@@ -103,12 +108,12 @@ async function open() {
   try { await img.decode(); } catch (e) {}
   if (!box.open) box.showModal(); void img.offsetWidth; img.classList.add("go"); box.scrollTop = 0; box.querySelector("h2").focus({preventScroll: true});
 }
-at("share").onclick = async () => { try { await navigator.share({files: [file], text: R.caption}); } catch (e) { if (e.name !== "AbortError") said.textContent = "Sharing did not open here. Save the picture instead."; } };
+at("share").onclick = async () => { try { await navigator.share({files: [file], text: R.caption}); } catch (e) { if (e.name !== "AbortError") say("Sharing did not open here. Save the picture instead."); } };
 at("save").onclick = async () => {
-  if (window.UBE_SAVE) { said.textContent = await window.UBE_SAVE(file); return; }   // set only by the preview copy, where the browser's own download is blocked
-  const a = Object.assign(document.createElement("a"), {href: address, download: file.name}); document.body.append(a); a.click(); a.remove(); said.textContent = "The picture is in your downloads.";
+  if (window.UBE_SAVE) { say(await window.UBE_SAVE(file)); return; }   // set only by the preview copy, where the browser's own download is blocked
+  const a = Object.assign(document.createElement("a"), {href: address, download: file.name}); document.body.append(a); a.click(); a.remove(); say("Saving the picture.");
 };
-at("copy").onclick = async () => { try { await navigator.clipboard.writeText(R.caption); said.textContent = "Caption copied."; } catch (e) { said.textContent = R.caption; } };
+at("copy").onclick = async () => { try { await navigator.clipboard.writeText(R.caption); say("Caption copied."); } catch (e) { say("Copy this text: " + R.caption); } };
 at("close").onclick = () => box.close();
 box.onclick = e => { if (e.target === box) box.close(); };
 window.UBE.openReceipt = open; window.UBE.drawReceipt = draw;

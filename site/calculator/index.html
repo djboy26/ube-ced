@@ -106,6 +106,8 @@ input[type=range]{width:100%;accent-color:var(--gold);height:44px}
 .box em{flex:none;font-style:normal;color:var(--dim);font-size:14px;white-space:nowrap}
 .nav{display:flex;gap:10px;justify-content:space-between;margin-top:24px}
 @media (max-width:480px){.nav{flex-wrap:wrap-reverse}.nav .btn{flex:1 1 auto;white-space:normal}}
+.nav.three{flex-wrap:wrap;justify-content:flex-start}.nav.three .btn{flex:0 0 auto}
+@media (max-width:480px){.nav.three{flex-wrap:wrap-reverse}.nav.three .btn{flex:1 1 auto}}
 .btn{white-space:nowrap;min-height:48px;padding:10px 22px;border-radius:2px;border:1px solid var(--gold);background:var(--gold);color:var(--ink);cursor:pointer;font-weight:600}
 .btn.ghost{background:transparent;color:var(--light);border-color:var(--edge)}
 .btn.ghost:hover{border-color:var(--light)}
@@ -315,14 +317,17 @@ function receipt() {
   const part = ns => ns.map(row).sort((a, b) => b.kwh - a.kwh);
   const rows = part(SURV).concat(part(rowsOf(r).filter(n => !SURV.includes(n))));
   const range = $("tot").textContent, plain = range.replace("\u2013", " to ");
-  const asked = ["hh", "area", "hotwater", "km"], v = S.vals, people = near(v.hh, F.hh.q0) ? "2.13 people, the Danish average" : `${+v.hh.toFixed(2)} people`;
+  const asked = ["hh", "area", "hotwater", "km"], v = S.vals, hh = +v.hh.toFixed(2), people = near(v.hh, F.hh.q0) ? "2.13 people, the Danish average" : `${hh} people`;
   const byHand = !eats() || M.fields.some(f => !asked.includes(f.id) && !FOOD.includes(f.id) && !near(v[f.id], f.q0)) || Object.keys(M.ticks).some(k => S.ticks[k] !== M.ticks[k].default);
-  const basis = `${near(v.hh, 1) ? "Living alone" : "Home of " + people}, ${fmt(v.area)} m²${near(v.hh, 1) ? "" : " each"}. ${eats() === "adult" ? "Food for an adult." : eats() ? "Food for an average Dane." : ""} ${fmt(v.km * D())} km of travel. ${+v.hotwater.toFixed(1)} litres of hot water a day. ${{dk2023: "Danish electricity as in 2023.", wind_sun: "Danish electricity from wind and sun.", fossil: "Danish electricity from fossil fuel."}[S.grid]}${byHand ? " Some amounts typed in by hand." : ""}`.replace(/ {2,}/g, " ");
-  const about = `One person, one ${per}, a decent life in Denmark`, unit = `kWh a ${per}`, column = "Middle estimate, kWh", sum = fk(nr.__T), floorSum = fk(surv);
-  const small = `${usual ? "Nine in ten model runs fall inside the range in gold." : "The range in gold is scaled from the average person’s, where nine in ten model runs fall inside."} Primary energy, counted back through every supply chain. Each bar is one need, as wide as its energy. Model v0.3.3, DOI 10.5281/zenodo.25518884.`;
-  const caption = `${usual ? "A decent life in Denmark" : "With my answers, a decent life in Denmark"} takes about ${plain} kWh of energy a ${per} for one person, counted back through every supply chain behind it. Make your own receipt: https://universalbasicenergy.org/calculator/`;
-  const alt = `Energy receipt. ${about}. ${basis} Middle estimates in kWh: ${rows.map(x => `${x.name} ${x.value}${x.note ? " (provisional)" : ""}`).join(", ")}. Survival floor ${floorSum}, decent living ${sum}. Range for decent living: ${plain} kWh a ${per}. ${small}`;
-  return {per, usual, rows, range, sum, floorSum, basis, about, unit, column, small, caption, alt};
+  const basis = `${hh === 1 ? "Living alone" : "Home of " + people}, ${fmt(v.area)} m²${hh === 1 ? "" : " each"}. ${eats() === "adult" ? "Food for an adult." : eats() ? "Food for an average Dane." : ""} ${fmt(v.km * D())} km of travel. ${+v.hotwater.toFixed(1)} litres of hot water a day. ${{dk2023: "Danish electricity as in 2023.", wind_sun: "Danish electricity from wind and sun.", fossil: "Danish electricity from fossil fuel."}[S.grid]}${byHand ? " Some other amounts changed from the average." : ""}`.replace(/ {2,}/g, " ");
+  // with any amount below the starting basket the receipt speaks of the amounts chosen, not of a decent life
+  const less = M.fields.some(f => f.id === "hh" ? false : f.id === "area" ? v.area < Math.min(f.q0, AREA(v.hh)) - 1e-6 : !near(v[f.id], f.q0) && (f.unit === "years" ? v[f.id] > f.q0 : v[f.id] < f.q0)) || !S.ticks.H_03 || !S.ticks.C_02;
+  const names = less ? {floor: "Survival needs", all: "All needs"} : {floor: "Survival floor", all: "Decent living"};
+  const about = `One person’s ${less ? "chosen amounts" : "decent life"} in Denmark, for one ${per}`, unit = `kWh a ${per}`, column = "Middle estimate, kWh", kind = "A model estimate, not a meter reading.", sum = fk(nr.__T), floorSum = fk(surv);
+  const small = `${usual ? "Nine in ten model runs fall inside the gold range." : "The gold range is scaled from the average person’s, where nine in ten model runs fall inside."} Primary energy, counted back through every supply chain. Each bar is one need, as wide as its energy; striped is provisional. Model v0.3.3, DOI 10.5281/zenodo.25518884.`;
+  const caption = `${less ? "The amounts I chose take" : (usual ? "A" : "With my answers, a") + " decent life in Denmark takes"} about ${plain} kWh of energy a ${per} for one person${less ? " in Denmark" : ""}, counted back through every supply chain behind ${less ? "them" : "it"}. Make your own receipt: https://universalbasicenergy.org/calculator/`;
+  const alt = `Energy receipt. ${about}. ${basis} ${kind} Middle estimates in kWh: ${rows.map(x => `${x.name} ${x.value}${x.note ? " (provisional)" : ""}`).join(", ")}. ${names.floor} ${floorSum}, ${names.all.toLowerCase()} ${sum}. Range for ${names.all.toLowerCase()}: ${plain} kWh a ${per}. ${small}`;
+  return {per, usual, less, names, kind, rows, range, sum, floorSum, basis, about, unit, column, small, caption, alt};
 }
 
 // ---------- the reading
@@ -449,7 +454,7 @@ function showQ(focus) {
       Object.assign(document.createElement("p"), {className: "why", textContent: "The survival floor is food, water, a warm home, clothes, hygiene and healthcare. Decent living adds travel, a phone and internet. Both are counted back through every supply chain."}));
     const full = Object.assign(document.createElement("button"), {className: "btn", textContent: "Choose your basket"}); full.onclick = () => { mode("full"); $("full").querySelector("h2").focus({preventScroll: true}); toTop($("full")); };
     const again = Object.assign(document.createElement("button"), {className: "btn ghost", textContent: "Start again"}); again.onclick = () => { reset(); S.grid = "dk2023"; S.step = 0; showQ("heading"); };
-    const rec = Object.assign(document.createElement("button"), {className: "btn", textContent: "Get your receipt"}); rec.dataset.receipt = ""; full.className = "btn ghost";
+    const rec = Object.assign(document.createElement("button"), {className: "btn", textContent: "Get your receipt"}); rec.dataset.receipt = ""; full.className = "btn ghost"; nav.classList.add("three");
     nav.append(again, full, rec);
   }
   el.append(nav); }
