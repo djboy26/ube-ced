@@ -90,9 +90,7 @@ box.innerHTML = `<div class="in"><img alt="" width="${W}" height="${H}"><div cla
 <div class="do"><button type="button" class="btn" data-do="share">Share</button><button type="button" class="btn" data-do="save">Save picture</button><button type="button" class="btn ghost" data-do="copy">Copy a caption</button><button type="button" class="btn ghost" data-do="close">Close</button></div><p class="said" role="status"></p></div></div>`;
 document.body.append(box);
 const img = box.querySelector("img"), said = box.querySelector(".said"), at = k => box.querySelector(`[data-do=${k}]`);
-let file = null, R = null, address = "", saver = null;
-// in a Claude preview the browser's own download is blocked, so the preview's save is used there
-if (window.claude && window.claude.use) window.claude.use("downloads").then(d => { saver = d; }).catch(() => {});
+let file = null, R = null, address = "";
 
 async function open() {
   R = window.UBE.receipt(); const c = await draw(R), blob = await new Promise(ok => c.toBlob(ok, "image/png"));
@@ -107,7 +105,7 @@ async function open() {
 }
 at("share").onclick = async () => { try { await navigator.share({files: [file], text: R.caption}); } catch (e) { if (e.name !== "AbortError") said.textContent = "Sharing did not open here. Save the picture instead."; } };
 at("save").onclick = async () => {
-  if (saver) { try { await saver.save({filename: file.name, data: file}); said.textContent = "Saved."; } catch (e) { said.textContent = "Not saved. Press and hold the picture, or right-click it, to save it."; } return; }
+  if (window.UBE_SAVE) { said.textContent = await window.UBE_SAVE(file); return; }   // set only by the preview copy, where the browser's own download is blocked
   const a = Object.assign(document.createElement("a"), {href: address, download: file.name}); document.body.append(a); a.click(); a.remove(); said.textContent = "The picture is in your downloads.";
 };
 at("copy").onclick = async () => { try { await navigator.clipboard.writeText(R.caption); said.textContent = "Caption copied."; } catch (e) { said.textContent = R.caption; } };
