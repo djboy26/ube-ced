@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" id="top">
+<html lang="en" id="top" class="sr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Universal Basic Energy (UBE) · Who owns the sun?</title>
-<meta name="claude:search" content="The home page of Universal Basic Energy. A ride from the Sun to Denmark, then panes of dark glass over films of the sea and wind turbines. It explains the idea, compares it with a basic income, and gives two figures for one person in Denmark for a year: the survival floor, 8,100 to 9,900 kWh, and decent living, 11,300 to 13,400 kWh. It traces a kilo of tomatoes through its supply chains and links to the white paper and the calculator.">
+<meta name="claude:search" content="The home page of Universal Basic Energy. A ride from the Sun to Denmark, then text over films of the sea and wind turbines. It explains the idea, compares it with a basic income, and gives two figures for one person in Denmark for a year: the survival floor, 8,100 to 9,900 kWh, and decent living, 11,300 to 13,400 kWh. It traces a kilo of tomatoes through its supply chains and links to the white paper and the calculator.">
 <!-- launch head -->
 <meta name="description" content="Universal Basic Energy: every person owns an energy share sized to a decent life. In Denmark that is about 11,300 to 13,400 kWh a person a year.">
 <link rel="canonical" href="https://universalbasicenergy.org/">
@@ -23,13 +23,10 @@
 <!-- /launch head -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="sun/poster_1080.jpg">
-<link rel="preload" as="font" type="font/woff2" href="fonts/fraunces.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/young-serif.woff2" crossorigin>
 <style>
-@font-face{font-family:"Fraunces";src:url(fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:block}
-@font-face{font-family:"Inter Tight";src:url(fonts/intertight-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Inter Tight";src:url(fonts/intertight-500.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Inter Tight";src:url(fonts/intertight-600.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Fraunces";src:url(fonts/fraunces-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Young Serif";src:url(fonts/young-serif.woff2) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
 
 :root{
   --light:#FFFFFF;            /* warm white, (was #FFF4D6; whiter per DJ 10 Dec) */
@@ -48,7 +45,7 @@
 
 *{box-sizing:border-box}
 html{background:#000}
-body{margin:0;background:#000;color:var(--light);color-scheme:dark;font:400 17px/1.5 "Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:#000;color:var(--light);color-scheme:dark;font:400 17px/1.5 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:2px}
 
@@ -72,16 +69,16 @@ a{color:inherit}
 .col a{pointer-events:auto}
 
 #hero{position:absolute;top:calc(29*var(--svh));left:0;right:0}
-h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;font-weight:410;font-size:clamp(44px,5.4vw,118px);line-height:.97;letter-spacing:-.024em}
+h1{margin:0;font-family:var(--fh);font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;font-weight:410;font-size:clamp(44px,5.4vw,118px);line-height:.97;letter-spacing:-.024em}
 #escale{filter:opacity(var(--o,1));position:fixed;z-index:5;margin:0;left:calc(58vw + 2.6*var(--lvh));top:calc(79*var(--lvh));display:flex;align-items:center;gap:.8em;font-size:var(--small);line-height:1.2;color:var(--dim);pointer-events:none;white-space:nowrap}
 #edot{flex:none;display:block;width:calc(1.4652*var(--lvh));height:calc(1.4652*var(--lvh));border-radius:50%;background:radial-gradient(circle at 36% 34%,#dcebff 0,#86b4ee 42%,#2c5aa6 100%);box-shadow:0 0 calc(1.2*var(--lvh)) rgba(110,160,235,.35)}
 
-.beat{position:absolute;top:calc(26*var(--svh));left:0;right:0;margin:0;opacity:0;max-width:13.2em;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:430;font-size:clamp(25px,2.6vw,56px);line-height:1.24;letter-spacing:.004em;word-spacing:.05em;will-change:opacity,transform}
+.beat{position:absolute;top:calc(26*var(--svh));left:0;right:0;margin:0;opacity:0;max-width:13.2em;font-family:var(--fh);font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:430;font-size:clamp(25px,2.6vw,56px);line-height:1.24;letter-spacing:.004em;word-spacing:.05em;will-change:opacity,transform}
 .beat{text-wrap:balance}
 .beat .ln{display:block;will-change:opacity}
 .beat sup{font-size:.5em;line-height:0;vertical-align:.9em;margin-left:.15em;color:var(--dim)}
 .beat small.fn{margin-top:.55em;font-size:calc(var(--small) - 1px);opacity:.82}
-.beat small{text-wrap:pretty;display:block;margin-top:1em;max-width:24em;font:400 calc(var(--small) + 1px)/1.5 "Inter Tight",system-ui,sans-serif;letter-spacing:0;color:var(--dim);font-variant-numeric:tabular-nums}
+.beat small{text-wrap:pretty;display:block;margin-top:1em;max-width:24em;font:400 calc(var(--small) + 1px)/1.5 var(--fb);letter-spacing:0;color:var(--dim);font-variant-numeric:tabular-nums}
 /* on the ground the words move down to the water, where the picture is dark */
 .ground{position:fixed;z-index:5;left:8vw;right:8vw;bottom:calc(13*var(--svh));height:0;pointer-events:none}
 .beat.onfilm small{margin-top:.8em;color:#FFFFFF}
@@ -94,11 +91,11 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 #read .p{margin-top:1.15em;height:1.3em;font-size:calc(var(--small) - 1px);line-height:1.3;color:var(--gold);opacity:0}
 /* two doors on the first screen: ride, or go straight to the idea */
 #cue{filter:opacity(var(--o,1));position:absolute;left:0;bottom:calc(6.2*var(--svh));margin:0;font-size:var(--small);line-height:1.2;color:var(--dim)}
-#play{pointer-events:auto;display:inline-flex;align-items:center;gap:.8em;margin:0;padding:0;background:none;border:0;color:var(--light);font:500 calc(var(--small) + 2px)/1.2 "Inter Tight",system-ui,sans-serif;cursor:pointer}
+#play{pointer-events:auto;display:inline-flex;align-items:center;gap:.8em;margin:0;padding:0;background:none;border:0;color:var(--light);font:500 calc(var(--small) + 2px)/1.2 var(--fb);cursor:pointer}
 #play svg{flex:none;transition:transform .25s ease}
 #play:hover svg{transform:scale(1.08)}
 #play:hover{color:#fff}
-#play small{font:400 var(--small)/1.2 "Inter Tight",system-ui,sans-serif;color:var(--dim);font-variant-numeric:tabular-nums}
+#play small{font:400 var(--small)/1.2 var(--fb);color:var(--dim);font-variant-numeric:tabular-nums}
 #toidea{display:table;margin:1.05em 0 0 calc(34px + .8em);padding:.15em 0;color:var(--dim);text-underline-offset:.25em;pointer-events:auto}
 #toidea:hover{color:var(--light)}
 
@@ -117,7 +114,7 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 #bar nav a.go{opacity:1;color:var(--gold-hi);border-bottom-color:rgba(var(--gold-rgb),.55)}#bar nav a.go:hover{border-bottom-color:var(--gold-hi)}
 #bar.inkd,#bar a.ink{color:var(--ink)}
 #bar .mark,#bar nav a{transition:opacity .2s ease,border-color .2s ease,color .35s ease}
-#bar.glass{background-color:rgba(9,15,24,.3);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 0 rgba(255,255,255,.12)}
+#bar.glass{background-color:rgba(var(--sea),.3);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 0 rgba(255,255,255,.12)}
 #bar.inkd :focus-visible{outline-color:var(--ink)}
 /* a little night along the top edge, so the bar reads over the Sun and over a bright sky */
 #shade{position:fixed;z-index:3;top:0;left:0;right:0;height:calc(21*var(--lvh));pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,calc(.5 + .16*var(--film,0))),rgba(0,0,0,calc(.2 + .22*var(--film,0))) 48%,rgba(0,0,0,0))}
@@ -129,7 +126,7 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 #track{position:relative;z-index:6;pointer-events:none}
 #ride{height:calc(1600*var(--lvh))}
 #ground{position:relative;pointer-events:auto;color:var(--light);padding-bottom:calc(14*var(--lvh));
-  --sea:9,15,24;                         /* the dark of the water in both films */
+                         /* the dark of the water in both films */
   --hair:rgba(255,255,255,.17);
   --tx:8vw;                              /* left edge of every line of words, the same as the lines on the film */
   --edge:4vw;                            /* left edge of the glass */
@@ -147,10 +144,10 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
   border:1px solid var(--hair);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
   scroll-margin-top:calc(var(--barh) + 5*var(--lvh))}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ .pane,.stick{background:rgba(var(--sea),.82)} }
-.pane h2{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:430;font-size:clamp(29px,3.6vw,62px);line-height:1.2;letter-spacing:.006em;word-spacing:.07em;text-wrap:balance}
+.pane h2{margin:0;font-family:var(--fh);font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:430;font-size:clamp(29px,3.6vw,62px);line-height:1.2;letter-spacing:.006em;word-spacing:.07em;text-wrap:balance}
 .lede{margin:1.45em 0 0;max-width:33em;font-size:clamp(17px,1.32vw,21px);line-height:1.55;color:#FFFFFF;text-wrap:pretty}
 .lede + .lede{margin-top:.8em}
-#claim .lede.hook{margin-top:1.6em;font-family:"Fraunces",Georgia,serif;font-weight:420;font-size:clamp(19px,1.6vw,25px);line-height:1.35;max-width:30em}
+#claim .lede.hook{margin-top:1.6em;font-family:var(--fh);font-weight:420;font-size:clamp(19px,1.6vw,25px);line-height:1.35;max-width:30em}
 /* small print (DJ, 14 Dec 2026): caveats and explanations sit under their section, quiet, so the headline and the numbers read alone */
 .sp{margin:1.4em 0 0;max-width:40em;font-size:clamp(12.5px,.9vw,14px);line-height:1.58;color:var(--dim);text-wrap:pretty}
 .sp p{margin:.6em 0 0}
@@ -165,7 +162,7 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 .lgm.y{background:var(--gold)}
 .lgm.p{border:1.5px solid var(--gold);background:linear-gradient(90deg,var(--gold) 50%,transparent 50%)}
 .lgm.n{border:1.5px solid rgba(255,255,255,.6)}
-.tiers .n sup{margin-left:.15em;font-family:"Inter Tight",system-ui,sans-serif;font-size:.4em;vertical-align:1.15em;letter-spacing:0;color:var(--gold)}
+.tiers .n sup{margin-left:.15em;font-family:var(--fb);font-size:.4em;vertical-align:1.15em;letter-spacing:0;color:var(--gold)}
 .note{margin:1.7em 0 0;max-width:38em;font-size:clamp(13.5px,.98vw,15.5px);line-height:1.52;color:var(--dim);text-wrap:pretty}
 .pane a{color:var(--light);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.26em;text-decoration-color:rgba(255,255,255,.5);transition:text-decoration-color .2s ease,color .2s ease}
 .pane a:hover{color:#fff;text-decoration-color:var(--gold)}
@@ -178,13 +175,13 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 .gap{display:flex;align-items:flex-end;box-sizing:border-box;height:calc(150*var(--lvh));padding:0 8vw 0 var(--tx);pointer-events:none}
 .say{position:sticky;bottom:calc(12*var(--svh));margin:0 0 calc(12*var(--svh));max-width:min(100%,50rem);will-change:opacity;text-shadow:0 1px 26px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.35)}
 .say blockquote,.say p{margin:0}
-.say .q{position:relative;font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:420;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-size:clamp(23px,2.5vw,53px);line-height:1.32;letter-spacing:.008em;word-spacing:.06em;color:#FFFFFF;max-width:16em;text-wrap:balance}
+.say .q{position:relative;font-family:var(--fh);font-style:italic;font-weight:420;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-size:clamp(23px,2.5vw,53px);line-height:1.32;letter-spacing:.008em;word-spacing:.06em;color:#FFFFFF;max-width:16em;text-wrap:balance}
 .say .q::before{content:"\201C";position:absolute;margin-left:-.5em;color:var(--gold);opacity:.9}
 .say .q.el::before{margin-left:-.52em}
-.say figcaption{display:flex;align-items:center;gap:.65em;margin-top:1.1em;font:500 calc(var(--small) - 1px)/1.25 "Inter Tight",system-ui,sans-serif;letter-spacing:.012em;color:#FFFFFF;font-variant-numeric:tabular-nums}
+.say figcaption{display:flex;align-items:center;gap:.65em;margin-top:1.1em;font:500 calc(var(--small) - 1px)/1.25 var(--fb);letter-spacing:.012em;color:#FFFFFF;font-variant-numeric:tabular-nums}
 .say figcaption::before{content:"";flex:none;width:1.6em;height:1px;background:currentColor;opacity:.8}
-.say .big{font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:430;font-size:clamp(27px,3vw,64px);line-height:1.2;letter-spacing:.006em;word-spacing:.07em;max-width:13em;text-wrap:balance}
-.say .sm{margin-top:.95em;max-width:31em;font:400 calc(var(--small) + 2px)/1.5 "Inter Tight",system-ui,sans-serif;color:#FFFFFF;text-wrap:pretty}
+.say .big{font-family:var(--fh);font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:430;font-size:clamp(27px,3vw,64px);line-height:1.2;letter-spacing:.006em;word-spacing:.07em;max-width:13em;text-wrap:balance}
+.say .sm{margin-top:.95em;max-width:31em;font:400 calc(var(--small) + 2px)/1.5 var(--fb);color:#FFFFFF;text-wrap:pretty}
 
 /* the number: ten needs, each row underlined as far as its share of the largest */
 .needs{list-style:none;margin:calc(4.6*var(--lvh)) 0 0;padding:0;max-width:39rem}
@@ -204,11 +201,11 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 .tiers .own{border-top:2px solid var(--gold)}
 .tiers dt{font-size:clamp(15px,1.05vw,17px);font-weight:500;letter-spacing:.02em;color:var(--dim)}
 .tiers dd{margin:.5em 0 0;max-width:22em;font-size:clamp(15px,1.1vw,17px);line-height:1.45;color:#FFFFFF;text-wrap:pretty}
-.tiers .n{margin:.2em 0 0;max-width:none;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:430;font-size:clamp(30px,3.1vw,51px);line-height:1.2;letter-spacing:.006em;word-spacing:.07em;font-variant-numeric:lining-nums;color:inherit}
+.tiers .n{margin:.2em 0 0;max-width:none;font-family:var(--fh);font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:430;font-size:clamp(30px,3.1vw,51px);line-height:1.2;letter-spacing:.006em;word-spacing:.07em;font-variant-numeric:lining-nums;color:inherit}
 .tiers .n .nb{font-size:min(1.2em,34px);font-weight:460;letter-spacing:.004em}
 @supports (width:1cqw){.tiers .n .nb{font-size:min(1.2em,calc(100cqw/9.4))}}
-.tiers .n .u{font-family:"Inter Tight",system-ui,sans-serif;font-size:.5em;font-weight:420;letter-spacing:.03em;color:var(--dim)}
-.tiers .n small{display:block;margin-top:.55em;font-family:"Inter Tight",system-ui,sans-serif;font-size:clamp(16px,1.05vw,17px);font-weight:450;letter-spacing:0;color:#FFFFFF}
+.tiers .n .u{font-family:var(--fb);font-size:.5em;font-weight:420;letter-spacing:.03em;color:var(--dim)}
+.tiers .n small{display:block;margin-top:.55em;font-family:var(--fb);font-size:clamp(16px,1.05vw,17px);font-weight:450;letter-spacing:0;color:#FFFFFF}
 @media (max-width:640px){ .tiers{grid-template-columns:1fr;gap:2.1em} }
 
 /* one tomato: the tree across the whole width of one sheet of glass, opening as you scroll */
@@ -219,7 +216,7 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 .cap{position:relative;flex:none;height:clamp(7rem,17svh,9.4rem);margin:0 var(--tx)}
 .cap .c{position:absolute;left:0;right:0;top:0;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
 .cap .c.on{opacity:1;transform:none;pointer-events:auto}
-.cap h2{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:430;font-size:clamp(24px,2.55vw,48px);line-height:1.2;letter-spacing:.006em;word-spacing:.07em;text-wrap:balance}
+.cap h2{margin:0;font-family:var(--fh);font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:430;font-size:clamp(24px,2.55vw,48px);line-height:1.2;letter-spacing:.006em;word-spacing:.07em;text-wrap:balance}
 .cap p{margin:.55em 0 0;max-width:62em;font-size:clamp(15px,1.1vw,19px);line-height:1.45;color:#FFFFFF}
 .cap a{color:var(--light);font-weight:500;text-underline-offset:.22em;text-decoration-thickness:1px;text-decoration-color:rgba(255,255,255,.55)}
 .cap a:hover{text-decoration-color:var(--gold)}
@@ -228,8 +225,8 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 #tree .ed{fill:none;stroke:#FFFFFF;stroke-width:1.1}
 #tree .e1{stroke-opacity:.5}#tree .e2{stroke-opacity:.36}#tree .e3{stroke-opacity:.26}#tree .e4{stroke-opacity:.18}#tree .e5{stroke-opacity:.16}
 #tree .nd circle{fill:#FFFFFF}
-#tree text{font-family:"Inter Tight",system-ui,sans-serif;fill:#FFFFFF}
-#tree .d0 text{font:430 calc(26px*var(--tk,1)) "Fraunces",Georgia,serif;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0}
+#tree text{font-family:var(--fb);fill:#FFFFFF}
+#tree .d0 text{font:430 calc(26px*var(--tk,1)) var(--fh);font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0}
 #tree .d1 text{font-size:calc(16px*var(--tk,1));font-weight:600}
 #tree .d2 text{font-size:calc(13.5px*var(--tk,1));font-weight:500}
 #tree .d3 text{font-size:calc(11.5px*var(--tk,1));fill:#FFFFFF}
@@ -237,15 +234,15 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 #tree .se circle,#tree .se text{transition:fill .5s ease}
 #tree .se.lit circle{fill:var(--gold)}
 #tree .se.lit text{fill:var(--gold-hi);font-weight:600}
-#tree .nd text{paint-order:stroke;stroke:rgba(8,12,20,.6);stroke-width:2.6px;stroke-linejoin:round}
+#tree .nd text{paint-order:stroke;stroke:var(--halo);stroke-width:2.6px;stroke-linejoin:round}
 #tree .br{fill:none;stroke:rgba(255,255,255,.45);stroke-width:1.2}
 #tree .se.lit .br{stroke:var(--gold);stroke-opacity:.8}
-#tree .hd{font:500 calc(12px*var(--tk,1)) "Inter Tight",system-ui,sans-serif;fill:rgba(255,255,255,.82)}
-#tree .loopc circle{fill:rgba(9,15,24,.3);stroke:var(--gold);stroke-width:1.5}
-#tree .loopc text{font:600 calc(15px*var(--tk,1)) "Inter Tight",system-ui,sans-serif;fill:#FFFFFF}
+#tree .hd{font:500 calc(12px*var(--tk,1)) var(--fb);fill:rgba(255,255,255,.82)}
+#tree .loopc circle{fill:rgba(var(--sea),.3);stroke:var(--gold);stroke-width:1.5}
+#tree .loopc text{font:600 calc(15px*var(--tk,1)) var(--fb);fill:#FFFFFF}
 #tree .loopa{fill:none;stroke:var(--gold);stroke-width:1.5}
-#tree .tot{font:430 calc(34px*var(--tk,1)) "Fraunces",Georgia,serif;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;fill:#FFFFFF;font-variant-numeric:lining-nums}
-#tree .tots{font:500 calc(12.5px*var(--tk,1)) "Inter Tight",system-ui,sans-serif;fill:rgba(255,255,255,.9)}
+#tree .tot{font:430 calc(34px*var(--tk,1)) var(--fh);font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;fill:#FFFFFF;font-variant-numeric:lining-nums}
+#tree .tots{font:500 calc(12.5px*var(--tk,1)) var(--fb);fill:rgba(255,255,255,.9)}
 
 /* the owners: one sheet as wide as the page, the world drawn in gold points */
 #owners{width:calc(100% - 2*var(--edge));max-width:none}
@@ -256,9 +253,9 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 .pin{position:absolute;width:0;height:0;pointer-events:none;--pl:26px}
 .pin i{position:absolute;left:-4px;top:-4px;width:7px;height:7px;border:1px solid rgba(255,255,255,.85);border-radius:50%}
 .pin b{position:absolute;left:0;bottom:6px;width:1px;height:calc(var(--pl) - 6px);background:rgba(255,255,255,.5)}
-.pin span{position:absolute;left:6px;bottom:0;font:400 12.5px/1 "Inter Tight",system-ui,sans-serif;color:#FFFFFF;white-space:nowrap;transform:translateY(calc(-1*var(--pl) + 3px))}
+.pin span{position:absolute;left:6px;bottom:0;font:400 12.5px/1 var(--fb);color:#FFFFFF;white-space:nowrap;transform:translateY(calc(-1*var(--pl) + 3px))}
 .map figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35em 1.6em;margin-top:clamp(14px,2.4*var(--lvh),26px)}
-.map figcaption b{font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:430;font-size:clamp(min(27px,8vw),2.7vw,50px);line-height:1;letter-spacing:.006em;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.map figcaption b{font-family:var(--fh);font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:430;font-size:clamp(min(27px,8vw),2.7vw,50px);line-height:1;letter-spacing:.006em;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
 .map figcaption span{max-width:30em;font-size:clamp(14.5px,1.05vw,17px);line-height:1.5;color:#FFFFFF}
 
 /* the paper */
@@ -271,7 +268,7 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 .fine p{margin:.9em 0 0}
 .fine a{color:inherit}
 .subbox{margin-top:2.1em;padding-top:1.5em;border-top:1px solid rgba(255,255,255,.14);max-width:30rem}
-.subbox h3{margin:0 0 .75em;font:500 clamp(15px,1.1vw,17px)/1.4 "Inter Tight",system-ui,sans-serif;color:var(--light)}
+.subbox h3{margin:0 0 .75em;font:500 clamp(15px,1.1vw,17px)/1.4 var(--fb);color:var(--light)}
 .subbox iframe{display:block;width:100%;max-width:100%;height:150px;border:0;border-radius:10px;background:transparent}
 .subbox .subfall{margin:.55em 0 0;font-size:13.5px;line-height:1.4;color:rgba(255,255,255,.86)}
 .subbox+.fine{margin-top:1.6em}
@@ -330,7 +327,7 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 .beat.tv .s + .s{margin-top:0}
 .beat.tv .w{display:inline;will-change:opacity}
 .beat.tv .s.oq::before,.beat.ep .s.oq::before{content:"\201C";position:absolute;margin-left:-.5em;color:var(--gold);opacity:.9}
-.beat cite{display:flex;align-items:center;gap:.65em;margin-top:1.15em;font:500 calc(var(--small) - 1px)/1.25 "Inter Tight",system-ui,sans-serif;font-style:normal;letter-spacing:.012em;color:var(--dim);font-variant-numeric:tabular-nums}
+.beat cite{display:flex;align-items:center;gap:.65em;margin-top:1.15em;font:500 calc(var(--small) - 1px)/1.25 var(--fb);font-style:normal;letter-spacing:.012em;color:var(--dim);font-variant-numeric:tabular-nums}
 .beat cite::before{content:"";flex:none;width:1.6em;height:1px;background:currentColor;opacity:.8}
 .beat.onfilm.tv{color:#FFFFFF;font-size:clamp(24px,2.35vw,52px);max-width:17em;top:auto}
 .beat.onfilm.tv cite{color:#FFFFFF}
@@ -347,7 +344,7 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 .beat.low{top:calc(43*var(--svh))}
 .beat.onfilm.ep{top:auto;bottom:calc(10.2*var(--svh) + 2.6em);max-width:20em;font-size:clamp(18px,1.5vw,32px);color:#FFFFFF;text-shadow:0 1px 22px rgba(0,0,0,.55)}
 /* D: Tesla's unit, kept like a ledger: gold, tabular, under the line it counts */
-.ledger{display:flex;align-items:center;gap:.65em;margin-top:.9em;font:500 calc(var(--small) + 1px)/1.3 "Inter Tight",system-ui,sans-serif;font-style:normal;letter-spacing:.01em;color:var(--gold);font-variant-numeric:tabular-nums;opacity:0}
+.ledger{display:flex;align-items:center;gap:.65em;margin-top:.9em;font:500 calc(var(--small) + 1px)/1.3 var(--fb);font-style:normal;letter-spacing:.01em;color:var(--gold);font-variant-numeric:tabular-nums;opacity:0}
 .ledger::before{content:"";flex:none;width:1.6em;height:1px;background:currentColor;opacity:.9}
 .beat.onfilm .ledger{color:var(--gold-hi);text-shadow:0 1px 14px rgba(0,0,0,.6)}
 .tally{display:block;flex:none;height:1.3em;width:auto;margin-left:.6em;overflow:visible}
@@ -368,9 +365,9 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 
 #read,#tag{display:none}
 .beat.tv.act{font-size:clamp(24px,2.35vw,50px);line-height:1.3}
-.beat .ey{display:block;margin:0 0 .9em;font:600 calc(var(--small) + 1px)/1 "Inter Tight",system-ui,sans-serif;letter-spacing:.01em;color:var(--gold)}
+.beat .ey{display:block;margin:0 0 .9em;font:600 calc(var(--small) + 1px)/1 var(--fb);letter-spacing:.01em;color:var(--gold)}
 @media (max-aspect-ratio:11/10){ .beat.tv.act{top:calc(60*var(--svh));font-size:clamp(21px,5.9vw,38px)} }
-.hsub{margin:1.3em 0 0;max-width:21em;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:320;font-size:clamp(15px,1.3vw,28px);line-height:1.5;letter-spacing:0;color:rgba(255,255,255,.92);text-wrap:balance;text-shadow:0 1px 12px rgba(0,0,0,.85),0 0 3px rgba(0,0,0,.6)}
+.hsub{margin:1.3em 0 0;max-width:21em;font-family:var(--fh);font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:320;font-size:clamp(15px,1.3vw,28px);line-height:1.5;letter-spacing:0;color:rgba(255,255,255,.92);text-wrap:balance;text-shadow:0 1px 12px rgba(0,0,0,.85),0 0 3px rgba(0,0,0,.6)}
 @media (max-width:599.98px){ .hsub{margin-top:.9em;max-width:none;font-size:clamp(14.5px,3.9vw,20px);line-height:1.42;font-weight:335} }
 .js h1,.js .hsub,.js #escale,.js #cue{opacity:0;transition:opacity 1s ease}
 .js.ready .hsub{transition-delay:.45s}
@@ -429,7 +426,7 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
   #bar.open nav[aria-label=Stops] a:not(.go){display:block}
   #bar.open nav[aria-label=Stops] a:not(.go) .nl{display:inline}
   #bar.open nav[aria-label=Stops] a:not(.go) .ns{display:none}
-  #bar.open{background:rgba(9,15,24,.94);padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:.6em}
+  #bar.open{background:rgba(var(--sea),.96);padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:.6em}
   #bar.open.inkd{background:rgba(246,248,250,.97)}
   #bar.inkd nav[aria-label=Stops] a:not(.go){border-top-color:rgba(14,28,42,.12)}
   #hero{top:calc(var(--barh) + 16px)}
@@ -457,7 +454,7 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 #tree .se.lit circle{filter:drop-shadow(0 0 2px rgba(var(--gold-rgb),.85))}
 #tree .loopc circle,#tree .loopa{filter:drop-shadow(0 0 3px rgba(var(--gold-rgb),.8))}
 /* What it is: a definition, then four facts across the pane's width */
-#idea .def{margin:1.1em 0 0;max-width:30em;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:420;font-size:clamp(20px,1.75vw,29px);line-height:1.42;letter-spacing:0;word-spacing:.03em;color:#FFFFFF;text-wrap:pretty}
+#idea .def{margin:1.1em 0 0;max-width:30em;font-family:var(--fh);font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:420;font-size:clamp(20px,1.75vw,29px);line-height:1.42;letter-spacing:0;word-spacing:.03em;color:#FFFFFF;text-wrap:pretty}
 #idea .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5em clamp(24px,3.4vw,56px);margin:2.1em 0 0}
 #idea .facts div{border-top:1px solid rgba(255,255,255,.28);padding-top:.85em}
 #idea .facts dt{font-size:clamp(12px,.82vw,13.5px);font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-hi);text-shadow:var(--glow)}
@@ -501,6 +498,120 @@ h1{margin:0;font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<!-- Sunrise (DJ, 22 Dec 2026): everything centred on the film, no boxes; Young Serif and Instrument Sans; ember colours; words rise -->
+<style>
+:root{--s1:clamp(44px,5.4vw,118px);--s2:clamp(29px,3.6vw,62px);--sq:clamp(23px,2.5vw,53px);--sn:clamp(30px,3.1vw,51px);--ts:1;--nq:9.4;--qs:italic;--pa:.7;--pf:.8}
+html.sr{--fh:"Young Serif",Georgia,serif;--fb:"Instrument Sans",system-ui,sans-serif;--hw:400;--hls:-.012em;--hlh:1.12;--ts:.96;--qs:normal;--nq:10}
+html.sr :is(h1,.beat,.pane h2,.cap h2,#idea .def,#claim .lede.hook,.say .q,.say .big,.tiers .n,.map figcaption b,.hsub){font-weight:var(--hw);letter-spacing:var(--hls);word-spacing:0;font-variation-settings:normal;font-optical-sizing:auto}
+html.sr :is(.pane h2,.say .big){line-height:var(--hlh);font-size:calc(var(--s2)*var(--ts))}
+html.sr h1{font-size:calc(var(--s1)*var(--ts));line-height:var(--hlh)}
+html.sr .cap h2{line-height:var(--hlh);font-size:calc(clamp(24px,2.55vw,48px)*var(--ts))}
+html.sr .say .q{font-style:var(--qs);font-size:calc(var(--sq)*var(--ts));line-height:calc(var(--hlh) + .1)}
+html.sr .beat{font-size:calc(clamp(25px,2.6vw,56px)*var(--ts));line-height:calc(var(--hlh) + .08)}
+html.sr .beat.tv{font-style:var(--qs)}
+html.sr .beat.tv.act,html.sr .beat.onfilm.tv{font-size:calc(clamp(24px,2.35vw,50px)*var(--ts))}
+html.sr .map figcaption b{font-variant-numeric:lining-nums proportional-nums}
+html.sr .hsub{font-family:var(--fb);font-weight:450;letter-spacing:-.005em;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+html.sr #idea .def{font-weight:calc(var(--hw) - 80);font-size:calc(clamp(20px,1.75vw,29px)*(var(--ts)*.6 + .4));line-height:1.4;letter-spacing:-.008em}
+html.sr #idea .def{font-family:var(--fb);font-weight:500}
+html.sr .tiers .n{font-size:var(--sn);line-height:1.1;font-variant-numeric:lining-nums proportional-nums}
+html.sr .tiers .n .nb{font-weight:var(--hw);letter-spacing:var(--hls);font-size:min(1.25em,calc(100cqw/(var(--nq) + .9)));max-width:none}
+html.sr .map figcaption b{font-size:calc(clamp(min(27px,8vw),2.7vw,50px)*var(--ts));letter-spacing:var(--hls)}
+html.sr :is(#tree .d0 text,#tree .tot){font-variation-settings:normal;font-weight:var(--hw)}
+html.sr #idea .facts dt,html.sr .mx thead th{text-transform:none;letter-spacing:0;font-size:clamp(15px,1.02vw,17px);font-weight:650}
+html.sr .posx .beat::after,html.sr.posx .beat::after{display:none}
+html.sr.posx .beat{text-shadow:0 0 2px rgba(0,0,0,.7),0 2px 18px rgba(0,0,0,.75)}
+html.sr :is(.pane,.stick){--dim:var(--light)}
+html.sr :where(.pane){background:rgba(var(--sea),var(--pa))}
+html.sr :where(.stick){background:rgba(var(--sea),.86)}
+html.sr{--gold:#FFB648;--gold-hi:#FFC875;--gold-rgb:255,182,72;--sea:40,17,20;--pa:.8;--pf:.7;--halo:rgba(34,14,16,.7);--pt:#FFB648;--ptr:255,182,72}
+html.sr #bar{--sea:var(--bsea,9,15,24)}
+html.sr #bar.glass{background-color:rgba(var(--sea),var(--ba,.82))}
+html.sr .pane{scroll-margin-top:0}
+html.sr #ground{--edge:0px}
+html.sr #owners .head{max-width:none}
+html.sr #idea{margin-top:0}
+html.sr{--s2:clamp(34px,5vw,92px);--sq:clamp(26px,3.6vw,66px);--sn:clamp(34px,4.6vw,76px)}
+.sr .pane{width:100%;margin:0;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;text-align:center;
+  background:linear-gradient(180deg,rgba(var(--sea),0) 0,rgba(var(--sea),var(--pf)) min(26vh,18%),rgba(var(--sea),var(--pf)) calc(100% - min(26vh,18%)),rgba(var(--sea),0) 100%);
+  padding:calc(27*var(--lvh)) max(6vw,calc(50% - 34rem)) calc(27*var(--lvh))}
+.sr :is(.lede,.sp,.note,#idea .def,.mxn,.fine,.subbox,.tiers,.tiers dd){margin-left:auto;margin-right:auto}
+.sr :is(.sp summary,.fine summary){margin-inline:auto}
+.sr :is(.sp details > :not(summary),.fine p){text-align:left}
+.sr #idea .facts{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:3.2em;gap:2em clamp(20px,2.4vw,40px)}
+.sr #idea .facts div{border:0;padding:0}
+.sr .tiers{max-width:none}
+.sr .tiers div{border:0}
+.sr .mx{max-width:50rem;margin-inline:auto}
+.sr .links{justify-content:center}
+.sr #owners{padding-inline:4vw}
+.sr .map{max-width:none}
+.sr .map figcaption{justify-content:center}
+.sr .gap{justify-content:center;padding:0 8vw;height:calc(120*var(--lvh))}
+.sr .say{text-align:center;bottom:calc(30*var(--svh));max-width:min(100%,64rem)}
+.sr .say :is(.q,.big,.sm){max-width:none;margin-inline:auto}
+.sr .say figcaption{justify-content:center}
+.sr .say .q::before{position:static;margin:0}
+.sr .cap{text-align:center}
+.sr .cap p{margin-inline:auto}
+.sr .air{height:calc(12*var(--lvh))}
+@media (min-aspect-ratio:11/10){
+  .sr .col{left:0;right:0;text-align:center}
+  .sr #hero{top:calc(15*var(--svh))}
+  .sr h1{--s1:clamp(44px,min(6.6vw,12.5vh),140px)}
+  .sr .hsub{max-width:34em;margin-inline:auto}
+}
+.fixb{will-change:opacity}
+html.sr .fixb{text-align:center}
+.sr .fixb small{margin-inline:auto}
+.sr .fixb cite{justify-content:center}
+.sr .fixb.tv .s.oq::before{position:static;margin:0}
+@media (max-width:999.98px){
+  .sr #idea .facts{grid-template-columns:1fr 1fr}
+}
+@media (max-aspect-ratio:11/10){
+  html.sr{--s1:clamp(34px,10.6vw,64px);--sq:clamp(23px,6.2vw,42px)}
+  html.sr{--s2:clamp(30px,8.6vw,64px)}
+  html.sr .beat{font-size:calc(clamp(22px,6.2vw,40px)*var(--ts))}
+  .sr :is(.col,.hsub){text-align:center}
+  .sr .hsub{margin-inline:auto}
+}
+@media (max-width:640px){
+  .sr #idea .facts{grid-template-columns:1fr!important}
+  html.sr .tiers{gap:2.6em}
+  .sr .mx .cr{text-align:left}
+}
+.w0{display:inline-block;white-space:pre-wrap}
+.w0 > i{display:inline-block;font-style:inherit}
+html.sr .tiers .n sup{vertical-align:.72em;margin-left:.1em;line-height:0}
+html.sr :is(.attr,.beat small,.fixb small,figcaption,.fn){font-variant-numeric:proportional-nums}
+@media (max-width:760px){
+  html.sr #bar .mark{white-space:nowrap}
+}
+html.sr :is(.beat small,.beat cite,.say figcaption){font-variant-numeric:proportional-nums}
+@media (max-width:760px){
+  .sr #owners > .map{margin-inline:0;width:100%}
+}
+@media (min-width:981px) and (max-width:1420px){
+  html.sr.sr #bar{gap:1em}
+  html.sr.sr #bar nav{gap:1.35vw;font-size:clamp(12.5px,1.06vw,15px)}
+  html.sr.sr #bar .mark{font-size:clamp(15px,1.35vw,19px)}
+}
+html.sr #tree .d0 text{font-size:20px}
+@media (max-width:760px){
+  html.sr #tree .d0 text{font-size:18px}
+}
+@media (min-width:600px) and (max-width:819.98px){
+  html.sr.sr #bar{gap:.6em}
+  html.sr.sr #bar nav[aria-label=Stops]{gap:clamp(5px,1vw,9px);font-size:clamp(11.5px,1.75vw,13px);letter-spacing:0}
+}
+@media (prefers-reduced-motion:no-preference){
+.sr .mt .w0{overflow:clip;overflow-clip-margin:0;padding:.06em .04em .16em;margin:-.06em -.04em -.16em}
+.sr .mt .w0 > i{transform:translateY(125%);transition:transform 1.15s cubic-bezier(.16,.84,.28,1);transition-delay:calc(var(--i)*55ms)}
+.sr .mt.in .w0 > i{transform:none}}
+html.sr .beat{font-variant-numeric:lining-nums proportional-nums}
+@media (max-width:349.98px){ html.sr.sr #bar{gap:0 8px} html.sr.sr #bar > .mark{font-size:14px} html.sr.sr #bar .mbtn{padding:.4em .6em} }
+</style>
 </head>
 <body>
 <img id="still" src="sun/poster_1080.jpg" alt="" aria-hidden="true">
@@ -890,6 +1001,11 @@ const SLOTS = [[0.08, 0.16], [0.62, 0.3], [0.12, 0.62], [0.7, 0.72], [0.3, 0.38]
 let BOD = [], lastSpot = null; window.__bod = () => BOD;
 function placeBeat(b, i) {
   if (POS === 'off') return;
+  { const s = b.el.style, vw = innerWidth, vh = innerHeight, foot = 86; b.el.classList.add('fixb');
+    s.position = 'fixed'; s.right = 'auto'; s.maxWidth = 'none'; s.top = s.bottom = 'auto';
+    if (vw / vh < 1.1) { s.left = '7vw'; s.width = '86vw'; s.top = Math.round(Math.min(vh * 0.6, vh - foot - b.el.offsetHeight - 8)) + 'px'; }
+    else { const w = Math.min(vw * 0.72, 1000); s.width = w + 'px'; s.left = (vw - w) / 2 + 'px'; s.top = Math.round(vh * 0.98 - foot - b.el.offsetHeight) + 'px'; }
+    return; }
   const el = b.el, vw = innerWidth, vh = innerHeight, top0 = (bar && bar.offsetHeight || 56) + 16, phone = vw / vh < 1.1;
   el.style.position = 'fixed'; el.style.right = 'auto'; el.style.bottom = 'auto'; el.style.maxWidth = 'none';
   el.style.width = phone ? '80vw' : 'min(38vw, 620px)';
@@ -932,10 +1048,16 @@ function layout() {
   land = CW / CH > 1.1;
   if (land) { heroR = 0.80 * H; hero = [0.58 * W - heroR, 0.5 * H]; cruise = [0.42 * W, 0.5 * H]; qNear = 1 / Math.sin(Math.atan(0.36 * H / fpx)); }
   else { heroR = Math.min(1.0 * W, 0.47 * H); hero = [0.5 * W, 0.70 * H]; cruise = [0.5 * W, 0.30 * H]; qNear = 1 / Math.sin(Math.atan(0.40 * W / fpx)); }
+  // Sunrise: r and y in screen heights, x and cx in screen widths, a the side the Earth sits on
+  const LK = land ? { r: 0.95, x: 0.5, y: 1.45, a: -58, cx: 0.5, cy: 0.42 } : null;
+  if (LK) { heroR = LK.r * H; hero = [LK.x * W, LK.y * H]; cruise = [LK.cx * W, LK.cy * H]; }
   d0 = 1 / Math.sin(Math.atan(heroR / fpx));
   const ed = (2 * heroR / dpr) / 109.2;                 // Earth's diameter is 1/109.2 of the Sun's
   $('edot').style.width = $('edot').style.height = ed.toFixed(2) + 'px';
-  if (land) {   // just outside the limb, a little below the middle, and clear of the two doors below it
+  if (LK) { const RD = Math.PI / 180, R = heroR / dpr, hx = hero[0] / dpr, hy = hero[1] / dpr; let d = LK.a; while (d > -89 && hx + (R + 0.05 * CH) * Math.cos(d * RD) > CW - 150) d--;
+    still.style.width = (2.5294 * R) + 'px'; still.style.left = (hx - 1.2647 * R) + 'px'; still.style.top = (hy - 1.2647 * R) + 'px';
+    escale.style.left = (hx + (R + 0.05 * CH) * Math.cos(d * RD)).toFixed(1) + 'px'; escale.style.right = 'auto'; escale.style.top = (hy + (R + 0.05 * CH) * Math.sin(d * RD) - ed / 2).toFixed(1) + 'px';
+  } else if (still.style.width = still.style.left = still.style.top = '', land) {   // just outside the limb, a little below the middle, and clear of the two doors below it
     const room = ($('cue').getBoundingClientRect().top - 26 - (escale.offsetHeight || 18) + ed / 2) * dpr - hero[1];
     const dy = Math.min(0.29 * H, room), limbX = hero[0] + Math.sqrt(Math.max(heroR * heroR - dy * dy, 0));
     escale.style.left = ((limbX + 0.085 * H) / dpr).toFixed(1) + 'px'; escale.style.top = ((hero[1] + dy) / dpr - ed / 2).toFixed(1) + 'px'; escale.style.right = 'auto';
@@ -1649,7 +1771,7 @@ function layout() {
   const tk = clamp(Math.min(W / 1500, H / 520), 1, 1.5); svg.style.setProperty('--tk', tk.toFixed(3));     // large screens get larger words
   X0 = (narrow() ? 140 : 168) * tk;
   const loopW = (narrow() ? 200 : 290) * tk, lab = (narrow() ? 74 : 110) * tk;
-  colW = Math.max((narrow() ? 172 : 170) * tk, (W - X0 - lab - loopW) / 5);      // all of it fits on a wide screen; narrower screens pan
+  colW = Math.max((narrow() ? 172 : 160) * tk, (W - X0 - lab - loopW) / 5);      // all of it fits on a wide screen; narrower screens pan
   needW = X0 + 5 * colW + lab + loopW;
   const topY = (narrow() ? 52 : 58) * tk, botY = 22, rowH = (H - topY - botY) / Math.max(1, leaves - 1);
   nodes.forEach((n) => { n.x = X0 + n.d * colW; n.yy = topY + n.y * rowH; });
@@ -1754,9 +1876,9 @@ function light(v, n) {
   const g = v.lit.getContext('2d'), { w, h, dpr } = v, hs = v.halo.width;
   g.setTransform(1, 0, 0, 1, 0, 0);
   for (let i = v.n; i < n; i++) { const p = mpts[i]; g.drawImage(v.halo, p[0] * w * dpr - hs / 2, p[1] * h * dpr - hs / 2); }
-  const lo = v.lo.getContext('2d'); lo.fillStyle = 'rgba(246,190,70,.26)';
+  const lo = v.lo.getContext('2d'); lo.fillStyle = 'rgba(255,182,72,.26)';
   for (let i = v.n; i < n; i++) { const p = mpts[i]; lo.beginPath(); lo.arc(p[0] * w / v.q, p[1] * h / v.q, 1.15, 0, 6.2832); lo.fill(); }
-  g.globalAlpha = .96; g.fillStyle = '#F4BC45';
+  g.globalAlpha = .96; g.fillStyle = '#FFB648';
   for (let i = v.n; i < n; i++) { const p = mpts[i]; g.beginPath(); g.arc(p[0] * w * dpr, p[1] * h * dpr, v.r0 * dpr * (.85 + .3 * p[4]), 0, 6.2832); g.fill(); }
   v.n = n;
 }
@@ -1769,7 +1891,7 @@ function drawMap(now) {
     v.dim = mk2(); v.lit = mk2(); v.n = 0;
     v.q = Math.max(3, w / 132); v.lo = document.createElement('canvas'); v.lo.width = Math.ceil(w / v.q); v.lo.height = Math.ceil(h / v.q);
     const g = v.dim.getContext('2d'), r0 = Math.max(.55, Math.min(1.05, w / 740));
-    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = 'rgba(255,255,255,.2)';
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = 'rgba(255,255,255,.22)';
     for (const p of mpts) { g.beginPath(); g.arc(p[0] * w, p[1] * h, r0 * .8, 0, 6.2832); g.fill(); }
     v.r0 = r0; v.ready = true;
     if (RMQ.matches || v.done) { light(v, mpts.length); v.done = true; }
@@ -1878,5 +2000,34 @@ window.__ground = { barState, get tree() { return { W, H, needW, panX, leaves, n
 })();
 </script>
 <script src="bar.js"></script>
+<script>
+/* Sunrise: the words of each headline come up like the Sun, and the bar takes the colour of what it lies over */
+(() => {
+  const ground = document.getElementById('ground'), bar = document.getElementById('bar'), title = document.querySelector('h1');
+  const heads = [title, ...ground.querySelectorAll('.pane h2, .say .q, .say .big')];
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -14% 0px', threshold: 0.05 }) : null;
+  if (io) heads.forEach((h) => {
+    let i = 0;
+    const walk = (n) => [...n.childNodes].forEach((c) => {
+      if (c.nodeType === 1) return walk(c);
+      if (c.nodeType !== 3) return;
+      const f = document.createDocumentFragment();
+      c.data.split(/([ \n]+)/).forEach((p) => { if (!p) return; if (/^[ \n]+$/.test(p)) { f.append(' '); return; }
+        const w = document.createElement('span'), t = document.createElement('i'); w.className = 'w0'; t.textContent = p; w.style.setProperty('--i', i++); w.append(t); f.append(w); });
+      n.replaceChild(f, c);
+    });
+    walk(h); h.classList.add('mt'); if (h !== title) io.observe(h);
+  });
+  const go = () => requestAnimationFrame(() => requestAnimationFrame(() => title.classList.add('in')));
+  Promise.race([document.fonts ? document.fonts.ready : 0, new Promise((r) => setTimeout(r, 1500))]).then(go);
+  let raf = 0, was = null;
+  const tone = () => { raf = 0; const y = bar.offsetHeight / 2 + 2; let k = null;
+    for (const s of ground.children) { const r = s.getBoundingClientRect(); if (r.height && r.top <= y && r.bottom > y) k = s; }
+    const film = !k || k.matches('.gap,.air'); if (film === was) return; was = film;
+    bar.style.setProperty('--bsea', film ? '9,15,24' : '40,17,20'); bar.style.setProperty('--ba', film ? '.42' : ''); };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(tone); };
+  addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); tone();
+})();
+</script>
 </body>
 </html>
