@@ -247,6 +247,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:44px}
     <div class="ruler" aria-hidden="true"><b id="rbar"></b></div>
     <div class="rul"><span>0</span><span id="rpct"></span><span>What Danes use today: <span id="dk">–</span></span></div>
     <ul class="needs" id="needs"></ul>
+    <button type="button" class="btn ghost" data-receipt style="margin-top:18px">Get your receipt</button>
     <div class="grid3" id="gridwrap"><div class="small">Electricity made in Denmark</div><div class="chips" id="grid" role="group" aria-label="Electricity made in Denmark"></div></div>
     <p class="sr" id="live" role="status" aria-live="polite"></p>
     <p class="note">Healthcare is provisional. Model v0.3.3 (DOI 10.5281/zenodo.25518884). New posts on <a href="https://universalbasicenergy.substack.com/" target="_blank" rel="noopener">Substack</a>.</p>
@@ -306,7 +307,23 @@ function compute() {
   const total = Object.values(need).reduce((x, y) => x + y, 0);
   return {lines, need, total};
 }
-window.UBE = {M, S, compute, reset, setAdult, scales};
+window.UBE = {M, S, compute, reset, setAdult, scales, receipt};
+// everything the shareable receipt prints, worked out by the same functions as the reading
+function receipt() {
+  const r = compute(), nr = needRound(r), surv = survOf(nr), usual = presetNow() === "floor" && S.grid === "dk2023", per = S.per;
+  const row = n => ({name: NEED_LABEL[n] ?? n, value: fk(nr[n]), kwh: nr[n], floor: SURV.includes(n), note: n === "Healthcare" ? "provisional" : ""});
+  const part = ns => ns.map(row).sort((a, b) => b.kwh - a.kwh);
+  const rows = part(SURV).concat(part(rowsOf(r).filter(n => !SURV.includes(n))));
+  const range = $("tot").textContent, plain = range.replace("\u2013", " to ");
+  const asked = ["hh", "area", "hotwater", "km"], v = S.vals, people = near(v.hh, F.hh.q0) ? "2.13 people, the Danish average" : `${+v.hh.toFixed(2)} people`;
+  const byHand = !eats() || M.fields.some(f => !asked.includes(f.id) && !FOOD.includes(f.id) && !near(v[f.id], f.q0)) || Object.keys(M.ticks).some(k => S.ticks[k] !== M.ticks[k].default);
+  const basis = `${near(v.hh, 1) ? "Living alone" : "Home of " + people}, ${fmt(v.area)} m²${near(v.hh, 1) ? "" : " each"}. ${eats() === "adult" ? "Food for an adult." : eats() ? "Food for an average Dane." : ""} ${fmt(v.km * D())} km of travel. ${+v.hotwater.toFixed(1)} litres of hot water a day. ${{dk2023: "Danish electricity as in 2023.", wind_sun: "Danish electricity from wind and sun.", fossil: "Danish electricity from fossil fuel."}[S.grid]}${byHand ? " Some amounts typed in by hand." : ""}`.replace(/ {2,}/g, " ");
+  const about = `One person, one ${per}, a decent life in Denmark`, unit = `kWh a ${per}`, column = "Middle estimate, kWh", sum = fk(nr.__T), floorSum = fk(surv);
+  const small = `${usual ? "Nine in ten model runs fall inside the range in gold." : "The range in gold is scaled from the average person’s, where nine in ten model runs fall inside."} Primary energy, counted back through every supply chain. Each bar is one need, as wide as its energy. Model v0.3.3, DOI 10.5281/zenodo.25518884.`;
+  const caption = `${usual ? "A decent life in Denmark" : "With my answers, a decent life in Denmark"} takes about ${plain} kWh of energy a ${per} for one person, counted back through every supply chain behind it. Make your own receipt: https://universalbasicenergy.org/calculator/`;
+  const alt = `Energy receipt. ${about}. ${basis} Middle estimates in kWh: ${rows.map(x => `${x.name} ${x.value}${x.note ? " (provisional)" : ""}`).join(", ")}. Survival floor ${floorSum}, decent living ${sum}. Range for decent living: ${plain} kWh a ${per}. ${small}`;
+  return {per, usual, rows, range, sum, floorSum, basis, about, unit, column, small, caption, alt};
+}
 
 // ---------- the reading
 const $ = id => document.getElementById(id);
@@ -432,7 +449,8 @@ function showQ(focus) {
       Object.assign(document.createElement("p"), {className: "why", textContent: "The survival floor is food, water, a warm home, clothes, hygiene and healthcare. Decent living adds travel, a phone and internet. Both are counted back through every supply chain."}));
     const full = Object.assign(document.createElement("button"), {className: "btn", textContent: "Choose your basket"}); full.onclick = () => { mode("full"); $("full").querySelector("h2").focus({preventScroll: true}); toTop($("full")); };
     const again = Object.assign(document.createElement("button"), {className: "btn ghost", textContent: "Start again"}); again.onclick = () => { reset(); S.grid = "dk2023"; S.step = 0; showQ("heading"); };
-    nav.append(again, full);
+    const rec = Object.assign(document.createElement("button"), {className: "btn", textContent: "Get your receipt"}); rec.dataset.receipt = ""; full.className = "btn ghost";
+    nav.append(again, full, rec);
   }
   el.append(nav); }
   $("gridwrap").hidden = S.step === QS.length - 1;            // question 6 is the switch; the panel's copy hides meanwhile
@@ -524,6 +542,7 @@ try { const foot = document.querySelector(".foot"); const io = new IntersectionO
 reset(); mode(location.hash === "#every-line" ? "full" : "guided");
 }
 </script>
+<script src="receipt.js"></script>
 <script src="../bar.js"></script>
 </body>
 </html>
