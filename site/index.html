@@ -1226,7 +1226,30 @@ async function stream(v, base, rung, opt = {}) {
   await append(first);
   if (opt.started) opt.started();
   const bufs = [first];
-  for (let i = 1; i < names.length; i++) { const b = await get(names[i]); bufs.push(b); await append(b); }
+  const waitTurn = opt.bufferAhead ? () => new Promise((res) => {
+    const ahead = () => {
+      const bf = v.buffered, t = v.currentTime;
+      for (let k = 0; k < bf.length; k++) if (bf.start(k) <= t + 0.05 && t <= bf.end(k)) return bf.end(k) - t;
+      return 0;
+    };
+    const ready = () => ms.readyState !== 'open' || (!v.paused && ahead() < opt.bufferAhead);
+    if (ready()) { res(); return; }
+    const done = () => {
+      clearInterval(tm);
+      v.removeEventListener('play', tick); v.removeEventListener('timeupdate', tick); v.removeEventListener('seeking', tick);
+      ms.removeEventListener('sourceclose', end); ms.removeEventListener('sourceended', end);
+      res();
+    };
+    const tick = () => { if (ready()) done(); };
+    const end = () => done();
+    const tm = setInterval(tick, 250);
+    v.addEventListener('play', tick); v.addEventListener('timeupdate', tick); v.addEventListener('seeking', tick);
+    ms.addEventListener('sourceclose', end); ms.addEventListener('sourceended', end);
+  }) : null;
+  for (let i = 1; i < names.length; i++) {
+    if (waitTurn) { await waitTurn(); if (ms.readyState !== 'open') return; }
+    const b = await get(names[i]); bufs.push(b); await append(b);
+  }
   // a loop is laid end to end a few times, so it plays on without a seek
   const span = j.durs.slice(opt.from || 0, opt.to || j.segs.length).reduce((a, b) => a + b, 0);
   // a browser holds about 150 MB of video in one buffer, so the larger sizes are laid down fewer times
@@ -1242,13 +1265,13 @@ async function startSun() {
   if (reduced || Q.has('nosun')) return;
   sunv.loop = true;
   const go = () => { const p = sunv.play(); if (p) p.catch(() => {}); };
-  const begin = () => { try { sunv.currentTime = SUN_START; } catch (e) {} go(); };
+  const begin = () => { try { sunv.currentTime = SUN_START; } catch (e) {} if (!asleep && uS < U.clear) go(); };
   sunv.addEventListener('ended', () => { sunv.currentTime = 0; go(); });
   const saver = (navigator.connection || {}).saveData;
   const want = 1080;                                     // only the 1080 rung is uploaded (2160 is not on the site)
-  try { await stream(sunv, 'sun', want, { slow: want === 2160 ? 3.2 : 0, started: begin }); }
+  try { await stream(sunv, 'sun', want, { slow: want === 2160 ? 3.2 : 0, started: begin, bufferAhead: 4 }); }
   catch (e1) {
-    try { if (want === 2160) await stream(sunv, 'sun', 1080, { started: begin }); else throw e1; }
+    try { if (want === 2160) await stream(sunv, 'sun', 1080, { started: begin, bufferAhead: 4 }); else throw e1; }
     catch (e2) { sunv.src = 'sun/sun_1080.mp4'; sunv.addEventListener('loadedmetadata', begin, { once: true }); sunv.load(); }
   }
 }
@@ -1470,7 +1493,7 @@ function draw(now) {
   shade.style.setProperty('--film', veil.style.opacity);
   canvas.style.visibility = uS > U.clear + 0.05 ? 'hidden' : 'visible';
   if (uT > 2.2) startFilm();
-  if (uT > 0.2 && glOK) loadEarth();
+  if (uT > 0.02 && glOK) loadEarth();
   // each loop runs only while it can be seen, with a little lead so it is moving when it appears
   if (filmState === 2 && (uS < U.near || uS > U.near + 0.2)) playing(film, uS > U.near + 0.2 && uS < U.cut + 0.5);
   if (film2State === 2 && (uS < U.cut - 0.9 || uS > U.cut - 0.7)) playing(film2, uS > U.cut - 0.7);
@@ -1519,8 +1542,6 @@ if (glOK) {
 }
 if (!glOK) document.documentElement.classList.add('nogl');
 startSun();
-setTimeout(() => { if (glOK) loadEarth(); }, 1200);
-setTimeout(startFilm, 9000);
 window.__place = (lat, lon, r, cam) => {
   const la = lat * RAD, lo = lon * RAD + S.gshow, cl = Math.cos(la), P = [cl * Math.cos(lo), cl * Math.sin(lo), Math.sin(la)];
   const v = [P[0] - cam.pos[0] * r.q, P[1] - cam.pos[1] * r.q, P[2] - cam.pos[2] * r.q], vz = Math.max(dot(v, cam.fwd), 1e-3);
