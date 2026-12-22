@@ -111,6 +111,7 @@ See `docs/CANONICAL_FIGURES.md` for the project's figures and withdrawals.
 | `examples/reference_condition/` | the fictional worked example and its own conformance file |
 | `examples/legacy_v01/` | the v0.1 six-sector toy, kept for `docs/ERRATA.md` |
 | `model/fullchain/` | the whole-chain model of 8 Dec 2026 (current figures), its stored outputs, reviews and notes |
+| `model/firm_supply/` | the windless weeks study: hourly wind, sun and storage for the Danish part of the count, with code and results |
 | `model/wave4/` | the Danish v5 model and the reference files its regression battery reads |
 | `docs/` | `CORE.md`, `SPEC_v2_core.md`, `CANONICAL_FIGURES.md`, `ERRATA.md`, `OPEN_QUESTIONS.md`, `METHOD.md` |
 | `tests/` | core tests; v5 regression wrapper |

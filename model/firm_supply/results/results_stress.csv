@@ -1,0 +1,14 @@
+test,lean_hydrogen_kWh,lean_hydrogen_TWh,lean_battery_kWh,full_hydrogen_kWh,full_hydrogen_TWh,full_battery_kWh
+Base,283.6,1.683,66.11,88.21,0.5235,29.44
+Need 10 % lower,195.6,1.161,56.19,72.27,0.4289,24.69
+Need 10 % higher,604.2,3.586,86.39,104.6,0.6211,35.66
+Need 20 % higher,,,154.9,121.6,0.7217,42.81
+"Count 11,196, fleet and need scaled",262.6,1.558,62.41,82.75,0.4911,27.82
+"Count 13,356, fleet and need scaled",371.5,2.205,74.26,100.1,0.5939,33.02
+No pit heat stores,1216,7.218,136.4,167.4,0.9934,43.1
+Yields measured in 2024,622.5,3.694,99.6,98.96,0.5873,35.16
+"2024 yields, need 10 % higher",,,157.3,116.6,0.692,43.58
+"Second weather dataset, its own yields",,,76.73,95.55,0.5671,38.49
+"Second dataset, need 10 % higher",,,126.2,112.9,0.6703,46.6
+10 % of the fleet always out,439,2.606,81.27,95.21,0.5651,33.04
+Danish industry fuel 50 % higher,,,92.59,110.4,0.655,37.84
