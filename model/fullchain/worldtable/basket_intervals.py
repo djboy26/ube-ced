@@ -6,11 +6,12 @@ REPO = _os.path.dirname(_os.path.dirname(WORK)); KBAR = _os.environ.get("UBE_KBA
 #   Shared draws as in v5: one heating calibration factor (H_01, H_03), one food-loss regime.
 # Chain side: every assumption of the whole-chain step that is a number gets a band of its own (table CHAIN below). These bands are judgement.
 # Reported: 5th to 95th percentile, as in v5. Seed as in v5.
-# Usage: python3 -I basket_intervals.py <out folder> [draws]
+# Usage: python3 -I basket_intervals.py <out folder> [draws] [nocommon | choices_drawn | method=<half width>]
+#   method=0 or method=0.5: the shared method draw gets that half width instead of 0.25; same random numbers, so runs differ by nothing else.
 import csv, json, sys, time
 import numpy as np
 sys.path.insert(0, WORK + "/worldtable")
-import dk_block as db, basket_full_chain as bf
+import dk_block as db, basket_full_chain as bf, comparator as cmp
 
 V5 = REPO + "/model/wave4/ube_model_v5/"       # read only
 out = sys.argv[1] if len(sys.argv) > 1 else WORK + "/worldtable/out_intervals"
@@ -125,8 +126,13 @@ def recipe_draws(correlated=False):
 # ---------------------------------------------------------------- chain draws: one model run per draw
 t0 = time.time(); draws = {k: pert(v[0], v[1], v[2], N) for k, v in CHAIN.items()}
 for k, v in CONVENTIONS.items(): draws[k] = np.full(N, v)
+METHOD = float(sys.argv[3].split("=")[1]) if len(sys.argv) > 3 and sys.argv[3].startswith("method=") else None      # 22 Dec 2026, reviewer point R3-M1
+if METHOD is not None:      # a PERT around 1 with the same shape: widening it is the same as stretching the draws
+    draws["method_common"] = 1.0 + (draws["method_common"] - 1.0) * METHOD / 0.25; CHAIN["method_common"] = (1.0 - METHOD, 1.0, 1.0 + METHOD) + CHAIN["method_common"][3:]
 ratio = {k: pert(*RATIO_BAND, N) for k in RATIO_KEYS}; cls = pert(*CLASS_BAND, (N, len(data["codes"])))
 LIN = np.zeros((N, n)); CON = np.zeros((N, n)); base = data["mimp"]
+# 22 Dec 2026, reviewer points R1-M1 and R3-M5: what Danes use today is counted with the same multipliers, so it is recomputed in every draw
+FD, META = cmp.load(db.D); DANES = np.zeros(N); danes0 = cmp.danish_actual(C["B"], FD, META)["all_consumption"]
 for j in range(N):
     m = base.copy(); m[:, 2] = m[:, 1] + draws["world_cap"][j] * (m[:, 2] - m[:, 1]); m[:, :3] *= cls[j][:, None]
     d = dict(data); d["mimp"] = m
@@ -136,12 +142,15 @@ for j in range(N):
              constr=mc * float(draws["constr"][j]), margin=mc * float(draws["margin"][j]), clothing_kg=float(draws["clothing_kg"][j]), water_sold=float(draws["water_sold"][j]),
              food_trade=float(draws["food_trade"][j]), sea_share=float(draws["sea_share"][j]), appliance_share=float(draws["appliance_share"][j]))
     Rj = bf.run(P, d, dict(u=u, pump_upstream=float(draws["pump_upstream"][j]), site_energy_scale=float(draws["site_energy_scale"][j]),
-                           f25_direct_scale=float(draws["food_share_retail"][j]), source_capital=float(draws["source_capital"][j])))["lines"]
+                           f25_direct_scale=float(draws["food_share_retail"][j]), source_capital=float(draws["source_capital"][j])))
+    DANES[j] = cmp.danish_actual(Rj["B"], FD, META)["all_consumption"]; Rj = Rj["lines"]
     for k in ids: LIN[j, idx[k]] = Rj[k]["lin_kWh"]; CON[j, idx[k]] = Rj[k]["const_kWh"]
 print(f"{N} model runs in {time.time()-t0:.0f} s")
 lin0 = np.array([L[k]["lin_kWh"] for k in ids]); con0 = np.array([L[k]["const_kWh"] for k in ids]); cen = lin0 + con0; rec0 = np.array([L[k]["recipe_kWh"] for k in ids])
 RI = recipe_draws(False); RC = recipe_draws(True)
-CASES = {"recipes_and_chain": LIN * RI + CON, "recipes_only": lin0 * RI + con0, "chain_only": LIN + CON, "recipes_and_chain_status_correlated": LIN * RC + CON, "recipe_energy_itself": rec0 * RI}
+# every recipe error moving together (one draw for all lines): the far end of dependence, a bound and not an estimate
+_z = pert(-1.0, 0.0, 1.0, N)[:, None]; _b = np.array([band[k][:2] for k in ids]); RA = np.where(_z < 0, 1.0 + _z * (1.0 - _b[:, 0]), 1.0 + _z * (_b[:, 1] - 1.0))
+CASES = {"recipes_and_chain": LIN * RI + CON, "recipes_only": lin0 * RI + con0, "chain_only": LIN + CON, "recipes_and_chain_status_correlated": LIN * RC + CON, "recipes_and_chain_all_recipes_correlated": LIN * RA + CON, "recipe_energy_itself": rec0 * RI}
 q = lambda a: [float(v) for v in np.percentile(a, [5, 50, 95])] + [float(np.mean(a))]
 needs = sorted({L[k]["need"] for k in ids}); nmask = {nd: np.array([L[k]["need"] == nd for k in ids]) for nd in needs}
 res = dict(draws=N, seed=SEED, central_total=float(cen.sum()), recipe_total=float(rec0.sum()), lines={}, needs={}, totals={})
@@ -152,6 +161,16 @@ for k in ids:
 for nd in needs:
     mk = nmask[nd]; res["needs"][nd] = dict(recipe=float(rec0[mk].sum()), central=float(cen[mk].sum()), **{c: q(A[:, mk].sum(axis=1)) for c, A in CASES.items()})
 for c, A in CASES.items(): res["totals"][c] = q(A.sum(axis=1))
+# the basket as a share of what Danes use today, both sides from the same draw. The comparator moves with the chain-side inputs the two have in common (prices and
+# efficiency abroad, capital, primary factors, medicines, the 69 class levels); fits of a tail or ratio to one basket line, and recipe errors, belong to the basket only.
+FLOOR = np.array([L[k]["need"] not in ("Transport", "Communication") for k in ids])
+pct = lambda a: q(100.0 * a)
+res["danish_consumption"] = dict(central=danes0, draws=q(DANES), sd=float(DANES.std()), correlation_with_basket=float(np.corrcoef(DANES, F.sum(axis=1))[0, 1]))
+res["share_of_danish_consumption_pct"] = dict(
+    decent_living=dict(central=100.0 * float(cen.sum()) / danes0, both_drawn=pct(F.sum(axis=1) / DANES), consumption_held=pct(F.sum(axis=1) / danes0),
+                       both_drawn_status_correlated=pct(CASES["recipes_and_chain_status_correlated"].sum(axis=1) / DANES)),
+    survival_floor=dict(central=100.0 * float(cen[FLOOR].sum()) / danes0, both_drawn=pct(F[:, FLOOR].sum(axis=1) / DANES), consumption_held=pct(F[:, FLOOR].sum(axis=1) / danes0)))
+res["survival_floor"] = {c: q(A[:, FLOOR].sum(axis=1)) for c, A in CASES.items()}
 # what moves the total: squared correlation of each input with the total (first-order share of the variance)
 T = F.sum(axis=1); drv = {}
 for k, v in draws.items():
@@ -187,6 +206,7 @@ with open(out + "/basket_intervals_lines.csv", "w", newline="") as f:
         r = res["lines"][k]; w.writerow([k, r["need"], r["name"], f"{r['recipe']:.1f}", f"{r['central']:.1f}"] + [f"{v:.1f}" for v in r["whole"]] + [f"{r['band'][0]:.3f}", f"{r['band'][1]:.3f}", r["band"][2]])
 print(f"central {cen.sum():.1f} | recipes {rec0.sum():.1f}")
 for c, v in res["totals"].items(): print(f"   {c:<38} p05 {v[0]:8.0f}  median {v[1]:8.0f}  p95 {v[2]:8.0f}  mean {v[3]:8.0f}")
+print("Danes' consumption:", round(danes0), [round(v) for v in res["danish_consumption"]["draws"]], "| basket's share, %:", {k: {c: ([round(x, 2) for x in v] if isinstance(v, list) else round(v, 2)) for c, v in r.items()} for k, r in res["share_of_danish_consumption_pct"].items()})
 print("halves:", [[round(x) for x in hh] for hh in res["halves_total"]])
 print("by need (central | p05, median, p95):")
 for nd, r in sorted(res["needs"].items(), key=lambda t: -t[1]["central"]): print(f"   {nd:<22} {r['central']:7.0f} | {r['recipes_and_chain'][0]:7.0f} {r['recipes_and_chain'][1]:7.0f} {r['recipes_and_chain'][2]:7.0f} | recipes only {r['recipes_only'][0]:6.0f}-{r['recipes_only'][2]:6.0f} | chain only {r['chain_only'][0]:6.0f}-{r['chain_only'][2]:6.0f}")

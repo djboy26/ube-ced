@@ -1,0 +1,92 @@
+{
+ "source": "Eurostat, nrg_d_hhq, Households energy consumption - quantities, geo DK, time 2023, unit TJ",
+ "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_d_hhq?geo=DK&time=2023&unit=TJ&lang=en",
+ "updated": "2026-06-09T11:00:00+0200",
+ "accessed": "2026-12-22",
+ "licence": "Eurostat reuse policy: free reuse with the source named (CC BY 4.0)",
+ "uses": {
+  "SH": "space heating",
+  "WH": "water heating",
+  "CK": "cooking",
+  "LE": "lighting and electrical appliances",
+  "OE": "other",
+  "ALL": "all"
+ },
+ "carriers": {
+  "TOTAL": "Total",
+  "SFF_P1000_S2000": "Solid fossil fuels, peat, peat products, oil shale and oil sands",
+  "G3000": "Natural gas",
+  "O4000": "Oil and petroleum products",
+  "O4630": "Liquefied petroleum gases",
+  "O4669": "Other kerosene",
+  "O4671": "Gas oil and diesel oil",
+  "RA000": "Renewables and biofuels",
+  "RA410": "Solar thermal",
+  "RA600": "Ambient heat (heat pumps)",
+  "R5110-5150_W6000RI": "Primary solid biofuels",
+  "R5300": "Biogases",
+  "E7000": "Electricity",
+  "H8000": "Heat",
+  "HYD": "Hydrogen (H2)"
+ },
+ "TJ": {
+  "ALL": {
+   "TOTAL": 171379.036,
+   "G3000": 18472.37,
+   "O4000": 6214.567,
+   "O4630": 903.06,
+   "O4669": 3.24,
+   "O4671": 4840.09,
+   "RA000": 42933.69,
+   "RA410": 511.32,
+   "RA600": 12918.32,
+   "R5110-5150_W6000RI": 29504.05,
+   "E7000": 34831.23,
+   "H8000": 68927.179
+  },
+  "SH": {
+   "TOTAL": 99675.512,
+   "G3000": 12482.769,
+   "O4000": 3256.593,
+   "O4630": 398.389,
+   "O4669": 1.907,
+   "O4671": 2848.885,
+   "RA000": 38685.83,
+   "RA410": 460.73,
+   "RA600": 11640.181,
+   "R5110-5150_W6000RI": 26584.919,
+   "E7000": 4229.939,
+   "H8000": 41020.38
+  },
+  "SC": {},
+  "WH": {
+   "TOTAL": 42059.388,
+   "G3000": 5917.83,
+   "O4000": 2276.169,
+   "O4630": 278.451,
+   "O4669": 1.333,
+   "O4671": 1991.205,
+   "RA000": 4247.86,
+   "RA410": 50.59,
+   "RA600": 1278.139,
+   "R5110-5150_W6000RI": 2919.131,
+   "E7000": 1710.731,
+   "H8000": 27906.798
+  },
+  "CK": {
+   "TOTAL": 3576.771,
+   "G3000": 71.771,
+   "E7000": 3505.0
+  },
+  "LE": {
+   "TOTAL": 25290.56,
+   "E7000": 25290.56
+  },
+  "OE": {
+   "TOTAL": 776.806,
+   "O4000": 681.806,
+   "O4630": 226.22,
+   "E7000": 95.0
+  }
+ }
+}

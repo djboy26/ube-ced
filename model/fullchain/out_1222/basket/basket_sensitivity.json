@@ -763,25 +763,30 @@
  "recipes": 7452.485001611082,
  "danish_actual": {
   "household_direct_energy": 13508.309183199972,
-  "household_purchases": 20853.51064385916,
+  "household_purchases": 19709.053484081564,
   "non_profits": 430.2662408015707,
   "government_individual": 4438.052709326824,
   "government_collective": 2501.1359773956806,
-  "all_consumption": 41731.2747545832
+  "all_consumption": 40586.81759480561
  },
+ "energy_purchases_left_out": {
+  "energy_carriers": 1071.9573531808994,
+  "firewood_pellets_straw": 72.49980659669711
+ },
+ "danish_actual_money_route": 40689.98004036667,
  "danish_actual_by_group": {
-  "food and drink": 4167.626186139714,
+  "food and drink": 4167.503753389598,
   "clothing and footwear": 1277.179843791671,
   "housing, water, upkeep": 3318.7477549485393,
-  "furnishings and household goods": 1194.7364016945562,
+  "furnishings and household goods": 1194.6322685373225,
   "health": 485.6423124033884,
-  "vehicles and transport": 3302.2309405310953,
-  "communication": 1040.8658365420038,
+  "vehicles and transport": 2799.3316343986294,
+  "communication": 1040.5733905834882,
   "recreation and culture": 2096.9940608809234,
   "education": 94.10009052482609,
   "restaurants and hotels": 1309.9804053160126,
   "insurance, finance, other": 1841.056124619948,
-  "energy bought (chain of ACP0450 purchases)": 724.3506129342844
+  "energy bought: shops' margins and waste collection only (ACP0450)": 83.31174181766619
  },
  "government_by_industry": {
   "86000": 1431.5087165794046,

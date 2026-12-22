@@ -26,9 +26,18 @@ for ref, new in ((REF_B + "basket_full_chain.json", out + "/basket/basket_full_c
 a = open(REF_B + "basket_full_chain_lines.csv").read(); b = open(out + "/basket/basket_full_chain_lines.csv").read()
 if a != b: bad.append("basket_full_chain_lines.csv differs from the stored table")
 
+if os.path.exists(REF_B + "basket_scenarios.json"):      # since 22 Dec 2026
+    for ref, new in ((REF_B + "basket_scenarios.json", out + "/basket/basket_scenarios.json"), (REF_I + "interval_variants.json", out + "/intervals/interval_variants.json")):
+        walk(json.load(open(ref)), json.load(open(new)), os.path.basename(new))
+    import numpy as np      # the block's inputs, just rebuilt from the raw files, against the copy the tests run on
+    for f in ("dk_block", "fd", "world_link", "capital_dk"):
+        x, y = np.load(f"{F}/worldtable/dk/{f}.npz"), np.load(f"{F}/worldtable/dk_stored/{f}.npz")
+        if set(x.files) != set(y.files) or any(not np.allclose(x[k], y[k], rtol=TOL, atol=0) for k in x.files): bad.append(f"dk_stored/{f}.npz differs from the rebuild")
+    if json.load(open(F + "/worldtable/dk/dk_meta.json")) != json.load(open(F + "/worldtable/dk_stored/dk_meta.json")): bad.append("dk_stored/dk_meta.json differs from the rebuild")
+
 B = json.load(open(out + "/basket/basket_full_chain.json")); I = json.load(open(out + "/intervals/basket_intervals.json"))
 p5, p50, p95, mean = I["totals"]["recipes_and_chain"]
-print(f"whole chain {B['total_full']:.6f} kWh/person/yr | recipes {B['total_recipe']:.6f}   (v0.3.2 published: 11,870 and 7,607)")
+print(f"whole chain {B['total_full']:.6f} kWh/person/yr | recipes {B['total_recipe']:.6f}   (v0.3.2: 11,870 and 7,607)")
 print(f"20,000 draws: 5 % {p5:.1f} | median {p50:.1f} | 95 % {p95:.1f} | mean {mean:.1f} | below central {I['central_rank_pct']:.1f} %")
 if REF == "out_1210": expect = [(round(B["total_full"]), 12151), (round(p5), 11449), (round(p95), 13688)]      # the published v0.3.1 figures
 else:
