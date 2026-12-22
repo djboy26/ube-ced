@@ -111,6 +111,7 @@ before the rulings.
 | 22 Dec 2026 | cloud workspace, v0.3.2 then v0.3.3 from raw data | 11,869.861275 against `out_1219/`; then the first draft of v0.3.3, 11,875.305394, 11,241.8 to 13,415.6, run twice |
 | 22 Dec 2026 | independent check in a separate session, first draft of v0.3.3 from raw data | 11,875.305394; PASSED |
 | 22 Dec 2026 | cloud workspace, v0.3.3 with the ruling on clothing's capital | 11,887.775630, 11,255.2 to 13,425.9 (`out_1222/`), run twice |
+| 22 Dec 2026 | independent check in a separate session, the same version from raw data | 11,887.775630; PASSED against `out_1222/` (`notes/UBE_v0.3.3_Changes_2026-12-22.md`) |
 
 ## Inputs and provenance
 

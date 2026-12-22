@@ -1,11 +1,11 @@
 # Model v0.3.3: clothing, bedding and imported medicines (22 Dec 2026)
 
-Status: DRAFT on branch `claude/project-thread-pkj0jp`. Not merged, tagged or released. DJ adopted the three values on 22 Dec 2026 (03:22 UTC, decision card, "Adopt all three"), and ruled the same day that the old capital correction on clothing is dropped (03:51 UTC, decision card, "Drop the correction"). Merging and releasing wait for his word. An independent check in a separate session (22 Dec 2026) reproduced every model result of the first draft (commit 374fa2c: 11,875.3, 11,241.8 to 13,415.6). This version adds the ruling on clothing and one correction to bedding's draws (section 2, points 1 and 2); its rerun by the checker is pending.
+Status: adopted by DJ on 22 Dec 2026, in two rulings: the three values (03:22 UTC, decision card, "Adopt all three") and dropping the old capital correction on clothing (03:51 UTC, decision card, "Drop the correction"). An independent check in a separate session on the same day reproduced every model result of the first draft (commit 374fa2c: 11,875.3, 11,241.8 to 13,415.6) and of this version (commit 3f815be) from the raw inputs, and passed this version. Not checked there: matrix stages 1 to 4, which this version does not touch, and the source passages named in section 4.
 Evidence, scripts and the tables behind each value: `proposals/2026-12-22_healthcare_clothing/`. No value was fitted to a target.
 
 ## 1. Result
 
-| Figure, kWh per person per year | v0.3.2 | v0.3.3 draft | Change |
+| Figure, kWh per person per year | v0.3.2 | v0.3.3 | Change |
 |---|---|---|---|
 | Decent living, central | 11,869.861275 | 11,887.775630 | +17.914 |
 | Recipes alone | 7,607.175 | 7,452.485 | −154.690 |
