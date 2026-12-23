@@ -51,7 +51,7 @@ html:has(dialog[open]){overflow:hidden}
 /* ---------- your day: one photograph for each hour, never any words on it */
 .day{display:block;--pad:clamp(16px,4vw,64px);--strip:64px}
 .art{margin:0}.look-at{display:block;width:100%;padding:0;border:0;cursor:zoom-in}.look-at img{display:block;width:100%;height:auto}
-.art figcaption{margin-top:10px;font-size:14px;line-height:1.4;color:var(--dim)}.art cite{font-style:italic}
+.art figcaption{margin-top:10px;font-size:14px;line-height:1.4;color:var(--dim)}
 .band .look-at img{height:min(56svh,46vw);object-fit:cover}.band figcaption{padding:0 var(--pad)}
 .first{padding-top:var(--top)}
 .first .band .look-at img{height:min(57svh,42vw);object-position:50% 28%}
@@ -69,7 +69,7 @@ html:has(dialog[open]){overflow:hidden}
 .day .fact{margin-top:14px;max-width:33em;color:rgba(255,255,255,.9)}.day .fact:empty{display:none}
 .look{border:0;background:none;padding:0;margin-top:6px;min-height:44px;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}.look:hover{color:var(--lg)}
 .tick input{width:22px;height:22px;accent-color:var(--gold);flex:none}.day .tick{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
-/* the count, along the foot of the wall */
+/* the count, along the foot of the page */
 .strip{position:fixed;z-index:6;left:0;right:0;bottom:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(18px,3vw,48px);align-items:center;height:calc(var(--strip) + env(safe-area-inset-bottom));padding:0 var(--pad) env(safe-area-inset-bottom);background:rgb(var(--g));border-top:1px solid var(--line)}
 .at0 .strip{visibility:hidden}
 .strip .fig{font-size:28px;line-height:1;font-variant-numeric:lining-nums tabular-nums}.strip .clock{width:2.9em}
