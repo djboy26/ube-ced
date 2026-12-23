@@ -4,7 +4,7 @@ const CALM = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const COVERED = () => document.hidden || !!document.querySelector("dialog[open]");   // nothing behind an open window needs drawing
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
 // items that move with another amount
-const HINT = {...Object.fromEntries(["C_01", "C_03", "V_01", "H_01", "H_03"].map(k => [k, "follows floor space"])), TR_01L: "follows km", TR_01E: "follows km", TR_02: "follows km", H_02: "follows hot water", ...Object.fromEntries(["C_04", "A_02", "A_03", "CM_02", "CM_05"].map(k => [k, "shared by the home"])), F_25: "follows the food"};
+const HINT = {...Object.fromEntries(["C_01", "C_03", "V_01", "H_01", "H_03"].map(k => [k, "follows floor space"])), TR_01L: "follows km", TR_01E: "follows km", TR_02: "follows km", ...Object.fromEntries(["C_04", "A_02", "A_03", "CM_02", "CM_05", "CM_06"].map(k => [k, "shared by the home"])), F_25: "follows the food"};
 // under the slider of an amount that needs a word
 const WHY = {area: "Until you set it, 10 m² for each person, 20 m² shared, and the walls on top.", km: "80 % by bus and train, 15 % by car, 5 % by bicycle."};
 const UI = {
