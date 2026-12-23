@@ -6,7 +6,7 @@ const PAPER = "#FBFAF5", INK = "#281114", SOFT = "#5F594C", GOLD = "#FFB648";
 const SERIF = '"Young Serif",Georgia,serif', SANS = '"Instrument Sans",system-ui,sans-serif';
 const ADDRESS = "universalbasicenergy.org/calculator";
 
-const picture = (() => { let p; return () => p ??= new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = "art/moon-1800.jpg"; }); })();
+const picture = (() => { let p; return () => p ??= new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = "art/dawn-1800.jpg"; }); })();
 
 const soon = (p, ms = 2000) => Promise.race([p, new Promise(ok => setTimeout(ok, ms, null))]);   // never wait long for a font or the photograph
 
@@ -90,7 +90,7 @@ html:has(.rc[open]){overflow:hidden}
 document.head.append(css);
 
 const box = document.createElement("dialog"); box.className = "rc"; box.setAttribute("aria-labelledby", "rch");
-box.innerHTML = `<div class="in"><img alt="" width="${W}" height="${H}"><div class="tx"><h2 id="rch" tabindex="-1">Your energy receipt</h2><p>It shows the answers you gave. Have a look before you share it.</p><p>Behind it, <cite>Skagen Beach in Moonlight</cite> by P.S. Krøyer, 1899.</p>
+box.innerHTML = `<div class="in"><img alt="" width="${W}" height="${H}"><div class="tx"><h2 id="rch" tabindex="-1">Your energy receipt</h2><p>It shows the answers you gave. Have a look before you share it.</p><p>Behind it, fishermen working near wind turbines. Photograph: Pexels.</p>
 <div class="do"><button type="button" class="btn" data-do="share">Share</button><button type="button" class="btn" data-do="save">Save picture</button><button type="button" class="btn ghost" data-do="copy">Copy a caption</button><button type="button" class="btn ghost" data-do="close">Close</button></div><p class="said" role="status"></p></div></div>`;
 document.body.append(box);
 const img = box.querySelector("img"), said = box.querySelector(".said"), at = k => box.querySelector(`[data-do=${k}]`);

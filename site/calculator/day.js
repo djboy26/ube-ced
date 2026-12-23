@@ -1,4 +1,4 @@
-// One day of a decent life, hung as a row of Danish paintings, one for each hour (art.js). Scrolling moves the clock.
+// One day of a decent life, with a photograph for each hour of the people whose work is behind it (art.js). Scrolling moves the clock.
 const UBE_DAY = root => {
   const {S} = UBE, L = UBE.M.lines.map(l => l.id), byNeed = (...n) => UBE.M.lines.filter(l => n.includes(l.need)).map(l => l.id);
   // every line of the model belongs to exactly one hour, so the hours add up to the day
@@ -37,15 +37,16 @@ const UBE_DAY = root => {
   let span = "day"; const within = (p, f) => { const was = S.per; S.per = p; try { return f(); } finally { S.per = was; } }, bill = UBE.receipt; S.per = "day"; UBE.receipt = () => within(span, bill);
   UBE.dayParts = () => tenths(UBE.compute());
 
-  // a painting with its label; a click opens it large
+  // a photograph with its caption; a click opens it large
+  const credit = a => a.by ? `Photograph: ${a.by}, Pexels.` : "Photograph: Pexels.";
   const hang = (k, cls, sizes, eager) => {
     const a = ART[k], img = el("img", {alt: a.alt, width: a.w, height: a.h, sizes, srcset: a.at.map(w => `art/${k}-${w}.jpg ${w}w`).join(", "), src: `art/${k}-${a.at[0]}.jpg`, loading: eager ? "eager" : "lazy", decoding: "async"}), b = el("button", {type: "button", className: "look-at"}, img);
-    b.setAttribute("aria-label", `See the painting large: ${a.title}, by ${a.by}`); b.style.backgroundColor = a.tone; b.onclick = () => large(k);
-    const f = el("figure", {className: "art " + cls}, b, el("figcaption", {}, a.by + ", ", el("cite", {textContent: a.title}), `, ${a.year}${cls === "band" ? ", detail" : ""}. ${a.at_ ?? SMK}`)); f.style.setProperty("--ar", a.w / a.h); return f;
+    b.setAttribute("aria-label", `See the photograph large: ${a.title}`); b.style.backgroundColor = a.tone; if (a.pos) img.style.objectPosition = a.pos; b.onclick = () => large(k);
+    const f = el("figure", {className: "art " + cls}, b, el("figcaption", {textContent: `${a.title}. ${credit(a)}`})); f.style.setProperty("--ar", a.w / a.h); return f;
   };
   const large = k => {
     const a = ART[k], d = el("dialog", {className: "large"}), from = document.activeElement, x = el("button", {type: "button", className: "btn", textContent: "Close"}); d.setAttribute("aria-label", a.title); x.onclick = () => d.close();
-    d.append(el("img", {alt: a.alt, width: a.w, height: a.h, src: `art/${k}-${a.at.at(-1)}.jpg`}), el("div", {}, el("h2", {textContent: a.title}), el("p", {textContent: `${a.by} (${a.life}), ${a.year}`}), el("p", {textContent: a.note}), el("p", {className: "fine"}, `${a.at_ ?? SMK}. Public domain. `, el("a", {href: a.src, target: "_blank", rel: "noopener", textContent: "Where the picture comes from"})), x));
+    d.append(el("img", {alt: a.alt, width: a.w, height: a.h, src: `art/${k}-${a.at.at(-1)}.jpg`}), el("div", {}, el("h2", {textContent: a.title}), el("p", {className: "fine"}, credit(a) + " Free to use, shown here in one colour. ", el("a", {href: a.src, target: "_blank", rel: "noopener", textContent: "See the original and its photographer"})), x));
     d.onclose = () => { d.remove(); from?.focus({preventScroll: true}); }; d.onclick = e => { if (e.target === d) d.close(); }; document.body.append(d); d.showModal(); x.focus({preventScroll: true});
   };
   const clock = el("div", {className: "clock fig"}), sum = el("span", {className: "fig"}), said = el("span", {className: "yours"}), bar = el("div", {className: "bar"}), strip = el("div", {className: "strip"}, clock, bar, el("p", {className: "hud"}, sum, el("span", {textContent: "kWh so far"}), said));
@@ -82,7 +83,7 @@ const UBE_DAY = root => {
     UI.say(within(span, () => `${UBE.ranges(r).all.replace("–", " to ")} kWh a ${span}`)); place();
   }
   const gridWrap = el("div", {className: "ctl"}); gridWrap.append(el("p", {textContent: "And if Danish electricity were made another way?"}), UI.q.grid(() => update()), el("p", {className: "fine", textContent: UI.GRID}));
-  left.append(spans, sums); right.append(needs); works.append(...how, gridWrap, el("p", {className: "fine", textContent: "The paintings were made between 1858 and 1914 and are in the public domain. Tap one to see it large."}));
+  left.append(spans, sums); right.append(needs); works.append(...how, gridWrap, el("p", {className: "fine", textContent: "The photographs come from Pexels. The people in them have no link to this project. Tap one to see it large and find its photographer."}));
 
   // ---------- the clock, moved by scrolling
   const T = [5.9, ...HOURS.map(h => h.t), 23.2]; let hour = T[0];

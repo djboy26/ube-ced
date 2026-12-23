@@ -1,4 +1,4 @@
-/* Sunrise colours and lettering, as on the home page; the pictures are paintings, hung on a plain wall. */
+/* Sunrise colours and lettering, as on the home page; the photographs are printed in the same maroon. */
 @font-face{font-family:"Young Serif";src:url(../fonts/young-serif.woff2) format("woff2");font-display:block}
 @font-face{font-family:"Instrument Sans";src:url(../fonts/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{color-scheme:dark;--g:40,17,20;--gold:#FFB648;--lg:#FFC875;--ink:rgb(40,17,20);--line:rgba(255,255,255,.18);--dim:rgba(255,255,255,.76);--top:clamp(54px,9.2svh,78px);--sans:"Instrument Sans",system-ui,sans-serif}
@@ -48,7 +48,7 @@ html:has(dialog[open]){overflow:hidden}
 .all .tick{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.all .tick input{width:22px;height:22px;accent-color:var(--gold)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* ---------- your day: one wall, one painting for each hour, never any words on a painting */
+/* ---------- your day: one photograph for each hour, never any words on it */
 .day{display:block;--pad:clamp(16px,4vw,64px);--strip:64px}
 .art{margin:0}.look-at{display:block;width:100%;padding:0;border:0;cursor:zoom-in}.look-at img{display:block;width:100%;height:auto}
 .art figcaption{margin-top:10px;font-size:14px;line-height:1.4;color:var(--dim)}.art cite{font-style:italic}
@@ -87,7 +87,7 @@ html:has(dialog[open]){overflow:hidden}
 .rows>div b{font-weight:500;font-variant-numeric:tabular-nums}.rows>div i{position:absolute;left:0;bottom:-1px;height:3px;background:var(--gold)}
 .rows>div.p i{background:repeating-linear-gradient(90deg,var(--gold) 0 6px,transparent 6px 10px)}
 .rows .t{font-weight:600}.rows em{font-style:normal;color:var(--dim);font-size:14px}
-/* one painting, large */
+/* one photograph, large */
 dialog.large{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:clamp(14px,2.4vw,36px);border:0;background:rgb(var(--g));color:#fff;overflow:auto}
 dialog.large[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:clamp(18px,3vw,48px);align-items:end}
 .large img{justify-self:center;align-self:center;max-width:100%;max-height:calc(100dvh - 2*clamp(14px,2.4vw,36px));width:auto;height:auto}
