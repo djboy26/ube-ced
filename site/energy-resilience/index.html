@@ -3,129 +3,213 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>How resilient is Denmark's energy? A map in five levels</title>
+<title>How resilient is Denmark's energy? An interactive map</title>
 <!-- launch head -->
-<meta name="description" content="A 3D map of Denmark's energy resilience: 15 of 98 municipalities make as much electricity as they use over a year, from renewable plants on land. None does in every hour. 53 of every 100 kWh of all energy come from abroad.">
+<meta name="description" content="About 53 of every 100 kWh Denmark used in 2025 came from other countries. A map that starts with the world and zooms in to Europe, the country, its regions and its 98 municipalities.">
 <link rel="canonical" href="https://universalbasicenergy.org/energy-resilience/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Universal Basic Energy">
-<meta property="og:title" content="How resilient is Denmark's energy? A map in five levels">
-<meta property="og:description" content="15 of 98 municipalities make as much electricity as they use over a year, from renewable plants on land. None does in every hour.">
+<meta property="og:title" content="How resilient is Denmark's energy? An interactive map">
+<meta property="og:description" content="About 53 of every 100 kWh Denmark used in 2025 came from other countries. See which ones, then zoom in to the regions and municipalities.">
 <meta property="og:url" content="https://universalbasicenergy.org/energy-resilience/">
 <meta property="og:image" content="https://universalbasicenergy.org/energy-resilience/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Satellite map of Denmark with each municipality raised in gold by how much of its own electricity it makes">
+<meta property="og:image:alt" content="World map: 47 % of the energy Denmark used in 2025 came from Denmark, 37 % from the rest of Europe, 9 % from the United States, 1 % from the Gulf and 6 % from others">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://universalbasicenergy.org/energy-resilience/og.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://universalbasicenergy.org/energy-resilience/#page", "url": "https://universalbasicenergy.org/energy-resilience/", "name": "How resilient is Denmark's energy? A map in five levels", "description": "A 3D map of Denmark's energy resilience on the Basic Energy Resilience Index (BERI), with electricity made and used in all 98 municipalities.", "inLanguage": "en", "isPartOf": {"@id": "https://universalbasicenergy.org/#website"}, "author": {"@type": "Person", "@id": "https://universalbasicenergy.org/#author", "name": "Sourabh Jogalekar"}, "datePublished": "2026-12-22", "dateModified": "2026-12-22"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://universalbasicenergy.org/energy-resilience/#page", "url": "https://universalbasicenergy.org/energy-resilience/", "name": "How resilient is Denmark's energy? An interactive map", "description": "An interactive map of Denmark's energy resilience on the Basic Energy Resilience Index (BERI): where the energy comes from, how much Denmark makes, and what is left in a power cut.", "inLanguage": "en", "isPartOf": {"@id": "https://universalbasicenergy.org/#website"}, "author": {"@type": "Person", "@id": "https://universalbasicenergy.org/#author", "name": "Sourabh Jogalekar"}, "datePublished": "2026-12-22", "dateModified": "2026-12-23"}]}</script>
 <!-- /launch head -->
-<meta name="theme-color" content="#5487a8">
-<link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#281114">
+<link rel="preload" href="../fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../site.css">
 <style>
-/* COLOUR gold #ffc81f for energy made at home, slate #6f8bab for energy from other countries, the real sea behind
-   PICTURE the satellite, with every municipality as a glass: the glass is what it uses, the gold is what it makes */
+/* LOOK    the home page's: Sunrise, words straight on the picture, no boxes
+   COLOUR  gold is made in Denmark; coral is from abroad; the map scale runs from plum through blue and green to gold, so brighter is more; white is what is chosen; the sea is blue
+   PICTURE one number and one sentence for each place, the details folded away */
+@font-face{font-family:"Young Serif";src:url(../fonts/young-serif.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(../fonts/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--ground:40,17,20;--ink:#fff;--ink2:rgba(255,255,255,.94);--soft:rgba(255,255,255,.72);--rule:rgba(255,255,255,.16);--gold:#FFB648;--gold-hi:#FFC875;--dark:rgb(40,17,20);--serif:"Young Serif",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif;--disp:normal;--halo:0 0 2px rgb(34,14,16),0 0 5px rgb(34,14,16),0 0 9px rgba(34,14,16,.95),0 0 16px rgba(34,14,16,.8)}
 [hidden]{display:none!important}
-body{background:linear-gradient(#5487a8,#8fb3cb 100svh,#a9c3dc)}
-.top,.top.solid{background:rgba(246,248,250,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(14,28,42,.08);padding-top:14px;padding-bottom:14px}
-#stage{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#5487a8}
+html{background:var(--dark)}
+body{background:none;color:var(--ink);font-size:17px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:rgb(var(--ground))}
+h1,h2{font-weight:400;letter-spacing:-.012em;line-height:1.12}
+
+/* the menu bar, as on the home page */
+.top,.top.solid{height:clamp(54px,9.2svh,78px);padding:0 4vw;font-size:clamp(14px,.98vw,20px);background:rgba(var(--ground),.82);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 0 rgba(255,255,255,.12)}
+.top .mark{font:600 clamp(17px,1.45vw,28px)/1 var(--sans);letter-spacing:.004em}
+.top .nav a{font:400 1em/1 var(--sans);padding:.55em 0;border-bottom:1px solid transparent;opacity:.9}
+.top .nav a:hover{opacity:1;border-bottom-color:transparent}
+.top .nav a[aria-current]{opacity:1;border-bottom-color:currentColor}
+.top .nav a.go{opacity:1;color:var(--gold-hi);border-bottom-color:rgba(255,182,72,.55)}
+.top .nav a.go:hover{border-bottom-color:var(--gold-hi)}
+@media (min-width:600px){.top nav[aria-label=Stops]{gap:clamp(13px,1.8vw,44px)}}
+@media (min-width:881px) and (max-width:1420px){.top nav[aria-label=Stops]{gap:1.35vw}.top .nav a{font-size:clamp(12.5px,1.06vw,15px)}.top .mark{font-size:clamp(15px,1.35vw,19px)}}
+@media (min-width:600px) and (max-width:880px){.top nav[aria-label=Stops]{gap:clamp(5px,1vw,9px)}.top .nav a{font-size:clamp(12px,1.75vw,13px)}}
+@media (max-width:599.98px){.top,.top.solid{height:auto;padding-top:0;padding-bottom:0}.top .mark{font-size:clamp(14px,4.4vw,18px)}.top .nav a.go{font-size:14px}.top.open{background:rgba(var(--ground),.97)}.top.open nav[aria-label=Stops] a:not(.go){font-size:16px;border-top-color:rgba(255,255,255,.16)!important}}
+
+#stage{--night:9,24,42;position:relative;background:#0b2138}
+#pin{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden}
 #map{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;outline-offset:-4px}
 #still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
-#stage.live #still{opacity:0;visibility:hidden;transition:opacity .7s,visibility 0s .7s}
-#labels{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#still:not([src]){visibility:hidden}
+#labels{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+/* level 5: the flat world map lies over the 3D map and fades in and out */
+#flat{position:absolute;inset:0;opacity:0;visibility:hidden;overflow:hidden;background:#0d2539;transition:opacity .45s .12s,visibility 0s .6s}#flat.on{opacity:1;visibility:visible;transition:opacity .45s .12s,visibility 0s}
+/* names leave first and come last, so two sets never stand together */
+#labels{transition:opacity .3s .6s}#stage.flat #labels{opacity:0;transition:opacity .12s}#names,#stage.flat.in #names,#view.in #names{transition:opacity .2s,visibility 0s .2s}#stage.flat #view:not(.in) #names{opacity:1;visibility:visible;transition:opacity .35s .25s,visibility 0s .25s}
+#flat svg{position:absolute;inset:0;width:100%;height:100%}
+#flat .fc path{fill-rule:evenodd;stroke:rgba(40,20,20,.55);stroke-width:.7;vector-effect:non-scaling-stroke;transition:fill .9s,opacity .9s}
+#flat .fo path{fill:none;fill-rule:evenodd;stroke:rgba(255,255,255,.5);stroke-width:1;vector-effect:non-scaling-stroke}
+#flat .fl path{fill:none;stroke:#FFB79F;stroke-width:1.1;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.85;stroke-dasharray:1 1;stroke-dashoffset:1}
+#flat.on .fl path{animation:draw 2.6s cubic-bezier(.45,0,.3,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#view.in .fp{opacity:0;transition:opacity .2s}#flat .fp{transition:opacity .35s .25s}#flat .fp path{fill:none;stroke:rgba(255,255,255,.8);stroke-width:1.1}
+#stage{--tx:calc(4vw + min(23rem,29vw))}
+#names{position:absolute;inset:0;z-index:2;overflow:hidden;opacity:0;visibility:hidden;pointer-events:none}
+.fn{position:absolute;left:0;top:0;text-align:center;white-space:nowrap;color:#fff;background:rgba(9,20,38,.74);border-radius:8px;padding:5px 10px 7px}
+.fn b{display:block;font:400 2rem/1 var(--serif);font-variant-numeric:lining-nums proportional-nums}
+.fn span{display:block;font:500 .9rem/1.15 var(--sans);margin-top:3px}
+.sm .fn{padding:3px 6px 4px;border-radius:6px}.sm .fn b{font-size:1.25rem}.sm .fn span{font-size:.78rem;margin-top:1px}
+.fn.home{background:var(--gold);color:var(--dark)}.fn.nil{background:rgba(9,20,38,.55)}.fn.nil b,.fn.nil span{color:rgba(255,255,255,.86)}
+@media (min-width:861px){#stage.flat #view::after{background:linear-gradient(90deg,rgba(var(--night),.94) 0,rgba(var(--night),.9) calc(var(--tx) - 36px),rgba(var(--night),0) calc(var(--tx) + 84px)),linear-gradient(0deg,rgba(var(--night),.92) 0,rgba(var(--night),.5) 100px,rgba(var(--night),0) 190px)}}
+#stage.flat #tools{visibility:hidden}#stage.flat #map{pointer-events:none}
+@media (prefers-reduced-motion:reduce){#flat,#flat.on,#labels,#stage.flat #labels,#names,#stage.flat #view:not(.in) #names{transition:none!important}#flat .fl path{stroke-dashoffset:0;animation:none!important}#flat .fc path{transition:none}}
+/* one figure for each place: a strip of 100, or the five colours with a mark */
+.gfx{margin-top:24px;max-width:22rem}
+.gfx .cap{font:400 14.5px/1.3 var(--sans);color:var(--soft);margin-bottom:9px}
+.strip{display:flex;gap:2px;height:16px}.strip i{display:block}.strip i:first-child{border-radius:8px 0 0 8px}.strip i:last-child{border-radius:0 8px 8px 0}
+.gfx .parts{border:0;padding:0;margin:10px 0 0;max-width:none;display:flex;flex-wrap:wrap;gap:4px 18px;font:400 15px/1.35 var(--sans);color:var(--ink2)}
+.parts span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:var(--k)}.tag.m span{background:rgba(9,20,38,.76);text-shadow:none;border-radius:6px;padding:4px 7px}.parts b{font-weight:650}
+.scale{display:flex;gap:2px;position:relative;margin-bottom:26px}
+.scale i{flex:1;height:16px;position:relative;background:var(--k)}.scale i:first-of-type{border-radius:8px 0 0 8px}.scale i:last-of-type{border-radius:0 8px 8px 0}
+.scale i::after{content:attr(data-t);position:absolute;top:23px;left:-2px;transform:translateX(-50%);white-space:nowrap;font:500 14px/1 var(--sans);color:var(--ink2)}.scale i:first-of-type::after{left:0;transform:none}
+.scale b{position:absolute;top:-5px;width:4px;height:26px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 0 2px rgb(9,24,42)}
+.more{margin-top:16px;font:400 15px/1.5 var(--sans);color:var(--ink2)}.more summary{cursor:pointer;width:fit-content;color:var(--soft);padding:5px 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.35);list-style:none}.more summary::-webkit-details-marker{display:none}.more summary::after{content:" +"}.more[open] summary::after{content:" \2212"}.more summary:hover{color:#fff}.more p{margin-top:4px}
+.cue{margin-top:26px;font:600 15px/1 var(--sans);color:#fff;display:flex;align-items:center;gap:10px}.cue::before{content:"";width:9px;height:9px;border:solid #fff;border-width:0 1.8px 1.8px 0;transform:translateY(-2px) rotate(45deg)}
+/* names lie straight on the map */
 .tag{position:absolute;left:0;top:0;opacity:0;transition:opacity .25s;will-change:transform}
 .tag.on{opacity:1}
-.tag span{display:block;white-space:nowrap;font:500 .84rem/1 var(--sans);color:var(--ink);background:rgba(250,251,252,.92);padding:6px 9px;border-radius:7px;margin-bottom:9px;box-shadow:0 2px 10px rgba(14,28,42,.18)}
-.tag b{font-weight:600;font-variant-numeric:tabular-nums}
-.tag span::after{content:"";position:absolute;left:50%;bottom:0;height:9px;width:1.5px;background:rgba(250,251,252,.92)}
-.tag.o span{background:none;box-shadow:none;font-size:1rem;margin:0;text-shadow:0 0 10px rgba(255,225,130,.9)}
-.tag.o.ab span{color:#fff;text-shadow:0 1px 8px rgba(14,28,42,.65)}
-.tag.o span::after{display:none}
-.tag.sel span{background:var(--ink);color:#fff}
-.tag.sel span::after{background:var(--ink)}
-#tip{position:fixed;z-index:9;left:0;top:0;pointer-events:none;background:rgba(250,251,252,.96);border-radius:10px;padding:10px 13px;font:400 .88rem/1.45 var(--sans);box-shadow:0 8px 28px rgba(14,28,42,.24);opacity:0;transition:opacity .12s;max-width:250px}
+.tag span{display:block;white-space:nowrap;font:600 .86rem/1 var(--sans);color:#fff;padding:5px 6px;margin-bottom:5px;text-shadow:var(--halo)}
+.tag b{font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+.tag.f span{font-size:.94rem}
+.tag.sel span{background:var(--gold);color:var(--dark);text-shadow:none;border-radius:99px;padding:7px 12px}
+.tag.sel b{color:inherit}
+.tag.e span{text-align:center;font-size:.95rem}.tag.e span,.tag.r span{background:rgba(9,20,38,.8);text-shadow:none;border-radius:7px;padding:6px 8px}.tag.e i{display:block;font:500 .82rem/1.2 var(--sans);margin-top:4px}
+.tag i[hidden]{display:none}.tag.w span{background:rgba(9,20,38,.72);text-shadow:none;border-radius:7px;padding:5px 8px;font-size:.94rem}.tag.home span{background:var(--gold);color:var(--dark)}.tag.c span{font-weight:500;font-size:.95rem;color:rgba(255,255,255,.8)}.tag.g b{font-size:1.02rem}.tag.g.mid b{color:var(--gold)}.tag.g.out span{color:#A9D6F0}
+#tip{position:fixed;z-index:9;left:0;top:0;pointer-events:none;background:rgba(var(--ground),.92);padding:11px 15px;font:400 .9rem/1.45 var(--sans);opacity:0;transition:opacity .12s;max-width:250px}
 #tip.on{opacity:1}
-#tip b{display:block;font-weight:600;font-size:1rem}
-#tip i{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+#tip b{display:block;font:400 1.12rem/1.3 var(--serif)}
+#tip i{font-style:normal;font-weight:650;font-variant-numeric:tabular-nums;color:var(--gold-hi)}
 
-#panel{position:absolute;z-index:3;left:clamp(18px,3vw,48px);top:max(82px,calc(50% - 290px));width:min(23.5rem,34vw);background:rgba(246,248,250,.93);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:20px;padding:26px 26px 22px;box-shadow:0 24px 70px rgba(14,28,42,.22)}
-#panel h1{font-size:clamp(1.5rem,1.9vw,2rem);line-height:1.08;letter-spacing:-.012em;font-weight:380}
-#say{margin-top:20px;padding-top:18px;border-top:1px solid var(--rule);min-height:13.4rem}
-#say h2{font:600 1rem/1.3 var(--sans);letter-spacing:0;color:var(--ink2)}
-#num{font-family:var(--serif);font-weight:340;font-variation-settings:var(--disp);font-size:clamp(2.9rem,4.3vw,4.3rem);line-height:1;letter-spacing:-.03em;margin-top:.5rem;font-variant-numeric:lining-nums}
-#txt{font-size:1.02rem;line-height:1.45;margin-top:.7rem;color:var(--ink2)}
-#txt small{display:block;font-size:.88rem;color:var(--soft);margin-top:.4rem}
-#picks{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;min-height:36px}
-#picks button,#find select{appearance:none;border:0;box-shadow:inset 0 0 0 1.25px rgba(14,28,42,.32);background:transparent;color:var(--ink);border-radius:99px;padding:9px 13px;font:500 .88rem/1.1 var(--sans);cursor:pointer}
-#picks button:hover,#find select:hover{box-shadow:inset 0 0 0 1.25px var(--ink)}
-#picks button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+/* the words: a brown layer from the left that fades into the map */
+#view::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(var(--night),.92) 0,rgba(var(--night),.88) 20%,rgba(var(--night),.42) 31%,rgba(var(--night),0) 41%),linear-gradient(0deg,rgba(var(--night),.92) 0,rgba(var(--night),.62) 90px,rgba(var(--night),0) 210px)}
+/* the words pass over the pinned map; between two of them there is room for the pieces to move */
+#stops{position:relative;z-index:3;width:min(23rem,29vw);margin:-100svh 0 0 4vw;padding:max(96px,calc(50svh - 312px)) 0 48svh}
+.stop+.stop{margin-top:112svh}
+.stop h1{font-size:clamp(1.75rem,2.5vw,2.9rem)}
+h1+.say{margin-top:26px}
+.say h2{font:600 16px/1.3 var(--sans);letter-spacing:0;color:#fff}
+#stage .num{font-family:var(--serif);font-size:clamp(2.9rem,4.4vw,4.8rem);line-height:1.12;letter-spacing:-.012em;margin-top:.12em;font-variant-numeric:lining-nums proportional-nums}
+#stage .txt{font-size:19px;line-height:1.42;margin-top:.4rem;color:#fff}
+#stage .note{font-size:15px;line-height:1.4;color:var(--soft);margin-top:.55rem}
+#stage .picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;min-height:36px}
+#stage .picks button,#find select{appearance:none;border:1.3px solid rgba(255,255,255,.75);background:transparent;color:#fff;border-radius:99px;padding:8px 14px;font:500 15px/1.15 var(--sans);cursor:pointer}
+#stage .picks button:hover,#find select:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+#stage .picks button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--dark);font-weight:600}
 #find{display:block;margin-top:10px}
-#find select{width:100%;padding-right:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230e1c2a' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 14px center}
-#key{display:flex;flex-wrap:wrap;gap:5px 16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font-size:.85rem;color:var(--ink2);line-height:1.35}
-#key span::before{content:"";display:inline-block;width:13px;height:11px;border-radius:2.5px;margin-right:7px;vertical-align:-1px;background:var(--k)}
-#key .no{flex-basis:100%;color:var(--soft)}#key .no::before{display:none}
-#key .ln::before{height:0;border-top:2.5px solid #fff;box-shadow:0 0 0 1px rgba(14,28,42,.4);border-radius:0;vertical-align:4px;background:none}
+#find select{width:100%;padding-right:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 15px center}
+#find option{color:#111;background:#fff}
 
-/* the five levels as stairs, each one harder than the one before */
-#steps{position:absolute;z-index:3;left:calc(clamp(18px,3vw,48px) + min(23.5rem,34vw) + 24px);right:clamp(18px,3vw,48px);bottom:20px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;align-items:end;max-width:64rem;margin-inline:auto}
-#steps button{appearance:none;border:0;text-align:left;cursor:pointer;color:var(--ink);background:rgba(246,248,250,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:10px 13px 12px;height:calc(68px + var(--i)*8px);font:500 .92rem/1.2 var(--sans);display:flex;flex-direction:column;gap:3px;transition:background .2s}
-#steps button:first-child{border-radius:12px 0 0 12px}#steps button:last-child{border-radius:12px 12px 12px 0}
-#steps b{font-family:var(--serif);font-weight:420;font-size:1.25rem;line-height:1}
-#steps button:hover{background:#fff}
-#steps button[aria-pressed=true]{background:#ffd23f}
-#tools{position:absolute;z-index:3;right:clamp(14px,2vw,30px);top:88px;display:grid;gap:6px}
-#tools button{width:42px;height:42px;border:0;border-radius:11px;background:rgba(246,248,250,.9);color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 3px 14px rgba(14,28,42,.16)}
-#tools button:hover{background:#fff}
-#tools svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* where you are: the places in the order they come, in two groups */
+#steps{position:absolute;z-index:3;left:calc(4vw + min(23rem,29vw) + 40px);right:4vw;bottom:34px;display:grid;grid-template-columns:auto auto;gap:28px;max-width:66rem;margin-inline:auto}
+#steps div{display:grid;grid-template-columns:repeat(var(--n),auto);gap:0 6px}#steps p{grid-column:1/-1;font:400 14px/1.2 var(--sans);color:rgba(255,255,255,.78);margin-bottom:8px;text-shadow:var(--halo)}
+#steps button{appearance:none;border:0;border-top:3px solid rgba(255,255,255,.3);background:none;text-align:left;cursor:pointer;white-space:nowrap;color:rgba(255,255,255,.86);padding:9px 6px 10px 0;min-height:44px;font:500 15px/1.2 var(--sans);text-shadow:var(--halo);transition:border-color .2s,color .2s}
+#steps button:hover{color:#fff;border-top-color:rgba(255,255,255,.7)}
+#steps button[aria-pressed=true]{color:#fff;font-weight:650;border-top-color:#fff}
+#tools{position:absolute;z-index:3;right:4vw;top:calc(clamp(54px,9.2svh,78px) + 20px);display:grid;gap:8px}
+#tools button{width:42px;height:42px;border:1.3px solid rgba(255,255,255,.75);border-radius:50%;background:rgba(var(--ground),.45);color:#fff;cursor:pointer;display:grid;place-items:center}
+#tools button:hover{border-color:#fff;background:rgba(var(--ground),.75)}
+#tools svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .nomap #tools,.nomap #labels,.nomap #find{display:none}
-#credit{position:absolute;z-index:2;right:10px;bottom:2px;font:400 .68rem/1.4 var(--sans);color:rgba(255,255,255,.92);text-shadow:0 0 4px rgba(14,40,60,.8)}
+#credit{position:absolute;z-index:3;right:4vw;bottom:5px;font:400 12.5px/1.3 var(--sans);color:rgba(255,255,255,.78)}
 #credit a{text-decoration:none}
-#stage :focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
+#stage :focus-visible,.sheet :focus-visible{outline:2px solid #fff;outline-offset:3px}
 
-.sheet:first-of-type{margin-top:28px}
-.sheet h2{font-size:clamp(1.7rem,2.9vw,2.6rem)}
-.lv td,.lv th{font-size:1rem}
-.lv tbody th{width:27%}
-.lv .big{font-weight:600;color:var(--ink)}
+/* reading part: the home page's sea at sunrise, words straight on it */
+.page .sheet{width:min(66rem,calc(100% - 12vw));margin:0 auto;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;box-shadow:none;padding:clamp(64px,12vh,130px) 0 0}
+.page .sheet:last-of-type{padding-bottom:clamp(50px,9vh,100px)}
+.sheet h2{font-size:clamp(1.9rem,3.7vw,3.6rem);text-align:center}
+.sheet .soon{text-align:center;text-wrap:pretty;max-width:40em;margin:1.2rem auto 2.6rem;color:var(--ink2);line-height:1.5}
+.sheet .fine{text-align:center;color:var(--soft);font-size:15px;margin-top:1.8rem}
+.sheet thead th{font:650 15px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--gold-hi);border-bottom:1px solid rgba(255,255,255,.4)}
+.sheet td[data-l]::before{letter-spacing:0!important;text-transform:none!important;color:var(--gold-hi)!important}
+.lv td,.lv th{font-size:17px}
+.lv tbody th{width:27%;font:400 1.15rem/1.35 var(--serif);font-variant-numeric:lining-nums}
+.lv .big{font-weight:650;color:var(--gold-hi)}
+.sheet h2+details{margin-top:2.2rem}
 .sheet details{border-top:1px solid var(--rule);padding:16px 0}
 .sheet details:last-of-type{border-bottom:1px solid var(--rule)}
-.sheet summary{cursor:pointer;font:600 1.08rem/1.3 var(--sans)}
-.sheet details p,.sheet details li{font-size:1rem;line-height:1.55;color:var(--ink2);max-width:46em}
+.sheet summary{cursor:pointer;font:600 17px/1.3 var(--sans)}
+.sheet summary::marker{font-size:.8em}
+.sheet details p,.sheet details li{font-size:16px;line-height:1.55;color:var(--ink2);max-width:46em}
 .sheet details p{margin-top:.8rem}
 .sheet details ul{padding-left:1.2rem;margin-top:.7rem}
 .sheet details li{margin:.45rem 0}
+.sheet a{text-underline-offset:3px;text-decoration-thickness:1px}
 .mt{max-height:28rem;overflow:auto;margin-top:1rem}
-.mt td,.mt th{padding:7px 14px 7px 0;font-size:.95rem}
+.mt td,.mt th{padding:7px 14px 7px 0;font-size:16px}
 .mt .n{text-align:right;font-variant-numeric:tabular-nums}
-.mt thead th{position:sticky;top:0;background:#f3f6f9;letter-spacing:0;text-transform:none;font-size:.88rem}
+.mt thead th{position:sticky;top:0;background:#3a2022}
+.foot.static{display:block;margin:0 auto 34px;padding:0 6vw;max-width:none;text-align:center;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;font:400 14px/1.7 var(--sans);color:var(--soft)}
 
-@media (min-width:1101px) and (max-height:760px){#panel{padding:18px 22px 16px}#say{margin-top:12px;padding-top:12px;min-height:12rem}#key{margin-top:10px;padding-top:10px}}
-@media (max-width:1100px){#steps button{font-size:.82rem;padding:9px 9px 10px}#panel{width:min(20rem,38vw);padding:20px}#steps{left:calc(clamp(18px,3vw,48px) + min(20rem,38vw) + 14px);right:14px}}
+@media (min-width:861px) and (max-height:760px){#stops{padding-top:80px}h1+.say{margin-top:14px}.gfx{margin-top:16px}.more{margin-top:10px}.cue{margin-top:16px}#stage .txt{font-size:17px}.stop h1{font-size:1.7rem}#stage .num{font-size:2.9rem}}
+@media (max-width:1100px){#stage{--tx:35vw}#steps button{font-size:13px}#steps{gap:14px;left:calc(4vw + 31vw + 18px)}#steps div{gap:0 5px}#stops{width:31vw}#stage .txt{font-size:17px}}
 @media (max-width:860px){
-  #stage{height:auto;min-height:0;overflow:visible;padding-top:var(--barh,56px);background:none}
-  #view{position:relative;height:min(58svh,130vw);min-height:330px;overflow:hidden;background:#5487a8}
-  #tools{top:12px;right:12px}
+  #stage{padding-top:var(--barh,56px);background:none}
+  #pin{top:var(--barh,56px);z-index:4;height:auto;min-height:0;overflow:visible;background:rgb(var(--ground));box-shadow:0 16px 18px rgb(var(--ground))}
+  #view{position:relative;height:min(46svh,120vw);min-height:250px;overflow:hidden}
+  #view::after{background:linear-gradient(0deg,rgba(var(--night),.9) 0,rgba(var(--night),0) 70px)}
+  #tools{top:12px;right:14px}
   #tools button{width:40px;height:40px}
-  #steps{position:relative;left:auto;right:auto;bottom:auto;gap:3px;margin:0 10px;transform:translateY(-22px)}
-  #steps button{align-items:center;text-align:center;padding:9px 4px;height:calc(46px + var(--i)*5px);background:rgba(246,248,250,.96)}
+  #steps{position:relative;left:auto;right:auto;bottom:auto;gap:14px;margin:0 6vw;padding-top:8px;max-width:none;grid-template-columns:5fr 3fr}#steps div{gap:0 5px;grid-template-columns:repeat(var(--n),1fr)}#steps p{font-size:12.5px;margin:0}
+  #steps button{min-height:0;height:40px;padding:0;border:0;display:grid;align-items:center}#steps button::before{content:"";height:5px;border-radius:3px;background:rgba(255,255,255,.28)}#steps button[aria-pressed=true]::before{background:#fff}
   #steps span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  #steps b{font-size:1.35rem}
-  #panel{position:relative;left:auto;top:auto;transform:none;width:auto;margin:-10px 10px 0;padding:20px 20px 18px}
-  #panel h1{font-size:1.55rem}
-  #say{min-height:0;margin-top:14px;padding-top:14px}
-  #num{font-size:3.1rem}
-  .tag span{font-size:.76rem;padding:5px 7px}
-  #credit{bottom:26px}
-  .lv tbody th{width:auto}
+  #stops{width:auto;margin:0 6vw;padding:30px 0 20svh}
+  .stop+.stop{margin-top:70svh}
+  .gfx{max-width:none}
+  .stop h1{font-size:clamp(1.65rem,7.4vw,2.3rem)}
+  h1+.say{min-height:0;margin-top:16px}
+  #stage .txt{font-size:18px}
+  #stage .num{font-size:3.1rem}
+  .tag span,.tag.e span{font-size:.8rem;padding:4px 5px}.tag.g b{font-size:.9rem}.tag.f span{font-size:.84rem}
+  #credit{bottom:4px;right:6vw;left:6vw;text-align:right}
+  .lv tbody th{width:auto}.lv tbody tr{border-color:var(--rule)!important}
   .mt table{display:table}.mt thead{display:table-header-group}.mt tbody{display:table-row-group}.mt tr{display:table-row}.mt th,.mt td{display:table-cell}
   .mt tbody tr{border:0}.mt td,.mt th{border-bottom:1px solid var(--rule);padding:8px 8px 8px 0}
   .mt .rg{display:none}
 }
-@media (max-width:860px){#panel{margin-bottom:14px}}
-@media (min-width:2000px) and (min-height:1000px){#panel,#steps,#tools{zoom:1.3}.tag span{font-size:1.05rem}}
+@media (min-width:600px) and (max-width:860px){#stage{padding-top:calc(clamp(54px,9.2svh,78px) - 1px)}#pin{top:calc(clamp(54px,9.2svh,78px) - 1px)}}
+@media (min-width:2000px) and (min-height:1000px){.fn b{font-size:3rem}.fn span{font-size:1.2rem}#stops,#tools{zoom:1.3}#steps{zoom:1.2;max-width:none}.tag span{font-size:1.1rem}}
 @media (min-width:861px){#view{position:absolute;inset:0}}
+
+@media (max-width:359px){#credit{font-size:10.5px;right:8px;left:8px}.tag span,.tag.e span,.tag.r span{font-size:.72rem;padding:3px 4px}.tag.g b{font-size:.78rem}}
+.lv .go{display:block;margin-top:6px;font:400 15px/1.4 var(--sans);color:var(--soft)}.lv .go a{color:inherit}.lv .go a:hover{color:#fff}
+.sheet h2.next{margin-top:clamp(3.4rem,6vw,5.4rem)}
+#stage .txt,#stage .note,.gfx .cap,.more p{text-wrap:pretty}
+@media (max-width:389px){#credit{font-size:10px;line-height:1.2;bottom:1px;right:8px;left:8px}#steps{grid-template-columns:5fr 3.2fr}#steps p{font-size:11px;white-space:nowrap}}
+
+/* the five levels: the colour of the map, the name, the number, one line */
+.lad{list-style:none;padding:0;margin:0;border-bottom:1px solid var(--rule)}
+.lad li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.95fr) minmax(0,1.5fr);gap:4px 28px;align-items:center;border-top:1px solid var(--rule);padding:20px 0 20px 26px;position:relative}
+.lad li::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:9px;border-radius:5px;background:var(--k)}.lad .none::before{background:none;border:1.5px dashed rgba(255,255,255,.6)}
+.lad h3{font:400 1.2rem/1.3 var(--serif);font-variant-numeric:lining-nums;margin:0;letter-spacing:0}.lad p{font-size:17px;line-height:1.45;margin:0;color:var(--ink2)}
+.lad .big{font:400 clamp(1.9rem,3vw,2.7rem)/1.1 var(--serif);font-variant-numeric:lining-nums;color:#fff;white-space:nowrap}
+.lad .go{display:block;margin-top:5px;font:400 15px/1.4 var(--sans);color:var(--soft)}.lad .go a{color:inherit}.lad .go a:hover{color:#fff}
+@media (max-width:860px){.lad li{grid-template-columns:1fr;gap:6px;padding:18px 0 18px 24px}.lad .big{font-size:2.1rem}}
+
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -145,67 +229,218 @@ body{background:linear-gradient(#5487a8,#8fb3cb 100svh,#a9c3dc)}
   </nav>
 </header>
 <main>
-<section id="stage" aria-label="Map of Denmark">
-  <div id="view">
-    <img id="still" src="still.jpg" alt="Satellite map of Denmark. Each municipality rises in gold by how much of its own electricity it makes. The tallest are in the west and on Lolland." width="1600" height="1000">
-    <canvas id="map" tabindex="0" role="img" aria-label="3D map of Denmark. Arrow keys turn it, plus and minus zoom. Every figure is also in the tables below."></canvas>
-    <div id="labels" aria-hidden="true"></div>
-    <div id="tools">
-      <button type="button" data-t="in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-      <button type="button" data-t="out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
-      <button type="button" data-t="home" aria-label="North up, whole country"><svg viewBox="0 0 24 24"><path d="M12 3l5 17-5-4-5 4z"/></svg></button>
+<section id="stage" aria-label="Map of the world, Denmark, its regions and its municipalities">
+  <div id="pin">
+    <div id="view">
+      <img id="still" alt="Map of Denmark. Every figure is also in the text and in the tables below." width="1600" height="1000">
+      <canvas id="map" tabindex="0" role="img" aria-label="3D map of Denmark. Arrow keys turn it, plus and minus zoom. Every figure is also in the tables below."></canvas>
+      <div id="flat" aria-hidden="true"></div>
+      <div id="labels" aria-hidden="true"></div>
+      <div id="tools">
+        <button type="button" data-t="in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button type="button" data-t="out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button type="button" data-t="home" aria-label="North up, whole country"><svg viewBox="0 0 24 24"><path d="M12 3l5 17-5-4-5 4z"/></svg></button>
+      </div>
+      <p id="credit">Pictures: <a href="#data">ESA, Copernicus</a>. Heights: <a href="#data">Mapzen</a>. Borders: <a href="#data">OpenStreetMap, Overture</a></p>
+      <template id="credit-near">Pictures: <a href="#data">ESA, Copernicus</a>. Heights: <a href="#data">Mapzen</a>. Borders: <a href="#data">OpenStreetMap, Overture, Natural Earth</a></template>
+      <template id="credit-world">Land and borders: <a href="#data">Natural Earth</a>. Sea depths: <a href="#data">Mapzen</a></template>
     </div>
-    <p id="credit">Pictures: <a href="#data">ESA, Copernicus</a>. Borders: <a href="#data">OpenStreetMap, Overture</a></p>
-  </div>
-  <div id="steps" role="group" aria-label="The five levels">
-    <button type="button" style="--i:0" aria-pressed="true"><b>1</b><span>Energy made at home</span></button>
-    <button type="button" style="--i:1" aria-pressed="false"><b>2</b><span>When the grid goes down</span></button>
-    <button type="button" style="--i:2" aria-pressed="false"><b>3</b><span>Every basic need</span></button>
-    <button type="button" style="--i:3" aria-pressed="false"><b>4</b><span>Getting power back</span></button>
-    <button type="button" style="--i:4" aria-pressed="false"><b>5</b><span>Leaning on others</span></button>
-  </div>
-  <div id="panel">
-    <h1>How resilient is Denmark’s energy?</h1>
-    <div id="say" aria-live="polite">
-      <h2 id="lvl">Level 1: energy made at home</h2>
-      <p id="num">15 of 98</p>
-      <p id="txt">municipalities make as much electricity as they use over a year, from renewable plants on land.</p>
+    <div id="steps" role="group" aria-label="Go to a part of the map">
+      <div style="--n:5"><p>Over a year</p><button type="button" data-i="0" aria-pressed="true"><span>World</span></button><button type="button" data-i="1" aria-pressed="false"><span>Europe</span></button><button type="button" data-i="2" aria-pressed="false"><span>Denmark</span></button><button type="button" data-i="3" aria-pressed="false"><span>Regions</span></button><button type="button" data-i="4" aria-pressed="false"><span>Municipalities</span></button></div>
+      <div style="--n:3"><p>When the power fails</p><button type="button" data-i="5" aria-pressed="false"><span>Power cut</span></button><button type="button" data-i="6" aria-pressed="false"><span>Basic needs</span></button><button type="button" data-i="7" aria-pressed="false"><span>Yearly outages</span></button></div>
     </div>
-    <div id="picks" role="group" aria-label="What the map shows"></div>
-    <label id="find" hidden><span class="sr">Find a municipality</span><select><option value="">Find a municipality</option></select></label>
-    <p id="key"></p>
+  </div>
+  <div id="stops">
+    <div class="stop" data-s="0">
+      <h1>How resilient is Denmark’s energy?</h1>
+      <div class="say" aria-live="polite">
+        <h2 class="lvl sr">The world</h2>
+        <p class="num">About 53 %</p>
+        <p class="txt"></p>
+        <p class="note" hidden></p>
+      </div>
+      <div class="picks" role="group" aria-label="What the map shows" hidden></div>
+      <div class="gfx"></div>
+      <details class="more"><summary>About this number</summary><p></p></details>
+      <p class="cue" aria-hidden="true">Scroll to zoom in</p>
+    </div>
+    <div class="stop" data-s="1">
+      <div class="say">
+        <h2 class="lvl sr">The rest of Europe</h2>
+        <p class="num">37 %</p>
+        <p class="txt">of Denmark’s energy came from the rest of Europe. Norway sent the most.</p>
+      </div>
+      <div class="gfx"></div>
+      <details class="more"><summary>About this number</summary><p>Others in Europe are mainly Belgium, France, Lithuania and Poland. They have no lines on the map. More than half of everything from abroad was oil. One line is 1 of every 100 kWh.</p></details>
+    </div>
+    <div class="stop" data-s="2">
+      <div class="say" aria-live="polite">
+        <h2 class="lvl sr">Denmark as a whole</h2>
+        <p class="num">73 %</p>
+        <p class="txt"></p>
+        <p class="note" hidden></p>
+      </div>
+      <div class="picks" role="group" aria-label="What the map shows" hidden></div>
+      <div class="gfx"></div>
+      <details class="more"><summary>About this number</summary><p></p></details>
+    </div>
+    <div class="stop" data-s="3">
+      <div class="say">
+        <h2 class="lvl sr">Electricity in the five regions</h2>
+        <p class="num">0 of 5</p>
+        <p class="txt">regions make as much electricity as they use, from wind and sun on land.</p>
+        <p class="note">Not counted: wind at sea and power plants.</p>
+      </div>
+      <div class="gfx"></div>
+      <details class="more"><summary>About this number</summary><p>Figures for 2024. With power plants and wind at sea counted, North Denmark, Central Denmark and Zealand make more than they use.</p></details>
+    </div>
+    <div class="stop" data-s="4">
+      <div class="say" aria-live="polite">
+        <h2 class="lvl sr">Electricity in the 98 municipalities</h2>
+        <p class="num">15 of 98</p>
+        <p class="txt"></p>
+        <p class="note" hidden></p>
+      </div>
+      <div class="picks" role="group" aria-label="What the map shows" hidden></div>
+      <label id="find" hidden><span class="sr">Find a municipality</span><select><option value="">Find a municipality</option></select></label>
+      <div class="gfx"></div>
+      <details class="more"><summary>About this number</summary><p></p></details>
+    </div>
+    <div class="stop" data-s="5">
+      <div class="say" aria-live="polite">
+        <h2 class="lvl sr">If the power is cut</h2>
+        <p class="num">Near 0</p>
+        <p class="txt"></p>
+        <p class="note" hidden></p>
+      </div>
+      <div class="picks" role="group" aria-label="What the map shows" hidden></div>
+      <div class="gfx"></div>
+      <details class="more"><summary>About this number</summary><p></p></details>
+    </div>
+    <div class="stop" data-s="6">
+      <div class="say">
+        <h2 class="lvl sr">If the power stays off for three days</h2>
+        <p class="num">Unknown</p>
+        <p class="txt">how many homes could cover every basic need for three days without power.</p>
+        <p class="note">Only single needs have been surveyed.</p>
+      </div>
+      <div class="gfx"></div>
+      <details class="more"><summary>About this number</summary><p>These are people’s own answers, and the three can’t be added up. Bottled water: survey from 2025, amount unknown. Food and battery radio: survey from 2026.</p></details>
+    </div>
+    <div class="stop" data-s="7">
+      <div class="say">
+        <h2 class="lvl sr">Outages over a whole year</h2>
+        <p class="num">27 minutes</p>
+        <p class="txt">without power in all of 2024, for the average customer.</p>
+        <p class="note">In the blackout of 2003, most homes in eastern Denmark had power back within about 6 and a half hours.</p>
+      </div>
+      <div class="gfx"></div>
+      <details class="more"><summary>About this number</summary><p>Power was there more than 99.99 % of the year. We found no public list of who gets power back first in a long cut.</p></details>
+    </div>
   </div>
 </section>
 <div id="tip" aria-hidden="true"></div>
 
 <section class="sheet">
-  <h2>Five levels, each harder than the last</h2>
-  <p class="soon">The Basic Energy Resilience Index (BERI) asks how well people keep their basic needs when energy fails. There is no overall score, because one strong level can’t make up for a weak one.</p>
-  <table class="lv">
-    <thead><tr><th scope="col">Level</th><th scope="col">Denmark today</th><th scope="col">How it is known</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">1. Energy made at home</th><td data-l="Denmark today"><span class="big">73 %</span> of all energy used in 2025, North Sea oil and gas counted. Renewables alone: 32 %.</td><td data-l="How it is known">Calculated from Eurostat’s energy balance</td></tr>
-      <tr><th scope="row">2. When the grid goes down</th><td data-l="Denmark today"><span class="big">Near 0</span> homes with power. 61 % of people say they can keep warm for some days.</td><td data-l="How it is known">Power is reasoned, warmth is a survey answer from 2026</td></tr>
-      <tr><th scope="row">3. Every basic need</th><td data-l="Denmark today"><span class="big">Unknown</span> for all needs together. Water put aside: 26 % of households. Food for three days: 62 % of people. Battery radio: 50 %.</td><td data-l="How it is known">Surveys from 2025 and 2026. No public count of all needs in the same homes</td></tr>
-      <tr><th scope="row">4. Getting power back</th><td data-l="Denmark today"><span class="big">27 minutes</span> without power per customer in 2024. After the blackout of 2003, most homes in eastern Denmark waited about 6 and a half hours.</td><td data-l="How it is known">Energinet’s report, and the final report on 2003. No public list of who is served first was found</td></tr>
-      <tr><th scope="row">5. Leaning on others</th><td data-l="Denmark today"><span class="big">53 of every 100 kWh</span> used in 2025 came from other countries. Imports minus exports: 26 %.</td><td data-l="How it is known">Calculated from Eurostat, EU customs and Energinet data</td></tr>
-    </tbody>
-  </table>
+  <h2>In short</h2>
+  <p class="soon">Denmark rarely loses power. But in a long cut, by our reasoning, almost no home would keep its electricity. Just over half of the energy Denmark uses comes from abroad.</p>
+  <h2 class="next">Five levels of resilience</h2>
+  <p class="soon">The Basic Energy Resilience Index (BERI) has five levels, each harder than the last. There is no total score, because a strong level can’t make up for a weak one.</p>
+  <ol class="lad">
+    <li style="--k:#A9D8BA"><h3><span>1.</span> Energy made at home</h3><p class="big">73 %</p><p>made in 2025, compared with what Denmark used. Part was sold, so only about 47 % came from home. Renewables alone: 32 %.<span class="go">See it on the map: <a href="#stage" data-go="2">Denmark</a>, <a href="#stage" data-go="3">Regions</a>, <a href="#stage" data-go="4">Municipalities</a></span></p></li>
+    <li style="--k:#7D4878"><h3><span>2.</span> When the grid goes down</h3><p class="big">Near 0</p><p>homes keep their electricity. Our reasoning, not a count.<span class="go">See it on the map: <a href="#stage" data-go="5">Power cut</a></span></p></li>
+    <li class="none"><h3><span>3.</span> Every basic need for three days</h3><p class="big">Unknown</p><p>We found no public count.<span class="go">See it on the map: <a href="#stage" data-go="6">Basic needs</a></span></p></li>
+    <li style="--k:#FFB648"><h3><span>4.</span> Getting power back</h3><p class="big">27 minutes</p><p>without power in 2024. We found no public list of who gets it back first.<span class="go">See it on the map: <a href="#stage" data-go="7">Yearly outages</a></span></p></li>
+    <li style="--k:#EA8468"><h3><span>5.</span> Leaning on others</h3><p class="big">About 53 %</p><p>of the energy used in 2025 came from other countries.<span class="go">See it on the map: <a href="#stage" data-go="0">World</a>, <a href="#stage" data-go="1">Europe</a></span></p></li>
+  </ol>
   <p class="fine">First version, December 2026. No one outside the project has checked these numbers yet.</p>
 </section>
 
 <section class="sheet" id="data">
-  <h2>Behind the map</h2>
-  <details><summary>How to read it</summary>
+  <h2>Notes and tables</h2>
+  <details><summary>Where Denmark’s energy came from, 2025</summary>
+    <div class="mt" tabindex="0" role="region" aria-label="Where Denmark’s energy came from"><table><thead><tr><th scope="col">From</th><th scope="col">Mostly</th><th scope="col" class="n">Of every 100 kWh</th></tr></thead><tbody>
+<tr><th scope="row">Denmark</th><td>wind, sun and heat from air, ground and water, oil, wood and gas</td><td class="n">46.7</td></tr>
+<tr><th scope="row">Norway</th><td>oil and electricity</td><td class="n">13.1</td></tr>
+<tr><th scope="row">United States</th><td>oil and wood</td><td class="n">8.9</td></tr>
+<tr><th scope="row">Sweden</th><td>electricity and oil</td><td class="n">8.6</td></tr>
+<tr><th scope="row">United Kingdom</th><td>oil and electricity</td><td class="n">3.4</td></tr>
+<tr><th scope="row">Germany</th><td>electricity, oil and wood</td><td class="n">3.0</td></tr>
+<tr><th scope="row">Netherlands</th><td>oil and electricity</td><td class="n">2.6</td></tr>
+<tr><th scope="row">Latvia</th><td>wood</td><td class="n">2.4</td></tr>
+<tr><th scope="row">Estonia</th><td>wood</td><td class="n">2.3</td></tr>
+<tr><th scope="row">Canada</th><td>oil and wood</td><td class="n">1.0</td></tr>
+<tr><th scope="row">Kuwait</th><td>oil</td><td class="n">0.6</td></tr>
+<tr><th scope="row">Belgium</th><td>oil</td><td class="n">0.5</td></tr>
+<tr><th scope="row">Colombia</th><td>coal</td><td class="n">0.4</td></tr>
+<tr><th scope="row">France</th><td>oil</td><td class="n">0.4</td></tr>
+<tr><th scope="row">United Arab Emirates</th><td>oil</td><td class="n">0.4</td></tr>
+<tr><th scope="row">Lithuania</th><td>wood</td><td class="n">0.4</td></tr>
+<tr><th scope="row">Brazil</th><td>wood</td><td class="n">0.4</td></tr>
+<tr><th scope="row">South Korea</th><td>oil</td><td class="n">0.3</td></tr>
+<tr><th scope="row">South Africa</th><td>coal</td><td class="n">0.3</td></tr>
+<tr><th scope="row">Georgia</th><td>oil</td><td class="n">0.3</td></tr>
+<tr><th scope="row">Poland</th><td>wood and oil</td><td class="n">0.3</td></tr>
+<tr><th scope="row">Türkiye</th><td>oil</td><td class="n">0.2</td></tr>
+<tr><th scope="row">Bahrain</th><td>oil</td><td class="n">0.1</td></tr>
+<tr><th scope="row">Spain</th><td>wood and oil</td><td class="n">0.1</td></tr>
+<tr><th scope="row">Finland</th><td>oil</td><td class="n">0.1</td></tr>
+<tr><th scope="row">Countries under 0.1 each</th><td></td><td class="n">0.2</td></tr>
+<tr><th scope="row">No country named</th><td>biofuels and waste</td><td class="n">2.9</td></tr>
+    </tbody></table></div>
+    <p>Every country that sent at least 0.1 of every 100 kWh has its own row. Rounded figures can add up to a little more or less than 100.</p>
+  </details>
+  <details><summary>Russia, China and the Gulf in three views, 2025</summary>
+    <div class="mt" tabindex="0" role="region" aria-label="Russia, China and the Gulf in three views"><table><thead><tr><th scope="col">From</th><th scope="col" class="n">All energy, of 100 kWh used</th><th scope="col" class="n">Jet fuel, of 100 tonnes imported</th><th scope="col" class="n">Solar panels, of 100 euros of imports</th></tr></thead><tbody>
+<tr><th scope="row">Denmark</th><td class="n">46.7</td><td class="n">not counted</td><td class="n">not counted</td></tr>
+<tr><th scope="row">Rest of Europe</th><td class="n">37.3</td><td class="n">34.6</td><td class="n">47.4</td></tr>
+<tr><th scope="row">United States</th><td class="n">8.9</td><td class="n">2.9</td><td class="n">under 0.1</td></tr>
+<tr><th scope="row">The Gulf</th><td class="n">1.1</td><td class="n">45.8</td><td class="n">under 0.1</td></tr>
+<tr><th scope="row">Russia</th><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><th scope="row">China</th><td class="n">under 0.1</td><td class="n">0</td><td class="n">52.0</td></tr>
+<tr><th scope="row">Rest of the world</th><td class="n">3.1</td><td class="n">16.8</td><td class="n">0.6</td></tr>
+<tr><th scope="row">No country named</th><td class="n">2.9</td><td class="n">0</td><td class="n">0</td></tr>
+    </tbody></table></div>
     <ul>
-      <li>The height of a municipality is the renewable electricity it makes, as a percentage of what it uses. A white line marks 100 %, and another every 100 % above it.</li>
-      <li>Only level 1 has figures for each municipality, and only for electricity. Levels 2 to 5 are one figure for the whole country, so the map shows the country as one piece.</li>
-      <li>“Over a year” counts renewable electricity made on land in 2024. “Hour by hour” counts only what is made in the same hour as it is used. Its source includes some plants the yearly table leaves out, so 19 municipalities stand taller there. Don’t subtract one from the other.</li>
-      <li>Offshore wind belongs to no municipality in the yearly count.</li>
-      <li>Home power at level 2 is reasoned: ordinary solar panels and wind turbines stop with the grid. How many homes can run alone is not published.</li>
-      <li>At level 5, Danish output and imports of each fuel are treated as one mix, and electricity is followed hour by hour across the borders. Other fair methods give 51 to 54. With gas that only passes through to Poland counted in, it is 58. If Denmark kept all its own energy first, about 36 would still be missing.</li>
-      <li>Not drawn at level 5: 6 of 100 from smaller suppliers and 3 with no published origin. Refined fuels count for the country that shipped them. Colours and the paths of the flows are drawn for the eye.</li>
+      <li>The Gulf means the eight countries around it: Bahrain, Iran, Iraq, Kuwait, Oman, Qatar, Saudi Arabia and the United Arab Emirates. In 2025 Denmark’s records name Kuwait, the Emirates and Bahrain.</li>
+      <li>All energy: a fuel counts for the country that last shipped it. If oil products from other EU countries are followed back to where their crude oil was pumped, the Gulf’s figure rises from 1.1 to about 1.5, and to 1.8 at most if South Korea’s fuel is followed back as well. Russian oil refined in a third country, or Russian gas mixed in on the way, can’t be told apart in these records.</li>
+      <li>Jet fuel: fossil jet fuel only. The energy statistics count 820,000 tonnes of imports, 375,000 of them from the Gulf. The customs data count 590,000 tonnes, 378,000 of them from the Gulf. The two agree on the Gulf and differ on fuel from other European countries, South Korea and North America. In 2024 China sent 11 of every 100 tonnes in the energy statistics and 14 in the customs data, and the Gulf 33 and 41.</li>
+      <li>Solar panels: value at the Danish border, finished panels only. China sent 54 of every 100 kilos. A panel that comes through another EU country counts for that country. Imported lithium-ion batteries: 27 of every 100 euros and 46 of every 100 kilos came from China.</li>
+      <li>Goods made in China took energy to make. That energy is not counted anywhere on this page.</li>
     </ul>
+  </details>
+  <details><summary>The five regions, 2024</summary>
+    <div class="mt" tabindex="0" role="region" aria-label="The five regions"><table><thead><tr><th scope="col">Region</th><th scope="col" class="n">Municipalities</th><th scope="col" class="n">Over a year, 2024</th></tr></thead><tbody>
+<tr><th scope="row">North Denmark</th><td class="n">11</td><td class="n">78 %</td></tr>
+<tr><th scope="row">Central Denmark</th><td class="n">19</td><td class="n">62 %</td></tr>
+<tr><th scope="row">Zealand</th><td class="n">17</td><td class="n">45 %</td></tr>
+<tr><th scope="row">Southern Denmark</th><td class="n">22</td><td class="n">31 %</td></tr>
+<tr><th scope="row">Capital Region</th><td class="n">29</td><td class="n">4.2 %</td></tr>
+    </tbody></table></div>
+    <p>Wind and sun on land only: the sum of each region’s municipalities, divided by electricity used.</p>
+    <p>All wind, sun and power plants, offshore wind included:</p>
+    <div class="mt" tabindex="0" role="region" aria-label="Electricity made and used by region"><table><thead><tr><th scope="col">Region</th><th scope="col" class="n">Made, billion kWh</th><th scope="col" class="n">Used, billion kWh</th><th scope="col" class="n">Made as % of used</th></tr></thead><tbody>
+<tr><th scope="row">Central Denmark</th><td class="n">11.3</td><td class="n">8.6</td><td class="n">131 %</td></tr>
+<tr><th scope="row">Zealand</th><td class="n">6.3</td><td class="n">4.9</td><td class="n">130 %</td></tr>
+<tr><th scope="row">North Denmark</th><td class="n">4.5</td><td class="n">4.2</td><td class="n">109 %</td></tr>
+<tr><th scope="row">Southern Denmark</th><td class="n">7.5</td><td class="n">8.8</td><td class="n">84 %</td></tr>
+<tr><th scope="row">Capital Region</th><td class="n">4.0</td><td class="n">8.1</td><td class="n">49 %</td></tr>
+    </tbody></table></div>
+    <div class="mt" tabindex="0" role="region" aria-label="Electricity between regions and countries"><table><thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col" class="n">Net, billion kWh</th><th scope="col">How it is known</th></tr></thead><tbody>
+<tr><th scope="row">Norway</th><td>Central Denmark</td><td class="n">6.4</td><td>measured</td></tr>
+<tr><th scope="row">Sweden</th><td>North Denmark</td><td class="n">2.5</td><td>measured</td></tr>
+<tr><th scope="row">Sweden</th><td>Capital Region</td><td class="n">6.7</td><td>measured</td></tr>
+<tr><th scope="row">Southern Denmark</th><td>Germany</td><td class="n">4.3</td><td>measured</td></tr>
+<tr><th scope="row">Southern Denmark</th><td>Netherlands</td><td class="n">0.6</td><td>measured</td></tr>
+<tr><th scope="row">Southern Denmark</th><td>Great Britain</td><td class="n">3.8</td><td>measured</td></tr>
+<tr><th scope="row">Zealand</th><td>Germany</td><td class="n">3.1</td><td>measured</td></tr>
+<tr><th scope="row">Southern Denmark</th><td>Zealand</td><td class="n">less than 0.1</td><td>measured</td></tr>
+<tr><th scope="row">North Denmark</th><td>Central Denmark</td><td class="n">2.2 to 3.0</td><td>worked out</td></tr>
+<tr><th scope="row">Central Denmark</th><td>Southern Denmark</td><td class="n">10.4 to 11.3</td><td>worked out</td></tr>
+<tr><th scope="row">Capital Region</th><td>Zealand</td><td class="n">1.8 to 2.2</td><td>worked out</td></tr>
+    </tbody></table></div>
+    <p>Used is what customers took from the grid. Losses are left out. Every plant counts where it stands, and an offshore wind farm where its cable lands. Flows across the border and between Southern Denmark and Zealand are measured. The others are worked out from what each region makes, uses and loses, and shown as a range. Flows both ways are subtracted.</p>
+    <p>A second calculation from other data, with the gaps in its wind data filled, gives about 114 % for North Denmark. The other four stay within 5 points. In 2025 North Denmark was close to 100 %.</p>
   </details>
   <details><summary>All 98 municipalities</summary>
     <div class="mt" tabindex="0" role="region" aria-label="All 98 municipalities"><table>
@@ -223,7 +458,7 @@ body{background:linear-gradient(#5487a8,#8fb3cb 100svh,#a9c3dc)}
 <tr><th scope="row">Ærø</th><td class="rg">Southern Denmark</td><td class="n">134 %</td><td class="n">71 %</td></tr>
 <tr><th scope="row">Morsø</th><td class="rg">North Denmark</td><td class="n">130 %</td><td class="n">72 %</td></tr>
 <tr><th scope="row">Brønderslev</th><td class="rg">North Denmark</td><td class="n">124 %</td><td class="n">72 %</td></tr>
-<tr><th scope="row">Skive</th><td class="rg">Central Denmark</td><td class="n">116 %</td><td class="n">74 %</td></tr>
+<tr><th scope="row">Skive</th><td class="rg">Central Denmark</td><td class="n">116 %</td><td class="n">75 %</td></tr>
 <tr><th scope="row">Holstebro</th><td class="rg">Central Denmark</td><td class="n">116 %</td><td class="n">76 %</td></tr>
 <tr><th scope="row">Faxe</th><td class="rg">Zealand</td><td class="n">101 %</td><td class="n">59 %</td></tr>
 <tr><th scope="row">Aabenraa</th><td class="rg">Southern Denmark</td><td class="n">95 %</td><td class="n">56 %</td></tr>
@@ -238,34 +473,34 @@ body{background:linear-gradient(#5487a8,#8fb3cb 100svh,#a9c3dc)}
 <tr><th scope="row">Guldborgsund</th><td class="rg">Zealand</td><td class="n">55 %</td><td class="n">67 %</td></tr>
 <tr><th scope="row">Billund</th><td class="rg">Southern Denmark</td><td class="n">52 %</td><td class="n">48 %</td></tr>
 <tr><th scope="row">Norddjurs</th><td class="rg">Central Denmark</td><td class="n">47 %</td><td class="n">43 %</td></tr>
-<tr><th scope="row">Vordingborg</th><td class="rg">Zealand</td><td class="n">46 %</td><td class="n">40 %</td></tr>
+<tr><th scope="row">Vordingborg</th><td class="rg">Zealand</td><td class="n">45 %</td><td class="n">40 %</td></tr>
 <tr><th scope="row">Næstved</th><td class="rg">Zealand</td><td class="n">43 %</td><td class="n">33 %</td></tr>
 <tr><th scope="row">Holbæk</th><td class="rg">Zealand</td><td class="n">42 %</td><td class="n">41 %</td></tr>
-<tr><th scope="row">Assens</th><td class="rg">Southern Denmark</td><td class="n">42 %</td><td class="n">42 %</td></tr>
+<tr><th scope="row">Assens</th><td class="rg">Southern Denmark</td><td class="n">42 %</td><td class="n">43 %</td></tr>
 <tr><th scope="row">Læsø</th><td class="rg">North Denmark</td><td class="n">42 %</td><td class="n">31 %</td></tr>
 <tr><th scope="row">Ikast-Brande</th><td class="rg">Central Denmark</td><td class="n">41 %</td><td class="n">38 %</td></tr>
-<tr><th scope="row">Odder</th><td class="rg">Central Denmark</td><td class="n">38 %</td><td class="n">44 %</td></tr>
-<tr><th scope="row">Kerteminde</th><td class="rg">Southern Denmark</td><td class="n">38 %</td><td class="n">36 %</td></tr>
+<tr><th scope="row">Odder</th><td class="rg">Central Denmark</td><td class="n">38 %</td><td class="n">45 %</td></tr>
+<tr><th scope="row">Kerteminde</th><td class="rg">Southern Denmark</td><td class="n">38 %</td><td class="n">37 %</td></tr>
 <tr><th scope="row">Favrskov</th><td class="rg">Central Denmark</td><td class="n">38 %</td><td class="n">36 %</td></tr>
 <tr><th scope="row">Vejle</th><td class="rg">Southern Denmark</td><td class="n">36 %</td><td class="n">36 %</td></tr>
 <tr><th scope="row">Viborg</th><td class="rg">Central Denmark</td><td class="n">36 %</td><td class="n">35 %</td></tr>
 <tr><th scope="row">Svendborg</th><td class="rg">Southern Denmark</td><td class="n">35 %</td><td class="n">32 %</td></tr>
 <tr><th scope="row">Frederikshavn</th><td class="rg">North Denmark</td><td class="n">31 %</td><td class="n">32 %</td></tr>
-<tr><th scope="row">Vejen</th><td class="rg">Southern Denmark</td><td class="n">30 %</td><td class="n">28 %</td></tr>
+<tr><th scope="row">Vejen</th><td class="rg">Southern Denmark</td><td class="n">29 %</td><td class="n">28 %</td></tr>
 <tr><th scope="row">Kalundborg</th><td class="rg">Zealand</td><td class="n">29 %</td><td class="n">31 %</td></tr>
 <tr><th scope="row">Nyborg</th><td class="rg">Southern Denmark</td><td class="n">28 %</td><td class="n">17 %</td></tr>
 <tr><th scope="row">Nordfyns</th><td class="rg">Southern Denmark</td><td class="n">26 %</td><td class="n">25 %</td></tr>
 <tr><th scope="row">Fanø</th><td class="rg">Southern Denmark</td><td class="n">25 %</td><td class="n">23 %</td></tr>
 <tr><th scope="row">Esbjerg</th><td class="rg">Southern Denmark</td><td class="n">25 %</td><td class="n">67 %</td></tr>
-<tr><th scope="row">Sønderborg</th><td class="rg">Southern Denmark</td><td class="n">24 %</td><td class="n">22 %</td></tr>
+<tr><th scope="row">Sønderborg</th><td class="rg">Southern Denmark</td><td class="n">25 %</td><td class="n">22 %</td></tr>
 <tr><th scope="row">Slagelse</th><td class="rg">Zealand</td><td class="n">23 %</td><td class="n">38 %</td></tr>
 <tr><th scope="row">Aalborg</th><td class="rg">North Denmark</td><td class="n">23 %</td><td class="n">23 %</td></tr>
-<tr><th scope="row">Haderslev</th><td class="rg">Southern Denmark</td><td class="n">22 %</td><td class="n">19 %</td></tr>
+<tr><th scope="row">Haderslev</th><td class="rg">Southern Denmark</td><td class="n">23 %</td><td class="n">19 %</td></tr>
 <tr><th scope="row">Middelfart</th><td class="rg">Southern Denmark</td><td class="n">20 %</td><td class="n">20 %</td></tr>
 <tr><th scope="row">Stevns</th><td class="rg">Zealand</td><td class="n">20 %</td><td class="n">19 %</td></tr>
 <tr><th scope="row">Syddjurs</th><td class="rg">Central Denmark</td><td class="n">17 %</td><td class="n">16 %</td></tr>
-<tr><th scope="row">Silkeborg</th><td class="rg">Central Denmark</td><td class="n">16 %</td><td class="n">14 %</td></tr>
-<tr><th scope="row">Sorø</th><td class="rg">Zealand</td><td class="n">14 %</td><td class="n">13 %</td></tr>
+<tr><th scope="row">Silkeborg</th><td class="rg">Central Denmark</td><td class="n">16 %</td><td class="n">13 %</td></tr>
+<tr><th scope="row">Sorø</th><td class="rg">Zealand</td><td class="n">15 %</td><td class="n">13 %</td></tr>
 <tr><th scope="row">Skanderborg</th><td class="rg">Central Denmark</td><td class="n">14 %</td><td class="n">13 %</td></tr>
 <tr><th scope="row">Hedensted</th><td class="rg">Central Denmark</td><td class="n">14 %</td><td class="n">12 %</td></tr>
 <tr><th scope="row">Faaborg-Midtfyn</th><td class="rg">Southern Denmark</td><td class="n">14 %</td><td class="n">12 %</td></tr>
@@ -289,46 +524,47 @@ body{background:linear-gradient(#5487a8,#8fb3cb 100svh,#a9c3dc)}
 <tr><th scope="row">Herlev</th><td class="rg">Capital Region</td><td class="n">3.9 %</td><td class="n">1.4 %</td></tr>
 <tr><th scope="row">Odense</th><td class="rg">Southern Denmark</td><td class="n">3.8 %</td><td class="n">18 %</td></tr>
 <tr><th scope="row">Aarhus</th><td class="rg">Central Denmark</td><td class="n">3.5 %</td><td class="n">10 %</td></tr>
-<tr><th scope="row">Helsingør</th><td class="rg">Capital Region</td><td class="n">3.3 %</td><td class="n">17 %</td></tr>
-<tr><th scope="row">Hvidovre</th><td class="rg">Capital Region</td><td class="n">3.3 %</td><td class="n">13 %</td></tr>
 <tr><th scope="row">Ishøj</th><td class="rg">Capital Region</td><td class="n">3.3 %</td><td class="n">2.6 %</td></tr>
-<tr><th scope="row">Dragør</th><td class="rg">Capital Region</td><td class="n">3.2 %</td><td class="n">1.8 %</td></tr>
+<tr><th scope="row">Hvidovre</th><td class="rg">Capital Region</td><td class="n">3.3 %</td><td class="n">13 %</td></tr>
+<tr><th scope="row">Helsingør</th><td class="rg">Capital Region</td><td class="n">3.3 %</td><td class="n">17 %</td></tr>
 <tr><th scope="row">Furesø</th><td class="rg">Capital Region</td><td class="n">3.2 %</td><td class="n">1.8 %</td></tr>
-<tr><th scope="row">Rudersdal</th><td class="rg">Capital Region</td><td class="n">3.1 %</td><td class="n">1.3 %</td></tr>
+<tr><th scope="row">Dragør</th><td class="rg">Capital Region</td><td class="n">3.2 %</td><td class="n">1.8 %</td></tr>
 <tr><th scope="row">Vallensbæk</th><td class="rg">Capital Region</td><td class="n">3.1 %</td><td class="n">1.8 %</td></tr>
+<tr><th scope="row">Rudersdal</th><td class="rg">Capital Region</td><td class="n">3.1 %</td><td class="n">1.3 %</td></tr>
 <tr><th scope="row">Brøndby</th><td class="rg">Capital Region</td><td class="n">2.8 %</td><td class="n">1.1 %</td></tr>
 <tr><th scope="row">Rødovre</th><td class="rg">Capital Region</td><td class="n">2.8 %</td><td class="n">1.3 %</td></tr>
 <tr><th scope="row">Tårnby</th><td class="rg">Capital Region</td><td class="n">2.6 %</td><td class="n">1.0 %</td></tr>
 <tr><th scope="row">Ballerup</th><td class="rg">Capital Region</td><td class="n">2.4 %</td><td class="n">1.0 %</td></tr>
 <tr><th scope="row">Hørsholm</th><td class="rg">Capital Region</td><td class="n">2.2 %</td><td class="n">3.7 %</td></tr>
-<tr><th scope="row">Glostrup</th><td class="rg">Capital Region</td><td class="n">2.0 %</td><td class="n">0.0 %</td></tr>
+<tr><th scope="row">Glostrup</th><td class="rg">Capital Region</td><td class="n">2.0 %</td><td class="n">under 0.1 %</td></tr>
 <tr><th scope="row">Albertslund</th><td class="rg">Capital Region</td><td class="n">1.8 %</td><td class="n">0.8 %</td></tr>
-<tr><th scope="row">Fredericia</th><td class="rg">Southern Denmark</td><td class="n">1.8 %</td><td class="n">0.3 %</td></tr>
-<tr><th scope="row">Gladsaxe</th><td class="rg">Capital Region</td><td class="n">1.8 %</td><td class="n">0.5 %</td></tr>
 <tr><th scope="row">Copenhagen</th><td class="rg">Capital Region</td><td class="n">1.8 %</td><td class="n">3.4 %</td></tr>
+<tr><th scope="row">Gladsaxe</th><td class="rg">Capital Region</td><td class="n">1.8 %</td><td class="n">0.5 %</td></tr>
+<tr><th scope="row">Fredericia</th><td class="rg">Southern Denmark</td><td class="n">1.8 %</td><td class="n">0.3 %</td></tr>
 <tr><th scope="row">Gentofte</th><td class="rg">Capital Region</td><td class="n">1.7 %</td><td class="n">0.5 %</td></tr>
 <tr><th scope="row">Lyngby-Taarbæk</th><td class="rg">Capital Region</td><td class="n">1.5 %</td><td class="n">0.7 %</td></tr>
 <tr><th scope="row">Frederiksberg</th><td class="rg">Capital Region</td><td class="n">0.8 %</td><td class="n">0.3 %</td></tr>
       </tbody></table></div>
   </details>
-  <details><summary>The five regions</summary>
-    <div class="mt"><table><thead><tr><th scope="col">Region</th><th scope="col" class="n">Municipalities</th><th scope="col" class="n">Over a year, 2024</th></tr></thead><tbody>
-<tr><th scope="row">North Denmark</th><td class="n">11</td><td class="n">78 %</td></tr>
-<tr><th scope="row">Central Denmark</th><td class="n">19</td><td class="n">62 %</td></tr>
-<tr><th scope="row">Zealand</th><td class="n">17</td><td class="n">45 %</td></tr>
-<tr><th scope="row">Southern Denmark</th><td class="n">22</td><td class="n">31 %</td></tr>
-<tr><th scope="row">Capital Region</th><td class="n">29</td><td class="n">4.2 %</td></tr>
-    </tbody></table></div>
-    <p>Each region is the sum of its municipalities: renewable electricity made on land, divided by electricity used. Offshore wind is left out. With it, some regions would stand higher.</p>
+  <details><summary>How it was worked out</summary>
+    <ul>
+      <li><b>Colours.</b> Gold is energy made in Denmark, coral is energy from other countries. Inside Denmark, plum means a figure under 10 %, blue from 10, green from 25, mint from 50, and gold 100 % or more.</li>
+      <li><b>Energy from abroad, 2025.</b> Danish output and imports of each fuel are treated as one mix, and electricity is followed hour by hour across the borders. Other fair methods give 51 to 54 %. With gas that only passes through to Poland counted in, it is 58 %. If Denmark kept all its own energy first, about 35.5 % would still be missing.</li>
+      <li><b>Lines.</b> One line is 1 of every 100 kWh, rounded country by country. It starts in the middle of a country, whatever port was used. The world map draws lines only from outside Europe. Türkiye and Georgia count with the rest of the world. 0 % means less than half of one in 100.</li>
+      <li><b>Denmark as a whole, 2025.</b> Energy made divided by energy used. Losses in the grid count as used.</li>
+      <li><b>Municipalities, 2024.</b> “Over a year” leaves out offshore wind, and plants that burn wood, straw, biogas or waste. The ministry rounds each municipality’s electricity to the nearest 100,000 kWh, so the last digit of a percentage can be off by one. “Hour by hour” counts only what is made in the same hour as it is used. It includes some plants the yearly figure leaves out, so 19 municipalities have a higher figure there.</li>
+      <li><b>Pieces.</b> The gaps between them are drawn so that each can be seen. They measure nothing. Frederiksberg stays inside Copenhagen.</li>
+    </ul>
   </details>
   <details><summary>Sources</summary>
     <ul>
       <li>Electricity made: <a target="_blank" rel="noopener" href="https://www.ft.dk/samling/20241/almdel/kef/spm/505/svar/2170668/3081615.pdf">the energy ministry’s answer to parliament</a>. Electricity used and the hourly match: <a target="_blank" rel="noopener" href="https://www.energidataservice.dk/">Energinet’s open data</a>.</li>
-      <li>All energy and imports: Eurostat tables nrg_bal_c and nrg_ind_id, trade by partner country, and EU customs data for wood.</li>
-      <li>Warmth, food and radio: <a target="_blank" rel="noopener" href="https://tryghed.dk/-/media/tryghed-dk-2026/filer/tryghedsmaaling-2026/tryghedsmaaling-2026-danmark-ruster-sig.pdf">Tryghedsmåling 2026</a>, answers “fully” or “partly agree”. Water: <a target="_blank" rel="noopener" href="https://www.securityworldmarket.com/dk/Nyheder/Erhvervsnyheder/kun-40-procent-har-et-nodlager">Norstat 2025</a>, 40 % with an emergency stock times 65 % of those with water.</li>
+      <li>Electricity by region: Energinet’s settlement data for the sea cables and borders, and the Danish Energy Agency’s <a target="_blank" rel="noopener" href="https://ens.dk/analyser-og-statistik/data-oversigt-over-energisektoren">lists of power plants and wind turbines</a>, 2024.</li>
+      <li>All energy and imports: Eurostat tables nrg_bal_c and nrg_ind_id, trade by partner country, and EU customs data for wood and charcoal. Jet fuel imports: Eurostat table nrg_ti_oil, compared with customs code 27101921. Solar panels and batteries: Eurostat’s customs data (Comext, DS-045409), codes 85414300 and 850760.</li>
+      <li>Warmth, food and radio: <a target="_blank" rel="noopener" href="https://tryghed.dk/-/media/tryghed-dk-2026/filer/tryghedsmaaling-2026/tryghedsmaaling-2026-danmark-ruster-sig.pdf">Tryghedsmåling 2026</a>, answers “fully” or “partly agree”. Water: <a target="_blank" rel="noopener" href="https://www.securityworldmarket.com/dk/Nyheder/Erhvervsnyheder/kun-40-procent-har-et-nodlager">Norstat 2025</a>, 40 % with an emergency stock times 65 % of those with water.</li>
       <li>Home solar in a power cut: <a target="_blank" rel="noopener" href="https://www.sma.de/en/home/solar-system-power-outage">SMA, a maker of solar inverters</a>.</li>
       <li>Power cuts: <a target="_blank" rel="noopener" href="https://energinet.dk/media/slxh4ipm/hovedrapport-redegorelse-for-elforsyningssikkerhed-2025.pdf">Energinet’s security of supply report 2025</a> and <a target="_blank" rel="noopener" href="https://ens.dk/media/483/download">the final report on the 2003 blackout</a>.</li>
-      <li>Satellite pictures: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021), <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, colours adjusted, the sea drawn. Borders: © <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a target="_blank" rel="noopener" href="https://overturemaps.org/">Overture Maps Foundation</a>, simplified. Coasts farther out: Natural Earth.</li>
+      <li>Satellite pictures: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021), <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, colours changed to look like sunrise. Heights and sea depths: Terrain Tiles by Mapzen on AWS, produced using Copernicus data and information funded by the European Union (EU-DEM layers), ETOPO1 from the U.S. National Oceanic and Atmospheric Administration, © Kartverket, © Environment Agency copyright and/or database right 2015, and data courtesy of the U.S. Geological Survey. Borders: © <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a target="_blank" rel="noopener" href="https://overturemaps.org/">Overture Maps Foundation</a>, simplified. Coasts farther out, borders of the supplier countries and everything on the flat world map except the sea depths: Natural Earth.</li>
       <li>What made this start: <a target="_blank" rel="noopener" href="https://www.dtu.dk/english/newsarchive/2026/12/dtu-til-beredskabsministeren">an opinion article by two leaders of the Technical University of Denmark</a> on local energy when the grid is down.</li>
     </ul>
   </details>
