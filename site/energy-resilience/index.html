@@ -30,7 +30,7 @@
    PICTURE one number and one sentence for each place, the details folded away */
 @font-face{font-family:"Young Serif";src:url(../fonts/young-serif.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url(../fonts/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{--ground:40,17,20;--ink:#fff;--ink2:rgba(255,255,255,.94);--soft:rgba(255,255,255,.72);--rule:rgba(255,255,255,.16);--gold:#FFB648;--gold-hi:#FFC875;--dark:rgb(40,17,20);--serif:"Young Serif",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif;--disp:normal;--halo:0 0 2px rgb(34,14,16),0 0 5px rgb(34,14,16),0 0 9px rgba(34,14,16,.95),0 0 16px rgba(34,14,16,.8)}
+:root{--rest:rgba(255,255,255,.26);--ground:40,17,20;--ink:#fff;--ink2:rgba(255,255,255,.94);--soft:rgba(255,255,255,.72);--rule:rgba(255,255,255,.16);--gold:#FFB648;--gold-hi:#FFC875;--dark:rgb(40,17,20);--serif:"Young Serif",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif;--disp:normal;--halo:0 0 2px rgb(34,14,16),0 0 5px rgb(34,14,16),0 0 9px rgba(34,14,16,.95),0 0 16px rgba(34,14,16,.8)}
 [hidden]{display:none!important}
 html{background:var(--dark)}
 body{background:none;color:var(--ink);font-size:17px}
@@ -50,14 +50,14 @@ h1,h2{font-weight:400;letter-spacing:-.012em;line-height:1.12}
 @media (min-width:600px) and (max-width:880px){.top nav[aria-label=Stops]{gap:clamp(5px,1vw,9px)}.top .nav a{font-size:clamp(12px,1.75vw,13px)}}
 @media (max-width:599.98px){.top,.top.solid{height:auto;padding-top:0;padding-bottom:0}.top .mark{font-size:clamp(14px,4.4vw,18px)}.top .nav a.go{font-size:14px}.top.open{background:rgba(var(--ground),.97)}.top.open nav[aria-label=Stops] a:not(.go){font-size:16px;border-top-color:rgba(255,255,255,.16)!important}}
 
-#stage{--night:9,24,42;position:relative;background:#0b2138}
+#stage{--night:40,17,20;position:relative;background:rgb(var(--ground))}
 #pin{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden}
 #map{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;outline-offset:-4px}
-#still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+#still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 50%}
 #still:not([src]){visibility:hidden}
 #labels{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
 /* level 5: the flat world map lies over the 3D map and fades in and out */
-#flat{position:absolute;inset:0;opacity:0;visibility:hidden;overflow:hidden;background:#0d2539;transition:opacity .45s .12s,visibility 0s .6s}#flat.on{opacity:1;visibility:visible;transition:opacity .45s .12s,visibility 0s}
+#flat{position:absolute;inset:0;opacity:0;visibility:hidden;overflow:hidden;background:var(--m-sea);transition:opacity .45s .12s,visibility 0s .6s}#flat.on{opacity:1;visibility:visible;transition:opacity .45s .12s,visibility 0s}
 /* names leave first and come last, so two sets never stand together */
 #labels{transition:opacity .3s .6s}#stage.flat #labels{opacity:0;transition:opacity .12s}#names,#stage.flat.in #names,#view.in #names{transition:opacity .2s,visibility 0s .2s}#stage.flat #view:not(.in) #names{opacity:1;visibility:visible;transition:opacity .35s .25s,visibility 0s .25s}
 #flat svg{position:absolute;inset:0;width:100%;height:100%}
@@ -67,14 +67,13 @@ h1,h2{font-weight:400;letter-spacing:-.012em;line-height:1.12}
 #flat.on .fl path{animation:draw 2.6s cubic-bezier(.45,0,.3,1) forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 #view.in .fp{opacity:0;transition:opacity .2s}#flat .fp{transition:opacity .35s .25s}#flat .fp path{fill:none;stroke:rgba(255,255,255,.8);stroke-width:1.1}
-#stage{--tx:calc(4vw + min(23rem,29vw))}
+#stage{--col:min(clamp(23rem,24vw,30rem),29vw);--fl:calc(4vw + var(--col) + 34px)}
 #names{position:absolute;inset:0;z-index:2;overflow:hidden;opacity:0;visibility:hidden;pointer-events:none}
-.fn{position:absolute;left:0;top:0;text-align:center;white-space:nowrap;color:#fff;background:rgba(9,20,38,.74);border-radius:8px;padding:5px 10px 7px}
+.fn{position:absolute;left:0;top:0;text-align:center;white-space:nowrap;color:#fff;background:rgba(40,17,20,.74);border-radius:8px;padding:5px 10px 7px}
 .fn b{display:block;font:400 2rem/1 var(--serif);font-variant-numeric:lining-nums proportional-nums}
 .fn span{display:block;font:500 .9rem/1.15 var(--sans);margin-top:3px}
 .sm .fn{padding:3px 6px 4px;border-radius:6px}.sm .fn b{font-size:1.25rem}.sm .fn span{font-size:.78rem;margin-top:1px}
-.fn.home{background:var(--gold);color:var(--dark)}.fn.nil{background:rgba(9,20,38,.55)}.fn.nil b,.fn.nil span{color:rgba(255,255,255,.86)}
-@media (min-width:861px){#stage.flat #view::after{background:linear-gradient(90deg,rgba(var(--night),.94) 0,rgba(var(--night),.9) calc(var(--tx) - 36px),rgba(var(--night),0) calc(var(--tx) + 84px)),linear-gradient(0deg,rgba(var(--night),.92) 0,rgba(var(--night),.5) 100px,rgba(var(--night),0) 190px)}}
+.fn.home{background:var(--gold);color:var(--dark)}.fn.nil{background:rgba(40,17,20,.55)}.fn.nil b,.fn.nil span{color:rgba(255,255,255,.86)}
 #stage.flat #tools{visibility:hidden}#stage.flat #map{pointer-events:none}
 @media (prefers-reduced-motion:reduce){#flat,#flat.on,#labels,#stage.flat #labels,#names,#stage.flat #view:not(.in) #names{transition:none!important}#flat .fl path{stroke-dashoffset:0;animation:none!important}#flat .fc path{transition:none}}
 /* one figure for each place: a strip of 100, or the five colours with a mark */
@@ -82,8 +81,8 @@ h1,h2{font-weight:400;letter-spacing:-.012em;line-height:1.12}
 .gfx .cap{font:400 14.5px/1.3 var(--sans);color:var(--soft);margin-bottom:9px}
 .strip{display:flex;gap:2px;height:16px}.strip i{display:block}.strip i:first-child{border-radius:8px 0 0 8px}.strip i:last-child{border-radius:0 8px 8px 0}
 .gfx .parts{border:0;padding:0;margin:10px 0 0;max-width:none;display:flex;flex-wrap:wrap;gap:4px 18px;font:400 15px/1.35 var(--sans);color:var(--ink2)}
-.parts span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:var(--k)}.tag.m span{background:rgba(9,20,38,.76);text-shadow:none;border-radius:6px;padding:4px 7px}.parts b{font-weight:650}
-.scale{display:flex;gap:2px;position:relative;margin-bottom:26px}
+.parts span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:var(--k)}.tag.m span{background:rgba(40,17,20,.76);text-shadow:none;border-radius:6px;padding:4px 7px}.parts b{font-weight:650}
+.scale{display:flex;gap:2px;position:relative;margin-bottom:38px}
 .scale i{flex:1;height:16px;position:relative;background:var(--k)}.scale i:first-of-type{border-radius:8px 0 0 8px}.scale i:last-of-type{border-radius:0 8px 8px 0}
 .scale i::after{content:attr(data-t);position:absolute;top:23px;left:-2px;transform:translateX(-50%);white-space:nowrap;font:500 14px/1 var(--sans);color:var(--ink2)}.scale i:first-of-type::after{left:0;transform:none}
 .scale b{position:absolute;top:-5px;width:4px;height:26px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 0 2px rgb(9,24,42)}
@@ -97,17 +96,17 @@ h1,h2{font-weight:400;letter-spacing:-.012em;line-height:1.12}
 .tag.f span{font-size:.94rem}
 .tag.sel span{background:var(--gold);color:var(--dark);text-shadow:none;border-radius:99px;padding:7px 12px}
 .tag.sel b{color:inherit}
-.tag.e span{text-align:center;font-size:.95rem}.tag.e span,.tag.r span{background:rgba(9,20,38,.8);text-shadow:none;border-radius:7px;padding:6px 8px}.tag.e i{display:block;font:500 .82rem/1.2 var(--sans);margin-top:4px}
-.tag i[hidden]{display:none}.tag.w span{background:rgba(9,20,38,.72);text-shadow:none;border-radius:7px;padding:5px 8px;font-size:.94rem}.tag.home span{background:var(--gold);color:var(--dark)}.tag.c span{font-weight:500;font-size:.95rem;color:rgba(255,255,255,.8)}.tag.g b{font-size:1.02rem}.tag.g.mid b{color:var(--gold)}.tag.g.out span{color:#A9D6F0}
+.tag.e span{text-align:center;font-size:.95rem}.tag.e span,.tag.r span{background:rgba(40,17,20,.8);text-shadow:none;border-radius:7px;padding:6px 8px}.tag.e i{display:block;font:500 .82rem/1.2 var(--sans);margin-top:4px}
+.tag i[hidden]{display:none}.tag.w span{background:rgba(40,17,20,.72);text-shadow:none;border-radius:7px;padding:5px 8px;font-size:.94rem}.tag.home span{background:var(--gold);color:var(--dark)}.tag.c span{font-weight:500;font-size:.95rem;color:rgba(255,255,255,.8)}.tag.g b{font-size:1.02rem}.tag.g.mid b{color:var(--gold)}.tag.g.out span{color:#A9D6F0}
 #tip{position:fixed;z-index:9;left:0;top:0;pointer-events:none;background:rgba(var(--ground),.92);padding:11px 15px;font:400 .9rem/1.45 var(--sans);opacity:0;transition:opacity .12s;max-width:250px}
 #tip.on{opacity:1}
 #tip b{display:block;font:400 1.12rem/1.3 var(--serif)}
 #tip i{font-style:normal;font-weight:650;font-variant-numeric:tabular-nums;color:var(--gold-hi)}
 
 /* the words: a brown layer from the left that fades into the map */
-#view::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(var(--night),.92) 0,rgba(var(--night),.88) 20%,rgba(var(--night),.42) 31%,rgba(var(--night),0) 41%),linear-gradient(0deg,rgba(var(--night),.92) 0,rgba(var(--night),.62) 90px,rgba(var(--night),0) 210px)}
+#view::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
 /* the words pass over the pinned map; between two of them there is room for the pieces to move */
-#stops{position:relative;z-index:3;width:min(23rem,29vw);margin:-100svh 0 0 4vw;padding:max(96px,calc(50svh - 312px)) 0 48svh}
+#stops{position:relative;z-index:3;width:var(--col);margin:-100svh 0 0 4vw;padding:max(96px,calc(50svh - 312px)) 0 48svh}
 .stop+.stop{margin-top:112svh}
 .stop h1{font-size:clamp(1.75rem,2.5vw,2.9rem)}
 h1+.say{margin-top:26px}
@@ -124,7 +123,7 @@ h1+.say{margin-top:26px}
 #find option{color:#111;background:#fff}
 
 /* where you are: the places in the order they come, in two groups */
-#steps{position:absolute;z-index:3;left:calc(4vw + min(23rem,29vw) + 40px);right:4vw;bottom:34px;display:grid;grid-template-columns:auto auto;gap:28px;max-width:66rem;margin-inline:auto}
+#steps{position:absolute;z-index:3;left:calc(var(--fl) + 4px);right:4vw;bottom:34px;display:grid;grid-template-columns:auto auto;gap:28px}
 #steps div{display:grid;grid-template-columns:repeat(var(--n),auto);gap:0 6px}#steps p{grid-column:1/-1;font:400 14px/1.2 var(--sans);color:rgba(255,255,255,.78);margin-bottom:8px;text-shadow:var(--halo)}
 #steps button{appearance:none;border:0;border-top:3px solid rgba(255,255,255,.3);background:none;text-align:left;cursor:pointer;white-space:nowrap;color:rgba(255,255,255,.86);padding:9px 6px 10px 0;min-height:44px;font:500 15px/1.2 var(--sans);text-shadow:var(--halo);transition:border-color .2s,color .2s}
 #steps button:hover{color:#fff;border-top-color:rgba(255,255,255,.7)}
@@ -166,18 +165,17 @@ h1+.say{margin-top:26px}
 .foot.static{display:block;margin:0 auto 34px;padding:0 6vw;max-width:none;text-align:center;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;font:400 14px/1.7 var(--sans);color:var(--soft)}
 
 @media (min-width:861px) and (max-height:760px){#stops{padding-top:80px}h1+.say{margin-top:14px}.gfx{margin-top:16px}.more{margin-top:10px}.cue{margin-top:16px}#stage .txt{font-size:17px}.stop h1{font-size:1.7rem}#stage .num{font-size:2.9rem}}
-@media (max-width:1100px){#stage{--tx:35vw}#steps button{font-size:13px}#steps{gap:14px;left:calc(4vw + 31vw + 18px)}#steps div{gap:0 5px}#stops{width:31vw}#stage .txt{font-size:17px}}
+@media (max-width:1100px){#stage{--col:31vw;--fl:calc(35vw + 22px)}#steps button{font-size:13px}#steps{gap:14px}#steps div{gap:0 5px}#stage .txt{font-size:17px}}
 @media (max-width:860px){
   #stage{padding-top:var(--barh,56px);background:none}
   #pin{top:var(--barh,56px);z-index:4;height:auto;min-height:0;overflow:visible;background:rgb(var(--ground));box-shadow:0 16px 18px rgb(var(--ground))}
   #view{position:relative;height:min(46svh,120vw);min-height:250px;overflow:hidden}
-  #view::after{background:linear-gradient(0deg,rgba(var(--night),.9) 0,rgba(var(--night),0) 70px)}
   #tools{top:12px;right:14px}
   #tools button{width:40px;height:40px}
   #steps{position:relative;left:auto;right:auto;bottom:auto;gap:14px;margin:0 6vw;padding-top:8px;max-width:none;grid-template-columns:5fr 3fr}#steps div{gap:0 5px;grid-template-columns:repeat(var(--n),1fr)}#steps p{font-size:12.5px;margin:0}
   #steps button{min-height:0;height:40px;padding:0;border:0;display:grid;align-items:center}#steps button::before{content:"";height:5px;border-radius:3px;background:rgba(255,255,255,.28)}#steps button[aria-pressed=true]::before{background:#fff}
   #steps span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  #stops{width:auto;margin:0 6vw;padding:30px 0 20svh}
+  #stops{width:auto;margin:0 6vw;padding:16px 0 20svh}
   .stop+.stop{margin-top:70svh}
   .gfx{max-width:none}
   .stop h1{font-size:clamp(1.65rem,7.4vw,2.3rem)}
@@ -192,8 +190,9 @@ h1+.say{margin-top:26px}
   .mt .rg{display:none}
 }
 @media (min-width:600px) and (max-width:860px){#stage{padding-top:calc(clamp(54px,9.2svh,78px) - 1px)}#pin{top:calc(clamp(54px,9.2svh,78px) - 1px)}}
-@media (min-width:2000px) and (min-height:1000px){.fn b{font-size:3rem}.fn span{font-size:1.2rem}#stops,#tools{zoom:1.3}#steps{zoom:1.2;max-width:none}.tag span{font-size:1.1rem}}
+@media (min-width:2000px) and (min-height:1000px){.fn b{font-size:3rem}.fn span{font-size:1.2rem}#stage{--fl:calc(5.2vw + var(--col)*1.3 + 44px)}#stops,#tools{zoom:1.3}#stops{margin-top:calc(-100svh/1.3)}#steps button{font-size:18px}.tag span{font-size:1.1rem}}
 @media (min-width:861px){#view{position:absolute;inset:0}}
+@media (min-width:861px) and (max-width:1000px){#steps button{font-size:11.2px}#steps{gap:7px}#steps div{gap:0 4px}}
 
 @media (max-width:359px){#credit{font-size:10.5px;right:8px;left:8px}.tag span,.tag.e span,.tag.r span{font-size:.72rem;padding:3px 4px}.tag.g b{font-size:.78rem}}
 .lv .go{display:block;margin-top:6px;font:400 15px/1.4 var(--sans);color:var(--soft)}.lv .go a{color:inherit}.lv .go a:hover{color:#fff}
@@ -201,14 +200,38 @@ h1+.say{margin-top:26px}
 #stage .txt,#stage .note,.gfx .cap,.more p{text-wrap:pretty}
 @media (max-width:389px){#credit{font-size:10px;line-height:1.2;bottom:1px;right:8px;left:8px}#steps{grid-template-columns:5fr 3.2fr}#steps p{font-size:11px;white-space:nowrap}}
 
-/* the five levels: the colour of the map, the name, the number, one line */
-.lad{list-style:none;padding:0;margin:0;border-bottom:1px solid var(--rule)}
-.lad li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.95fr) minmax(0,1.5fr);gap:4px 28px;align-items:center;border-top:1px solid var(--rule);padding:20px 0 20px 26px;position:relative}
-.lad li::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:9px;border-radius:5px;background:var(--k)}.lad .none::before{background:none;border:1.5px dashed rgba(255,255,255,.6)}
-.lad h3{font:400 1.2rem/1.3 var(--serif);font-variant-numeric:lining-nums;margin:0;letter-spacing:0}.lad p{font-size:17px;line-height:1.45;margin:0;color:var(--ink2)}
-.lad .big{font:400 clamp(1.9rem,3vw,2.7rem)/1.1 var(--serif);font-variant-numeric:lining-nums;color:#fff;white-space:nowrap}
-.lad .go{display:block;margin-top:5px;font:400 15px/1.4 var(--sans);color:var(--soft)}.lad .go a{color:inherit}.lad .go a:hover{color:#fff}
-@media (max-width:860px){.lad li{grid-template-columns:1fr;gap:6px;padding:18px 0 18px 24px}.lad .big{font-size:2.1rem}}
+/* one figure, in the colour it has on the map */
+.meter{height:16px;border-radius:8px;background:rgba(255,255,255,.2);overflow:hidden}.meter i{display:block;height:100%;border-radius:8px 0 0 8px}
+/* the index: five rows, a name and a number; the rest opens on a tap */
+#sources{scroll-margin-top:86px}.lad{max-width:52rem;margin:clamp(1.6rem,3vw,2.6rem) auto 0}
+.page .sheet .lad details{border-top:1px solid var(--rule);border-bottom:0;padding:0;position:relative}.page .sheet .lad details:last-of-type{border-bottom:1px solid var(--rule)}
+.lad details::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:9px;border-radius:5px;background:var(--k)}.lad .none::before{background:none;border:1.5px dashed rgba(255,255,255,.6)}
+.page .sheet .lad summary{display:flex;align-items:center;justify-content:space-between;gap:6px 24px;padding:20px 38px 20px 28px;list-style:none;position:relative}.lad summary::-webkit-details-marker{display:none}
+.lad summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-54%);font:400 26px/1 var(--sans);color:var(--soft)}.lad details[open] summary::after{content:"\2212"}.lad summary:hover::after{color:#fff}
+.lad .k{flex:1 1 0;min-width:0;font:400 1.12rem/1.3 var(--sans);color:#fff;text-wrap:balance}
+.lad b{flex:none;font:400 clamp(1.7rem,2.6vw,2.3rem)/1.1 var(--serif);font-variant-numeric:lining-nums;color:#fff;white-space:nowrap;text-align:right}.lad b small{display:block;font:400 15px/1.2 var(--sans);color:var(--soft);margin-top:5px}
+.page .sheet .lad details p{margin:-4px 0 20px;padding:0 38px 0 28px;font-size:17px}
+.page .sheet #data{max-width:52rem;margin:clamp(2.4rem,5vw,4rem) auto 0;border:1px solid var(--rule);border-radius:14px;padding:0 22px}.page .sheet #data>summary{padding:18px 0}.page .sheet #data[open]{padding-bottom:10px}.page .sheet #data details:last-of-type{border-bottom:0}
+@media (max-width:860px){.page .sheet .lad summary{padding:16px 32px 16px 22px;column-gap:12px}.page .sheet .lad details p{padding:0 8px 0 22px}.lad .k{font-size:1.04rem}.lad b{font-size:1.42rem}.lad summary::after{right:2px}.page .sheet #data{padding:0 14px}}
+
+/* ---- looks ---- */
+#stage{background:rgb(var(--ground))}#flat{background:var(--m-sea)}
+#flat .fb{fill:var(--m-land);stroke:var(--m-edge);stroke-width:.7;vector-effect:non-scaling-stroke;fill-rule:evenodd}
+#flat .fc path{stroke:var(--m-edge)}#flat .fo path{stroke:var(--m-line);stroke-width:1.3}#flat .fl path{stroke:var(--m-line);stroke-width:1.2;opacity:1}
+/* the home page's ground all round, the map as a printed plate in it */
+@media (min-width:861px){
+#view::after,#stage.flat #view::after{inset:calc(clamp(54px,9.2svh,78px) + 22px) 4vw 104px var(--fl);border-radius:10px;background:none;box-shadow:0 0 0 100vmax rgb(var(--ground))}
+#tools{right:calc(4vw + 16px);top:calc(clamp(54px,9.2svh,78px) + 38px)}
+#credit{bottom:auto;top:calc(100% - 100px)}
+}
+.top.solid{background:rgb(var(--ground));box-shadow:none}
+.fn{background:rgba(40,17,20,.9);border-radius:6px}.fn.nil{background:rgba(40,17,20,.62)}.fn.home{background:var(--gold)}
+.fp path{stroke:rgb(40,17,20)!important}
+.tag.e span,.tag.r span,.tag.w span,.tag.m span{background:rgba(40,17,20,.86)}
+.tag.c span{color:rgb(40,17,20);text-shadow:none}
+#tools button{background:rgb(40,17,20);color:#FFF3E4;border-color:rgba(255,243,228,.5)}#tools button:hover{background:#4A2226}
+.tag.f span,.tag.n span{background:rgba(40,17,20,.86);text-shadow:none;border-radius:6px;padding:5px 8px}
+@media (max-width:860px){#view::after,#stage.flat #view::after{background:none}#credit{left:auto;right:6px;bottom:6px;line-height:1.2}#credit a{display:block;background:rgba(40,17,20,.8);border-radius:4px;padding:3px 6px}}
 
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
@@ -241,13 +264,12 @@ h1+.say{margin-top:26px}
         <button type="button" data-t="out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
         <button type="button" data-t="home" aria-label="North up, whole country"><svg viewBox="0 0 24 24"><path d="M12 3l5 17-5-4-5 4z"/></svg></button>
       </div>
-      <p id="credit">Pictures: <a href="#data">ESA, Copernicus</a>. Heights: <a href="#data">Mapzen</a>. Borders: <a href="#data">OpenStreetMap, Overture</a></p>
-      <template id="credit-near">Pictures: <a href="#data">ESA, Copernicus</a>. Heights: <a href="#data">Mapzen</a>. Borders: <a href="#data">OpenStreetMap, Overture, Natural Earth</a></template>
-      <template id="credit-world">Land and borders: <a href="#data">Natural Earth</a>. Sea depths: <a href="#data">Mapzen</a></template>
+      <p id="credit"><a href="#data">© OpenStreetMap, ESA and others</a></p>
+      <template id="credit-world"><a href="#data">Map: Natural Earth</a></template>
     </div>
     <div id="steps" role="group" aria-label="Go to a part of the map">
-      <div style="--n:5"><p>Over a year</p><button type="button" data-i="0" aria-pressed="true"><span>World</span></button><button type="button" data-i="1" aria-pressed="false"><span>Europe</span></button><button type="button" data-i="2" aria-pressed="false"><span>Denmark</span></button><button type="button" data-i="3" aria-pressed="false"><span>Regions</span></button><button type="button" data-i="4" aria-pressed="false"><span>Municipalities</span></button></div>
-      <div style="--n:3"><p>When the power fails</p><button type="button" data-i="5" aria-pressed="false"><span>Power cut</span></button><button type="button" data-i="6" aria-pressed="false"><span>Basic needs</span></button><button type="button" data-i="7" aria-pressed="false"><span>Yearly outages</span></button></div>
+      <div style="--n:5"><p class="sr">Over a year</p><button type="button" data-i="0" aria-pressed="true"><span>World</span></button><button type="button" data-i="1" aria-pressed="false"><span>Europe</span></button><button type="button" data-i="2" aria-pressed="false"><span>Denmark</span></button><button type="button" data-i="3" aria-pressed="false"><span>Regions</span></button><button type="button" data-i="4" aria-pressed="false"><span>Municipalities</span></button></div>
+      <div style="--n:3"><p class="sr">When the power fails</p><button type="button" data-i="5" aria-pressed="false"><span>Power cut</span></button><button type="button" data-i="6" aria-pressed="false"><span>Basic needs</span></button><button type="button" data-i="7" aria-pressed="false"><span>Yearly outages</span></button></div>
     </div>
   </div>
   <div id="stops">
@@ -257,107 +279,97 @@ h1+.say{margin-top:26px}
         <h2 class="lvl sr">The world</h2>
         <p class="num">About 53 %</p>
         <p class="txt"></p>
-        <p class="note" hidden></p>
       </div>
       <div class="picks" role="group" aria-label="What the map shows" hidden></div>
       <div class="gfx"></div>
-      <details class="more"><summary>About this number</summary><p></p></details>
-      <p class="cue" aria-hidden="true">Scroll to zoom in</p>
+      <details class="more"><summary>More<span class="sr"> about this number</span></summary><p></p></details>
+      <p class="cue" aria-hidden="true">Scroll</p>
     </div>
     <div class="stop" data-s="1">
       <div class="say">
         <h2 class="lvl sr">The rest of Europe</h2>
         <p class="num">37 %</p>
-        <p class="txt">of Denmark’s energy came from the rest of Europe. Norway sent the most.</p>
+        <p class="txt">came from the rest of Europe.</p>
       </div>
       <div class="gfx"></div>
-      <details class="more"><summary>About this number</summary><p>Others in Europe are mainly Belgium, France, Lithuania and Poland. They have no lines on the map. More than half of everything from abroad was oil. One line is 1 of every 100 kWh.</p></details>
+      <details class="more"><summary>More<span class="sr"> about this number</span></summary><p>Of all energy used in 2025. Norway sent the most. Others in Europe are mainly Belgium, France, Lithuania and Poland. They have no lines on the map. More than half of everything from abroad was oil. One line is 1 of every 100 kWh.</p></details>
     </div>
     <div class="stop" data-s="2">
       <div class="say" aria-live="polite">
         <h2 class="lvl sr">Denmark as a whole</h2>
         <p class="num">73 %</p>
         <p class="txt"></p>
-        <p class="note" hidden></p>
       </div>
       <div class="picks" role="group" aria-label="What the map shows" hidden></div>
       <div class="gfx"></div>
-      <details class="more"><summary>About this number</summary><p></p></details>
+      <details class="more"><summary>More<span class="sr"> about this number</span></summary><p></p></details>
     </div>
     <div class="stop" data-s="3">
       <div class="say">
         <h2 class="lvl sr">Electricity in the five regions</h2>
         <p class="num">0 of 5</p>
-        <p class="txt">regions make as much electricity as they use, from wind and sun on land.</p>
-        <p class="note">Not counted: wind at sea and power plants.</p>
+        <p class="txt">regions make enough electricity over a year, from wind and sun on land.</p>
       </div>
       <div class="gfx"></div>
-      <details class="more"><summary>About this number</summary><p>Figures for 2024. With power plants and wind at sea counted, North Denmark, Central Denmark and Zealand make more than they use.</p></details>
+      <details class="more"><summary>More<span class="sr"> about this number</span></summary><p>Enough means at least as much as they used over the year 2024. With power plants and wind at sea counted, North Denmark, Central Denmark and Zealand make more than they use.</p></details>
     </div>
     <div class="stop" data-s="4">
       <div class="say" aria-live="polite">
         <h2 class="lvl sr">Electricity in the 98 municipalities</h2>
         <p class="num">15 of 98</p>
         <p class="txt"></p>
-        <p class="note" hidden></p>
       </div>
       <div class="picks" role="group" aria-label="What the map shows" hidden></div>
       <label id="find" hidden><span class="sr">Find a municipality</span><select><option value="">Find a municipality</option></select></label>
       <div class="gfx"></div>
-      <details class="more"><summary>About this number</summary><p></p></details>
+      <details class="more"><summary>More<span class="sr"> about this number</span></summary><p></p></details>
     </div>
     <div class="stop" data-s="5">
       <div class="say" aria-live="polite">
         <h2 class="lvl sr">If the power is cut</h2>
-        <p class="num">Near 0</p>
+        <p class="num">Near 0 %</p>
         <p class="txt"></p>
-        <p class="note" hidden></p>
       </div>
       <div class="picks" role="group" aria-label="What the map shows" hidden></div>
       <div class="gfx"></div>
-      <details class="more"><summary>About this number</summary><p></p></details>
+      <details class="more"><summary>More<span class="sr"> about this number</span></summary><p></p></details>
     </div>
     <div class="stop" data-s="6">
       <div class="say">
         <h2 class="lvl sr">If the power stays off for three days</h2>
         <p class="num">Unknown</p>
-        <p class="txt">how many homes could cover every basic need for three days without power.</p>
-        <p class="note">Only single needs have been surveyed.</p>
+        <p class="txt">how many homes could cope for three days without power.</p>
       </div>
       <div class="gfx"></div>
-      <details class="more"><summary>About this number</summary><p>These are people’s own answers, and the three can’t be added up. Bottled water: survey from 2025, amount unknown. Food and battery radio: survey from 2026.</p></details>
+      <details class="more"><summary>More<span class="sr"> about this number</span></summary><p>We found no public count. Surveys ask about single needs, such as food or water, or how ready people feel. The map shows people’s own answers, and the three can’t be added up. Bottled water: survey from 2025, amount unknown. Food and battery radio: survey from 2026.</p></details>
     </div>
     <div class="stop" data-s="7">
       <div class="say">
         <h2 class="lvl sr">Outages over a whole year</h2>
         <p class="num">27 minutes</p>
-        <p class="txt">without power in all of 2024, for the average customer.</p>
-        <p class="note">In the blackout of 2003, most homes in eastern Denmark had power back within about 6 and a half hours.</p>
+        <p class="txt">without power in 2024, on average.</p>
       </div>
       <div class="gfx"></div>
-      <details class="more"><summary>About this number</summary><p>Power was there more than 99.99 % of the year. We found no public list of who gets power back first in a long cut.</p></details>
+      <details class="more"><summary>More<span class="sr"> about this number</span></summary><p>For the average customer. Power was there more than 99.99 % of the year. In the blackout of 2003, most homes in eastern Denmark had power back within about 6 and a half hours. We found no public list of who gets power back first in a long cut.</p></details>
     </div>
   </div>
 </section>
 <div id="tip" aria-hidden="true"></div>
 
 <section class="sheet">
-  <h2>In short</h2>
-  <p class="soon">Denmark rarely loses power. But in a long cut, by our reasoning, almost no home would keep its electricity. Just over half of the energy Denmark uses comes from abroad.</p>
-  <h2 class="next">Five levels of resilience</h2>
-  <p class="soon">The Basic Energy Resilience Index (BERI) has five levels, each harder than the last. There is no total score, because a strong level can’t make up for a weak one.</p>
-  <ol class="lad">
-    <li style="--k:#A9D8BA"><h3><span>1.</span> Energy made at home</h3><p class="big">73 %</p><p>made in 2025, compared with what Denmark used. Part was sold, so only about 47 % came from home. Renewables alone: 32 %.<span class="go">See it on the map: <a href="#stage" data-go="2">Denmark</a>, <a href="#stage" data-go="3">Regions</a>, <a href="#stage" data-go="4">Municipalities</a></span></p></li>
-    <li style="--k:#7D4878"><h3><span>2.</span> When the grid goes down</h3><p class="big">Near 0</p><p>homes keep their electricity. Our reasoning, not a count.<span class="go">See it on the map: <a href="#stage" data-go="5">Power cut</a></span></p></li>
-    <li class="none"><h3><span>3.</span> Every basic need for three days</h3><p class="big">Unknown</p><p>We found no public count.<span class="go">See it on the map: <a href="#stage" data-go="6">Basic needs</a></span></p></li>
-    <li style="--k:#FFB648"><h3><span>4.</span> Getting power back</h3><p class="big">27 minutes</p><p>without power in 2024. We found no public list of who gets it back first.<span class="go">See it on the map: <a href="#stage" data-go="7">Yearly outages</a></span></p></li>
-    <li style="--k:#EA8468"><h3><span>5.</span> Leaning on others</h3><p class="big">About 53 %</p><p>of the energy used in 2025 came from other countries.<span class="go">See it on the map: <a href="#stage" data-go="0">World</a>, <a href="#stage" data-go="1">Europe</a></span></p></li>
-  </ol>
-  <p class="fine">First version, December 2026. No one outside the project has checked these numbers yet.</p>
-</section>
-
-<section class="sheet" id="data">
-  <h2>Notes and tables</h2>
+  <h2>Basic Energy Resilience Index</h2>
+  <div class="lad">
+    <details style="--k:#A9D8BA"><summary><span class="k">Energy made for every 100 kWh used</span><b>73 kWh</b></summary><p>In 2025. Some was sold abroad, so only about 47 of every 100 kWh used came from home. Renewables alone made 32. <a href="#stage" data-go="2">See it on the map</a></p></details>
+    <details style="--k:#7D4878"><summary><span class="k">Homes that keep power in a cut</span><b>Near 0 %<small>our estimate</small></b></summary><p>Ordinary solar panels stop when the grid goes down. Some homes have batteries or generators that can run alone. How many is not published. <a href="#stage" data-go="5">See it on the map</a></p></details>
+    <details class="none"><summary><span class="k">Homes ready for three days without power</span><b>Unknown</b></summary><p>We found no public count. Surveys ask about single needs, such as food or water, or how ready people feel. <a href="#stage" data-go="6">See it on the map</a></p></details>
+    <details style="--k:#FFB648"><summary><span class="k">Time without power in 2024</span><b>27 minutes</b></summary><p>For the average customer. We found no public list of who gets power back first in a long cut. <a href="#stage" data-go="7">See it on the map</a></p></details>
+    <details style="--k:#EA8468"><summary><span class="k">Energy from abroad</span><b>About 53 %</b></summary><p>Of all energy used in 2025, counted by the last country that shipped it. <a href="#stage" data-go="0">See it on the map</a></p></details>
+  </div>
+  <details id="data"><summary>Method, tables and sources</summary>
+  <details><summary>About the index</summary>
+    <p>First version, December 2026. No one outside the project has checked these numbers yet.</p>
+    <p>The Basic Energy Resilience Index (BERI) has five levels, each harder than the last. Level 1 is energy made at home. Level 2 is what homes keep when the grid goes down. Level 3 is every basic need for three days. Level 4 is getting power back. Level 5 is how much the country leans on others. There is no total score, because a strong level can’t make up for a weak one.</p>
+  </details>
   <details><summary>Where Denmark’s energy came from, 2025</summary>
     <div class="mt" tabindex="0" role="region" aria-label="Where Denmark’s energy came from"><table><thead><tr><th scope="col">From</th><th scope="col">Mostly</th><th scope="col" class="n">Of every 100 kWh</th></tr></thead><tbody>
 <tr><th scope="row">Denmark</th><td>wind, sun and heat from air, ground and water, oil, wood and gas</td><td class="n">46.7</td></tr>
@@ -548,7 +560,7 @@ h1+.say{margin-top:26px}
   </details>
   <details><summary>How it was worked out</summary>
     <ul>
-      <li><b>Colours.</b> Gold is energy made in Denmark, coral is energy from other countries. Inside Denmark, plum means a figure under 10 %, blue from 10, green from 25, mint from 50, and gold 100 % or more.</li>
+      <li><b>Colours.</b> Gold is energy made in Denmark, coral is energy from other countries. Darker coral means more. Inside Denmark, plum means a figure under 10 %, blue from 10, green from 25, mint from 50, and gold 100 % or more.</li>
       <li><b>Energy from abroad, 2025.</b> Danish output and imports of each fuel are treated as one mix, and electricity is followed hour by hour across the borders. Other fair methods give 51 to 54 %. With gas that only passes through to Poland counted in, it is 58 %. If Denmark kept all its own energy first, about 35.5 % would still be missing.</li>
       <li><b>Lines.</b> One line is 1 of every 100 kWh, rounded country by country. It starts in the middle of a country, whatever port was used. The world map draws lines only from outside Europe. Türkiye and Georgia count with the rest of the world. 0 % means less than half of one in 100.</li>
       <li><b>Denmark as a whole, 2025.</b> Energy made divided by energy used. Losses in the grid count as used.</li>
@@ -556,7 +568,7 @@ h1+.say{margin-top:26px}
       <li><b>Pieces.</b> The gaps between them are drawn so that each can be seen. They measure nothing. Frederiksberg stays inside Copenhagen.</li>
     </ul>
   </details>
-  <details><summary>Sources</summary>
+  <details id="sources"><summary>Sources</summary>
     <ul>
       <li>Electricity made: <a target="_blank" rel="noopener" href="https://www.ft.dk/samling/20241/almdel/kef/spm/505/svar/2170668/3081615.pdf">the energy ministry’s answer to parliament</a>. Electricity used and the hourly match: <a target="_blank" rel="noopener" href="https://www.energidataservice.dk/">Energinet’s open data</a>.</li>
       <li>Electricity by region: Energinet’s settlement data for the sea cables and borders, and the Danish Energy Agency’s <a target="_blank" rel="noopener" href="https://ens.dk/analyser-og-statistik/data-oversigt-over-energisektoren">lists of power plants and wind turbines</a>, 2024.</li>
@@ -564,9 +576,10 @@ h1+.say{margin-top:26px}
       <li>Warmth, food and radio: <a target="_blank" rel="noopener" href="https://tryghed.dk/-/media/tryghed-dk-2026/filer/tryghedsmaaling-2026/tryghedsmaaling-2026-danmark-ruster-sig.pdf">Tryghedsmåling 2026</a>, answers “fully” or “partly agree”. Water: <a target="_blank" rel="noopener" href="https://www.securityworldmarket.com/dk/Nyheder/Erhvervsnyheder/kun-40-procent-har-et-nodlager">Norstat 2025</a>, 40 % with an emergency stock times 65 % of those with water.</li>
       <li>Home solar in a power cut: <a target="_blank" rel="noopener" href="https://www.sma.de/en/home/solar-system-power-outage">SMA, a maker of solar inverters</a>.</li>
       <li>Power cuts: <a target="_blank" rel="noopener" href="https://energinet.dk/media/slxh4ipm/hovedrapport-redegorelse-for-elforsyningssikkerhed-2025.pdf">Energinet’s security of supply report 2025</a> and <a target="_blank" rel="noopener" href="https://ens.dk/media/483/download">the final report on the 2003 blackout</a>.</li>
-      <li>Satellite pictures: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021), <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, colours changed to look like sunrise. Heights and sea depths: Terrain Tiles by Mapzen on AWS, produced using Copernicus data and information funded by the European Union (EU-DEM layers), ETOPO1 from the U.S. National Oceanic and Atmospheric Administration, © Kartverket, © Environment Agency copyright and/or database right 2015, and data courtesy of the U.S. Geological Survey. Borders: © <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a target="_blank" rel="noopener" href="https://overturemaps.org/">Overture Maps Foundation</a>, simplified. Coasts farther out, borders of the supplier countries and everything on the flat world map except the sea depths: Natural Earth.</li>
+      <li>Map: the coasts around Denmark and the big lakes are drawn from satellite pictures, © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021), <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Municipalities: © <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a target="_blank" rel="noopener" href="https://overturemaps.org/">Overture Maps Foundation</a>, simplified. The world map, the coasts farther out and the borders of the supplier countries: Natural Earth.</li>
       <li>What made this start: <a target="_blank" rel="noopener" href="https://www.dtu.dk/english/newsarchive/2026/12/dtu-til-beredskabsministeren">an opinion article by two leaders of the Technical University of Denmark</a> on local energy when the grid is down.</li>
     </ul>
+  </details>
   </details>
 </section>
 
