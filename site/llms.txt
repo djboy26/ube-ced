@@ -8,7 +8,7 @@
 - [What is Universal Basic Energy?](https://universalbasicenergy.org/what-is-universal-basic-energy/): the definition, how much it comes to, what it is not, other proposals with the same name, and common questions
 - [Hard questions answered](https://universalbasicenergy.org/questions/): ten objections, among them storage and firm supply, upkeep, clearing, electrification, hostile governments, UBI, currency, climate and metals, and markets, each with white paper page numbers
 - [About](https://universalbasicenergy.org/about/): who runs the project, how the numbers are made, how to cite it and how to get in touch
-- [Calculator](https://universalbasicenergy.org/calculator/): guess a number, then scroll through one day, from dawn to night, and see the energy behind each hour; all 59 items can be changed, and it shows your survival floor and your decent-living total for a day, week, month or year
+- [Calculator](https://universalbasicenergy.org/calculator/): guess a number, then scroll through one day, from dawn to night, and see the energy behind each hour; all 59 items can be opened and most can be changed; it shows your survival floor and your decent-living total for a day, week, month or year
 - [One kilo of tomatoes](https://universalbasicenergy.org/tomato/): 10.4 kWh for Denmark's mix, 3.4 from Almería, 15.3 from a heated glasshouse, step by step
 - [UBI and UBE](https://universalbasicenergy.org/ube-vs-ubi/): the two side by side, where they differ, where they are the same and how they fit together
 - [Alternatives to universal basic income](https://universalbasicenergy.org/alternatives-to-ubi/): seven proposals compared side by side, with sources and evidence

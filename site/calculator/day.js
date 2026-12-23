@@ -7,14 +7,15 @@ const UBE_DAY = root => {
   const v = (id, r) => r.lines[id], x1 = n => (Math.round(n * 10) / 10).toLocaleString("en-GB");
   const HOURS = [
     {t: 7, tag: "Shower", h: "You wake up and wash.", say: "Hot water, soap, a clean toilet, and the pipes and plants behind them.", lines: shower, ctl: a => [el("p", {textContent: "How much hot water a day?"}), UI.q.water(a), UI.slide("hotwater", a, "Or your own amount")],
-      fact: r => `Toilet paper takes about ${Math.round(v("HY_01", r) / (v("HY_02", r) + v("HY_03", r) + v("HY_04", r)))} times as much energy as soap, shampoo and toothpaste together.`, needs: r => UBE.S.vals.tp > 0},
+      fact: r => `Toilet paper takes about ${Math.round(v("HY_01", r) / (v("HY_02", r) + v("HY_03", r) + v("HY_04", r)))} times as much energy as soap, shampoo and toothpaste together.`, needs: r => v("HY_01", r) > 2 * (v("HY_02", r) + v("HY_03", r) + v("HY_04", r))},
     {t: 8, tag: "Clothes", h: "You get dressed.", say: "New clothes and bedding, spread over the days you wear them, and the washing.", lines: dress, ctl: a => [el("p", {textContent: "How many new clothes?"}), UI.slide("clothes", a, "New clothes", 24)],
-      fact: r => `Making the clothes takes about ${x1(v("T_01", r) / (v("A_04", r) + v("HY_05", r)))} times the energy of washing and drying them, detergent included.`, needs: r => S.vals.clothes > 0},
+      fact: r => `New clothes, shops included, take about ${x1(v("T_01", r) / (v("A_04", r) + v("HY_05", r)))} times as much energy as washing and drying, detergent included.`, needs: r => v("T_01", r) > 1.5 * (v("A_04", r) + v("HY_05", r))},
     {t: 9.3, tag: "Travel", h: "You go somewhere.", say: "Mostly by bus and train, with a little car and a bicycle.", lines: move, ctl: a => [el("p", {textContent: "How far do you travel in a day?"}), UI.q.km(a), UI.slide("km", a, "Or your own distance")],
-      fact: r => `${Math.round(100 * v("TR_01L", r) / move.reduce((s, l) => s + v(l, r), 0))} % of this is fuel for the buses and cars.`, needs: r => S.vals.km > 0},
+      // of TR_01L, 1,332 kWh is fuel with its own supply chain; the other 604 is what the transport companies buy and wear out
+      fact: () => "About half of this is fuel for the buses, trains and cars.", needs: r => Math.abs(.688 * v("TR_01L", r) / move.reduce((s, l) => s + v(l, r), 0) - .5) < .05},
     {t: 12, tag: "Care", h: "Somewhere, a hospital is open.", say: "You may not need it today. Doctors, clinics and medicines are counted evenly over every day of a life, and this first estimate is provisional.", lines: care, ctl: a => [UI.tick("care", a)], fact: () => "", needs: () => false},
     {t: 14.6, tag: "Phone", h: "You look at your phone.", say: "The phone, a laptop, the router and the networks that carry it all.", lines: phone, ctl: a => [el("p", {textContent: "How long do you keep a phone?"}), UI.slide("phoneyrs", a, "Phone kept for")],
-      fact: r => `Making the phone takes about ${Math.round(v("CM_04", r) / v("CM_03", r))} times the energy of charging it.`, needs: () => true},
+      fact: r => `A new phone, shop included, takes about ${Math.round(v("CM_04", r) / v("CM_03", r))} times as much energy as charging it for as long as you keep it.`, needs: () => true},
     {t: 18, tag: "Dinner", h: "You eat.", say: "Everything on the plate today, the farms and ships behind it, the shops, the fridge and the cooking.", lines: eat, ctl: a => [el("p", {textContent: "Who is eating?"}), UI.q.eats(a)],
       fact: r => `The shops and wholesalers that bring the food are ${Math.round(100 * v("F_25", r) / UBE.compute().need.Food)} % of the food’s energy.`, needs: () => true},
     {t: 21, tag: "Home", h: "You come home to a warm room.", say: "Heating, light and air, and the building itself spread over its life.", lines: home, ctl: a => [el("p", {textContent: "How many people share your home?"}), UI.q.people(a), UI.slide("area", a, "Floor space for each person")],
@@ -22,6 +23,8 @@ const UBE_DAY = root => {
   ];
   { const all = HOURS.flatMap(h => h.lines); if (all.length !== L.length || new Set(all).size !== L.length) throw Error("a line is missing or counted twice"); }
   const sumOf = (h, r) => h.lines.reduce((s, l) => s + r.lines[l], 0) + (h.lines === care ? r.lines.care ?? 0 : 0) + (h.lines === home ? r.lines.electronics ?? 0 : 0);
+  // the two extras of the model, when they are switched on, belong to an hour too
+  const extra = h => h.lines === care && S.ticks.care ? "care" : h.lines === home && S.ticks.electronics ? "electronics" : null;
   // tenths of a kWh that add up to the day's total, by largest remainders, the same rule as the ten needs
   const tenths = r => { const ex = HOURS.map(h => sumOf(h, r) / 365 * 10), out = ex.map(Math.floor); let k = Math.round(r.total / 365 * 10) - out.reduce((a, b) => a + b, 0); for (const i of ex.map((e, i) => i).sort((a, b) => ex[b] % 1 - ex[a] % 1)) if (k-- > 0) out[i]++; return out; };
   let span = "day"; const within = (p, f) => { const was = S.per; S.per = p; try { return f(); } finally { S.per = was; } }, bill = UBE.receipt; S.per = "day"; UBE.receipt = () => within(span, bill);
@@ -39,10 +42,10 @@ const UBE_DAY = root => {
   const parts = HOURS.map((h, i) => {
     const plus = el("div", {className: "plus fig"}), fact = el("p", {className: "fact"}), more = h.lines.length > 1 ? el("button", {type: "button", className: "look", textContent: `See all ${h.lines.length} items in this hour`}) : null, ctl = el("div", {className: "ctl"});
     const s = el("section", {}, el("div", {className: "hold"}, el("div", {className: "cols"}, el("div", {}, plus, el("h2", {textContent: h.h}), el("p", {className: "say", textContent: h.say}), fact, more), ctl)));
-    if (more) more.onclick = () => { S.per = "day"; UI.all(update, h.lines, h.h); };
+    if (more) more.onclick = () => { S.per = "day"; UI.all(update, h.lines, h.h, extra(h)); };
     ctl.append(...h.ctl(() => update())); root.append(s);
     const b = el("button", {type: "button"}, el("i"), el("span", {textContent: h.tag})); b.setAttribute("aria-label", h.tag); b.onclick = () => scrollTo({top: s.offsetTop + s.offsetHeight * .22, behavior: CALM ? "instant" : "smooth"}); bar.append(b);
-    return {s, plus, fact, ctl, b, fill: b.firstChild};
+    return {s, plus, fact, more, ctl, b, fill: b.firstChild};
   });
   start.onclick = () => parts[0].b.click();
   const left = el("div"), right = el("div"), sums = el("div"), needs = el("div"), end = el("section", {className: "end"}, el("div", {className: "hold"}, el("div", {className: "cols"}, left, el("div", {}, right))));
@@ -53,14 +56,14 @@ const UBE_DAY = root => {
   let ten = [], shownSum = 0;
   function update(fromAll) {
     const r = UBE.compute(); ten = tenths(r);
-    parts.forEach((p, i) => { p.plus.textContent = "+ " + (ten[i] / 10).toFixed(1) + " kWh"; p.fact.textContent = HOURS[i].needs(r) ? HOURS[i].fact(r) : ""; p.b.style.flex = `${ten[i]} 1 0`; for (const c of p.ctl.children) if (c.sync) c.sync(); });
+    parts.forEach((p, i) => { if (p.more) p.more.textContent = `See all ${HOURS[i].lines.length + (extra(HOURS[i]) ? 1 : 0)} items in this hour`; p.plus.textContent = "+ " + (ten[i] / 10).toFixed(1) + " kWh"; p.fact.textContent = HOURS[i].needs(r) ? HOURS[i].fact(r) : ""; p.b.style.flex = `${ten[i]} 1 0`; for (const c of p.ctl.children) if (c.sync) c.sync(); });
     within(span, () => { sums.replaceChildren(UI.finish(() => { UBE.reset(); S.grid = "dk2023"; span = "day"; spans.sync(); update(); scrollTo({top: 0, behavior: "instant"}); gIn.focus({preventScroll: true}); }, () => update())); sums.querySelector("[data-more]").onclick = every;
       needs.replaceChildren(el("p", {className: "cap", textContent: `Middle estimates, kWh a ${span}`}), UI.rows()); });
     for (const c of gridWrap.children) if (c.sync) c.sync();
     { const g = UBE.ranges(r), lo = Math.round(g.lo / 365), hi = Math.round(g.hi / 365); told.textContent = `You guessed ${guess}${span === "day" ? "" : " a day"}, ${guess < lo ? "below" : guess > hi ? "above" : "inside"} the range${span === "day" ? "" : ` of ${lo} to ${hi} a day`}.`; sums.querySelector(".lead").after(told); }
-    dirty = true; place();
+    UI.say(within(span, () => `${UBE.ranges(r).all.replace("–", " to ")} kWh a ${span}`)); dirty = true; place();
   }
-  const gridWrap = el("div", {className: "ctl"}); gridWrap.style.marginTop = "18px"; gridWrap.append(el("p", {textContent: "And if Danish electricity came from elsewhere?"}), UI.q.grid(() => update()));
+  const gridWrap = el("div", {className: "ctl"}); gridWrap.style.marginTop = "18px"; gridWrap.append(el("p", {textContent: "And if Danish electricity were made another way?"}), UI.q.grid(() => update()), el("p", {className: "fine", textContent: UI.GRID}));
   left.append(spans, sums, how); right.append(needs, gridWrap);
 
   // ---------- the clock, moved by scrolling
