@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calculate your energy · Universal Basic Energy</title>
 <!-- launch head -->
-<meta name="description" content="How much energy keeps one person alive for a year in Denmark, and how much to live decently? Answer six quick questions, counted over every supply chain.">
+<meta name="description" content="How much energy does one day of a decent life take? Make a guess, then scroll from dawn to night and see the energy behind every hour, counted over every supply chain.">
 <link rel="canonical" href="https://universalbasicenergy.org/calculator/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Universal Basic Energy">
 <meta property="og:title" content="Calculate your energy · Universal Basic Energy">
-<meta property="og:description" content="How much energy keeps one person alive for a year in Denmark, and how much to live decently? Answer six quick questions, counted over every supply chain.">
+<meta property="og:description" content="How much energy does one day of a decent life take? Make a guess, then scroll from dawn to night and see the energy behind every hour, counted over every supply chain.">
 <meta property="og:url" content="https://universalbasicenergy.org/calculator/">
 <meta property="og:image" content="https://universalbasicenergy.org/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,198 +18,20 @@
 <meta property="og:image:alt" content="Wind turbines off Copenhagen at sunset, with the words Who owns the sun?">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://universalbasicenergy.org/og.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"url": "https://universalbasicenergy.org/calculator/", "description": "How much energy keeps one person alive for a year in Denmark, and how much to live decently? Answer six quick questions, counted over every supply chain.", "inLanguage": "en", "@type": "WebApplication", "name": "Universal Basic Energy calculator", "applicationCategory": "EducationalApplication", "operatingSystem": "Any, in a web browser", "author": {"@type": "Person", "@id": "https://universalbasicenergy.org/#author", "name": "Sourabh Jogalekar"}, "publisher": {"@type": "Organization", "@id": "https://universalbasicenergy.org/#project", "name": "Universal Basic Energy project", "url": "https://universalbasicenergy.org/"}, "@id": "https://universalbasicenergy.org/calculator/#app", "mainEntityOfPage": "https://universalbasicenergy.org/calculator/", "isPartOf": {"@id": "https://universalbasicenergy.org/#website"}, "about": {"@id": "https://universalbasicenergy.org/#term"}, "image": "https://universalbasicenergy.org/og.jpg", "isBasedOn": {"@id": "https://doi.org/10.5281/zenodo.25518884"}, "isAccessibleForFree": true}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Universal Basic Energy", "item": "https://universalbasicenergy.org/"}, {"@type": "ListItem", "position": 2, "name": "Calculator", "item": "https://universalbasicenergy.org/calculator/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"url": "https://universalbasicenergy.org/calculator/", "description": "How much energy does one day of a decent life take? Make a guess, then scroll from dawn to night and see the energy behind every hour, counted over every supply chain.", "inLanguage": "en", "@type": "WebApplication", "name": "Universal Basic Energy calculator", "applicationCategory": "EducationalApplication", "operatingSystem": "Any, in a web browser", "author": {"@type": "Person", "@id": "https://universalbasicenergy.org/#author", "name": "Sourabh Jogalekar"}, "publisher": {"@type": "Organization", "@id": "https://universalbasicenergy.org/#project", "name": "Universal Basic Energy project", "url": "https://universalbasicenergy.org/"}, "@id": "https://universalbasicenergy.org/calculator/#app", "mainEntityOfPage": "https://universalbasicenergy.org/calculator/", "isPartOf": {"@id": "https://universalbasicenergy.org/#website"}, "about": {"@id": "https://universalbasicenergy.org/#term"}, "image": "https://universalbasicenergy.org/og.jpg", "isBasedOn": {"@id": "https://doi.org/10.5281/zenodo.25518884"}, "isAccessibleForFree": true}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Universal Basic Energy", "item": "https://universalbasicenergy.org/"}, {"@type": "ListItem", "position": 2, "name": "Calculator", "item": "https://universalbasicenergy.org/calculator/"}]}]}</script>
 <!-- /launch head -->
-<meta name="claude:search" content="A calculator for the energy one person needs in Denmark for a year, counted over every supply chain. Answer 6 quick questions, or choose your basket item by item and type your own amounts. Panes of dark glass over a still of wind turbines at sunset, two live numbers (the survival floor and decent living), ten needs underlined in gold.">
+<meta name="claude:search" content="A calculator for the energy one person needs in Denmark, counted over every supply chain. Guess a number, then scroll through one day by the sea off Copenhagen: the sun rises and sets, and seven hours, from the morning shower to a warm room at night, each add their energy. Change the answers on the way, open all 59 items, choose a day, week, month or year, and take a receipt.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="../film/wind_poster.jpg">
-<style>
-/* VOICE: calm, exact, few words; the same voice as the landing page.
-   IDEA: the landing page's ground carried on: panes of dark glass over the wind film, here its still frame, dimmed.
-   PICTURE: the live floor, large, beside the questions; ten needs underlined in gold as on the landing page's number pane.
-   COLOUR and TYPE: sea-dark glass, warm cream words, one gold; Fraunces light for figures and headings, Inter Tight for words.
-   LAYOUT: the site's bar on top; two panes on wide screens, one column below 900 px with a reading bar at the foot. */
-@font-face{font-family:"Fraunces";src:url(../fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Inter Tight";src:url(../fonts/intertight-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Inter Tight";src:url(../fonts/intertight-500.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Inter Tight";src:url(../fonts/intertight-600.woff2) format("woff2");font-weight:600;font-display:swap}
-:root{color-scheme:dark;--light:#FFF4D6;--dim:rgba(255,244,214,.72);--gold:#FFD23F;--ink:#17120A;--sea:9,15,24;
-  --hair:rgba(255,244,214,.17);--edge:rgba(255,244,214,.32);--rule:rgba(255,244,214,.14);
-  --small:clamp(14px,.98vw,17px);--barh:clamp(54px,9.2vh,78px);--padx:4vw}
-*{box-sizing:border-box;min-width:0}
-html{background:#090f18}
-body{margin:0;min-height:100vh;color:var(--light);font:400 17px/1.55 "Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-/* the wind film's still frame, dimmed so the numbers read */
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:#0c1521 url(../film/wind_poster.jpg) 58% 38%/cover no-repeat}
-body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(var(--sea),.64) 0,rgba(var(--sea),.66) 45%,rgba(var(--sea),.76) 100%)}
-a{color:inherit}
-/* the sturdier serif DJ chose for the home page on 15 Dec 2026 */
-h1,h2,.num{font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:430;letter-spacing:.004em;word-spacing:.05em;line-height:1.16;text-wrap:balance;margin:0}
-button,input{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-[hidden]{display:none!important}
-.pane{background:linear-gradient(180deg,rgba(var(--sea),.46),rgba(var(--sea),.6));-webkit-backdrop-filter:blur(12px) saturate(1.25);backdrop-filter:blur(12px) saturate(1.25);border:1px solid var(--hair);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.pane{background:rgba(var(--sea),.84)}}
-.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-/* the site's bar, as on the landing page */
-#bar{position:fixed;z-index:8;top:0;left:0;right:0;height:var(--barh);display:flex;align-items:center;justify-content:space-between;gap:1.4em;padding:0 var(--padx);font-size:var(--small);line-height:1;
-  background:rgba(var(--sea),.3);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 0 rgba(255,244,214,.12)}
-#bar a{text-decoration:none;white-space:nowrap;text-shadow:0 0 14px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.35)}
-#bar .mark{font-weight:500}#bar .mark .short{display:none}
-#bar nav{display:flex;align-items:center;gap:clamp(18px,2.3vw,44px)}
-#bar nav a{padding:.55em 0;border-bottom:1px solid transparent;opacity:.9}
-#bar nav a:hover{opacity:1;border-bottom-color:currentColor}
-#bar nav a.go{opacity:1;color:#FFE07A;border-bottom-color:rgba(255,224,122,.55)}#bar nav a.go:hover{border-bottom-color:#FFE07A}
-@media (max-width:900px){#bar{gap:.7em}#bar .mark .full{display:none}#bar .mark .short{display:inline}#bar nav{gap:clamp(9px,3.3vw,22px);font-size:13px}}
-@media (max-width:430px){#bar nav{gap:clamp(6px,2.6vw,11px);font-size:12.5px}}
-
-/* the menu (DJ, 9 Dec 2026): full names from 1,200 px, short names below, and below 600 px the tabs wrap onto two or three lines */
-#bar nav[aria-label=Stops] .ns{display:none}
-@media (max-width:1199.98px){#bar nav[aria-label=Stops] .nl{display:none}#bar nav[aria-label=Stops] .ns{display:inline}}
-@media (min-width:600px){#bar nav[aria-label=Stops]{gap:clamp(13px,1.8vw,44px)}}
-@media (min-width:600px) and (max-width:879.98px){#bar .mark .full{display:none}#bar .mark .short{display:inline}#bar nav[aria-label=Stops]{font-size:13px}}
-@media (max-width:599.98px){
-  #bar{height:auto;min-height:54px;align-items:flex-start}
-  #bar nav[aria-label=Stops]{flex:1 1 0;min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:0}
-  #bar .mark{padding:.55em 0;flex:none}
-}
-
-/* the page's head */
-.top{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;justify-content:space-between;max-width:1240px;margin:0 auto;padding:calc(var(--barh) + clamp(22px,4vh,44px)) max(4vw,16px) 18px}
-.top h1{font-size:clamp(30px,2.85vw,38px);text-shadow:0 1px 26px rgba(0,0,0,.5)}
-.top p{margin:.5em 0 0;color:rgba(255,244,214,.88);font-size:clamp(15px,1.15vw,18px);max-width:38em;text-shadow:0 1px 18px rgba(0,0,0,.55)}
-.seg{display:inline-flex;padding:3px;gap:3px;border:1px solid var(--edge);border-radius:2px;background:rgba(var(--sea),.4);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.seg button{border:0;background:transparent;padding:10px 16px;min-height:44px;border-radius:1px;cursor:pointer;font-weight:500;white-space:nowrap}
-.seg button[aria-pressed=true]{background:var(--light);color:var(--ink)}
-
-/* the two panes */
-.wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;max-width:1240px;margin:0 auto;padding:8px max(4vw,16px) 56px;align-items:start}
-@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);padding-bottom:120px}}
-.card{padding:clamp(20px,3vw,36px)}
-@media(min-width:901px){#guided{min-height:440px}}
-.q h2{font-size:clamp(28px,3.1vw,46px);margin:8px 0 12px;font-variation-settings:"opsz" 30,"SOFT" 0,"WONK" 0;font-weight:430;letter-spacing:0;line-height:1.16}
-.q h2:focus,#full h2:focus{outline:none}
-.q .why{color:rgba(255,244,214,.9);margin:0 0 20px;max-width:36em;font-size:clamp(16px,1.15vw,18px)}
-.steps{display:flex;gap:6px;margin-bottom:10px}.steps i{height:2px;flex:1;background:rgba(255,244,214,.2)}.steps i.on{background:var(--gold)}
-.small{font-size:14px;color:var(--dim)}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}
-.chips button{min-height:48px;padding:10px 18px;border-radius:2px;border:1px solid var(--edge);background:rgba(var(--sea),.3);cursor:pointer;font-weight:500;text-align:left;transition:border-color .2s ease}
-.chips button:hover{border-color:var(--gold)}
-.chips button span{display:block;font-weight:400;font-size:13px;color:var(--dim)}
-.chips button[aria-pressed=true]{background:var(--light);color:var(--ink);border-color:var(--light)}
-.chips button[aria-pressed=true] span{color:rgba(23,18,10,.72)}
-.slide{display:grid;grid-template-columns:minmax(0,1fr) 9.5em;gap:14px;align-items:center;margin:6px 0 4px}
-input[type=range]{width:100%;accent-color:var(--gold);height:44px}
-.box{display:flex;align-items:center;gap:6px;border:1px solid var(--edge);background:rgba(var(--sea),.38);border-radius:2px;padding:0 10px;min-height:44px}
-.box input{flex:1 1 auto;width:auto;min-width:0;border:0;background:transparent;font-size:16px;text-align:right;padding:8px 0;font-variant-numeric:tabular-nums}
-.box input:focus{outline:none}.box:focus-within{outline:2px solid var(--gold);outline-offset:3px}
-.box em{flex:none;font-style:normal;color:var(--dim);font-size:14px;white-space:nowrap}
-.nav{display:flex;gap:10px;justify-content:space-between;margin-top:24px}
-@media (max-width:480px){.nav{flex-wrap:wrap-reverse}.nav .btn{flex:1 1 auto;white-space:normal}}
-.nav.three{flex-wrap:wrap;justify-content:flex-start}.nav.three .btn{flex:0 0 auto}
-@media (max-width:480px){.nav.three{flex-wrap:wrap-reverse}.nav.three .btn{flex:1 1 auto}}
-.btn{white-space:nowrap;min-height:48px;padding:10px 22px;border-radius:2px;border:1px solid var(--gold);background:var(--gold);color:var(--ink);cursor:pointer;font-weight:600}
-.btn.ghost{background:transparent;color:var(--light);border-color:var(--edge)}
-.btn.ghost:hover{border-color:var(--light)}
-.btn[disabled]{opacity:.35;cursor:default}
-
-/* the reading */
-.read{position:sticky;top:calc(var(--barh) + 16px);padding:clamp(20px,2.6vw,32px)}
-.read .num{font-size:clamp(60px,7vw,100px);font-variant-numeric:lining-nums;letter-spacing:0;margin-top:4px}
-.read .two{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px clamp(18px,2.4vw,36px)}
-.read .two .own{border-left:2px solid var(--gold);padding-left:clamp(14px,1.6vw,22px)}
-.read .two .num{font-size:clamp(29px,3.1vw,42px);white-space:nowrap}
-.read .two .num.sv{font-size:clamp(24px,2.5vw,33px);color:rgba(255,244,214,.9)}
-.needs .hd{padding:.2em 0 .5em;font-size:14px;color:var(--dim)}
-.needs .hd::before{display:none}
-.needs .g2{margin-top:1.2em}
-.needs .sum{font-weight:500}
-.needs .sum::before{background:var(--gold);height:2px}
-.tier{margin:22px 0 2px;font-size:14px;font-weight:500;color:var(--dim);display:flex;justify-content:space-between;gap:1em}
-.tier + .grp{border-top-color:var(--gold)}
-.read .u{font-size:clamp(16px,1.2vw,19px);color:rgba(255,244,214,.88);margin-top:8px}
-.nb{white-space:nowrap}
-.read .rng{margin:10px 0 0;font-size:15px;color:var(--dim)}
-.read .more{margin-top:10px;font-size:14px;color:var(--dim)}
-.read .more summary{width:fit-content;cursor:pointer;font-weight:500;color:rgba(255,244,214,.88)}
-.read .more summary:hover{color:#fff}
-.read .more .rng{margin-top:8px}
-.ruler{position:relative;height:2px;background:rgba(255,244,214,.2);margin:24px 0 9px}
-.ruler b{position:absolute;inset:0 auto 0 0;background:var(--gold)}
-.ruler b::after{content:"";position:absolute;right:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
-.rul{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--dim)}
-.needs{list-style:none;padding:0;margin:20px 0 0}
-.needs li{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:1.2em;padding:.56em 0 .62em;font-size:15px;line-height:1.25}
-.needs li::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--rule)}
-.needs i{position:absolute;left:0;bottom:0;height:2px;width:var(--w);background:var(--gold)}
-.needs b{font-weight:500;font-variant-numeric:tabular-nums}
-.needs .p i{background:repeating-linear-gradient(90deg,var(--gold) 0 5px,transparent 5px 9px)}
-.needs em{font-style:normal;margin-left:.7em;font-size:.84em;color:var(--dim)}
-.per{margin:0 0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:340px}.per button{min-height:40px;padding:6px 10px;font-size:14px;text-align:center}
-.grid3{margin-top:22px}.grid3 .chips{margin:8px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.grid3 .chips button{min-height:44px;padding:8px 10px;font-size:14px;text-align:center}
-.note{font-size:13.5px;line-height:1.52;color:var(--dim);margin:18px 0 0}
-.subbox{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule);max-width:30rem}
-.subbox h3{margin:0 0 10px;font:500 15.5px/1.4 "Inter Tight",system-ui,sans-serif;color:var(--light)}
-.subbox iframe{display:block;width:100%;max-width:100%;height:150px;border:0;border-radius:10px;background:transparent}
-.subbox .subfall{margin:8px 0 0;font-size:13.5px;line-height:1.4;color:var(--dim)}
-.subbox .subfall a{text-underline-offset:.24em;text-decoration-color:rgba(255,244,214,.45)}
-.subbox .subfall a:hover{color:#fff;text-decoration-color:var(--gold)}
-.foot{display:none}
-@media(max-width:900px){.read{position:static}
- .foot{display:flex;position:fixed;inset:auto 0 0 0;z-index:7;justify-content:space-between;align-items:center;gap:10px;padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom));border-width:1px 0 0}
- .foot>div{flex:none}.foot .num{font-size:22px;white-space:nowrap}.foot[data-per=year] .num{font-size:clamp(15px,4.6vw,22px)}.foot #fsurv{color:rgba(255,244,214,.88)}.foot a{font-weight:600;text-underline-offset:.22em;text-align:right}}
-
-/* every line */
-.presets{margin:4px 0 18px}
-#full .why{color:rgba(255,244,214,.9);margin:0 0 16px;max-width:36em;font-size:clamp(16px,1.15vw,18px)}
-#full .pcap{display:block;font-size:14px;color:var(--dim);margin:0}
-.seg .ss{display:none}
-@media (max-width:560px){.seg .sl{display:none}.seg .ss{display:inline}}
-.grp{border-top:1px solid var(--rule);padding:6px 0 6px 1.1em}
-.grp summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;cursor:pointer;padding:12px 0;list-style:none;font-weight:500;font-size:17px}
-.grp summary::-webkit-details-marker{display:none}
-.grp summary::before{content:"+";position:absolute;margin-left:-1.1em;color:var(--gold)}
-.grp[open] summary::before{content:"\2212"}
-.grp summary .v{font-variant-numeric:tabular-nums;white-space:nowrap}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,10.5em) 5em;gap:10px;align-items:center;padding:6px 0;font-size:15px}
-.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.row .box{min-height:44px}
-.row label.tick{display:flex;gap:10px;align-items:center;cursor:pointer}
-.row input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
-.sit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px 16px;margin:6px 0 16px}
-.sit .cap{display:block;font-size:14px;color:var(--dim);margin-bottom:4px}
-.hint{font-size:13px;color:var(--dim);margin:5px 0 0}
-@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 5em}.row>:nth-child(2){grid-column:1/-1;grid-row:2}.row>:nth-child(2):empty{display:none}}
-
-/* the menu on phones (DJ, 10 Dec 2026): one quiet row, Universal Basic Energy, Calculate and a Menu button; the seven stops open under it */
-@media (max-width:599.98px){
-  #bar{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;row-gap:0;height:auto;min-height:54px}
-  #bar nav[aria-label=Stops]{display:contents}
-  #bar > .mark{order:0;margin-right:auto;padding:.55em 0}
-  #bar .mark .full{display:inline}
-  #bar .mark .short{display:none}
-  #bar nav[aria-label=Stops] a.go{order:1}
-  #bar .mbtn{order:2;display:inline-flex;align-items:center;margin:0;padding:.42em .85em;border:1px solid currentColor;border-radius:99px;background:none;color:inherit;font:inherit;line-height:1;cursor:pointer}
-  #bar nav[aria-label=Stops] a:not(.go){order:3;display:none;flex:0 0 100%;padding:.95em 0;font-size:16px;border-bottom:0;border-top:1px solid rgba(255,244,214,.16)}
-  #bar nav[aria-label=Stops] a:not(.go):first-child{margin-top:.4em}
-  #bar.open nav[aria-label=Stops] a:not(.go){display:block}
-  #bar.open nav[aria-label=Stops] a:not(.go) .nl{display:inline}
-  #bar.open nav[aria-label=Stops] a:not(.go) .ns{display:none}
-  #bar.open{background:rgba(var(--sea),.95);padding-bottom:.6em}
-}
-@media (min-width:600px){ #bar .mbtn{display:none} }
-@media (max-width:359.98px){ .foot{gap:8px} .foot .num{font-size:18px} .foot .small{font-size:12px} .foot div .small{white-space:nowrap} }
-@media (max-width:374.98px){ #bar{column-gap:10px} #bar .mbtn{padding:.4em .7em} #bar > .mark{font-size:14px} }
-</style>
+<link rel="preload" href="../fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className = "js";</script>
+<link rel="stylesheet" href="style.css">
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<header id="bar">
+<header class="top solid">
   <a class="mark" href="../" aria-label="Universal Basic Energy, the home page"><span class="full">Universal Basic Energy</span><span class="short" aria-hidden="true">UBE</span></a>
-  <nav aria-label="Stops">
+  <nav class="nav" id="nav" aria-label="Stops">
     <a href="../#idea"><span class="nl">What it is</span><span class="ns">What</span></a>
     <a href="../#claim">UBI and UBE</a>
     <a href="../#numbers"><span class="nl">How much</span><span class="ns">How much</span></a>
@@ -220,337 +42,38 @@ input[type=range]{width:100%;accent-color:var(--gold);height:44px}
     <a class="go" href="./" aria-current="page"><span class="nl">Calculate your energy here</span><span class="ns">Calculate</span></a>
   </nav>
 </header>
-<main>
-<div class="top">
-  <div><h1>Ever wondered how much energy it takes to keep you alive?</h1><p>This counts it for one person in Denmark, week by week, back through every farm, factory and power plant behind what they use.</p></div>
-  <div class="seg" role="group" aria-label="How to work it out"><button id="mGuided" aria-pressed="true"><span class="sl">6 quick questions</span><span class="ss">6 questions</span></button><button id="mFull" aria-pressed="false"><span class="sl">Choose your basket</span><span class="ss">Your basket</span></button></div>
-</div>
-
-<div class="wrap">
-  <section id="guided" class="pane card q">
-    <div id="qbody"></div>
-    <div id="sub-done" class="subbox" hidden>
-      <h3>Follow the work: one email when there’s something new.</h3>
-      <iframe src="https://universalbasicenergy.substack.com/embed" width="100%" height="150" style="border:none;background:transparent" loading="lazy" title="Subscribe to Universal Basic Energy"></iframe>
-      <p class="subfall"><a href="https://universalbasicenergy.substack.com/" target="_blank" rel="noopener">Subscribe on Substack</a></p>
-    </div>
-  </section>
-  <section id="full" class="pane card" hidden></section>
-
-<aside class="pane read" aria-label="Your two numbers">
-    <div class="chips per" id="per" role="group" aria-label="Show the numbers per"></div>
-    <div class="two">
-      <div><div class="small">Survival floor</div><div class="num sv" id="surv">–</div></div>
-      <div class="own"><div class="small">Decent living</div><div class="num" id="tot">–</div></div>
-    </div>
-    <div class="u" id="unit">kWh of primary energy a week</div>
-    <details class="more"><summary>Details</summary>
-      <p class="rng" id="rng"></p>
-      <p class="rng mid" id="mid"></p>
-      <p class="rng">Things bought rarely, like the home, a phone or a hospital stay, are spread evenly over every week of their life. Everything is counted the whole way back, through farms, factories, ships and power plants and the machines and buildings worn out on the way.</p>
-    </details>
-    <div class="ruler" aria-hidden="true"><b id="rbar"></b></div>
-    <div class="rul"><span>0</span><span id="rpct"></span><span>What Danes use today: <span id="dk">–</span></span></div>
-    <ul class="needs" id="needs"></ul>
-    <button type="button" class="btn ghost" data-receipt style="margin-top:18px">Get your receipt</button>
-    <div class="grid3" id="gridwrap"><div class="small">Electricity made in Denmark</div><div class="chips" id="grid" role="group" aria-label="Electricity made in Denmark"></div></div>
-    <p class="sr" id="live" role="status" aria-live="polite"></p>
-    <p class="note">Healthcare is provisional. Model v0.3.3 (DOI 10.5281/zenodo.25518884). New posts on <a href="https://universalbasicenergy.substack.com/" target="_blank" rel="noopener">Substack</a>.</p>
-  </aside>
-</div>
-</main>
-<div class="foot pane" role="region" aria-label="Your two numbers, summary"><div><div class="small">Survival floor</div><div class="num" id="fsurv">–</div></div><div><div class="small">Decent living</div><div class="num" id="ftot">–</div></div><a href="#needs" class="small" id="funit">kWh a week · see why</a></div>
-
-<script>
-{
-const M = {"version":"whole-chain floor, v0.3.3 (DJ's rulings of 10, 19 and 22 Dec 2026)","unit":"kWh of primary energy per person per year","central":11887.775629818212,"range":{"p05":11255.194755696786,"median":12275.303679655171,"p95":13425.920259437586},"needs_range":{"Clothing and bedding":{"p05":430.83775434343556,"p95":696.2177285729509},"Communication":{"p05":586.9312594241737,"p95":808.1548149248634},"Food":{"p05":2589.224352875609,"p95":3165.386604728705},"Healthcare":{"p05":1691.757262578501,"p95":2581.8301655555633},"Heat":{"p05":998.4584594501047,"p95":1498.4738027488681},"Home":{"p05":884.8962518191267,"p95":1438.0502814103513},"Home electricity":{"p05":387.4128127492244,"p95":503.25307656184935},"Hygiene and waste":{"p05":303.36771403111265,"p95":537.1242856198381},"Transport":{"p05":2346.067892216766,"p95":2919.1783819480975},"Water":{"p05":167.07653610590776,"p95":292.23022580437316}},"lines":[{"id":"TR_01L","need":"Transport","label":"Bus and car fuel","rule":"T"},{"id":"HC_02","need":"Healthcare","label":"Hospitals, doctors, clinics and medicines","rule":"H"},{"id":"C_01","need":"Home","label":"Building the home","rule":"M"},{"id":"F_25","need":"Food","label":"Shops and wholesale that bring the food","rule":"S"},{"id":"T_01","need":"Clothing and bedding","label":"Clothes","rule":"G"},{"id":"H_01","need":"Heat","label":"Space heating","rule":"E"},{"id":"H_02","need":"Heat","label":"Hot water","rule":"E"},{"id":"CM_01","need":"Communication","label":"Phone and internet networks","rule":"S"},{"id":"TR_01E","need":"Transport","label":"Train and bus electricity","rule":"T"},{"id":"TR_02","need":"Transport","label":"Making the buses, trains and cars","rule":"G"},{"id":"F_01","need":"Food","label":"Bread, grains and cereals","rule":"G"},{"id":"F_03","need":"Food","label":"Vegetables","rule":"G"},{"id":"F_18","need":"Food","label":"Shrimp and mussels","rule":"G"},{"id":"F_05","need":"Food","label":"Fruit and berries","rule":"G"},{"id":"HY_07","need":"Hygiene and waste","label":"Waste collection","rule":"S"},{"id":"C_04","need":"Home","label":"Making the cooker, fridge-freezer and washing machine","rule":"G"},{"id":"W_02","need":"Water","label":"Wastewater","rule":"S"},{"id":"F_07","need":"Food","label":"Milk","rule":"G"},{"id":"CM_06","need":"Communication","label":"Making a laptop","rule":"GH"},{"id":"C_02","need":"Home","label":"Upkeep, fittings and furniture","rule":"G"},{"id":"A_01","need":"Home electricity","label":"Cooking","rule":"E"},{"id":"F_13","need":"Food","label":"Chicken","rule":"G"},{"id":"HY_01","need":"Hygiene and waste","label":"Toilet paper","rule":"G"},{"id":"F_16","need":"Food","label":"Cod and similar fish","rule":"G"},{"id":"A_03","need":"Home electricity","label":"Fridge-freezer","rule":"E"},{"id":"F_23","need":"Food","label":"Nuts and seeds","rule":"G"},{"id":"H_03","need":"Heat","label":"Extra warmth for vulnerable people (share)","rule":"E"},{"id":"A_04","need":"Home electricity","label":"Washing and drying clothes","rule":"E"},{"id":"F_04","need":"Food","label":"Fresh tomatoes","rule":"G"},{"id":"CM_04","need":"Communication","label":"Making your phone","rule":"G"},{"id":"V_01","need":"Home electricity","label":"Ventilation fans","rule":"E"},{"id":"F_11","need":"Food","label":"Pork","rule":"G"},{"id":"C_03","need":"Home","label":"Insulation, windows and ventilation unit","rule":"M"},{"id":"F_09","need":"Food","label":"Cheese","rule":"G"},{"id":"T_02","need":"Clothing and bedding","label":"Bedding","rule":"G"},{"id":"W_01","need":"Water","label":"Drinking water","rule":"S"},{"id":"F_17","need":"Food","label":"Herring and mackerel","rule":"G"},{"id":"F_21","need":"Food","label":"Oils and fats","rule":"G"},{"id":"CM_02","need":"Communication","label":"Home router","rule":"E"},{"id":"CM_05","need":"Communication","label":"Running a laptop","rule":"E"},{"id":"F_02","need":"Food","label":"Potatoes","rule":"G"},{"id":"F_08","need":"Food","label":"Yoghurt","rule":"G"},{"id":"TR_04","need":"Transport","label":"Making your bicycle","rule":"G"},{"id":"F_12","need":"Food","label":"Beef","rule":"G"},{"id":"F_20","need":"Food","label":"Eggs","rule":"G"},{"id":"HY_05","need":"Hygiene and waste","label":"Laundry detergent","rule":"G"},{"id":"F_10","need":"Food","label":"Butter and cream","rule":"G"},{"id":"F_06","need":"Food","label":"Beans, peas and lentils","rule":"G"},{"id":"A_02","need":"Home electricity","label":"Lighting","rule":"E"},{"id":"F_15","need":"Food","label":"Farmed salmon and trout","rule":"G"},{"id":"F_22","need":"Food","label":"Sugar","rule":"G"},{"id":"F_19","need":"Food","label":"Other fish","rule":"G"},{"id":"HY_06","need":"Hygiene and waste","label":"Dish soap","rule":"G"},{"id":"HY_02","need":"Hygiene and waste","label":"Soap","rule":"G"},{"id":"CM_03","need":"Communication","label":"Charging your phone","rule":"E"},{"id":"HY_03","need":"Hygiene and waste","label":"Shampoo","rule":"G"},{"id":"F_14","need":"Food","label":"Other meat","rule":"G"},{"id":"HY_04","need":"Hygiene and waste","label":"Toothpaste","rule":"G"},{"id":"F_24","need":"Food","label":"Salt and condiments","rule":"G"}],"cases":{"fossil":{"label":"Danish electricity from fossil plants at 40 %","fE":2.958577812721271,"fH":1.3349141637795876,"total":13714.105275812479,"lines":{"A_01":{"lin":258.7083802509981,"const":0.0},"A_02":{"lin":52.156350235787116,"const":0.0},"A_03":{"lin":174.64828648425805,"const":0.0},"A_04":{"lin":162.32682682415566,"const":0.0},"V_01":{"lin":146.91544058698133,"const":0.0},"CM_02":{"lin":88.26521208563463,"const":0.0},"CM_03":{"lin":11.87055180781307,"const":0.0},"CM_05":{"lin":87.32313675138731,"const":0.0},"H_01":{"lin":734.5091014905306,"const":0.0},"H_02":{"lin":577.2305000457524,"const":0.0},"H_03":{"lin":106.03302522387689,"const":0.0},"TR_01L":{"lin":1972.327436463838,"const":0.0},"TR_01E":{"lin":519.50729205679,"const":0.0},"W_01":{"lin":27.849598823315887,"const":43.28856638650093},"W_02":{"lin":262.67431210281467,"const":0.0},"HY_07":{"lin":228.2021377973704,"const":0.0},"CM_01":{"lin":91.30884008858754,"const":302.3102426729577},"F_25":{"lin":439.54843276015526,"const":462.1303057444062},"HC_02":{"lin":0.0,"const":2301.473917367657},"F_01":{"lin":330.77342547996886,"const":0.0},"F_02":{"lin":52.6977370262847,"const":0.0},"F_03":{"lin":249.98682441679375,"const":0.0},"F_04":{"lin":81.92686072717726,"const":0.0},"F_05":{"lin":214.23655482200968,"const":0.0},"F_06":{"lin":34.62928980435053,"const":0.0},"F_07":{"lin":161.5893947849192,"const":0.0},"F_08":{"lin":47.356598527591274,"const":0.0},"F_09":{"lin":66.82498535808115,"const":0.0},"F_10":{"lin":35.12320437494525,"const":0.0},"F_11":{"lin":70.89824256595034,"const":0.0},"F_12":{"lin":39.2705990435778,"const":0.0},"F_13":{"lin":145.10518391109798,"const":0.0},"F_14":{"lin":4.999713520425955,"const":0.0},"F_15":{"lin":31.28765282575224,"const":0.0},"F_16":{"lin":106.95420766583788,"const":0.0},"F_17":{"lin":62.89954388305233,"const":0.0},"F_18":{"lin":233.81895449549586,"const":0.0},"F_19":{"lin":24.709246850434983,"const":0.0},"F_20":{"lin":39.52457302693303,"const":0.0},"F_21":{"lin":54.610339150258,"const":0.0},"F_22":{"lin":29.031391166822065,"const":0.0},"F_23":{"lin":88.97836869366392,"const":0.0},"F_24":{"lin":1.8085155776942985,"const":0.0},"T_01":{"lin":289.4032640980979,"const":115.86468807893316},"T_02":{"lin":108.5262240367867,"const":26.293981652547632},"HY_01":{"lin":120.23933150481774,"const":0.0},"HY_02":{"lin":15.51577215965139,"const":0.0},"HY_03":{"lin":6.782732127317421,"const":0.0},"HY_04":{"lin":2.7253775914261413,"const":0.0},"HY_05":{"lin":49.49021857975902,"const":0.0},"HY_06":{"lin":21.654155813567638,"const":0.0},"CM_04":{"lin":83.8011863669667,"const":0.0},"CM_06":{"lin":145.94100602757922,"const":0.0},"TR_04":{"lin":42.87480197779233,"const":0.0},"C_02":{"lin":144.88095315928106,"const":0.0},"TR_02":{"lin":303.2920460853295,"const":0.0},"C_04":{"lin":203.11665418065422,"const":0.0},"C_01":{"lin":704.1895140171879,"const":0.0},"C_03":{"lin":69.86406660409656,"const":0.0}},"addons":{"electronics":{"lin":121.74512011811673,"const":0},"care":{"lin":0,"const":1669.0258638997884}},"preset_totals_model":{"floor":13714.105275812479,"alone":15627.730808233424,"four":12953.525711426468,"travel":16299.147057281538}},"dk2023":{"label":"Denmark 2023 as measured (the headline)","fE":1.512,"fH":1.2297,"total":11887.775629818212,"lines":{"A_01":{"lin":134.83284365865376,"const":0.0},"A_02":{"lin":27.182687357576395,"const":0.0},"A_03":{"lin":91.02266066502067,"const":0.0},"A_04":{"lin":84.6009999426847,"const":0.0},"V_01":{"lin":76.56894072193576,"const":0.0},"CM_02":{"lin":46.001793718834804,"const":0.0},"CM_03":{"lin":6.186657944717407,"const":0.0},"CM_05":{"lin":45.51080577273887,"const":0.0},"H_01":{"lin":613.8634649637855,"const":0.0},"H_02":{"lin":482.41864248005913,"const":0.0},"H_03":{"lin":88.61679861899307,"const":0.0},"TR_01L":{"lin":1935.4655867080369,"const":0.0},"TR_01E":{"lin":314.3351898984155,"const":0.0},"W_01":{"lin":14.514568876575431,"const":41.198193230155645},"W_02":{"lin":162.31815075087115,"const":0.0},"HY_07":{"lin":215.5174252857356,"const":0.0},"CM_01":{"lin":47.58806246776015,"const":288.19750571464857},"F_25":{"lin":270.364495769478,"const":435.9193490125185},"HC_02":{"lin":0.0,"const":2026.6561154843694},"F_01":{"lin":271.97180573533103,"const":0.0},"F_02":{"lin":45.26264698732544,"const":0.0},"F_03":{"lin":254.39937433732834,"const":0.0},"F_04":{"lin":82.57720326006016,"const":0.0},"F_05":{"lin":215.04218366943323,"const":0.0},"F_06":{"lin":29.743718949049885,"const":0.0},"F_07":{"lin":146.428647496251,"const":0.0},"F_08":{"lin":42.721453333417564,"const":0.0},"F_09":{"lin":59.074727354916696,"const":0.0},"F_10":{"lin":30.060996266034568,"const":0.0},"F_11":{"lin":67.27310544954419,"const":0.0},"F_12":{"lin":38.209256216349395,"const":0.0},"F_13":{"lin":134.68351726778508,"const":0.0},"F_14":{"lin":4.279228491254402,"const":0.0},"F_15":{"lin":26.20977834536547,"const":0.0},"F_16":{"lin":102.82488657178008,"const":0.0},"F_17":{"lin":52.96507434030721,"const":0.0},"F_18":{"lin":227.53733866390633,"const":0.0},"F_19":{"lin":21.148315700107794,"const":0.0},"F_20":{"lin":33.94765508372778,"const":0.0},"F_21":{"lin":49.21557679826549,"const":0.0},"F_22":{"lin":24.847551730600912,"const":0.0},"F_23":{"lin":89.12749213148786,"const":0.0},"F_24":{"lin":1.5479440843136756,"const":0.0},"T_01":{"lin":289.4032640980979,"const":101.43179010801538},"T_02":{"lin":108.52622403678669,"const":22.980601290515857},"HY_01":{"lin":117.65145648020311,"const":0.0},"HY_02":{"lin":10.741025664902345,"const":0.0},"HY_03":{"lin":4.695756091963718,"const":0.0},"HY_04":{"lin":1.8865647642200272,"const":0.0},"HY_05":{"lin":33.26889262724034,"const":0.0},"HY_06":{"lin":14.55647255887582,"const":0.0},"CM_04":{"lin":81.70699830186017,"const":0.0},"CM_06":{"lin":142.35659575481515,"const":0.0},"TR_04":{"lin":42.19210289097064,"const":0.0},"C_02":{"lin":138.17446181738984,"const":0.0},"TR_02":{"lin":303.24046039413173,"const":0.0},"C_04":{"lin":199.32130976252304,"const":0.0},"C_01":{"lin":705.6520664752733,"const":0.0},"C_03":{"lin":70.00916939291935,"const":0.0}},"addons":{"electronics":{"lin":63.45074995701352,"const":0},"care":{"lin":0,"const":1423.2565465653197}},"preset_totals_model":{"floor":11887.775629818212,"alone":13449.626461333492,"four":11268.77056604978,"travel":14201.86840021869}},"wind_sun":{"label":"Danish electricity from wind and sun","fE":1.0758464773531895,"fH":1.1979632038743955,"total":11331.845413281166,"lines":{"A_01":{"lin":97.48348510471608,"const":0.0},"A_02":{"lin":19.652949728160547,"const":0.0},"A_03":{"lin":65.80893752855798,"const":0.0},"A_04":{"lin":61.16610830099832,"const":0.0},"V_01":{"lin":55.358968852183295,"const":0.0},"CM_02":{"lin":33.259071388667834,"const":0.0},"CM_03":{"lin":4.472923371167995,"const":0.0},"CM_05":{"lin":32.90408951013526,"const":0.0},"H_01":{"lin":577.4822126795876,"const":0.0},"H_02":{"lin":453.8276862636597,"const":0.0},"H_03":{"lin":83.36485455598925,"const":0.0},"TR_01L":{"lin":1924.3512805762075,"const":0.0},"TR_01E":{"lin":252.47430496879076,"const":0.0},"W_01":{"lin":10.49396215704752,"const":40.56792079010443},"W_02":{"lin":124.77574083095266,"const":0.0},"HY_07":{"lin":212.86628662613887,"const":0.0},"CM_01":{"lin":34.40593591931156,"const":283.94234719112694},"F_25":{"lin":219.35433106661026,"const":428.01639752425535},"HC_02":{"lin":0.0,"const":1943.794580145825},"F_01":{"lin":253.8763231699751,"const":0.0},"F_02":{"lin":43.01592714568484,"const":0.0},"F_03":{"lin":256.0842909035004,"const":0.0},"F_04":{"lin":82.88875478785107,"const":0.0},"F_05":{"lin":215.34978810590653,"const":0.0},"F_06":{"lin":28.267411159777943,"const":0.0},"F_07":{"lin":141.9103890097624,"const":0.0},"F_08":{"lin":41.336541860520306,"const":0.0},"F_09":{"lin":56.7377563336402,"const":0.0},"F_10":{"lin":28.528435678585023,"const":0.0},"F_11":{"lin":66.23476039402398,"const":0.0},"F_12":{"lin":37.93102159102019,"const":0.0},"F_13":{"lin":131.61689935742135,"const":0.0},"F_14":{"lin":4.061106251422525,"const":0.0},"F_15":{"lin":24.670996410594924,"const":0.0},"F_16":{"lin":101.5898882014106,"const":0.0},"F_17":{"lin":49.95490449458501,"const":0.0},"F_18":{"lin":225.67288548698042,"const":0.0},"F_19":{"lin":20.070264110811724,"const":0.0},"F_20":{"lin":32.26242759429222,"const":0.0},"F_21":{"lin":47.60081086205788,"const":0.0},"F_22":{"lin":23.580917846866342,"const":0.0},"F_23":{"lin":89.18443029998006,"const":0.0},"F_24":{"lin":1.4690582817534834,"const":0.0},"T_01":{"lin":289.4032640980979,"const":97.08007635697936},"T_02":{"lin":108.52622403678672,"const":21.966132442070155},"HY_01":{"lin":116.86577927393456,"const":0.0},"HY_02":{"lin":9.339304015669594,"const":0.0},"HY_03":{"lin":4.083082601710849,"const":0.0},"HY_04":{"lin":1.6403146913806668,"const":0.0},"HY_05":{"lin":28.654122884973276,"const":0.0},"HY_06":{"lin":12.537268618359567,"const":0.0},"CM_04":{"lin":81.07363086936688,"const":0.0},"CM_06":{"lin":141.27272987017835,"const":0.0},"TR_04":{"lin":41.98615124606293,"const":0.0},"C_02":{"lin":136.11086661238596,"const":0.0},"TR_02":{"lin":303.22428610805764,"const":0.0},"C_04":{"lin":198.17142129611204,"const":0.0},"C_01":{"lin":706.1334640227169,"const":0.0},"C_03":{"lin":70.056929817703,"const":0.0}},"addons":{"electronics":{"lin":45.874581225748734,"const":0},"care":{"lin":0,"const":1349.1533365599896}},"preset_totals_model":{"floor":11331.845413281166,"alone":12787.663240900656,"four":10755.52134090559,"travel":13564.239792988372}}},"food_kg":{"F_01":90,"F_02":34.8987,"F_03":96.7961,"F_04":7.9,"F_05":104.6961,"F_06":13.9595,"F_07":74.9756,"F_08":18.5026,"F_09":6.8167,"F_10":1.3959,"F_11":4.7169,"F_12":1.7549,"F_13":13.2615,"F_14":0.159,"F_15":1.4511,"F_16":4.0015,"F_17":8.5966,"F_18":6.4639,"F_19":1.4731,"F_20":5.2348,"F_21":8.7247,"F_22":8.0267,"F_23":16.0534,"F_24":2.5},"adult_factor":1.045884012657798,"fields":[{"id":"hh","label":"People in your home","unit":"persons","q0":2.13,"min":1,"max":8,"step":0.01,"group":"Home","lines":{"C_04":"inv","CM_06":"inv","A_02":"inv","A_03":"inv","CM_02":"inv","CM_05":"inv"},"hint":null},{"id":"area","label":"Floor space per person","unit":"m²","q0":22.9595,"min":8,"max":80,"step":0.1,"group":"Home","lines":{"C_01":"prop","C_03":"prop","V_01":"prop","H_01":"prop","H_03":"prop"},"hint":null},{"id":"hotwater","label":"Hot water a day","unit":"litres","q0":20,"min":5,"max":80,"step":1,"group":"Heat","lines":{"H_02":"prop"},"hint":null},{"id":"cook","label":"Cooking electricity","unit":"kWh a year","q0":85,"min":0,"max":600,"step":1,"group":"Home electricity","lines":{"A_01":"prop"},"hint":null},{"id":"wash","label":"Clothes washed and dried","unit":"kg a year","q0":80,"min":0,"max":600,"step":1,"group":"Home electricity","lines":{"A_04":"prop"},"hint":null},{"id":"clothes","label":"New clothes","unit":"kg a year","q0":4,"min":0,"max":40,"step":0.1,"group":"Clothing and bedding","lines":{"T_01":"prop"},"hint":null},{"id":"bedding","label":"New bedding","unit":"kg a year","q0":1.5,"min":0,"max":20,"step":0.1,"group":"Clothing and bedding","lines":{"T_02":"prop"},"hint":null},{"id":"water","label":"Drinking water","unit":"m³ a year","q0":18.3,"min":0,"max":200,"step":0.1,"group":"Water","lines":{"W_01":"prop"},"hint":null},{"id":"wastewater","label":"Wastewater","unit":"m³ a year","q0":18,"min":0,"max":200,"step":0.1,"group":"Water","lines":{"W_02":"prop"},"hint":null},{"id":"tp","label":"Toilet paper","unit":"kg a year","q0":9.724,"min":0,"max":40,"step":0.1,"group":"Hygiene and waste","lines":{"HY_01":"prop"},"hint":null},{"id":"km","label":"Travel a year","unit":"km a year","q0":5000,"min":0,"max":40000,"step":100,"group":"Transport","lines":{"TR_01L":"prop","TR_01E":"prop","TR_02":"prop"},"hint":"80 % by bus and train, 15 % by car, 5 % by bicycle (the minimum's split)"},{"id":"bike","label":"Bicycle kept for","unit":"years","q0":15,"min":3,"max":40,"step":1,"group":"Transport","lines":{"TR_04":"inv"},"hint":null},{"id":"phoneyrs","label":"Phone kept for","unit":"years","q0":3,"min":1,"max":10,"step":0.5,"group":"Communication","lines":{"CM_04":"inv"},"hint":null},{"id":"laptopyrs","label":"Laptop kept for","unit":"years","q0":5,"min":1,"max":12,"step":0.5,"group":"Communication","lines":{"CM_06":"inv"},"hint":null},{"id":"F_01","label":"Bread, grains and cereals","unit":"kg a year","q0":90,"min":0,"max":1000,"step":0.1,"group":"Food","lines":{"F_01":"prop"},"hint":null},{"id":"F_02","label":"Potatoes","unit":"kg a year","q0":34.8987,"min":0,"max":1000,"step":0.1,"group":"Food","lines":{"F_02":"prop"},"hint":null},{"id":"F_03","label":"Vegetables","unit":"kg a year","q0":96.7961,"min":0,"max":1000,"step":0.1,"group":"Food","lines":{"F_03":"prop"},"hint":null},{"id":"F_04","label":"Fresh tomatoes","unit":"kg a year","q0":7.9,"min":0,"max":1000,"step":0.1,"group":"Food","lines":{"F_04":"prop"},"hint":null},{"id":"F_05","label":"Fruit and berries","unit":"kg a year","q0":104.6961,"min":0,"max":1000,"step":0.1,"group":"Food","lines":{"F_05":"prop"},"hint":null},{"id":"F_06","label":"Beans, peas and lentils","unit":"kg a year","q0":13.9595,"min":0,"max":1000,"step":0.1,"group":"Food","lines":{"F_06":"prop"},"hint":null},{"id":"F_07","label":"Milk","unit":"kg a year","q0":74.9756,"min":0,"max":1000,"step":0.1,"group":"Food","lines":{"F_07":"prop"},"hint":null},{"id":"F_08","label":"Yoghurt","unit":"kg a year","q0":18.5026,"min":0,"max":1000,"step":0.1,"group":"Food","lines":{"F_08":"prop"},"hint":null},{"id":"F_09","label":"Cheese","unit":"kg a year","q0":6.8167,"min":0,"max":1000,"step":0.1,"group":"Food","lines":{"F_09":"prop"},"hint":null},{"id":"F_10","label":"Butter and cream","unit":"kg a year","q0":1.3959,"min":0,"max":1000,"step":0.1,"group":"Food","lines":{"F_10":"prop"},"hint":null},{"id":"F_11","label":"Pork","unit":"kg a year","q0":4.7169,"min":0,"max":1000,"step":0.1,"group":"Food","lines":{"F_11":"prop"},"hint":null},{"id":"F_12","label":"Beef","unit":"kg a year","q0":1.7549,"min":0,"max":1000,"step":0.1,"group":"Food","lines":{"F_12":"prop"},"hint":null},{"id":"F_13","label":"Chicken","unit":"kg a year","q0":13.2615,"min":0,"max":1000,"step":0.1,"group":"Food","lines":{"F_13":"prop"},"hint":null},{"id":"F_14","label":"Other meat","unit":"kg a year","q0":0.159,"min":0,"max":1000,"step":0.1,"group":"Food","lines":{"F_14":"prop"},"hint":null},{"id":"F_15","label":"Farmed salmon and trout","unit":"kg a year","q0":1.4511,"min":0,"max":1000,"step":0.1,"group":"Food","lines":{"F_15":"prop"},"hint":null},{"id":"F_16","label":"Cod and similar fish","unit":"kg a year","q0":4.0015,"min":0,"max":1000,"step":0.1,"group":"Food","lines":{"F_16":"prop"},"hint":null},{"id":"F_17","label":"Herring and mackerel","unit":"kg a year","q0":8.5966,"min":0,"max":1000,"step":0.1,"group":"Food","lines":{"F_17":"prop"},"hint":null},{"id":"F_18","label":"Shrimp and mussels","unit":"kg a year","q0":6.4639,"min":0,"max":1000,"step":0.1,"group":"Food","lines":{"F_18":"prop"},"hint":null},{"id":"F_19","label":"Other fish","unit":"kg a year","q0":1.4731,"min":0,"max":1000,"step":0.1,"group":"Food","lines":{"F_19":"prop"},"hint":null},{"id":"F_20","label":"Eggs","unit":"kg a year","q0":5.2348,"min":0,"max":1000,"step":0.1,"group":"Food","lines":{"F_20":"prop"},"hint":null},{"id":"F_21","label":"Oils and fats","unit":"kg a year","q0":8.7247,"min":0,"max":1000,"step":0.1,"group":"Food","lines":{"F_21":"prop"},"hint":null},{"id":"F_22","label":"Sugar","unit":"kg a year","q0":8.0267,"min":0,"max":1000,"step":0.1,"group":"Food","lines":{"F_22":"prop"},"hint":null},{"id":"F_23","label":"Nuts and seeds","unit":"kg a year","q0":16.0534,"min":0,"max":1000,"step":0.1,"group":"Food","lines":{"F_23":"prop"},"hint":null},{"id":"F_24","label":"Salt and condiments","unit":"kg a year","q0":2.5,"min":0,"max":1000,"step":0.1,"group":"Food","lines":{"F_24":"prop"},"hint":null}],"ticks":{"H_03":{"label":"Extra warmth for vulnerable people","default":true},"C_02":{"label":"Upkeep, fittings and furniture","default":true},"electronics":{"label":"Add other electronics (TV, kettle, vacuum)","default":false},"care":{"label":"Add residential care and social work","default":false}},"presets":{"floor":{"label":"Average person","sub":"children included","note":"The floor: Denmark's average resident, children included, 2.13 people a home","values":{}},"alone":{"label":"Living alone","sub":"one adult, 35 m²","note":"One adult: adult food, 30 m² net (35.25 m² gross) by the dwelling rule 10 m² a person + 20 m² shared","values":{"hh":1,"area":35.25,"F_01":94.12956113920181,"F_02":36.49999239254069,"F_03":101.23749347762548,"F_04":8.262483699996604,"F_05":109.49997717762209,"F_06":14.600017874696531,"F_07":78.415781379426,"F_08":19.351573532602174,"F_09":7.129477549084411,"F_10":1.45994949326902,"F_11":4.933330299305567,"F_12":1.8354218538131695,"F_13":13.869990833861387,"F_14":0.16629555801258988,"F_15":1.5176822907677308,"F_16":4.185104876650178,"F_17":8.991046503214026,"F_18":6.76048966941874,"F_19":1.5406917390462023,"F_20":5.474993629461041,"F_21":9.12502424523549,"F_22":8.394997204400347,"F_23":16.789994408800695,"F_24":2.6147100316444947}},"four":{"label":"Family of four","sub":"per person","note":"Four people: 15 m² net (17.6 m² gross) each by the same rule; food as the average resident","values":{"hh":4,"area":17.625}},"travel":{"label":"Danish travel and showers","sub":"8,540 km, 41 litres a day","note":"The floor with the distance Danes travel (8,540 km, still by bus and train) and their hot water (41 litres a day)","values":{"km":8540,"hotwater":41}}}};
-const NEEDS = ["Food","Transport","Healthcare","Home","Heat","Clothing and bedding","Communication","Home electricity","Hygiene and waste","Water"];
-const NEED_LABEL = {"Food":"Food","Transport":"Getting around","Healthcare":"Healthcare","Home":"The home itself","Heat":"Heat and hot water","Clothing and bedding":"Clothes and bedding","Communication":"Phone and internet","Home electricity":"Kitchen, light and laundry","Hygiene and waste":"Hygiene and waste","Water":"Water"};
-const SURV = ["Food","Healthcare","Home","Heat","Clothing and bedding","Home electricity","Hygiene and waste","Water"];   // the survival floor (DJ's ruling, 10 Dec 2026)
-const MORE = ["Transport","Communication"];                                                                          // what decent living adds
-const EXTRA = "Other electronics";                                                                                   // the ticked add-on, counted with decent living
-const rowsOf = r => NEEDS.concat(r.need[EXTRA] ? [EXTRA] : []);
-const survOf = nr => Math.round(SURV.reduce((a, n) => a + nr[n], 0) * 10) / 10;
-const FLR = [8140.740126972718 / 8634.993870251283, 9900.467227379584 / 8634.993870251283];   // survival floor 5 and 95 % over its middle estimate, v0.3.3
-const DANES = 40534;                       // what Danes use today, same method, 2023 (model output)
-const F = Object.fromEntries(M.fields.map(f => [f.id, f]));
-const FOOD = Object.keys(M.food_kg);
-const fmt = n => Math.round(n).toLocaleString("en-GB");
-// the period shown (DJ, 10 Dec 2026: people shop by the week). The model stays annual; only the display divides.
-const PER = {week: 7 / 365, month: 1 / 12, year: 1};
-const D = () => PER[S.per];
-const U = () => S.per === "week" ? 0.1 : 1;                                   // the rounding step shown
-const fk = n => S.per === "week" ? (Math.round(n * 10) / 10).toLocaleString("en-GB", {minimumFractionDigits: 1, maximumFractionDigits: 1}) : fmt(n);
-const isRate = f => / a year$/.test(f.unit) && f.id !== "clothes" && f.id !== "bedding";   // clothes and bedding are bought by the year, so their amounts stay yearly
-const toShow = (f, v) => isRate(f) ? v * D() : v, fromShow = (f, v) => isRate(f) ? v / D() : v;
-const unitOf = f => f.unit === "years" ? "years kept" : isRate(f) ? f.unit.replace(/ a year$/, " a " + S.per) : f.unit;
-const labOf = f => f.label.replace(/ a year$/, "");
-const rStep = f => isRate(f) && S.per !== "year" ? (f.step * D() < 0.01 ? 0.01 : +(f.step * D()).toPrecision(1)) : f.step;
-const shown = (f, v) => { const x = toShow(f, v); return f.id === "km" || Math.abs(x) >= 100 ? Math.round(x) : Math.abs(x) >= 10 ? +x.toFixed(1) : Math.abs(x) >= 0.1 ? +x.toFixed(2) : +x.toPrecision(2); };
-const S = {per: "week", grid: "dk2023", vals: {}, ticks: {}, step: 0, areaTouched: false};
-function reset() { for (const f of M.fields) S.vals[f.id] = f.q0; for (const [k, t] of Object.entries(M.ticks)) S.ticks[k] = t.default; S.areaTouched = false; }
-function setAdult(on) { for (const k of FOOD) S.vals[k] = M.food_kg[k] * (on ? M.adult_factor : 1); }
-// which answer or starting basket is showing is always worked out from the amounts themselves, so the questions and the basket agree
-const near = (a, b) => Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b));
-const eats = () => FOOD.every(k => near(S.vals[k], M.food_kg[k])) ? "average" : FOOD.every(k => near(S.vals[k], M.food_kg[k] * M.adult_factor)) ? "adult" : null;
-const presetNow = () => Object.keys(M.ticks).every(k => S.ticks[k] === M.ticks[k].default) ? Object.keys(M.presets).find(k => M.fields.every(f => near(S.vals[f.id], M.presets[k].values[f.id] ?? f.q0))) : undefined;
-function scales() {
-  const s = {};
-  for (const f of M.fields) { const v = Math.max(S.vals[f.id], 0); for (const [ln, how] of Object.entries(f.lines)) s[ln] = (s[ln] ?? 1) * (how === "prop" ? v / f.q0 : f.q0 / Math.max(v, 1e-9)); }
-  let a = 0, b = 0; for (const k of FOOD) { a += S.vals[k]; b += M.food_kg[k]; } s.F_25 = a / b;
-  return s;
-}
-function compute() {
-  const c = M.cases[S.grid], s = scales(), lines = {}, need = {};
-  for (const l of M.lines) {
-    const p = c.lines[l.id]; let k = p.lin * (s[l.id] ?? 1) + p.const;
-    if ((l.id === "H_03" && !S.ticks.H_03) || (l.id === "C_02" && !S.ticks.C_02)) k = 0;
-    lines[l.id] = k; need[l.need] = (need[l.need] ?? 0) + k;
-  }
-  if (S.ticks.electronics) { lines.electronics = c.addons.electronics.lin + c.addons.electronics.const; need[EXTRA] = lines.electronics; }
-  if (S.ticks.care) { lines.care = c.addons.care.const; need.Healthcare += lines.care; }
-  const total = Object.values(need).reduce((x, y) => x + y, 0);
-  return {lines, need, total};
-}
-window.UBE = {M, S, compute, reset, setAdult, scales, receipt};
-// everything the shareable receipt prints, worked out by the same functions as the reading
-function receipt() {
-  const r = compute(), nr = needRound(r), surv = survOf(nr), usual = presetNow() === "floor" && S.grid === "dk2023", per = S.per;
-  const row = n => ({name: NEED_LABEL[n] ?? n, value: fk(nr[n]), kwh: nr[n], floor: SURV.includes(n), note: n === "Healthcare" ? "provisional" : ""});
-  const part = ns => ns.map(row).sort((a, b) => b.kwh - a.kwh);
-  const rows = part(SURV).concat(part(rowsOf(r).filter(n => !SURV.includes(n))));
-  const range = $("tot").textContent, plain = range.replace("\u2013", " to ");
-  const asked = ["hh", "area", "hotwater", "km"], v = S.vals, hh = +v.hh.toFixed(2), people = near(v.hh, F.hh.q0) ? "2.13 people, the Danish average" : `${hh} people`;
-  const byHand = !eats() || M.fields.some(f => !asked.includes(f.id) && !FOOD.includes(f.id) && !near(v[f.id], f.q0)) || Object.keys(M.ticks).some(k => S.ticks[k] !== M.ticks[k].default);
-  const basis = `${hh === 1 ? "Living alone" : "Home of " + people}, ${fmt(v.area)} m²${hh === 1 ? "" : " each"}. ${eats() === "adult" ? "Food for an adult." : eats() ? "Food for an average Dane." : ""} ${fmt(v.km * D())} km of travel. ${+v.hotwater.toFixed(1)} litres of hot water a day. ${{dk2023: "Danish electricity as in 2023.", wind_sun: "Danish electricity from wind and sun.", fossil: "Danish electricity from fossil fuel."}[S.grid]}${byHand ? " Some other amounts changed from the average." : ""}`.replace(/ {2,}/g, " ");
-  // with any amount below the starting basket the receipt speaks of the amounts chosen, not of a decent life
-  const under = (f, a, b) => a < b * .99 && shown(f, a) < shown(f, b);   // retyping the rounded amount already shown is no change
-  const less = M.fields.some(f => f.id === "hh" ? false : f.id === "area" ? under(f, v.area, AREA(v.hh)) : f.unit === "years" ? under(f, f.q0, v[f.id]) : under(f, v[f.id], f.q0)) || !S.ticks.H_03 || !S.ticks.C_02;
-  const names = less ? {floor: "Survival needs", all: "All needs"} : {floor: "Survival floor", all: "Decent living"};
-  const about = `One person’s ${less ? "chosen amounts" : "decent life"} in Denmark, for one ${per}`, unit = `kWh a ${per}`, column = "Middle estimate, kWh", kind = "A model estimate, not a meter reading.", sum = fk(nr.__T), floorSum = fk(surv);
-  const small = `${usual ? "Nine in ten model runs fall inside the gold range." : "The gold range is scaled from the average person’s, where nine in ten model runs fall inside."} Primary energy, counted back through every supply chain. Each bar is one need, as wide as its energy; striped is provisional. Model v0.3.3, DOI 10.5281/zenodo.25518884.`;
-  const caption = `${less ? "The amounts I chose take" : (usual ? "A" : "With my answers, a") + " decent life in Denmark takes"} about ${plain} kWh of energy a ${per} for one person${less ? " in Denmark" : ""}, counted back through every supply chain behind ${less ? "them" : "it"}. Make your own receipt: https://universalbasicenergy.org/calculator/`;
-  const alt = `Energy receipt. ${about}. ${basis} ${kind} Middle estimates in kWh: ${rows.map(x => `${x.name} ${x.value}${x.note ? " (provisional)" : ""}`).join(", ")}. ${names.floor} ${floorSum}, ${names.all.toLowerCase()} ${sum}. Range for ${names.all.toLowerCase()}: ${plain} kWh a ${per}. ${small}`;
-  return {per, usual, less, names, kind, rows, range, sum, floorSum, basis, about, unit, column, small, caption, alt};
-}
-
-// ---------- the reading
-const $ = id => document.getElementById(id);
-function chip(label, sub, on, fn) { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-pressed", on ? "true" : "false"); b.innerHTML = label + (sub ? `<span>${sub}</span>` : ""); b.onclick = fn; return b; }
-function drawGrid() {
-  const g = $("grid");
-  if (!g.childElementCount) for (const [k, lab] of [["dk2023", "Denmark today"], ["wind_sun", "Wind and sun"], ["fossil", "Fossil"]]) {
-    const b = chip(lab, "", false, () => { S.grid = k; if (!$("guided").hidden) showQ(); else updateFull(); }); b.dataset.grid = k; g.append(b); }
-  for (const b of g.children) b.setAttribute("aria-pressed", S.grid === b.dataset.grid ? "true" : "false");
-}
-function drawPer() {
-  const g = $("per");
-  if (!g.childElementCount) for (const [k, lab] of [["week", "Week"], ["month", "Month"], ["year", "Year"]]) {
-    const b = chip(lab, "", false, () => { S.per = k; if (!$("guided").hidden) showQ(); else buildFull(); }); b.dataset.per = k; g.append(b); }
-  for (const b of g.children) b.setAttribute("aria-pressed", S.per === b.dataset.per ? "true" : "false");
-}
-// M4: tell screen readers the new total once changes pause (not on the first draw)
-let liveT = null, liveOn = false;
-function announce(total, surv) { if (!liveOn) { liveOn = true; return; } clearTimeout(liveT); liveT = setTimeout(() => { $("live").textContent = `Survival floor ${fk(surv)} kWh a ${S.per}. Decent living ${fk(total)} kWh a ${S.per}.`; }, 800); }
-// M1: after a redraw, put keyboard focus back where the person was (same control), or on the new heading
-function focusIndex(root) { const a = document.activeElement; return root.contains(a) ? [...root.querySelectorAll("button,input,summary")].indexOf(a) : -1; }
-function toTop(el) {
-  const bar = document.getElementById("bar").getBoundingClientRect().bottom + 10, y = el.getBoundingClientRect().top;
-  if (y < bar || y > innerHeight * 0.6) scrollTo({top: Math.max(0, scrollY + y - bar), behavior: "instant"});
-}
-function refocus(root, i) { if (i < 0) return; const c = root.querySelectorAll("button,input,summary")[i]; if (c && !c.disabled) c.focus(); else { const h = root.querySelector("h2"); if (h) h.focus(); } }
-// the ten needs rounded so that they add up to the total shown (largest remainders), the same rule as the landing page
-function needRound(r) {
-  // each group on its own, so the survival rows add up to the survival floor and a change in travel or electronics cannot move it
-  const k = D() / U(), T = Math.round(r.total * k), sv = Math.round(SURV.reduce((a, n) => a + (r.need[n] ?? 0), 0) * k), out = {};
-  for (const [names, target] of [[SURV, sv], [rowsOf(r).filter(n => !SURV.includes(n)), T - sv]]) {
-    const ex = names.map(n => [n, (r.need[n] ?? 0) * k]); for (const [n, v] of ex) out[n] = Math.floor(v);
-    let short = target - ex.reduce((a, [n]) => a + out[n], 0);
-    for (const [n] of ex.slice().sort((a, b) => (b[1] - Math.floor(b[1])) - (a[1] - Math.floor(a[1])))) { if (short <= 0) break; out[n]++; short--; }
-  }
-  for (const n in out) out[n] *= U();
-  out.__T = T * U();
-  return out;
-}
-function renderReading() {
-  const r = compute(), c = M.cases[S.grid];
-  const nr = needRound(r), surv = survOf(nr), T = nr.__T, more = rowsOf(r).filter(n => !SURV.includes(n));
-  const rr = (x) => S.per === 'year' ? Math.round(x / 100) * 100 : S.per === 'month' ? Math.round(x / 10) * 10 : Math.round(x);
-  const pr = (a, b) => fmt(rr(a)) + "–" + fmt(rr(b));
-  const tR = pr(r.total * D() * M.range.p05 / M.central, r.total * D() * M.range.p95 / M.central), sR = pr(surv * FLR[0], surv * FLR[1]);
-  $("tot").textContent = tR; $("ftot").textContent = tR; $("surv").textContent = sR; $("fsurv").textContent = sR;
-  $("mid").textContent = `Middle estimates: survival floor ${fk(surv)}, decent living ${fk(T)}. ${presetNow() === "floor" && S.grid === "dk2023" ? "Nine in ten model runs fall inside each range." : "The ranges are scaled from the average person’s, where nine in ten model runs fall inside."}`;
-  $("unit").textContent = "kWh of primary energy a " + S.per; $("funit").textContent = "kWh a\u00a0" + S.per + " · see\u00a0why"; $("funit").parentElement.dataset.per = S.per;
-  const lo = r.total * M.range.p05 / M.central, hi = r.total * M.range.p95 / M.central, dy = (x) => Math.round(x / 365);
-  const yrs = `${fmt(Math.round(lo / 100) * 100)} to ${fmt(Math.round(hi / 100) * 100)}`;
-  $("rng").textContent = S.per === "year" ? `Decent living is ${dy(lo)} to ${dy(hi)} kWh a day.` : `Over a year, decent living comes to ${yrs} kWh, ${dy(lo)} to ${dy(hi)} kWh a day.`;
-  const pct = 100 * r.total / DANES; $("rbar").style.width = Math.min(100, pct) + "%"; $("rpct").textContent = Math.round(pct) + " % of today"; $("dk").textContent = fmt(DANES * D());
-  drawPer();
-  const mx = Math.max(...rowsOf(r).map(n => nr[n]));
-  const li = ([n, v]) => `<li${n === "Healthcare" ? ' class="p"' : ""}><span>${NEED_LABEL[n] ?? n}${n === "Healthcare" ? "<em>provisional</em>" : ""}</span><b>${fk(v)}</b><i style="--w:${(100 * v / mx).toFixed(1)}%"></i></li>`;
-  const part = ns => ns.map(n => [n, nr[n]]).sort((a, b) => b[1] - a[1]).map(li).join("");
-  $("needs").innerHTML = `<li class="hd"><span>Survival floor</span><span>${fk(surv)}</span></li>` + part(SURV) +
-    `<li class="hd g2"><span>Decent living adds</span><span>${fk(T - surv)}</span></li>` + part(more) +
-    `<li class="sum"><span>Decent living</span><b>${fk(T)}</b></li>`;
-  drawGrid(); announce(T, surv); return r;
-}
-
-// ---------- a few questions
-function numBox(id, unit, onset) {
-  const f = F[id], w = document.createElement("div"); w.className = "slide";
-  if (isRate(f)) unit = unitOf(f);
-  const st = rStep(f), r = Object.assign(document.createElement("input"), {type: "range", min: toShow(f, f.min), max: toShow(f, f.max), step: st, value: toShow(f, S.vals[id])}); r.setAttribute("aria-label", labOf(f));
-  const box = document.createElement("label"); box.className = "box";
-  const n = Object.assign(document.createElement("input"), {type: "number", inputMode: "decimal", min: toShow(f, f.min), max: toShow(f, f.max), step: st, value: shown(f, S.vals[id])}); n.setAttribute("aria-label", labOf(f) + " in " + unit);
-  box.append(n, Object.assign(document.createElement("em"), {textContent: unit}));
-  const set = v => { v = Math.min(f.max, Math.max(f.min, fromShow(f, +v || 0))); S.vals[id] = v; r.value = toShow(f, v); if (document.activeElement !== n) n.value = shown(f, v); onset && onset(v); renderReading(); };
-  r.oninput = () => set(r.value); n.oninput = () => { if (n.value !== "") set(n.value); }; n.onchange = () => { n.value = shown(f, S.vals[id]); };
-  w.append(r, box); return w;
-}
-const AREA = n => (10 + 20 / n) * 1.175;
-const QS = [
-  {h: "How many people share your home?", why: "A fridge, a washing machine, a router and the lights are shared, so each person carries a part.", body(el) {
-    const c = document.createElement("div"); c.className = "chips";
-    const pick = (key, n) => { S.vals.hh = n; if (!S.areaTouched) S.vals.area = key === "avg" ? F.area.q0 : AREA(n); showQ(); };
-    c.append(chip("Danish average", "2.13 people", near(S.vals.hh, F.hh.q0), () => pick("avg", F.hh.q0)));
-    for (const n of [1, 2, 3, 4, 5]) c.append(chip(n === 1 ? "Just me" : n + " people", "", near(S.vals.hh, n), () => pick(n, n)));
-    el.append(c); }},
-  {h: "How much floor space per person?", why: "Space follows a simple rule: 10 m² for each person, 20 m² shared, and the walls on top. Change it if your home is different.", body(el) {
-    el.append(numBox("area", "m²", () => { S.areaTouched = true; })); }},
-  {h: "Who is this for?", why: "Children eat less than adults, so the all-ages average sits a little below an adult.", body(el) {
-    const c = document.createElement("div"); c.className = "chips";
-    c.append(chip("An average Dane", "all ages, as on this site", eats() === "average", () => { setAdult(false); showQ(); }), chip("An adult", "10 MJ a day, about 1% more overall", eats() === "adult", () => { setAdult(true); showQ(); }));
-    el.append(c); }},
-  {get h() { return `How far do you travel in a ${S.per}?`; }, why: "The minimum is a bus and train pass, with a little car and a bicycle. Travel counts toward decent living only.", body(el) {
-    const c = document.createElement("div"); c.className = "chips"; const km = v => fmt(v * D()) + " km";
-    c.append(chip(km(5000), "the minimum", S.vals.km === 5000, () => { S.vals.km = 5000; showQ(); }), chip(km(8540), "what Danes travel", S.vals.km === 8540, () => { S.vals.km = 8540; showQ(); }));
-    el.append(c, numBox("km", "km")); }},
-  {h: "How much hot water a day?", why: "Showers, washing up and cleaning.", body(el) {
-    const c = document.createElement("div"); c.className = "chips";
-    c.append(chip("20 litres", "the minimum", S.vals.hotwater === 20, () => { S.vals.hotwater = 20; showQ(); }), chip("41 litres", "what Danes use", S.vals.hotwater === 41, () => { S.vals.hotwater = 41; showQ(); }));
-    el.append(c, numBox("hotwater", "litres")); }},
-  {h: "Where does the electricity come from?", why: "This changes only the electricity made in Denmark. District heat fuels and things made abroad stay as they are.", body(el) {
-    const c = document.createElement("div"); c.className = "chips";
-    for (const [k, lab, sub] of [["dk2023", "Denmark today", "2023, as measured"], ["wind_sun", "Wind and sun", ""], ["fossil", "Fossil", "plants 40 % efficient"]])
-      c.append(chip(lab, sub, S.grid === k, () => { S.grid = k; showQ(); }));
-    el.append(c); }},
-];
-function showQ(focus) {
-  const el = $("qbody"); const keep = focusIndex(el); el.innerHTML = ""; const last = S.step >= QS.length;
-  const st = document.createElement("div"); st.className = "steps"; st.setAttribute("aria-hidden", "true");
-  for (let i = 0; i < QS.length; i++) st.append(Object.assign(document.createElement("i"), {className: i <= Math.min(S.step, QS.length - 1) ? "on" : ""}));
-  el.append(st, Object.assign(document.createElement("div"), {className: "small", textContent: last ? "Done" : `Question ${S.step + 1} of ${QS.length}`}));
-  const top = el; const qb = document.createElement("div"); qb.className = "qb"; el.append(qb); { const el = qb;
-  const nav = document.createElement("div"); nav.className = "nav";
-  const back = Object.assign(document.createElement("button"), {className: "btn ghost", textContent: "Back", disabled: S.step === 0}); back.onclick = () => { S.step--; showQ("heading"); };
-  if (!last) {
-    const q = QS[S.step];
-    el.append(Object.assign(document.createElement("h2"), {textContent: q.h}), Object.assign(document.createElement("p"), {className: "why", textContent: q.why}));
-    q.body(el);
-    const next = Object.assign(document.createElement("button"), {className: "btn", textContent: S.step === QS.length - 1 ? "See my numbers" : "Next"}); next.onclick = () => { S.step++; showQ("heading"); };
-    nav.append(back, next);
-  } else {
-    const r = compute();
-    const nr = needRound(r), surv = survOf(nr);
-    const rr = x => S.per === 'year' ? Math.round(x / 100) * 100 : S.per === 'month' ? Math.round(x / 10) * 10 : Math.round(x);
-    const lo = r.total * D() * M.range.p05 / M.central, hi = r.total * D() * M.range.p95 / M.central;
-    el.append(Object.assign(document.createElement("h2"), {textContent: `Survival takes ${fmt(rr(surv * FLR[0]))} to ${fmt(rr(surv * FLR[1]))} kWh a ${S.per}. Decent living takes ${fmt(rr(lo))} to ${fmt(rr(hi))}.`}),
-      Object.assign(document.createElement("p"), {className: "why", textContent: "The survival floor is food, water, a warm home, clothes, hygiene and healthcare. Decent living adds travel, a phone and internet. Both are counted back through every supply chain."}));
-    const full = Object.assign(document.createElement("button"), {className: "btn", textContent: "Choose your basket"}); full.onclick = () => { mode("full"); $("full").querySelector("h2").focus({preventScroll: true}); toTop($("full")); };
-    const again = Object.assign(document.createElement("button"), {className: "btn ghost", textContent: "Start again"}); again.onclick = () => { reset(); S.grid = "dk2023"; S.step = 0; showQ("heading"); };
-    const rec = Object.assign(document.createElement("button"), {className: "btn", textContent: "Get your receipt"}); rec.dataset.receipt = ""; full.className = "btn ghost"; nav.classList.add("three");
-    nav.append(again, full, rec);
-  }
-  el.append(nav); }
-  $("gridwrap").hidden = S.step === QS.length - 1;            // question 6 is the switch; the panel's copy hides meanwhile
-  $("sub-done").hidden = !last;
-  const h = el.querySelector("h2"); if (h) h.tabIndex = -1;
-  renderReading();
-  if (focus === "heading" && h) { h.focus({preventScroll: true}); toTop($("guided")); } else refocus(el, keep);
-}
-
-// ---------- every line
-function lineBox(id) {
-  const f = F[id], box = document.createElement("label"); box.className = "box";
-  const n = Object.assign(document.createElement("input"), {type: "number", inputMode: "decimal", min: toShow(f, f.min), max: toShow(f, f.max), step: rStep(f), value: shown(f, S.vals[id]), id: "f_" + id});
-  n.setAttribute("aria-label", labOf(f) + " in " + unitOf(f));
-  n.oninput = () => {
-    if (n.value === "") return; const v = Math.min(f.max, Math.max(f.min, fromShow(f, +n.value))); S.vals[id] = v;
-    if (id === "area") S.areaTouched = true;
-    if (id === "hh" && !S.areaTouched) { S.vals.area = Math.abs(v - F.hh.q0) < 1e-9 ? F.area.q0 : AREA(v); const a = $("f_area"); if (a) a.value = +S.vals.area.toFixed(2); }
-    updateFull(); };
-  n.onchange = () => { n.value = shown(f, S.vals[id]); };
-  box.append(n, Object.assign(document.createElement("em"), {textContent: unitOf(f)})); return box;
-}
-const OWN = {};      // line -> the field that belongs to it alone
-for (const f of M.fields) { const ls = Object.keys(f.lines); if (ls.length === 1 && !["hh", "area", "km", "hotwater"].includes(f.id)) OWN[ls[0]] = f.id; }
-function buildFull() {
-  const el = $("full"); const keep = focusIndex(el), open = new Set([...el.querySelectorAll("details[open]")].map(d => d.dataset.need)); el.innerHTML = "";
-  el.append(Object.assign(document.createElement("h2"), {textContent: "Choose your basket", tabIndex: -1, style: "font-size:clamp(24px,3vw,32px);margin:4px 0 6px"}),
-    Object.assign(document.createElement("p"), {className: "why", textContent: `${M.lines.length} items in ${NEEDS.length} needs. Eight needs make the survival floor. Getting around and phone and internet complete decent living. Type your own amounts.`}),
-    Object.assign(document.createElement("span"), {className: "pcap", id: "pcap", textContent: "Start from"}));
-  const pr = document.createElement("div"); pr.className = "chips presets"; pr.setAttribute("role", "group"); pr.setAttribute("aria-labelledby", "pcap");
-  for (const [k, p] of Object.entries(M.presets)) { const b = chip(p.label, p.sub || "", presetNow() === k, () => { applyPreset(k); buildFull(); }); b.dataset.preset = k; pr.append(b); }
-  el.append(pr);
-  const sit = document.createElement("div"); sit.className = "sit";
-  for (const id of ["hh", "area", "hotwater", "km"]) { const w = document.createElement("div"); w.append(Object.assign(document.createElement("label"), {className: "cap", textContent: labOf(F[id]), htmlFor: "f_" + id}), lineBox(id)); if (F[id].hint) w.append(Object.assign(document.createElement("p"), {className: "hint", textContent: F[id].hint})); sit.append(w); }
-  el.append(sit);
-  const r = compute(); const nr0 = needRound(r), s0 = survOf(nr0);
-  const tier = (label, key, v) => { const t = document.createElement("div"); t.className = "tier"; t.innerHTML = `<span>${label}</span><span data-tier="${key}">${fk(v)} kWh</span>`; return t; };
-  for (const need of SURV.concat(MORE, [EXTRA])) {
-    if (need === SURV[0]) el.append(tier("Survival floor", "surv", s0));
-    if (need === MORE[0]) el.append(tier("Decent living adds", "more", nr0.__T - s0));
-    const d = document.createElement("details"); d.className = "grp"; d.dataset.need = need; d.open = open.has(need);
-    d.innerHTML = `<summary><span>${NEED_LABEL[need] ?? need}</span><span class="v" data-need="${need}">${fk(nr0[need] ?? 0)} kWh</span></summary>`;
-    const rows = M.lines.filter(l => l.need === need);
-    if (need === EXTRA) rows.push({id: "electronics", label: M.ticks.electronics.label, need});
-    if (need === "Healthcare") rows.push({id: "care", label: M.ticks.care.label, need});
-    for (const l of rows) {
-      const row = document.createElement("div"); row.className = "row";
-      if (M.ticks[l.id]) { const lab = document.createElement("label"); lab.className = "tick"; const cb = Object.assign(document.createElement("input"), {type: "checkbox", checked: S.ticks[l.id]}); cb.onchange = () => { S.ticks[l.id] = cb.checked; updateFull(); }; lab.append(cb, document.createTextNode(M.ticks[l.id].label)); row.append(lab); }
-      else row.append(Object.assign(document.createElement("span"), {textContent: l.label}));
-      row.append(OWN[l.id] ? lineBox(OWN[l.id]) : Object.assign(document.createElement("span"), {className: "small", textContent: hint(l.id)}));
-      row.append(Object.assign(document.createElement("span"), {className: "v", textContent: lv(r.lines[l.id] ?? 0)}));
-      row.lastChild.dataset.line = l.id; d.append(row);
-    }
-    el.append(d);
-  }
-  const rs = Object.assign(document.createElement("button"), {className: "btn ghost", textContent: "Back to the average Dane", style: "margin-top:16px"}); rs.onclick = () => { applyPreset("floor"); buildFull(); };
-  el.append(rs); renderReading(); refocus(el, keep);
-}
-// one line of the basket in the period shown: tenths of a kWh where the number is small
-function lv(v) { const x = v * D(); return S.per === "week" ? (Math.round(x * 10) / 10).toLocaleString("en-GB", {minimumFractionDigits: 1, maximumFractionDigits: 1}) : fmt(x); }
-function hint(id) {
-  if (["C_01", "C_03", "V_01", "H_01", "H_03"].includes(id)) return "follows floor space";
-  if (["TR_01L", "TR_01E", "TR_02"].includes(id)) return "follows km";
-  if (id === "H_02") return "follows hot water";
-  if (["C_04", "A_02", "A_03", "CM_02", "CM_05"].includes(id)) return "shared by the home";
-  if (id === "F_25") return "follows the food";
-  if (id === "TR_04") return "";
-  return "";
-}
-function updateFull() {
-  const r = compute();
-  for (const s of document.querySelectorAll("#full [data-line]")) s.textContent = lv(r.lines[s.dataset.line] ?? 0);
-  const nr = needRound(r), sv = survOf(nr); for (const s of document.querySelectorAll("#full [data-need]")) if (s.classList.contains("v")) s.textContent = fk(nr[s.dataset.need] ?? 0) + " kWh";
-  for (const s of document.querySelectorAll("#full [data-tier]")) s.textContent = fk(s.dataset.tier === "surv" ? sv : nr.__T - sv) + " kWh";
-  const now = presetNow(); for (const b of document.querySelectorAll("#full .presets button")) b.setAttribute("aria-pressed", b.dataset.preset === now ? "true" : "false");
-  renderReading();
-}
-function applyPreset(k) { reset(); Object.assign(S.vals, M.presets[k].values); }
-function mode(m) {
-  $("mGuided").setAttribute("aria-pressed", m === "guided"); $("mFull").setAttribute("aria-pressed", m === "full");
-  $("guided").hidden = m !== "guided"; $("full").hidden = m !== "full"; $("gridwrap").hidden = false;
-  if (m === "full") buildFull(); else showQ();
-  try { history.replaceState(null, "", m === "full" ? "#every-line" : "#questions"); } catch (e) {}
-}
-$("mGuided").onclick = () => mode("guided"); $("mFull").onclick = () => mode("full");
-window.addEventListener("hashchange", () => { if (location.hash === "#every-line") mode("full"); else if (location.hash === "#questions") mode("guided"); });
-$("funit").onclick = e => { e.preventDefault(); toTop($("needs")); };
-try { const foot = document.querySelector(".foot"); const io = new IntersectionObserver(es => { const e = es[es.length - 1]; foot.style.visibility = e.isIntersecting || e.boundingClientRect.top < 0 ? "hidden" : "visible"; }, {rootMargin: "0px 0px -84px 0px"}); io.observe(document.querySelector(".read .two")); } catch (e) {}
-reset(); mode(location.hash === "#every-line" ? "full" : "guided");
-}
-</script>
+<main id="day" class="day"></main>
+<!-- the same count in words, for readers without scripts and for search engines -->
+<article class="plain">
+<h1>What does one day of you take?</h1>
+<p>A decent life in Denmark takes about 31 to 37 kWh a day for one person, counted back through every farm, factory and power plant. Food, water, warmth, a home, clothes, hygiene and healthcare alone take 22 to 27. Danes use about 111 a day today, counted the same way.</p>
+<p>The calculator goes through one day, from the morning shower to a warm room at night. Each hour adds the energy behind it, and every amount can be changed. It needs JavaScript.</p>
+<table><tr><th>Need</th><th>Middle estimate, kWh a day</th></tr>
+<tr><td>Food</td><td>7.6</td></tr>
+<tr><td>Healthcare provisional</td><td>5.6</td></tr>
+<tr><td>Heat and hot water</td><td>3.2</td></tr>
+<tr><td>The home itself</td><td>3.1</td></tr>
+<tr><td>Clothes and bedding</td><td>1.4</td></tr>
+<tr><td>Kitchen, light and laundry</td><td>1.1</td></tr>
+<tr><td>Hygiene and waste</td><td>1.1</td></tr>
+<tr><td>Water</td><td>0.6</td></tr>
+<tr><th>Survival floor</th><th>23.7</th></tr>
+<tr><td>Getting around</td><td>7.1</td></tr>
+<tr><td>Phone and internet</td><td>1.8</td></tr>
+<tr><th>Decent living</th><th>32.6</th></tr>
+</table>
+<p>Healthcare is provisional. Primary energy, a model estimate for Denmark on 2023 data, model v0.3.3 (<a href="https://doi.org/10.5281/zenodo.25518884">open data and code</a>). <a href="../paper/">How it is worked out</a></p>
+</article>
+<footer class="after"><div>
+<h2>Follow the work: one email when there’s something new.</h2>
+<iframe src="https://universalbasicenergy.substack.com/embed" width="100%" height="150" loading="lazy" title="Subscribe to Universal Basic Energy"></iframe>
+<p class="sub"><a href="https://universalbasicenergy.substack.com/" target="_blank" rel="noopener">Subscribe on Substack</a></p>
+<p class="foot">Universal Basic Energy · All figures await independent checking · <a href="../what-is-universal-basic-energy/">What is UBE?</a> · <a href="../questions/">Questions</a> · <a href="../about/">About</a></p>
+</div></footer>
+<script src="model.js"></script>
+<script src="parts.js"></script>
+<script src="day.js"></script>
+<script>try { UBE_DAY(document.getElementById("day")); } catch (e) { document.documentElement.className = ""; document.getElementById("day").remove(); console.error(e); }   // the words above instead of an empty page</script>
 <script src="receipt.js"></script>
 <script src="../bar.js"></script>
 </body>

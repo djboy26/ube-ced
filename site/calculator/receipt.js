@@ -2,8 +2,8 @@
 // Every figure comes from UBE.receipt() in the page itself; nothing is calculated here except the layout.
 {
 const W = 1080, H = 1350, PX = 110, PW = 860, IN = 58;            // the picture, and the paper hanging from its top edge
-const PAPER = "#FBFAF5", INK = "#17120A", SOFT = "#5F594C", GOLD = "#FFD23F";
-const SERIF = '"Fraunces",Georgia,serif', SANS = '"Inter Tight",system-ui,sans-serif';
+const PAPER = "#FBFAF5", INK = "#281114", SOFT = "#5F594C", GOLD = "#FFB648";
+const SERIF = '"Young Serif",Georgia,serif', SANS = '"Instrument Sans",system-ui,sans-serif';
 const ADDRESS = "universalbasicenergy.org/calculator";
 
 const picture = (() => { let p; return () => p ??= new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = window.UBE_POSTER || "../film/wind_poster.jpg"; }); })();
@@ -25,15 +25,15 @@ function figure(g, text, right, y) {
 
 async function draw(R) {
   const photo = soon(picture());
-  try { await soon(Promise.all(["430 60px Fraunces", "400 30px 'Inter Tight'", "500 30px 'Inter Tight'", "600 30px 'Inter Tight'"].map(f => document.fonts.load(f)))); } catch (e) {}
+  try { await soon(Promise.all(["400 60px Young Serif", "400 30px 'Instrument Sans'", "500 30px 'Instrument Sans'", "600 30px 'Instrument Sans'"].map(f => document.fonts.load(f)))); } catch (e) {}
   const film = await photo, c = document.createElement("canvas"); c.width = W; c.height = H;
   const g = c.getContext("2d"), L = PX + IN, X = PX + PW - IN, IW = X - L; g.textBaseline = "alphabetic";
-  g.fillStyle = "#0c1521"; g.fillRect(0, 0, W, H);
+  g.fillStyle = "rgb(40,17,20)"; g.fillRect(0, 0, W, H);
   if (film) { const s = H / film.height; g.drawImage(film, W * .937 - 1195 / 1920 * film.width * s, 0, film.width * s, H); }
 
   let step = 44;
   const paper = y => {                                             // the paper, torn off at the foot
-    g.save(); g.shadowColor = "rgba(9,15,24,.55)"; g.shadowBlur = 44; g.shadowOffsetY = 12; g.fillStyle = PAPER; g.beginPath(); g.moveTo(PX, -60); g.lineTo(PX, y);
+    g.save(); g.shadowColor = "rgba(24,9,11,.55)"; g.shadowBlur = 44; g.shadowOffsetY = 12; g.fillStyle = PAPER; g.beginPath(); g.moveTo(PX, -60); g.lineTo(PX, y);
     const n = 43, w = PW / n; for (let i = 0; i < n; i++) { g.lineTo(PX + (i + .5) * w, y + 13); g.lineTo(PX + (i + 1) * w, y); }
     g.lineTo(PX + PW, -60); g.closePath(); g.fill(); g.restore();
   };
@@ -41,7 +41,7 @@ async function draw(R) {
     let y = 98;
     const rule = (at, dash) => { g.strokeStyle = INK; g.lineWidth = 2; g.setLineDash(dash ? [3, 7] : []); g.beginPath(); g.moveTo(L, at); g.lineTo(X, at); g.stroke(); g.setLineDash([]); };
     const text = (t, font, color, lead, width = IW) => { g.font = font; g.fillStyle = color; for (const row of lines(g, t, width)) { g.fillText(row, L, y); y += lead; } };
-    text("Energy receipt", `430 68px ${SERIF}`, INK, 48);
+    text("Energy receipt", `400 68px ${SERIF}`, INK, 48);
     text(R.about, `500 29px ${SANS}`, INK, 38);
     text(R.kind + " " + R.basis, `400 24px ${SANS}`, SOFT, 32);
     y += 2; rule(y - 14); y += 24;
@@ -60,7 +60,7 @@ async function draw(R) {
     // the total: the range, marked in gold
     y += 26; g.fillStyle = GOLD; g.fillRect(PX, y, PW, 150);
     g.fillStyle = INK; g.font = `600 30px ${SANS}`; g.fillText(R.names.all, L, y + 64); g.font = `400 26px ${SANS}`; g.fillText(R.unit, L, y + 100);
-    let size = 104; const wide = () => { g.font = `430 ${size}px ${SERIF}`; return g.measureText(R.range).width; }; while (wide() > IW - 250) size -= 2;
+    let size = 104; const wide = () => { g.font = `400 ${size}px ${SERIF}`; return g.measureText(R.range).width; }; while (wide() > IW - 250) size -= 2;
     g.textAlign = "right"; g.fillText(R.range, X, y + 75 + size * .33); g.textAlign = "left"; y += 150;
     // the bar code: one bar for each need, as wide as its energy
     y += 26; const gap = 9, all = R.rows.reduce((a, r) => a + r.kwh, 0), room = IW - gap * (R.rows.length - 1); let x = L;
@@ -77,14 +77,14 @@ async function draw(R) {
 
 // ---------- the window that shows it
 const css = document.createElement("style");
-css.textContent = `.rc{margin:auto;width:min(1000px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--hair);border-radius:14px;background:#0c1521;color:var(--light);overflow:auto}
+css.textContent = `.rc{margin:auto;width:min(1000px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:1px solid rgba(255,255,255,.16);border-radius:0;background:rgb(40,17,20);color:#fff;overflow:auto}
 html:has(.rc[open]){overflow:hidden}
-.rc::backdrop{background:rgba(9,15,24,.78)}
+.rc::backdrop{background:rgba(24,9,11,.78)}
 .rc .in{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
 .rc img{display:block;height:min(82dvh,860px,62vw);aspect-ratio:4/5;width:auto;-webkit-touch-callout:default}
 .rc .tx{padding:clamp(20px,3vw,40px)}
-.rc h2{font-size:clamp(26px,2.6vw,36px)}.rc p{margin:.7em 0 0;color:rgba(255,244,214,.88)}
-.rc .do{display:grid;gap:10px;margin-top:22px}.rc .do .btn{width:100%}.rc .said{min-height:1.5em;font-size:14px;color:var(--dim)}
+.rc h2{font-size:clamp(26px,2.6vw,36px)}.rc p{margin:.7em 0 0;color:rgba(255,255,255,.88)}
+.rc .do{display:grid;gap:10px;margin-top:22px}.rc .do .btn{width:100%}.rc .said{min-height:1.5em;font-size:14px;color:rgba(255,255,255,.7)}
 @media(max-width:900px) and (max-aspect-ratio:1/1){.rc .in{grid-template-columns:minmax(0,1fr)}.rc img{width:min(100%,56dvh);height:auto;margin:0 auto}.rc .tx{padding:18px 18px 22px}.rc .do{margin-top:14px}}
 @media(prefers-reduced-motion:no-preference){.rc[open] img.go{animation:rcprint 1.1s steps(22) both}@keyframes rcprint{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}}`;
 document.head.append(css);
