@@ -54,7 +54,8 @@ html:has(dialog[open]){overflow:hidden}
 .art figcaption{margin-top:10px;font-size:14px;line-height:1.4;color:var(--dim)}.art cite{font-style:italic}
 .band .look-at img{height:min(56svh,46vw);object-fit:cover}.band figcaption{padding:0 var(--pad)}
 .first{padding-top:var(--top)}
-.first .band .look-at img{object-position:50% 88%}
+.first .band .look-at img{height:min(57svh,42vw);object-position:50% 28%}
+@media(min-height:880px) and (min-width:821px){.first .band .look-at img{height:min(62svh,42vw);object-position:50% 36%}}
 .under{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px clamp(28px,6vw,110px);align-items:start;padding:clamp(16px,2.6vh,30px) var(--pad) 40px}
 .day h1{font-size:clamp(36px,4.6vw,72px);line-height:1.04}.day h2{font-size:clamp(31px,3.5vw,54px);line-height:1.06}
 .day .say{margin-top:14px;font-size:clamp(17px,1.25vw,19px);max-width:33em}
@@ -79,7 +80,7 @@ html:has(dialog[open]){overflow:hidden}
 .bar button i{right:auto;width:0;background:var(--gold)}.bar span{position:absolute;left:0;top:19px}.bar button[aria-current=true]{color:#fff;font-weight:600}
 /* the night, and the sum */
 .end>.cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px clamp(28px,6vw,110px);align-items:start;padding:clamp(24px,5vh,56px) var(--pad)}
-.end .band .look-at img{height:min(66svh,52vw);object-position:50% 2%}
+.end .band .look-at img{height:min(77svh,66vw);object-position:50% 4%}
 .end .behind{padding-bottom:40px}
 .spans{margin-bottom:20px}.day .cap{font-weight:600;margin-bottom:6px}
 .rows>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:7px 0 9px;position:relative;border-bottom:1px solid var(--line)}

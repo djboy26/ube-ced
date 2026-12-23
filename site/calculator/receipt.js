@@ -6,7 +6,7 @@ const PAPER = "#FBFAF5", INK = "#281114", SOFT = "#5F594C", GOLD = "#FFB648";
 const SERIF = '"Young Serif",Georgia,serif', SANS = '"Instrument Sans",system-ui,sans-serif';
 const ADDRESS = "universalbasicenergy.org/calculator";
 
-const picture = (() => { let p; return () => p ??= new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = "art/night-1800.jpg"; }); })();
+const picture = (() => { let p; return () => p ??= new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = "art/moon-1800.jpg"; }); })();
 
 const soon = (p, ms = 2000) => Promise.race([p, new Promise(ok => setTimeout(ok, ms, null))]);   // never wait long for a font or the photograph
 

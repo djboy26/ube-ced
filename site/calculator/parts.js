@@ -54,8 +54,8 @@ const UI = {
   finish(again, changed) {
     const R = UBE.ranges(), S = UBE.S, less = UBE.receipt().less, per = S.per, w = el("div"), [a, b] = R.winds;
     w.append(el("div", {className: R.all.length > 9 ? "fig long" : "fig", textContent: R.all}),
-      el("p", {className: "lead", textContent: `kWh a ${per}, for ${less ? "the amounts you chose" : "your decent life in Denmark"}. Food, water, warmth, a home, clothes, hygiene and healthcare alone take ${R.floor.replace("–", " to ")}.`}),
-      el("p", {className: "lead", textContent: `Danes use about ${UBE.fmt(+(UBE.DANES * UBE.D()).toPrecision(3))} a ${per} today, counted the same way. Yours is ${Math.round(R.pct)} % of that, or about ${a === b ? a : a + " to " + b} wind shares in Copenhagen’s Middelgrunden cooperative.`}));
+      el("p", {className: "lead", textContent: `kWh a ${per}, for ${less ? "the amounts you chose" : "your decent life in Denmark"}. Food, water, warmth, a home and its electricity, clothes, hygiene and healthcare alone take ${R.floor.replace("–", " to ")}.`}),
+      el("p", {className: "lead", textContent: `Danes use about ${UBE.fmt(+(UBE.DANES * UBE.D()).toPrecision(3))} a ${per} today, counted the same way. Your middle estimate is ${Math.round(R.pct)} % of that. Your range is about ${a === b ? a : a + " to " + b} wind shares in Copenhagen’s Middelgrunden cooperative.`}));
     const more = el("button", {type: "button", className: "btn", textContent: "See all 59 items"}), rec = el("button", {type: "button", className: "btn on", textContent: "Get your receipt"}), st = el("button", {type: "button", className: "btn", textContent: "Start again"});
     rec.dataset.receipt = ""; more.dataset.more = ""; st.onclick = again;
     w.append(el("div", {className: "btns"}, rec, more, st),
@@ -99,7 +99,7 @@ const UI = {
     const g = UBE.ranges(), w = el("div", {className: "rows"}), names = UBE.rowsOf(UBE.compute()), mx = Math.max(...names.map(n => g.nr[n]));
     const row = n => { const d = el("div", {className: n === "Healthcare" ? "p" : ""}, el("span", {textContent: UBE.NEED_LABEL[n] ?? n}), el("b", {textContent: UBE.fk(g.nr[n])})); if (n === "Healthcare") d.firstChild.append(" ", el("em", {textContent: "provisional"})); const i = el("i"); i.style.width = 100 * g.nr[n] / mx + "%"; d.append(i); return d; };
     const by = l => l.sort((a, b) => g.nr[b] - g.nr[a]).map(row), t = (a, b) => el("div", {className: "t"}, el("span", {textContent: a}), el("b", {textContent: b}));
-    w.append(...by(UBE.SURV.slice()), t("Survival floor", UBE.fk(g.surv)), ...by(names.filter(n => !UBE.SURV.includes(n))), t("Decent living", UBE.fk(g.sum)));
+    w.append(...by(UBE.SURV.slice()), t(UBE.receipt().names.floor, UBE.fk(g.surv)), ...by(names.filter(n => !UBE.SURV.includes(n))), t(UBE.receipt().names.all, UBE.fk(g.sum)));
     return w;
   },
 };

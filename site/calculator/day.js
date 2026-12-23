@@ -16,9 +16,9 @@ const UBE_DAY = root => {
     {art: "care", t: 12, tag: "Care", h: "Somewhere, a hospital is open.", say: "You may not need it today. Doctors, clinics and medicines are counted evenly over every day of a life, and this first estimate is provisional.", lines: care, ctl: a => [UI.tick("care", a)], fact: () => "", needs: () => false},
     {art: "phone", t: 14.6, tag: "Phone", h: "You look at your phone.", say: "The phone, a laptop, the router and the networks that carry it all.", lines: phone, ctl: a => [el("p", {textContent: "How long do you keep a phone?"}), UI.slide("phoneyrs", a, "Phone kept for")],
       fact: r => `A new phone, shop included, takes about ${Math.round(v("CM_04", r) / v("CM_03", r))} times as much energy as charging it for as long as you keep it.`, needs: () => true},
-    {art: "dinner", t: 18, tag: "Dinner", h: "You eat.", say: "Everything on the plate today, the farms and ships behind it, the shops, the fridge and the cooking.", lines: eat, ctl: a => [el("p", {textContent: "Who is eating?"}), UI.q.eats(a)],
-      fact: r => `The shops and wholesalers that bring the food are ${Math.round(100 * v("F_25", r) / UBE.compute().need.Food)} % of the food’s energy.`, needs: () => true},
-    {art: "home", t: 21, tag: "Home", h: "You come home to a warm room.", say: "Heating, light and air, and the building itself spread over its life.", lines: home, ctl: a => [el("p", {textContent: "How many people share your home?"}), UI.q.people(a), UI.slide("area", a, "Floor space for each person")],
+    {art: "dinner", t: 18, tag: "Dinner", h: "You eat.", say: "Everything on the plate today, the farms and ships behind it, the shops, the fridge, the cooking and the waste.", lines: eat, ctl: a => [el("p", {textContent: "Who is eating?"}), UI.q.eats(a)],
+      fact: r => `The shops and wholesalers that bring the food are ${Math.round(100 * v("F_25", r) / UBE.compute().need.Food)} % of the food’s energy.`, needs: r => v("F_25", r) < .5 * r.need.Food},
+    {art: "home", t: 21, tag: "Home", h: "You come home to a warm room.", say: "Heating, light and air, plus the building and its big appliances, spread over the years they last.", lines: home, ctl: a => [el("p", {textContent: "How many people share your home?"}), UI.q.people(a), UI.slide("area", a, "Floor space for each person")],
       fact: r => "Spread over its life, building the home takes about as much energy as heating it.", needs: r => Math.abs(v("C_01", r) / (v("H_01", r) + v("H_03", r)) - 1) < .1},
   ];
   { const all = HOURS.flatMap(h => h.lines); if (all.length !== L.length || new Set(all).size !== L.length) throw Error("a line is missing or counted twice"); }
@@ -26,7 +26,14 @@ const UBE_DAY = root => {
   // the two extras of the model, when they are switched on, belong to an hour too
   const extra = h => h.lines === care && S.ticks.care ? "care" : h.lines === home && S.ticks.electronics ? "electronics" : null;
   // tenths of a kWh that add up to the day's total, by largest remainders, the same rule as the ten needs
-  const tenths = r => { const ex = HOURS.map(h => sumOf(h, r) / 365 * 10), out = ex.map(Math.floor); let k = Math.round(r.total / 365 * 10) - out.reduce((a, b) => a + b, 0); for (const i of ex.map((e, i) => i).sort((a, b) => ex[b] % 1 - ex[a] % 1)) if (k-- > 0) out[i]++; return out; };
+  // travel, care and phone are each one need of the table at the end, so they take the table's own figure; the mixed hours take up the rounding
+  const NEED = new Map([[move, "Transport"], [care, "Healthcare"], [phone, "Communication"]]);
+  const tenths = r => {
+    const nr = within("day", () => UBE.ranges(r).nr), ex = HOURS.map(h => sumOf(h, r) / 365 * 10), out = HOURS.map((h, i) => NEED.has(h.lines) ? Math.round(nr[NEED.get(h.lines)] * 10) : Math.floor(ex[i]));
+    let k = Math.round(r.total / 365 * 10) - out.reduce((a, b) => a + b, 0); const free = HOURS.map((h, i) => i).filter(i => !NEED.has(HOURS[i].lines));
+    while (k) { const up = Math.sign(k), ok = free.filter(i => out[i] + up >= 0); if (!ok.length) break; out[ok.reduce((a, b) => up * (ex[b] - out[b]) > up * (ex[a] - out[a]) ? b : a)] += up; k -= up; }
+    return out;
+  };
   let span = "day"; const within = (p, f) => { const was = S.per; S.per = p; try { return f(); } finally { S.per = was; } }, bill = UBE.receipt; S.per = "day"; UBE.receipt = () => within(span, bill);
   UBE.dayParts = () => tenths(UBE.compute());
 
@@ -44,9 +51,9 @@ const UBE_DAY = root => {
   const clock = el("div", {className: "clock fig"}), sum = el("span", {className: "fig"}), said = el("span", {className: "yours"}), bar = el("div", {className: "bar"}), strip = el("div", {className: "strip"}, clock, bar, el("p", {className: "hud"}, sum, el("span", {textContent: "kWh so far"}), said));
   bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Go to an hour"); root.append(strip);
   // guess first: seeing the gap between a guess and the answer is what people remember (Kim, Reinecke and Hullman, CHI 2017)
-  const MOST = Math.round(UBE.DANES / 365); let guess = Math.round(MOST / 2);
-  const gIn = el("input", {type: "range", min: 1, max: MOST, value: guess}), gOut = el("output", {className: "fig"}), told = el("p", {className: "lead"}), setG = () => { guess = +gIn.value; gOut.textContent = guess; gIn.setAttribute("aria-valuetext", guess + " kWh"); gIn.style.setProperty("--p", 100 * (guess - 1) / (MOST - 1) + "%"); said.textContent = `you guessed ${guess}`; };
-  gIn.setAttribute("aria-label", "Your guess in kWh a day"); gIn.oninput = () => { setG(); update(); }; setG();
+  const MOST = Math.round(UBE.DANES / 365); let guess = Math.round(MOST / 2), guessed = false;   // it counts as a guess once the slider has moved or the day is started
+  const gIn = el("input", {type: "range", min: 1, max: MOST, value: guess}), gOut = el("output", {className: "fig"}), told = el("p", {className: "lead"}), setG = () => { guess = +gIn.value; gOut.textContent = guess; gIn.setAttribute("aria-valuetext", guess + " kWh"); gIn.style.setProperty("--p", 100 * (guess - 1) / (MOST - 1) + "%"); said.textContent = guessed ? `you guessed ${guess}` : ""; };
+  gIn.setAttribute("aria-label", "Your guess in kWh a day"); gIn.oninput = () => { guessed = true; setG(); update(); }; setG();
   const start = el("button", {type: "button", className: "btn on", textContent: "Start the day"});
   const first = el("section", {className: "first"}, hang("dawn", "band", "100vw", true), el("div", {className: "under"}, el("div", {}, el("h1", {textContent: "What does one day of you take?"}), el("p", {className: "say", textContent: "Make a guess, then live the day. Each hour adds the energy behind it, back through every farm, factory and power plant."})), el("div", {className: "guess"}, el("div", {}, gOut, " kWh"), gIn, el("div", {className: "ends"}, el("span", {textContent: "1"}), el("span", {textContent: `${MOST}, what Danes use today`})), start)));
   root.append(first);
@@ -58,12 +65,12 @@ const UBE_DAY = root => {
     const b = el("button", {type: "button"}, el("i"), el("span", {textContent: h.tag})); b.setAttribute("aria-label", h.tag); b.onclick = () => scrollTo({top: s.offsetTop - head(), behavior: CALM ? "instant" : "smooth"}); bar.append(b);
     return {s, plus, fact, more, ctl, b, fill: b.firstChild};
   });
-  start.onclick = () => parts[0].b.click();
+  start.onclick = () => { guessed = true; setG(); update(); parts[0].b.click(); };
   const left = el("div"), right = el("div"), sums = el("div"), needs = el("div"), works = el("div", {className: "words"}), end = el("section", {className: "end"}, hang("night", "band", "100vw"), el("div", {className: "cols"}, left, right), el("div", {className: "hour behind"}, hang("works", "hung", "(max-width:820px) 100vw, 58vw"), works));
   root.append(end);
   const every = () => { S.per = span; UI.all(() => { S.per = "day"; update(); }); };
   const spans = UI.opts("Show it for a day, a week, a month or a year", [["day", "A day"], ["week", "A week"], ["month", "A month"], ["year", "A year"]].map(([k, t]) => [t, "", () => span === k, () => { span = k; }]), () => update()); spans.classList.add("spans");
-  const how = [el("h2", {textContent: "How this is counted"}), el("p", {className: "say", textContent: "Everything is counted the whole way back, through farms, factories, ships and power plants and the machines and buildings worn out on the way. Things bought rarely, like the home, a phone or a hospital stay, are spread evenly over every day of their life."})];
+  const how = [el("h2", {textContent: "How this is counted"}), el("p", {className: "say", textContent: "Everything is counted the whole way back, through farms, factories, ships and power plants and the machines and buildings worn out on the way. The home and the phone are spread over the years they last, and hospital care over a whole life. This is primary energy, so the heat lost in power plants is counted too."})];
   let ten = [];
   function update(fromAll) {
     const r = UBE.compute(); ten = tenths(r);
@@ -71,11 +78,11 @@ const UBE_DAY = root => {
     within(span, () => { sums.replaceChildren(UI.finish(() => { UBE.reset(); S.grid = "dk2023"; span = "day"; spans.sync(); update(); scrollTo({top: 0, behavior: "instant"}); gIn.focus({preventScroll: true}); }, () => update())); sums.querySelector("[data-more]").onclick = every;
       needs.replaceChildren(el("p", {className: "cap", textContent: `Middle estimates, kWh a ${span}`}), UI.rows()); });
     for (const c of gridWrap.children) if (c.sync) c.sync();
-    { const g = UBE.ranges(r), lo = Math.round(g.lo / 365), hi = Math.round(g.hi / 365); told.textContent = `You guessed ${guess}${span === "day" ? "" : " a day"}, ${guess < lo ? "below" : guess > hi ? "above" : "inside"} the range${span === "day" ? "" : ` of ${lo} to ${hi} a day`}.`; sums.querySelector(".lead").after(told); }
+    { const g = UBE.ranges(r), lo = Math.round(g.lo / 365), hi = Math.round(g.hi / 365); const aDay = span === "day" ? "" : " a day"; told.textContent = (guessed ? `You guessed ${guess}${aDay}, ${guess < lo ? "below" : guess > hi ? "above" : "inside"} the range${aDay && ` of ${lo} to ${hi} a day`}. ` : "") + `The hours add up to ${(ten.reduce((a, b) => a + b, 0) / 10).toFixed(1)}${aDay}, the middle estimate.`; sums.querySelector(".lead").after(told); }
     UI.say(within(span, () => `${UBE.ranges(r).all.replace("–", " to ")} kWh a ${span}`)); place();
   }
   const gridWrap = el("div", {className: "ctl"}); gridWrap.append(el("p", {textContent: "And if Danish electricity were made another way?"}), UI.q.grid(() => update()), el("p", {className: "fine", textContent: UI.GRID}));
-  left.append(spans, sums); right.append(needs); works.append(...how, gridWrap, el("p", {className: "fine", textContent: "The paintings were made between 1845 and 1914 and are in the public domain. Tap one to see it large."}));
+  left.append(spans, sums); right.append(needs); works.append(...how, gridWrap, el("p", {className: "fine", textContent: "The paintings were made between 1858 and 1914 and are in the public domain. Tap one to see it large."}));
 
   // ---------- the clock, moved by scrolling
   const T = [5.9, ...HOURS.map(h => h.t), 23.2]; let hour = T[0];
