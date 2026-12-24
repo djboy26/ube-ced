@@ -8,6 +8,9 @@
 <!-- launch head -->
 <meta name="description" content="Universal Basic Energy: every person owns an energy share sized to a decent life. In Denmark that is about 11,300 to 13,400 kWh a person a year.">
 <link rel="canonical" href="https://universalbasicenergy.org/">
+<link rel="alternate" hreflang="en" href="https://universalbasicenergy.org/">
+<link rel="alternate" hreflang="da" href="https://universalbasicenergy.org/da/">
+<link rel="alternate" hreflang="x-default" href="https://universalbasicenergy.org/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Universal Basic Energy">
 <meta property="og:title" content="Universal Basic Energy (UBE) · Who owns the sun?">
@@ -381,13 +384,13 @@ h1{margin:0;font-family:var(--fh);font-variation-settings:"opsz" 144,"SOFT" 0,"W
 @media (max-aspect-ratio:11/10) and (max-width:380px){ #bar nav{gap:clamp(5px,1.7vw,7px);font-size:12px} }
 
 /* the menu (DJ, 9 Dec 2026): full names from 1,200 px, short names below, and below 600 px the tabs wrap onto two or three lines */
-#bar nav[aria-label=Stops] .ns{display:none}
-@media (max-width:1199.98px){#bar nav[aria-label=Stops] .nl{display:none}#bar nav[aria-label=Stops] .ns{display:inline}}
-@media (min-width:600px){#bar nav[aria-label=Stops]{gap:clamp(13px,1.8vw,44px)}}
-@media (min-width:600px) and (max-width:879.98px){#bar .mark .full{display:none}#bar .mark .short{display:inline}#bar nav[aria-label=Stops]{font-size:13px}}
+#bar nav[aria-label] .ns{display:none}
+@media (max-width:1199.98px){#bar nav[aria-label] .nl{display:none}#bar nav[aria-label] .ns{display:inline}}
+@media (min-width:600px){#bar nav[aria-label]{gap:clamp(13px,1.8vw,44px)}}
+@media (min-width:600px) and (max-width:879.98px){#bar .mark .full{display:none}#bar .mark .short{display:inline}#bar nav[aria-label]{font-size:13px}}
 @media (max-width:599.98px){
   #bar{height:auto;min-height:54px;align-items:flex-start}
-  #bar nav[aria-label=Stops]{flex:1 1 0;min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:0}
+  #bar nav[aria-label]{flex:1 1 0;min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:0}
   #bar .mark{padding:.55em 0;flex:none}
   #hero{top:max(calc(9.5*var(--svh)),calc(var(--barh) + 14px))}
 }
@@ -415,20 +418,21 @@ h1{margin:0;font-family:var(--fh);font-variation-settings:"opsz" 144,"SOFT" 0,"W
 /* the menu on phones (DJ, 10 Dec 2026): one quiet row, Universal Basic Energy, Calculate and a Menu button; the seven stops open under it */
 @media (max-width:599.98px){
   #bar{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;row-gap:0;height:auto;min-height:54px}
-  #bar nav[aria-label=Stops]{display:contents}
+  #bar nav[aria-label]{display:contents}
   #bar > .mark{order:0;margin-right:auto;padding:.55em 0;font-size:clamp(14px,4.4vw,18px)}
   #bar .mark .full{display:inline}
   #bar .mark .short{display:none}
-  #bar nav[aria-label=Stops] a.go{order:1}
+  #bar nav[aria-label] a.go{order:1}
+  #bar nav[aria-label] a.lang{order:1;padding:.8em 0;font-size:14px}
   #bar .mbtn{order:2;display:inline-flex;align-items:center;margin:0;padding:.42em .85em;border:1px solid currentColor;border-radius:99px;background:none;color:inherit;font:inherit;line-height:1;cursor:pointer}
-  #bar nav[aria-label=Stops] a:not(.go){order:3;display:none;flex:0 0 100%;padding:.95em 0;font-size:16px;border-bottom:0;border-top:1px solid rgba(255,255,255,.16)}
-  #bar nav[aria-label=Stops] a:not(.go):first-child{margin-top:.4em}
-  #bar.open nav[aria-label=Stops] a:not(.go){display:block}
-  #bar.open nav[aria-label=Stops] a:not(.go) .nl{display:inline}
-  #bar.open nav[aria-label=Stops] a:not(.go) .ns{display:none}
+  #bar nav[aria-label] a:not(.go):not(.lang){order:3;display:none;flex:0 0 100%;padding:.95em 0;font-size:16px;border-bottom:0;border-top:1px solid rgba(255,255,255,.16)}
+  #bar nav[aria-label] a:not(.go):not(.lang):first-child{margin-top:.4em}
+  #bar.open nav[aria-label] a:not(.go):not(.lang){display:block}
+  #bar.open nav[aria-label] a:not(.go):not(.lang) .nl{display:inline}
+  #bar.open nav[aria-label] a:not(.go):not(.lang) .ns{display:none}
   #bar.open{background:rgba(var(--sea),.96);padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:.6em}
   #bar.open.inkd{background:rgba(246,248,250,.97)}
-  #bar.inkd nav[aria-label=Stops] a:not(.go){border-top-color:rgba(14,28,42,.12)}
+  #bar.inkd nav[aria-label] a:not(.go):not(.lang){border-top-color:rgba(14,28,42,.12)}
   #hero{top:calc(var(--barh) + 16px)}
   h1{font-size:clamp(34px,10.6vw,64px)}
 }
@@ -603,7 +607,7 @@ html.sr #tree .d0 text{font-size:20px}
 }
 @media (min-width:600px) and (max-width:819.98px){
   html.sr.sr #bar{gap:.6em}
-  html.sr.sr #bar nav[aria-label=Stops]{gap:clamp(5px,1vw,9px);font-size:clamp(11.5px,1.75vw,13px);letter-spacing:0}
+  html.sr.sr #bar nav[aria-label]{gap:clamp(5px,1vw,9px);font-size:clamp(11.5px,1.75vw,13px);letter-spacing:0}
 }
 @media (prefers-reduced-motion:no-preference){
 .sr .mt .w0{overflow:clip;overflow-clip-margin:0;padding:.06em .04em .16em;margin:-.06em -.04em -.16em}
@@ -611,6 +615,9 @@ html.sr #tree .d0 text{font-size:20px}
 .sr .mt.in .w0 > i{transform:none}}
 html.sr .beat{font-variant-numeric:lining-nums proportional-nums}
 @media (max-width:349.98px){ html.sr.sr #bar{gap:0 8px} html.sr.sr #bar > .mark{font-size:14px} html.sr.sr #bar .mbtn{padding:.4em .6em} }
+@media (max-width:459.98px){ #bar{column-gap:11px;padding-left:16px;padding-right:16px} #bar > .mark{font-size:clamp(13px,3.75vw,16px)} #bar nav[aria-label] a.go{font-size:clamp(12.5px,3.6vw,14px)} }
+@media (max-width:374.98px){ #bar{column-gap:9px;padding-left:12px;padding-right:12px} #bar .mbtn{padding:.4em .6em;font-size:13px} }
+@media (max-width:344.98px){ #bar{column-gap:8px} #bar > .mark{font-size:12.5px} #bar nav[aria-label] a.go{font-size:12px} #bar nav[aria-label] a.lang{font-size:13px} }
 </style>
 </head>
 <body>
@@ -678,6 +685,7 @@ html.sr .beat{font-variant-numeric:lining-nums proportional-nums}
     <a href="#paper"><span class="nl">Our white paper</span><span class="ns">Paper</span></a>
     <a href="energy-resilience/"><span class="nl">Energy resilience</span><span class="ns">Resilience</span></a>
     <a class="go" href="calculator/"><span class="nl">Calculate your energy here</span><span class="ns">Calculate</span></a>
+    <a class="lang" href="da/" hreflang="da" lang="da" aria-label="Dansk"><span class="nl">Dansk</span><span class="ns">DA</span></a>
   </nav>
 </header>
 <div id="tag" aria-hidden="true">Earth</div>

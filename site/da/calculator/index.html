@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beregn din energi · Universal Basic Energy</title>
+<!-- launch head -->
+<meta name="description" content="Hvor meget energi kræver én dag i et anstændigt liv? Giv et gæt, rul fra daggry til nat, og se energien bag hver time, med alle forsyningskæder regnet med.">
+<link rel="canonical" href="https://universalbasicenergy.org/da/calculator/">
+<link rel="alternate" hreflang="en" href="https://universalbasicenergy.org/calculator/">
+<link rel="alternate" hreflang="da" href="https://universalbasicenergy.org/da/calculator/">
+<link rel="alternate" hreflang="x-default" href="https://universalbasicenergy.org/calculator/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="da_DK">
+<meta property="og:site_name" content="Universal Basic Energy">
+<meta property="og:title" content="Beregn din energi · Universal Basic Energy">
+<meta property="og:description" content="Hvor meget energi kræver én dag i et anstændigt liv? Giv et gæt, rul fra daggry til nat, og se energien bag hver time, med alle forsyningskæder regnet med.">
+<meta property="og:url" content="https://universalbasicenergy.org/da/calculator/">
+<meta property="og:image" content="https://universalbasicenergy.org/da/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vindmøller ud for København ved solnedgang med ordene Hvem ejer solen?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://universalbasicenergy.org/da/og.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"url": "https://universalbasicenergy.org/da/calculator/", "description": "Hvor meget energi kræver én dag i et anstændigt liv? Giv et gæt, rul fra daggry til nat, og se energien bag hver time, med alle forsyningskæder regnet med.", "inLanguage": "da", "@type": "WebApplication", "name": "Beregneren fra Universal Basic Energy", "applicationCategory": "EducationalApplication", "operatingSystem": "Alle, i en webbrowser", "author": {"@type": "Person", "@id": "https://universalbasicenergy.org/#author", "name": "Sourabh Jogalekar"}, "publisher": {"@type": "Organization", "@id": "https://universalbasicenergy.org/#project", "name": "Projektet Universal Basic Energy", "url": "https://universalbasicenergy.org/"}, "@id": "https://universalbasicenergy.org/da/calculator/#app", "mainEntityOfPage": "https://universalbasicenergy.org/da/calculator/", "isPartOf": {"@id": "https://universalbasicenergy.org/#website"}, "about": {"@id": "https://universalbasicenergy.org/#term"}, "image": "https://universalbasicenergy.org/og.jpg", "isBasedOn": {"@id": "https://doi.org/10.5281/zenodo.25518884"}, "isAccessibleForFree": true}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Universal Basic Energy", "item": "https://universalbasicenergy.org/da/"}, {"@type": "ListItem", "position": 2, "name": "Beregner", "item": "https://universalbasicenergy.org/da/calculator/"}]}]}</script>
+<!-- /launch head -->
+<meta name="claude:search" content="En beregner for den energi, én person har brug for i Danmark, med alle forsyningskæder regnet med. Gæt et tal, og gå så gennem én dag fra daggry til nat med fotografier af de mennesker, hvis arbejde ligger bag: syv timer, fra morgenbadet til et varmt værelse om natten, lægger hver deres energi til. Ret svarene undervejs, åbn alle 59 poster, vælg en dag, uge, måned eller et år, og tag en kvittering med.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="../../calculator/art/dawn-1800.jpg" imagesrcset="../../calculator/art/dawn-900.jpg 900w, ../../calculator/art/dawn-1800.jpg 1800w, ../../calculator/art/dawn-2600.jpg 2600w" imagesizes="100vw">
+<link rel="preload" href="../../fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className = "js";</script>
+<link rel="stylesheet" href="../../calculator/style.css">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="top solid">
+  <a class="mark" href="../" aria-label="Universal Basic Energy, forsiden"><span class="full">Universal Basic Energy</span><span class="short" aria-hidden="true">UBE</span></a>
+  <nav class="nav" id="nav" aria-label="Afsnit">
+    <a href="../#idea"><span class="nl">Hvad det er</span><span class="ns">Hvad</span></a> <a href="../#claim">UBI og UBE</a> <a href="../#numbers"><span class="nl">Hvor meget</span><span class="ns">Hvor meget</span></a> <a href="../#tomato"><span class="nl">Tomateksempel</span><span class="ns">Tomat</span></a> <a href="../#owners"><span class="nl">Ejerskab</span><span class="ns">Ejerskab</span></a> <a href="../#paper"><span class="nl">Vores hvidbog</span><span class="ns">Hvidbog</span></a> <a href="../energy-resilience/"><span class="nl">Energirobusthed</span><span class="ns">Robusthed</span></a> <a class="go" href="./" aria-current="page"><span class="nl">Beregn din energi her</span><span class="ns">Beregn</span></a>
+    <a class="lang" href="../../calculator/" hreflang="en" lang="en" aria-label="English"><span class="nl">English</span><span class="ns">EN</span></a>
+  </nav>
+</header>
+<main id="day" class="day"></main>
+<!-- the same count in words, for readers without scripts and for search engines -->
+<article class="plain">
+<h1>Hvad kræver én dag med dig?</h1>
+<p>Et anstændigt liv i Danmark kræver omkring 31 til 37 kWh om dagen for én person, regnet tilbage gennem hver gård, fabrik og hvert kraftværk. Mad, vand, varme, en bolig med elektricitet, tøj, hygiejne og sundhed kræver alene 22 til 27. Danskerne bruger omkring 111 om dagen i dag, regnet på samme måde.</p>
+<p>Beregneren går gennem én dag, fra morgenbadet til et varmt værelse om natten. Hver time lægger energien bag den til, og de fleste mængder kan ændres. Den kræver JavaScript.</p>
+<table><tr><th>Behov</th><th>Centralt skøn, kWh om dagen</th></tr>
+<tr><td>Mad</td><td>7,6</td></tr>
+<tr><td>Sundhed, foreløbigt</td><td>5,6</td></tr>
+<tr><td>Varme og varmt vand</td><td>3,2</td></tr>
+<tr><td>Selve boligen</td><td>3,1</td></tr>
+<tr><td>Tøj og sengetøj</td><td>1,4</td></tr>
+<tr><td>Køkken, lys og vask</td><td>1,1</td></tr>
+<tr><td>Hygiejne og affald</td><td>1,1</td></tr>
+<tr><td>Vand</td><td>0,6</td></tr>
+<tr><th>Overlevelsesgulv</th><th>23,7</th></tr>
+<tr><td>Transport</td><td>7,1</td></tr>
+<tr><td>Telefon og internet</td><td>1,8</td></tr>
+<tr><th>Et anstændigt liv</th><th>32,6</th></tr>
+</table>
+<p>Sundhed er foreløbig. Primærenergi, et modelskøn for Danmark på data fra 2023, model v0.3.3 (<a href="https://doi.org/10.5281/zenodo.25518884">åbne data og åben kode</a>). <a href="../paper/">Sådan er det regnet ud</a></p>
+</article>
+<footer class="after"><div>
+<h2>Følg arbejdet: én e-mail, når der er noget nyt.</h2>
+<iframe src="https://universalbasicenergy.substack.com/embed" width="100%" height="150" loading="lazy" title="Abonnér på Universal Basic Energy"></iframe>
+<p class="sub"><a href="https://universalbasicenergy.substack.com/" target="_blank" rel="noopener">Abonnér på Substack</a></p>
+<p class="foot">Universal Basic Energy · Ingen af tallene er uafhængigt kontrolleret endnu · <a href="../what-is-universal-basic-energy/">Hvad er UBE?</a> · <a href="../questions/">Spørgsmål</a> · <a href="../about/">Om</a> · Oversat fra engelsk. I tvivlstilfælde gælder <a href="../../calculator/" hreflang="en">den engelske udgave</a>.</p>
+</div></footer>
+<script src="model.js"></script>
+<script src="art.js"></script>
+<script src="parts.js"></script>
+<script src="day.js"></script>
+<script>try { UBE_DAY(document.getElementById("day")); } catch (e) { document.documentElement.className = ""; document.getElementById("day").remove(); console.error(e); }   // the words above instead of an empty page</script>
+<script src="receipt.js"></script>
+<script src="../../bar.js"></script>
+</body>
+</html>

@@ -29,13 +29,13 @@ a{color:inherit}
 .nav a.go{border-bottom-color:rgba(14,28,42,.45)}
 
 /* the menu (DJ, 9 Dec 2026): full names from 1,200 px, short names below, and below 600 px the tabs wrap onto two or three lines */
-.top nav[aria-label=Stops] .ns{display:none}
-@media (max-width:1199.98px){.top nav[aria-label=Stops] .nl{display:none}.top nav[aria-label=Stops] .ns{display:inline}}
-@media (min-width:600px){.top nav[aria-label=Stops]{gap:clamp(13px,1.8vw,32px)}}
+.top nav[aria-label] .ns{display:none}
+@media (max-width:1319.98px){.top nav[aria-label] .nl{display:none}.top nav[aria-label] .ns{display:inline}}
+@media (min-width:600px){.top nav[aria-label]{gap:clamp(13px,1.8vw,32px)}}
 @media (min-width:600px) and (max-width:879.98px){.top .mark .full{display:none}.top .mark .short{display:inline}}
 @media (max-width:599.98px){
   .top{height:auto;min-height:54px;align-items:flex-start}
-  .top nav[aria-label=Stops]{flex:1 1 0;min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:0}
+  .top nav[aria-label]{flex:1 1 0;min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:0}
   .top .mark{padding:.55em 0;flex:none}
   .top,.top.solid{padding-top:10px;padding-bottom:10px}
   .page .hero{padding-top:calc(var(--barh,96px) + 36px)}
@@ -225,21 +225,27 @@ table.steps tr.sum th,table.steps tr.sum td{font-weight:700;border-bottom:1.5px 
 /* the menu on phones (DJ, 10 Dec 2026): one quiet row, Universal Basic Energy, Calculate and a Menu button; the seven stops open under it */
 @media (max-width:599.98px){
   .top{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;row-gap:0;height:auto;min-height:54px}
-  .top nav[aria-label=Stops]{display:contents}
+  .top nav[aria-label]{display:contents}
   .top > .mark{order:0;margin-right:auto;padding:.55em 0}
   .top .mark .full{display:inline}
   .top .mark .short{display:none}
-  .top nav[aria-label=Stops] a.go{order:1}
+  .top nav[aria-label] a.go{order:1}
+  .top nav[aria-label] a.lang{order:1;padding:.8em 0;font-size:14px}
   .top .mbtn{order:2;display:inline-flex;align-items:center;margin:0;padding:.42em .85em;border:1px solid currentColor;border-radius:99px;background:none;color:inherit;font:inherit;line-height:1;cursor:pointer}
-  .top nav[aria-label=Stops] a:not(.go){order:3;display:none;flex:0 0 100%;padding:.95em 0;font-size:16px;border-bottom:0;border-top:1px solid rgba(14,28,42,.12)}
-  .top nav[aria-label=Stops] a:not(.go):first-child{margin-top:.4em}
-  .top.open nav[aria-label=Stops] a:not(.go){display:block}
-  .top.open nav[aria-label=Stops] a:not(.go) .nl{display:inline}
-  .top.open nav[aria-label=Stops] a:not(.go) .ns{display:none}
+  .top nav[aria-label] a:not(.go):not(.lang){order:3;display:none;flex:0 0 100%;padding:.95em 0;font-size:16px;border-bottom:0;border-top:1px solid rgba(14,28,42,.12)}
+  .top nav[aria-label] a:not(.go):not(.lang):first-child{margin-top:.4em}
+  .top.open nav[aria-label] a:not(.go):not(.lang){display:block}
+  .top.open nav[aria-label] a:not(.go):not(.lang) .nl{display:inline}
+  .top.open nav[aria-label] a:not(.go):not(.lang) .ns{display:none}
   .top.open{background:rgba(246,248,250,.97);padding-bottom:.6em}
   .page .hero{padding-top:calc(var(--barh,96px) + 36px)}
 }
 @media (min-width:600px){ .top .mbtn{display:none} }
-@media (max-width:374.98px){ .top{column-gap:10px;padding-left:5vw;padding-right:5vw} .top .mbtn{padding:.4em .7em} .top > .mark{font-size:14px} .top nav[aria-label=Stops] a.go{font-size:13px} }
+@media (max-width:374.98px){ .top{column-gap:10px;padding-left:5vw;padding-right:5vw} .top .mbtn{padding:.4em .7em} .top > .mark{font-size:14px} .top nav[aria-label] a.go{font-size:13px} }
 .paper h4{font:600 1.05rem/1.3 var(--sans);color:var(--ink);margin:1.6rem 0 .4rem}
 .paper h4[id]{scroll-margin-top:calc(var(--barh,72px) + 18px)}
+
+@media (max-width:459.98px){ .top,.top.solid{column-gap:11px;padding-left:16px;padding-right:16px} .top > .mark{font-size:clamp(13px,3.75vw,16px)} .top nav[aria-label] a.go{font-size:clamp(12.5px,3.6vw,14px)} }
+@media (max-width:374.98px){ .top,.top.solid{column-gap:9px;padding-left:12px;padding-right:12px} .top .mbtn{padding:.4em .6em;font-size:13px} }
+@media (max-width:344.98px){ .top,.top.solid{column-gap:8px} .top > .mark{font-size:12.5px} .top nav[aria-label] a.go{font-size:12px} .top nav[aria-label] a.lang{font-size:13px} }
+@media (max-width:374.98px){ .soon a{overflow-wrap:anywhere} }

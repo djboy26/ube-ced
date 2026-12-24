@@ -124,34 +124,35 @@ dialog.large[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px
 .nav a.go{border-bottom-color:rgba(14,28,42,.45)}
 
 /* the menu (DJ, 9 Dec 2026): full names from 1,200 px, short names below, and below 600 px the tabs wrap onto two or three lines */
-.top nav[aria-label=Stops] .ns{display:none}
-@media (max-width:1199.98px){.top nav[aria-label=Stops] .nl{display:none}.top nav[aria-label=Stops] .ns{display:inline}}
-@media (min-width:600px){.top nav[aria-label=Stops]{gap:clamp(13px,1.8vw,32px)}}
+.top nav[aria-label] .ns{display:none}
+@media (max-width:1199.98px){.top nav[aria-label] .nl{display:none}.top nav[aria-label] .ns{display:inline}}
+@media (min-width:600px){.top nav[aria-label]{gap:clamp(13px,1.8vw,32px)}}
 @media (min-width:600px) and (max-width:879.98px){.top .mark .full{display:none}.top .mark .short{display:inline}}
 @media (max-width:599.98px){
   .top{height:auto;min-height:54px;align-items:flex-start}
-  .top nav[aria-label=Stops]{flex:1 1 0;min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:0}
+  .top nav[aria-label]{flex:1 1 0;min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:0}
   .top .mark{padding:.55em 0;flex:none}
   .top,.top.solid{padding-top:10px;padding-bottom:10px}
 }
 /* the menu on phones (DJ, 10 Dec 2026): one quiet row, Universal Basic Energy, Calculate and a Menu button; the seven stops open under it */
 @media (max-width:599.98px){
   .top{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;row-gap:0;height:auto;min-height:54px}
-  .top nav[aria-label=Stops]{display:contents}
+  .top nav[aria-label]{display:contents}
   .top > .mark{order:0;margin-right:auto;padding:.55em 0}
   .top .mark .full{display:inline}
   .top .mark .short{display:none}
-  .top nav[aria-label=Stops] a.go{order:1}
+  .top nav[aria-label] a.go{order:1}
+  .top nav[aria-label] a.lang{order:1;padding:.8em 0;font-size:14px}
   .top .mbtn{order:2;display:inline-flex;align-items:center;margin:0;padding:.42em .85em;border:1px solid currentColor;border-radius:99px;background:none;color:inherit;font:inherit;line-height:1;cursor:pointer}
-  .top nav[aria-label=Stops] a:not(.go){order:3;display:none;flex:0 0 100%;padding:.95em 0;font-size:16px;border-bottom:0;border-top:1px solid rgba(14,28,42,.12)}
-  .top nav[aria-label=Stops] a:not(.go):first-child{margin-top:.4em}
-  .top.open nav[aria-label=Stops] a:not(.go){display:block}
-  .top.open nav[aria-label=Stops] a:not(.go) .nl{display:inline}
-  .top.open nav[aria-label=Stops] a:not(.go) .ns{display:none}
+  .top nav[aria-label] a:not(.go):not(.lang){order:3;display:none;flex:0 0 100%;padding:.95em 0;font-size:16px;border-bottom:0;border-top:1px solid rgba(14,28,42,.12)}
+  .top nav[aria-label] a:not(.go):not(.lang):first-child{margin-top:.4em}
+  .top.open nav[aria-label] a:not(.go):not(.lang){display:block}
+  .top.open nav[aria-label] a:not(.go):not(.lang) .nl{display:inline}
+  .top.open nav[aria-label] a:not(.go):not(.lang) .ns{display:none}
   .top.open{background:rgba(246,248,250,.97);padding-bottom:.6em}
 }
 @media (min-width:600px){ .top .mbtn{display:none} }
-@media (max-width:374.98px){ .top{column-gap:10px;padding-left:5vw;padding-right:5vw} .top .mbtn{padding:.4em .7em} .top > .mark{font-size:14px} .top nav[aria-label=Stops] a.go{font-size:13px} }
+@media (max-width:374.98px){ .top{column-gap:10px;padding-left:5vw;padding-right:5vw} .top .mbtn{padding:.4em .7em} .top > .mark{font-size:14px} .top nav[aria-label] a.go{font-size:13px} }
 /* the menu bar, as on the home page */
 .top,.top.solid{height:clamp(54px,9.2svh,78px);padding:0 4vw;font-size:clamp(14px,.98vw,20px);background:rgba(var(--g),.82);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 0 rgba(255,255,255,.12)}
 .top .mark{font:600 clamp(17px,1.45vw,28px)/1 var(--sans);letter-spacing:.004em}
@@ -160,12 +161,16 @@ dialog.large[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px
 .top .nav a[aria-current]{opacity:1;border-bottom-color:currentColor}
 .top .nav a.go{opacity:1;color:var(--lg);border-bottom-color:rgba(255,182,72,.55)}
 .top .nav a.go:hover{border-bottom-color:var(--lg)}
-@media (min-width:600px){.top nav[aria-label=Stops]{gap:clamp(13px,1.8vw,44px)}}
-@media (min-width:881px) and (max-width:1420px){.top nav[aria-label=Stops]{gap:1.35vw}.top .nav a{font-size:clamp(12.5px,1.06vw,15px)}.top .mark{font-size:clamp(15px,1.35vw,19px)}}
-@media (min-width:600px) and (max-width:880px){.top nav[aria-label=Stops]{gap:clamp(5px,1vw,9px)}.top .nav a{font-size:clamp(12px,1.75vw,13px)}}
-@media (max-width:599.98px){.top,.top.solid{height:auto;padding-top:0;padding-bottom:0}.top .mark{font-size:clamp(14px,4.4vw,18px)}.top .nav a.go{font-size:14px}.top.open{background:rgba(var(--g),.97)}.top.open nav[aria-label=Stops] a:not(.go){font-size:16px;border-top-color:rgba(255,255,255,.16)!important}}
+@media (min-width:600px){.top nav[aria-label]{gap:clamp(13px,1.8vw,44px)}}
+@media (min-width:881px) and (max-width:1420px){.top nav[aria-label]{gap:1.35vw}.top .nav a{font-size:clamp(12.5px,1.06vw,15px)}.top .mark{font-size:clamp(15px,1.35vw,19px)}}
+@media (min-width:600px) and (max-width:880px){.top nav[aria-label]{gap:clamp(5px,1vw,9px)}.top .nav a{font-size:clamp(12px,1.75vw,13px)}}
+@media (max-width:599.98px){.top,.top.solid{height:auto;padding-top:0;padding-bottom:0}.top .mark{font-size:clamp(14px,4.4vw,18px)}.top .nav a.go{font-size:14px}.top.open{background:rgba(var(--g),.97)}.top.open nav[aria-label] a:not(.go):not(.lang){font-size:16px;border-top-color:rgba(255,255,255,.16)!important}}
 
 @media(max-width:599.98px){:root{--top:var(--barh,54px)}}
 .top{z-index:20}
 .sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .all .why{font-size:14px;color:var(--dim);margin:2px 0 0}.day .ctl .fine{flex-basis:100%;margin:0}
+
+@media (max-width:459.98px){ .top,.top.solid{column-gap:11px;padding-left:16px;padding-right:16px} .top > .mark{font-size:clamp(13px,3.75vw,16px)} .top nav[aria-label] a.go{font-size:clamp(12.5px,3.6vw,14px)} }
+@media (max-width:374.98px){ .top,.top.solid{column-gap:9px;padding-left:12px;padding-right:12px} .top .mbtn{padding:.4em .6em;font-size:13px} }
+@media (max-width:344.98px){ .top,.top.solid{column-gap:8px} .top > .mark{font-size:12.5px} .top nav[aria-label] a.go{font-size:12px} .top nav[aria-label] a.lang{font-size:13px} }

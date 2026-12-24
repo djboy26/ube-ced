@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hvidbog · Universal Basic Energy</title>
+<!-- launch head -->
+<meta name="description" content="Hvidbog: argumentet for Universal Basic Energy, Danmarks energiandel til et anstændigt liv på omkring 11.300 til 13.400 kWh om året, og hvordan den er talt.">
+<link rel="canonical" href="https://universalbasicenergy.org/da/paper/">
+<link rel="alternate" hreflang="en" href="https://universalbasicenergy.org/paper/">
+<link rel="alternate" hreflang="da" href="https://universalbasicenergy.org/da/paper/">
+<link rel="alternate" hreflang="x-default" href="https://universalbasicenergy.org/paper/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="da_DK">
+<meta property="og:site_name" content="Universal Basic Energy">
+<meta property="og:title" content="Hvidbog · Universal Basic Energy">
+<meta property="og:description" content="Hvidbog: argumentet for Universal Basic Energy, Danmarks energiandel til et anstændigt liv på omkring 11.300 til 13.400 kWh om året, og hvordan den er talt.">
+<meta property="og:url" content="https://universalbasicenergy.org/da/paper/">
+<meta property="og:image" content="https://universalbasicenergy.org/da/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vindmøller ud for København ved solnedgang med ordene Hvem ejer solen?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://universalbasicenergy.org/da/og.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"url": "https://universalbasicenergy.org/da/paper/", "name": "Hvidbog · Universal Basic Energy", "description": "Hvidbog: argumentet for Universal Basic Energy, Danmarks energiandel til et anstændigt liv på omkring 11.300 til 13.400 kWh om året, og hvordan den er talt.", "inLanguage": "da", "@type": "Report", "headline": "Universal Basic Energy: at eje den energi, overlevelsen kører på", "author": {"@type": "Person", "@id": "https://universalbasicenergy.org/#author", "name": "Sourabh Jogalekar"}, "publisher": {"@type": "Organization", "@id": "https://universalbasicenergy.org/#project", "name": "Projektet Universal Basic Energy", "url": "https://universalbasicenergy.org/"}, "datePublished": "2026-12-13", "encoding": {"@type": "MediaObject", "contentUrl": "https://universalbasicenergy.org/paper/universal-basic-energy-white-paper.pdf", "encodingFormat": "application/pdf"}, "@id": "https://universalbasicenergy.org/da/paper/#report", "mainEntityOfPage": "https://universalbasicenergy.org/da/paper/", "isPartOf": {"@id": "https://universalbasicenergy.org/#website"}, "about": {"@id": "https://universalbasicenergy.org/#term"}, "image": "https://universalbasicenergy.org/og.jpg", "dateModified": "2026-12-22"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Universal Basic Energy", "item": "https://universalbasicenergy.org/da/"}, {"@type": "ListItem", "position": 2, "name": "Hvidbog", "item": "https://universalbasicenergy.org/da/paper/"}]}]}</script>
+<!-- /launch head -->
+<meta name="theme-color" content="#a9c3dc">
+<link rel="preload" href="../../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../site.css">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="page">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<header class="top">
+  <a class="mark" href="../" aria-label="Universal Basic Energy, tilbage til forsiden"><span class="full">Universal Basic Energy</span><span class="short" aria-hidden="true">UBE</span></a>
+  <nav class="nav" id="nav" aria-label="Afsnit">
+    <a href="../#idea"><span class="nl">Hvad det er</span><span class="ns">Hvad</span></a> <a href="../#claim">UBI og UBE</a> <a href="../#numbers"><span class="nl">Hvor meget</span><span class="ns">Hvor meget</span></a> <a href="../#tomato"><span class="nl">Tomateksempel</span><span class="ns">Tomat</span></a> <a href="../#owners"><span class="nl">Ejerskab</span><span class="ns">Ejerskab</span></a> <a aria-current="true" href="../#paper"><span class="nl">Vores hvidbog</span><span class="ns">Hvidbog</span></a> <a href="../energy-resilience/"><span class="nl">Energirobusthed</span><span class="ns">Robusthed</span></a> <a class="go" href="../calculator/"><span class="nl">Beregn din energi her</span><span class="ns">Beregn</span></a>
+    <a class="lang" href="../../paper/" hreflang="en" lang="en" aria-label="English"><span class="nl">English</span><span class="ns">EN</span></a>
+  </nav>
+</header>
+<main>
+<section class="hero"><div class="copy"><h1>At eje den energi, overlevelsen kører&nbsp;på.</h1><p class="sub">Argumentet for Universal Basic Energy, hvordan de 11.300 til 13.400&nbsp;kWh er talt, og hvordan et menneske kunne eje anlægget bag dem.</p></div></section>
+<section class="sheet paper">
+  <div class="meta">
+    <p><b>Hvidbog</b> · december 2026 · Sourabh Jogalekar</p>
+    <div class="cta no-print"><a class="btn ghost" href="../../paper/universal-basic-energy-white-paper.pdf">Hent hvidbogen (PDF, på engelsk)</a></div>
+    <details class="toc no-print"><summary>Indhold</summary><ol><li><a href="#how-to-read-this-paper">Sådan læses hvidbogen</a></li><li><a href="#summary">Resumé</a></li><li><a href="#part-i">Del I. Argumentet</a><ol><li><a href="#s1">1. Tre udfordringer</a></li><li><a href="#s2">2. Hvad UBE foreslår</a></li><li><a href="#s3">3. Hvorfor energi er målet</a></li><li><a href="#s4">4. Hvad ejerskab føjer til kontanter</a></li></ol></li><li><a href="#part-ii">Del II. Tallet</a><ol><li><a href="#s5">5. Spørgsmålet, enheden og afgrænsningen</a></li><li><a href="#s6">6. Aksiomer, definitioner, konsekvenser</a></li><li><a href="#s7">7. To tal: overlevelsesgulvet og et anstændigt liv</a></li><li><a href="#s8">8. Hvordan tallet er bygget</a></li><li><a href="#s9">9. Hvor sikkert tallet er</a></li><li><a href="#s10">10. Et kilo tomater</a></li><li><a href="#s11">11. Hvordan de to tal ser ud</a></li></ol></li><li><a href="#part-iii">Del III. Vejen dertil</a><ol><li><a href="#s12">12. Hvad et menneske ejer</a></li><li><a href="#s13">13. Hvordan energien når frem til varer til overlevelse</a></li><li><a href="#s14">14. Hvem bygger det, og hvem betaler</a></li><li><a href="#s15">15. Jura: velfærd, skat og en enhed uden marked</a></li></ol></li><li><a href="#part-iv">Del IV. Indvendinger og grænser</a><ol><li><a href="#s16">16. Værdiindvendingen</a></li><li><a href="#s17">17. Andre indvendinger</a></li><li><a href="#s18">18. Hvad UBE ikke påstår</a></li><li><a href="#s19">19. Grænser og åbne spørgsmål</a></li><li><a href="#s20">20. Kontrollér det selv</a></li></ol></li><li><a href="#appendix-a">Bilag A. Ejerskab i juraen, i detaljer</a><ol><li><a href="#a1">A1. Hvad en energiandel er</a></li><li><a href="#a2">A2. Hvilke ejerrettigheder en energiandel rummer</a></li><li><a href="#a3">A3. Syv juridiske former sammenlignet</a></li><li><a href="#a4">A4. Hvorfor en energiandel ikke kan sælges</a></li><li><a href="#a5">A5. Styring</a></li><li><a href="#a6">A6. Kapital, overskud og en leverance, der udebliver</a></li><li><a href="#a7">A7. Flytning, fødsel, død og eksklusion</a></li><li><a href="#a8">A8. Forkastede strukturer</a></li><li><a href="#a9">A9. Hvad udformningen ikke kan løse</a></li></ol></li><li><a href="#references">Referencer</a></li></ol></details>
+  </div>
+<p><strong>Universal Basic Energy er hvert menneskes livslange energiandel i ren energiproduktion, stor nok til at drive hver forsyningskæde bag dets grundlæggende behov.</strong></p>
+<p>Opgørelsen i del II er projektets egen, og ingen uden for projektet har kontrolleret den endnu. Modellen bag den er offentlig (afsnit 20), og tallene kommer fra modelversion v0.3.3 (20.000 trækninger, kørt 22. december 2026).</p>
+<h2 id="how-to-read-this-paper">Sådan læses hvidbogen</h2>
+
+<p>Afsnit 1 fremlægger de tre udfordringer, forslaget svarer på: klimakrisen, geopolitiske flaskehalse for energi og en overlevelse, der er bundet til lønnen. Del II rummer tallet og kan læses uden resten. Afsnit 5 fremlægger spørgsmålet, enheden og afgrænsningen, og afsnit 6 stiller metoden op som aksiomer med deres konsekvenser. De to tal følger i afsnit 7, hvordan de er bygget i afsnit 8, og hvor sikre de er i afsnit 9. Hver konvention, resultatet afhænger af, står i afsnit 5 og nævnes igen dér, hvor den virker. Del I argumenterer for ideen, del III udformer ejerskabet, og del IV tager indvendingerne og grænserne.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">
+<tr>
+<th>kWh primærenergi pr. person pr. år, Danmark</th>
+<th scope="col">Interval: 5 til 95 % af modellens trækninger</th>
+<th scope="col">Central værdi</th>
+<th scope="col">Middelværdi ± standardusikkerhed</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Overlevelsesgulv: otte behov</th><td data-l="Interval: 5 til 95 % af modellens trækninger">8.141 til 9.900</td><td data-l="Central værdi">8.635</td><td data-l="Middelværdi ± standardusikkerhed">8.985 ± 536</td></tr>
+<tr><th scope="row">Et anstændigt liv føjer til: at komme rundt, telefon og internet</th><td data-l="Interval: 5 til 95 % af modellens trækninger">2.985 til 3.667</td><td data-l="Central værdi">3.253</td><td></td></tr>
+<tr><th scope="row">Et anstændigt liv: størrelsen på en energiandel under UBE</th><td data-l="Interval: 5 til 95 % af modellens trækninger">11.255 til 13.426</td><td data-l="Central værdi">11.888</td><td data-l="Middelværdi ± standardusikkerhed">12.300 ± 663</td></tr>
+<tr><th scope="row">Hvad danskerne forbruger i dag, samme metode</th><td></td><td data-l="Central værdi">40.534</td><td></td></tr>
+</tbody>
+</table></div>
+<p>Intervallet er hovedtallet. Den centrale værdi er modellen med hvert input på sin mest sandsynlige værdi, og middelværdien er det, en målestandard oplyser (afsnit 9). Sundhed er med en central værdi på 2.027 kWh et første skøn. Intervallerne holder metodens to erklærede konventioner fast, og afsnit 9 viser virkningen af hver af dem ved siden af resultatet som et scenarie.</p>
+<p>Rettelse, december 2026: tidligere versioner angav 41.444 kWh for det, danskerne forbruger i dag, og 27 til 32 %. Det tal talte husholdningernes energi to gange. Tallene for et anstændigt liv og for overlevelsesgulvet blev ikke berørt.</p>
+<h2 id="summary">Resumé</h2>
+
+<p>Verden står over for tre udfordringer på én gang. Klimaet bliver varmere, fordi økonomien brænder brændsel, og fossile brændsler leverede stadig 86 % af verdens energi i 2025. Energi kan afbrydes ved nogle få flaskehalse, som det skete i 2022, da den russiske rørgas blev lukket, og igen i 2026, da krig afskar skibsfarten gennem Hormuzstrædet. Og overlevelse afhænger af løn i en tid, hvor maskiner overtager mere af arbejdet. En basisindkomst tager fat på den tredje udfordring og svækkes af de to første, fordi de begge slår igennem på priserne. Universal Basic Energy er bygget til at virke ved siden af den. Den sigter mod alle tre ved at give hvert menneske ejerskab af ren energiproduktion, der ikke brænder brændsel, og som i kWh er lagt an på dets overlevelse (afsnit 1). Ingen af de to løser nogen af dem alene, og afsnit 1 siger, hvor hvert svar holder op.</p>
+<p>Forslaget er, at hvert menneske skal eje nok energiproduktion, og det udstyr, der skal bruge den, til at drive hele forsyningskæden for den kurv, det lever af. I Danmark er det mellem 11.255 og 13.426 kWh primærenergi om året til et anstændigt liv og mellem 8.141 og 9.900 til overlevelse alene (5 til 95 % af modellens trækninger).</p>
+<p>Den afgrænsede påstand er, at energi fordeles, indtil alles overlevelse er lige garanteret. Overlevelsen er det, der gøres lige, så antallet af kWh er forskelligt efter person, sted og udstyr. Opgørelsen dækker ét menneske i Danmark i ét år med hver forsyningskæde fulgt tilbage til kilden. Overlevelsesgulvet rummer mad, vand, varme og varmt vand, boligen, køkken og lys, tøj, hygiejne og sundhed. Et anstændigt liv føjer det at komme rundt og en telefon med internet til, og en energiandel under UBE er lagt an på det.</p>
+<p>Metoden er Leontiefs input-output-regning brugt på fysiske opskrifter for 59 poster. Kæderne lukkes med den danske input-output-tabel for 2023 og verdenstabellen EXIOBASE 3.8.2, kapitalgoder medregnet, og det gør resultatet til et samlet energiforbrug (cumulative energy demand) i den betydning, VDI 4600 giver det. Usikkerheden kommer fra en Monte Carlo-kørsel med 20.000 trækninger over omkring 170 usikre input. Ved siden af den kørsel står en blind genberegning, der lå 2,2 % lavere end modellen på det tidspunkt, et red team, en ny kørsel fra rådata på en anden maskine og fire sammenligninger med studier udefra. De svageste dele er sundhed, telenettet og en fælles metodefejl på tjenestekæder, som dataene endnu ikke kan afprøve.</p>
+<p>Det, et menneske ejer, er en lige og udelt energiandel i det anlæg, der holder dets lokalsamfund i live vinteren igennem: vindmøller, varmelagre, varmepumper og nettet. Energiandelen kan ikke sælges, belånes eller testamenteres. Det er det, en energiandel føjer til en basisindkomst, som er et krav på penge, et senere budget kan skære i, og en udlejer kan opsuge.</p>
+<p>De kWh, denne hvidbog tæller, måler en omkostning og siger intet om, hvad noget er værd. UBE er ikke en værditeori, og markederne fortsætter over garantien. Overgangen er den mindst afklarede del. Hvem der bygger, hvem der betaler, og hvordan loven behandler en energiandel, er fremlagt som valgte positioner, og én af dem (P10) er ikke prissat.</p>
+<h2 class="part" id="part-i">Del I. Argumentet</h2>
+
+<h3 class="s" id="s1">1. Tre udfordringer</h3>
+
+<p>Verden står over for tre udfordringer på samme tid, og hver af dem plejer at blive givet til sit eget ministerium. Klimaet bliver varmere, fordi økonomien kører på at brænde brændsel. Brændslet når de fleste lande gennem nogle få stræder, rørledninger og terminaler, der kan lukkes af dem, der kontrollerer dem. Og de fleste mennesker kan kun overleve ved at sælge deres tid for en løn i det årti, hvor maskinerne lærer at gøre mere af det arbejde. Denne hvidbog argumenterer for, at de tre har én fælles rod. Den energi, overlevelsen kører på, tilhører en anden end det menneske, der overlever på den, og det menneske kan kun nå den gennem penge.</p>
+<h4 id="the-climate-crisis">Klimakrisen</h4>
+
+<p>Året 2025 var 1,44 °C (± 0,13 °C) varmere end gennemsnittet for 1850 til 1900, og de elleve år fra 2015 til 2025 er de elleve varmeste i alle otte dataserier, Verdens Meteorologiske Organisation bruger (<a target="_blank" rel="noopener" href="https://wmo.int/media/press-release/wmo-confirms-2025-was-one-of-warmest-years-record">WMO 2026</a>). Opvarmningen drives mest af kuldioxid, og det meste af kuldioxiden kommer fra energi. Fossile brændsler leverede 86 % af verdens samlede energiforsyning i 2025, og afbrændingen af dem udledte 35,8 milliarder ton kuldioxid. Alle energirelaterede udledninger, med metan og afbrænding af gas i fakler, nåede 41,0 milliarder ton kuldioxidækvivalent. Efterspørgslen på energi steg med 1,7 % det år, og begge udledningstal steg med 1,1 % (<a target="_blank" rel="noopener" href="https://www.energyinst.org/__data/assets/pdf_file/0004/1822009/Statistical-Review-of-World-Energy-2026-Summary-version.pdf">Energy Institute 2026</a>).</p>
+<p>Overlevelsen ligger inde i de tal. Hver post i den kurv, der tælles i del II, når et menneske for enden af en kæde, der i dag mest brænder fossilt brændsel, i Danmark og i udlandet. Kilden betyder noget både for opgørelsen og for klimaet. Kom al dansk elektricitet fra fossile værker med en virkningsgrad på 40 % og alt andet uændret, ville et anstændigt liv kræve 13.714 kWh ved den centrale værdi. Med Danmarks blanding fra 2023 kræver det 11.888. Kom al dansk elektricitet fra vind og sol, igen med alt andet uændret, ville det kræve 11.332 (afsnit 9). Fjernvarmen beholder sine brændsler fra 2023 i begge tilfælde, og dens faktor flytter sig kun lidt, fra 1,230 til 1,198 med vind og sol og til 1,335 med fossile værker. Andre brændsler, importerede varer og produktion i udlandet ændrer sig heller ikke.</p>
+<p>Overlevelse er også den del af efterspørgslen, der ikke kan vente. En husstand kan udskyde en ny bil og kan ikke udskyde varmen i januar. En CO₂-pris, der gør brændsel dyrere, rammer derfor hårdest i husstande, hvis budget mest er overlevelse, medmindre pengene betales tilbage til dem, og tilbagebetalingen er en kontant ydelse med de svagheder, dette afsnit går videre med at beskrive.</p>
+<h4 id="geopolitical-energy-chokepoints">Geopolitiske flaskehalse for energi</h4>
+
+<p>Et værelse i Danmark kræver den samme varme i januar, hvad enten gassen er billig eller dyr. Regningen for den varme kan tredobles på et år, mens behovet ikke flytter sig én kWh.</p>
+<p>Hver vare når et menneske for enden af en forsyningskæde, der brændte brændsel i hvert led, og den energi er brugt for altid. Prisen på hylden bærer en hel del andet: brændselsmarkeder, valutakurser, forsikring, leje, avance. Når en rørledning afbrydes, eller et stræde lukkes, flytter de sig, og det fysiske behov bliver, hvor det var.</p>
+<p>Verden har oplevet to sådanne lukninger på fire år. Efter at Ruslands rørgas blev lukket i 2022, gik andelen af mennesker i EU, der ikke havde råd til at holde hjemmet tilstrækkeligt varmt, fra 6,9 % i 2021 til 9,3 % i 2022 og 10,6 % i 2023 (<a target="_blank" rel="noopener" href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/DDN-20230515-1">Eurostat 2021</a>, <a target="_blank" rel="noopener" href="https://ec.europa.eu/eurostat/de/web/products-eurostat-news/w/ddn-20230911-1">2022</a>, <a target="_blank" rel="noopener" href="https://ec.europa.eu/eurostat/statistics-explained/index.php/Living_conditions_in_Europe_-_housing">2023</a>). Danmark lå på 6,9 % i 2023 (<a target="_blank" rel="noopener" href="https://tradingeconomics.com/denmark/population-unable-to-keep-home-adequately-warm-eurostat-data.html">Eurostat via Trading Economics</a>).</p>
+<p>Den anden lukning begyndte med krigen, der involverer Iran, sidst i februar 2026. I 2024 førte Hormuzstrædet omkring 20 millioner tønder olie om dagen, omtrent 34 milliarder kWh brændsel om dagen og omkring en femtedel af verdens forbrug af flydende olieprodukter, sammen med omkring en femtedel af verdens handel med flydende naturgas (<a target="_blank" rel="noopener" href="https://www.eia.gov/todayinenergy/detail.php?id=65504">EIA 2025</a>). I marts 2026 beskadigede missilangreb på Ras Laffan anlæg, der står for omkring 17 % af Qatars eksportkapacitet for flydende gas, og QatarEnergy venter, at reparationerne tager tre til fem år (<a target="_blank" rel="noopener" href="https://www.worldoil.com/news/2026/3/19/iran-strike-could-cut-17-of-qatar-lng-capacity-for-up-to-five-years/">World Oil 2026</a>). I ugen frem til 2. december 2026, ni måneder senere, lå olien gennem strædet stadig på omkring 52 % af mængden før krigen (<a target="_blank" rel="noopener" href="https://www.thenationalnews.com/business/energy/2026/12/04/oil-prices-edge-lower-as-rising-us-supply-offsets-hormuz-disruption/">The National 2026</a>).</p>
+<p>Et gulv, der kun betales i penge, taber terræn ved sådan et punkt. En fast ydelse køber mindre varme, når varmen bliver dyrere, og reguleringen henter det først ind bagefter. Den husstand, der lige akkurat klarede sig, er den første, der fryser.</p>
+<p>Brændsel er en strøm, og en strøm kan standses, hvor som helst nogen holder et punkt på dens rute. Vindmøllens brændsel når frem uden at passere et stræde eller en rørledning. Det er det fysiske argument for at eje produktionen i stedet for at købe brændsel.</p>
+<p>Rene anlæg har deres egne flaskehalse, og de er alvorlige. De tre største raffineringslande havde i gennemsnit 86 % af markedet for vigtige energimineraler i 2024, op fra omkring 82 % i 2020, og Kina var førende raffinør af 19 af de 20 energirelaterede mineraler, Det Internationale Energiagentur analyserede, med en gennemsnitlig andel på omkring 70 % (<a target="_blank" rel="noopener" href="https://www.iea.org/reports/global-critical-minerals-outlook-2025/executive-summary">IEA 2025</a>). I april 2025 indførte Kina eksportkontrol på syv tunge sjældne jordarter, og antallet af toldkoder for mineraler under landets eksportkontrol er tredoblet siden 2023 (<a target="_blank" rel="noopener" href="https://www.iea.org/reports/global-critical-minerals-outlook-2026/executive-summary">IEA 2026</a>).</p>
+<p>Forskellen er den mellem en beholdning og en strøm. En afbrydelse af brændsel når hvert hjem, der brænder det, inden for få uger. En afbrydelse af mineraler eller vindmøller forsinker nye anlæg og reservedele, og det anlæg, der allerede står, bliver ved med at dreje. At eje et anlæg giver derfor modstandskraft mod brændselsstød og ingen immunitet mod geopolitik. Den importerede del af kurven fremstilles i udlandet på den energi, de fabrikker nu engang bruger, og en kWh, der godskrives dem fra en dansk vindmølle, når ikke deres maskiner (afsnit 13).</p>
+<h4 id="wages-tied-to-survival">Løn bundet til overlevelse</h4>
+
+<p>Så længe tag over hovedet og mad afhænger af den næste udbetaling, tager mennesker job, de ellers ville sige nej til, og bliver i hjem, de ellers ville forlade. Velfærdsstater dæmper det pres uden at fjerne det, for udbetalingen er stadig betinget eller kan tages tilbage.</p>
+<p>Automatisering gør den gamle vej endnu smallere. I det meste af historien har et menneske overlevet ved at arbejde for løn og bruge den på mad og husly. Jo mere af arbejdet maskiner gør, desto mindre af overlevelsen kan en løn bære, og maskiner kører på energi.</p>
+<p>De tidlige tegn peger den vej, men de afgør endnu ikke størrelsen. Den Internationale Valutafond vurderer, at næsten 40 % af verdens beskæftigelse er eksponeret for kunstig intelligens, og at omkring 60 % af jobbene i avancerede økonomier kan blive berørt (<a target="_blank" rel="noopener" href="https://www.imf.org/en/Blogs/Articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity">Georgieva 2024</a>). Eksponering er noget andet end tab, for nogle af de job bliver mere produktive. Den Internationale Arbejdsorganisation finder, at arbejdets andel af verdens indkomst faldt med 0,6 procentpoint fra 2019 til 2022 og derefter stod stille, regner teknologi og automatisering blandt årsagerne og sætter afstanden til andelen fra 2004 til 2,4 billioner US-dollar i arbejdsindkomst alene i 2024 (<a target="_blank" rel="noopener" href="https://www.ilo.org/resource/news/global-labour-income-share-declines-putting-upward-pressure-inequality-sdg">ILO 2024</a>). Anthropics politiske ramme fra juni 2026 kalder risikoen i dens yderste ende en ”strukturel afkobling af produktivt bidrag fra indkomst” (<a target="_blank" rel="noopener" href="https://anthropic.com/policy-on-the-ai-exponential/epf">Anthropic 2026</a>, s. 13).</p>
+<p>Hvis indkomsten fra arbejde skrumper, mens overlevelsen stadig skal købes, må gulvet komme et andet sted fra. Hvem der ejer energien, afgør så, hvem der kan overleve uden at bede nogen om lov.</p>
+<h4 id="one-root-three-answers">Én rod, tre svar</h4>
+
+<p>Det sædvanlige svar på den tredje udfordring er en basisindkomst, som betaler gulvet i penge. Penge er det, de to første udfordringer udhuler, fordi de begge slår igennem på priserne. Tabellen viser, hvad hvert forslag gør over for hver udfordring.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">
+<tr>
+<th>Udfordring</th>
+<th scope="col">Hvordan den når et menneske</th>
+<th scope="col">Hvad en basisindkomst gør</th>
+<th scope="col">Hvad UBE gør</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Klimakrisen</th><td data-l="Hvordan den når et menneske">Kurvens forsyningskæder brænder fossilt brændsel, og en CO₂-pris rammer overlevelsen først</td><td data-l="Hvad en basisindkomst gør">Lader energimikset være, som det er. Pengene køber den samme kurv fra de samme kæder</td><td data-l="Hvad UBE gør">Bygger ren energiproduktion, der svarer til et anstændigt liv, som kræver 27,5 til 32,7 % af energien bag det, danskerne forbruger i dag. Omkring en fjerdedel af energien til et anstændigt liv bruges inden for Danmark, og den dels udledninger kan UBE skære. Import og resten af økonomien overlades til klimapolitikken</td></tr>
+<tr><th scope="row">Flaskehalse for energi</th><td data-l="Hvordan den når et menneske">Brændselspriserne springer op, når et stræde eller en rørledning lukkes</td><td data-l="Hvad en basisindkomst gør">Mister værdi. En fast udbetaling køber mindre varme, når varmen bliver dyrere, og reguleringen kommer senere</td><td data-l="Hvad UBE gør">Leverer gulvet i kWh fra et ejet anlæg, der ikke brænder brændsel, så en brændselspris ikke kan gøre det mindre. Modstandskraften er størst i hjemmet og svagere for importerede varer, og mineraler og vindmøller er stadig samlet på få hænder</td></tr>
+<tr><th scope="row">Løn bundet til overlevelse</th><td data-l="Hvordan den når et menneske">Overlevelse købes med indkomst fra arbejde, og mere af arbejdet automatiseres</td><td data-l="Hvad en basisindkomst gør">Tager fat på det direkte, så længe flertallet for budgettet holder</td><td data-l="Hvad UBE gør">Kobler overlevelsen fra lønnen. Skaber ingen job, og arbejde over garantien kan stadig betale sig</td></tr>
+</tbody>
+</table></div>
+<p>En basisindkomst tager fat på den tredje udfordring og mister grebet, når de to første kommer, så et gulv af kontanter er mindst værd i den vinter, hvor der er mest brug for det. UBE sigter mod alle tre, fordi den holder det fysiske input, som hver af dem truer, og den er bygget til at virke ved siden af en basisindkomst. Ingen af de to løser nogen af dem alene. Klimaet kræver, at resten af økonomien bliver ren, mineralerne kræver mere end én raffinør, og arbejdet kræver sin egen politik. Det, UBE føjer til over for alle tre, er et lag af gulvet, der er bygget af rene anlæg, ejet af mennesket selv og lagt an i kWh, så størrelsen ikke afhænger af en brændselspris eller en løn. Kontanter er fortsat det bøjelige lag, der kan bruges på alt og betales, uanset vejret.</p>
+
+<p>UBE virker i tre ringe. Et menneske ejer en energiandel. Et fællesskab holder anlægget, fordi sæsonlagring af varme og vind virker i et lokalsamfunds størrelse (afsnit 12), og vindmøllelauget Middelgrunden ud for København, som ejer halvdelen af en havvindmøllepark, er det nærmeste eksempel i drift. Et land med mange af den slags lokalsamfund afhænger mindre af brændsel, der passerer en flaskehals, og det er argumentet om suverænitet i fuld skala, mens mineraler, vindmøller og den importerede del af kurven stadig er udsat.</p>
+<h3 class="s" id="s2">2. Hvad UBE foreslår</h3>
+
+<p>Universal Basic Energy garanterer en kurv af det, et menneske lever af, og giver hvert menneske ejerskab af den energiproduktion, der driver kurvens hele forsyningskæde. Den definition, denne hvidbog bruger hele vejen igennem, er denne: Universal Basic Energy er hvert menneskes livslange energiandel i ren energiproduktion, stor nok til at drive hver forsyningskæde bag dets grundlæggende behov.</p>
+<p>Påstanden er afgrænset. Energi fordeles, indtil alles overlevelse er lige garanteret, og dér holder påstanden op. Over garantien har UBE ingen mening og intet instrument.</p>
+<p>Del II tæller to kurve. Overlevelsesgulvet rummer otte behov: mad, vand, varme og varmt vand, boligen, køkken, lys og vask, tøj og sengetøj, hygiejne og affald samt sundhed. Et anstændigt liv føjer det at komme rundt og en telefon med internet til, og en energiandel under UBE er lagt an på et anstændigt liv. Grunden er praktisk. I Danmark når et menneske en læge, et jobcenter og statens Digital Post, som er obligatorisk fra 15 år, ved at rejse og ved telefon eller internet, så overlevelsen her afhænger af begge dele. I del III og IV og i bilag A betyder ”garantien” denne mængde til et anstændigt liv.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">
+<tr>
+<th>Lag</th>
+<th scope="col">Hvad det er</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Løftet</th><td data-l="Hvad det er">En kurv af det, et menneske lever af: mad, varme, vand, en bolig, tøj, at komme rundt, pleje ved sygdom, en telefon. Den er en national standard, som et lokalsamfund kan lægge til og aldrig trække fra.</td></tr>
+<tr><th scope="row">Opgørelsen</th><td data-l="Hvad det er">Den energi i kWh ved kilden, som kurvens forsyningskæder kræver, dér hvor mennesket bor. Leontiefs metode er den beregning over hver kæde.</td></tr>
+<tr><th scope="row">Det, man ejer</th><td data-l="Hvad det er">En energiandel i produktionen og i det udstyr, der gør den til varme, lys og bevægelse.</td></tr>
+</tbody>
+</table></div>
+<p>Resultatet er det, UBE gør lige. To hjem med den samme vandforsyning, men pumper med forskellig virkningsgrad, kræver forskellig energi for det samme vand, så lige mange kWh til alle ville give ulige overlevelse, og UBE lover ikke lige mange kWh. Garantien gælder pr. person og begynder ved fødslen, så børn tæller fuldt med.</p>
+<p>Energiandelen kan ikke sælges, belånes, beslaglægges af en kreditor eller testamenteres, for når energiandele først kan sælges, er der nogen, der begynder at købe dem op.</p>
+<p>Selve energien cirkulerer heller ikke. En kWh leveret under garantien bruges én gang og er væk, og den købmand, der modtager den, får ingen købekraft af den. Da intet hober sig op, er der intet lager, nogen kan hamstre, udvande eller spekulere i.</p>
+<p>Der er heller ingen avance på overlevelse. Arbejde, jord og overskud hører til pengeøkonomien. Inden for garantien dækkes kun vedligehold, på samme måde som et kommunalt vandværk dækker sine omkostninger.</p>
+<p>Det giver to lag. Overlevelseslaget gøres op i energi og markedslaget over det i penge. De to lægges aldrig sammen, og der er ingen valutakurs mellem dem.</p>
+<h3 class="s" id="s3">3. Hvorfor energi er målet</h3>
+
+<p>Energi måler, hvad overlevelse fysisk kræver, sådan som liter måler vand. Den måler ikke, hvad noget er værd, og resten af dette afsnit handler om at holde de to ting adskilt.</p>
+<p>Ilt er den nærmeste sammenligning. Et menneske har brug for omkring 500 liter om dagen, og mere end den mængde gør ingen forskel. Ingen sætter priser i ilt, og alligevel garanterer ubåde, flykabiner og miner den som en teknisk specifikation. Energi til overlevelse har den samme form. Den mængde, et menneske har brug for, kan måles og garanteres, og ingen ville forveksle den med et mål for værdi.</p>
+<p>Sammenligningen holder ikke tre steder. Energi er rivaliserende, for en kWh brugt her er ikke brugt der. Den nødvendige energi varierer med klima, husstand og udstyr. Og energi kan erstattes, for isolering erstatter varme, og en bus erstatter brændstof. Derfor skal mængden beregnes sted for sted, og det er arbejdet i del II.</p>
+<p>Opgørelsen er en omkostning og forbliver en omkostning. Vand er billigt, og diamanter er dyre, selv om vand holder et menneske i live, fordi en pris følger den næste enhed og ser bort fra behovet. Økonomerne afgjorde det paradoks for længe siden. UBE spørger kun, hvad en vare kræver at fremstille og levere, og overlader spørgsmålet om, hvad den er værd, til mennesket og situationen.</p>
+<p>Af samme grund er energi her et brændsel og har ingen af en valutas funktioner. En valuta cirkulerer, gemmer værdi og måler værdi. Overlevelsens kWh brændes én gang af det menneske, den var tiltænkt.</p>
+<p>Det betyder noget, at behovene for overlevelse kan opfyldes. Den 4.000. kalorie føjer ingen overlevelse til, og ingen kan have det varmere end varmt nok. Derfor kan et gulv måles og garanteres til alle uden at blive til et krav på alting.</p>
+<p>Kilden er en fælled. Sollyset leverer omkring 1,5 milliarder milliarder kWh til Jorden hvert år, omtrent 183 millioner kWh til hvert levende menneske, og et anstændigt liv i Danmark kræver højst 13.426 kWh om året, under en trettentusindedel af ét menneskes del af sollyset. Ingen har lavet sollyset. Det anlæg, der samler det, er bygget, og omkostningen er reel, men en betaling for overlevelse ud over den omkostning er en told på noget, ingen har skabt.</p>
+<h3 class="s" id="s4">4. Hvad ejerskab føjer til kontanter</h3>
+
+<p>En basisindkomst giver mennesker et krav på penge. UBE giver dem en del i det, kravet er til for, gennem medejerskab af det anlæg, der laver energien. Tabellen stiller de to side om side.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">
+<tr>
+<th>Spørgsmål</th>
+<th scope="col">Universel basisindkomst</th>
+<th scope="col">Universal Basic Energy</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Hvad du får</th><td data-l="Universel basisindkomst">Penge hver måned</td><td data-l="Universal Basic Energy">Medejerskab af rigtige vindmøller, lagre og varmepumper og den energi, de leverer</td></tr>
+<tr><th scope="row">Hvor meget</th><td data-l="Universel basisindkomst">Hvad afstemningen om budgettet siger</td><td data-l="Universal Basic Energy">En måling: 11.255 til 13.426 kWh om året til et anstændigt liv i Danmark, heraf 8.141 til 9.900 til overlevelse. Sundhed er stadig et første skøn</td></tr>
+<tr><th scope="row">Kan der skæres i det?</th><td data-l="Universel basisindkomst">Ja, i ethvert senere budget. Ontario afsluttede sit forsøg med omkring 4.000 mennesker ét år inde i de tre, før der var resultater (<a target="_blank" rel="noopener" href="https://www.cbc.ca/news/canada/basic-income-pilot-project-ford-cancel-1.4771343">CBC</a>)</td><td data-l="Universal Basic Energy">Kun ved at tage ejendom fra mennesker. Din energiandel leverer, uanset hvad du gør</td></tr>
+<tr><th scope="row">Når huslejen stiger</th><td data-l="Universel basisindkomst">Udlejere kan hæve lejen og tage en del af kontanterne</td><td data-l="Universal Basic Energy">Prisen på energidelen kan ikke skrues op, for personen har den allerede. Det kan jordrenten stadig</td></tr>
+<tr><th scope="row">Salg</th><td data-l="Universel basisindkomst">Kontanter cirkulerer, så de kan udhules af inflation, beskattes eller hobes op til krav på andre</td><td data-l="Universal Basic Energy">Den cirkulerer aldrig. Den kan ikke sælges, belånes eller testamenteres</td></tr>
+<tr><th scope="row">Hvilke af de tre udfordringer det når (afsnit 1)</th><td data-l="Universel basisindkomst">Løn bundet til overlevelse, så længe budgettet holder</td><td data-l="Universal Basic Energy">Alle tre, hver til dels: udledningerne fra den del af kurvens energi, der bruges inden for Danmark, brændselsstød og båndet mellem overlevelse og løn</td></tr>
+</tbody>
+</table></div>
+<p>En sammenligning, der kun nævner forskelle, vil sælge noget, så det fælles hører også hjemme her. Grunden til begge er den samme, at overlevelse ikke skal afhænge af at sælge sin tid, og UBE har ikke fundet på den. Evidensen fra forsøg med kontanter tæller for begge, også de ubekvemme resultater: i OpenResearchs treårige forsøg så de mennesker, der fik $1.000 om måneden, deres samlede indkomst uden udbetalingerne falde med omkring $1.900 om året, deres deltagelse på arbejdsmarkedet med 4,2 procentpoint og deres arbejdstid med 1 til 2 timer om ugen, og deres partnere skar deres timer omtrent lige så meget (<a target="_blank" rel="noopener" href="https://doi.org/10.1093/qje/qjag042">Vivalt m.fl., QJE 2026</a>). Ingen af forslagene løser spørgsmålet om jord, og ingen af dem giver et menneske status, struktur eller en rolle. Hvert af dem dækker også nogle af den andens huller. Kontanter kan bruges på alt og afhænger ikke af vinden eller af, hvor et menneske bor (afsnit 17), og en energiandel ligger uden for afstemningen om budgettet, hvad kontanter ikke gør.</p>
+<p>Svagheden ved et gulv af kontanter, der står alene, er, at det er et krav inden for en andens system. Det kan udvandes, opsuges af huslejen eller gøres betinget af dem, der kontrollerer betalingskanalen. Alaskas udbytte er det klareste tilfælde. Det var universelt og uden betingelser, og i 2016 skar en guvernørs veto det omtrent midt over. Delstatens højesteret stadfæstede nedskæringen i <em>Wielechowski v. State</em> (2017) med den begrundelse, at udbetalingen var en almindelig bevilling (<a target="_blank" rel="noopener" href="https://caselaw.findlaw.com/court/ak-supreme-court/1872118.html">FindLaw</a>).</p>
+<p>Karl Popper argumenterede i 1945 for, at institutioner skal bedømmes på, hvor stor skade en dårlig hersker kan gøre gennem dem, og UBE er bygget til den prøve. Et godt system skal overleve, at dårlige mennesker styrer det. En basisindkomst alene klarer den prøve dårligt, fordi udbetalingen under en dårlig hersker bliver et håndtag. Den, der kontrollerer betalingskanalen, kan sætte den på pause, knytte betingelser til den eller bruge den til at styre de mennesker, der afhænger af den. En energiandel i et anlæg i drift klarer sig bedre, fordi ingen hele tiden skal beslutte at overholde den, men en fjendtlig regering kunne stadig beskatte eller ekspropriere den (afsnit 15, bilag A2). Er begge på plads, står det ejede lag tilbage, når der kun trækkes i kontanternes håndtag.</p>
+<h2 class="part" id="part-ii">Del II. Tallet</h2>
+
+<h3 class="s" id="s5">5. Spørgsmålet, enheden og afgrænsningen</h3>
+
+<p>Spørgsmålet er, hvor meget energi det kræver at holde ét menneske i Danmark i live, og at sørge anstændigt for det, i ét år, når hver forsyningskæde bag det, mennesket bruger, tælles med.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">
+<tr>
+<th>Valg</th>
+<th scope="col">Hvad hvidbogen bruger</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Enhed</th><td data-l="Hvad hvidbogen bruger">Kilowatttimer primærenergi ved nedre brændværdi, lagt sammen over hele forsyningskæden. Det er det samlede energiforbrug (cumulative energy demand) i den betydning, VDI 4600 giver det.</td></tr>
+<tr><th scope="row">Hvem</th><td data-l="Hvad hvidbogen bruger">Den gennemsnitlige beboer, børn medregnet, i en husstand på 2,13 personer (det danske gennemsnit). Gennemregnede kurve viser en voksen, der bor alene, og en familie på fire.</td></tr>
+<tr><th scope="row">Hvornår og hvor</th><td data-l="Hvad hvidbogen bruger">Ét år, Danmark, data fra 2023.</td></tr>
+<tr><th scope="row">Hvad</th><td data-l="Hvad hvidbogen bruger">Ti behov lagt an på et anstændigt minimum i den betydning, forskningen om et anstændigt liv giver det (Rao og Min 2018; Millward-Hopkins m.fl. 2020): nok til at leve sundt og tage del i samfundet efter danske standarder. Otte af dem udgør overlevelsesgulvet.</td></tr>
+<tr><th scope="row">Hvor kæden slutter</th><td data-l="Hvad hvidbogen bruger">Hos mennesket. Varer, der går tabt undervejs, bæres af de varer, der når frem.</td></tr>
+<tr><th scope="row">Kapital</th><td data-l="Hvad hvidbogen bruger">Medregnet som kapital, der slides op: maskiner, bygninger, forskning og software, der slides ved at fremstille en vare (afsnit 8).</td></tr>
+<tr><th scope="row">Import</th><td data-l="Hvad hvidbogen bruger">Talt på den måde, den fremstilles på, dér hvor den fremstilles, gennem en input-output-tabel for verden.</td></tr>
+<tr><th scope="row">Elektricitet og fjernvarme</th><td data-l="Hvad hvidbogen bruger">Faktorer, modellen beregner for det danske system i 2023: 1,512 kWh primærenergi pr. kWh elektricitet i stikkontakten og 1,230 pr. kWh fjernvarme ved radiatoren, med brændselsforsyning og nettab medregnet.</td></tr>
+<tr><th scope="row">Kraftvarme</th><td data-l="Hvad hvidbogen bruger">Brændslet deles mellem strøm og varme efter Energistyrelsens 125 %-regel, den regel, dens energistatistik bruger fra udgaven for 2024.</td></tr>
+<tr><th scope="row">Vind, sol og vandkraft</th><td data-l="Hvad hvidbogen bruger">En produceret kWh tæller som en kWh. Der lægges intet til for at svare til fossilt brændsel.</td></tr>
+<tr><th scope="row">Varmepumper og overskudsvarme</th><td data-l="Hvad hvidbogen bruger">Den omgivelsesvarme, en varmepumpe løfter, tælles ikke som primærenergi. Industriel overskudsvarme solgt til fjernvarme bærer intet brændsel.</td></tr>
+<tr><th scope="row">Affald brændt i kraft- og varmeværker</th><td data-l="Hvad hvidbogen bruger">Talt som brændsel, sådan som energistatistikken tæller det. Emballageplast får så ingen råstofenergi, så den samme olie ikke tælles to gange.</td></tr>
+<tr><th scope="row">Sollys på marken</th><td data-l="Hvad hvidbogen bruger">Ikke talt med. Energien, der er lagret i mad og træfibre, kommer fra solen, som UBE behandler som en fælled.</td></tr>
+<tr><th scope="row">Sundhed</th><td data-l="Hvad hvidbogen bruger">Hospitaler, læger og klinikker samt medicin, hjælpemidler og briller købt uden for sundhedsbranchen. Plejehjem og socialt arbejde ligger uden for opgørelsen, bag en kontakt. Stadig et første skøn.</td></tr>
+<tr><th scope="row">To erklærede konventioner</th><td data-l="Hvad hvidbogen bruger">Den del af købet af søfragt, der beholdes for busser, og hvilken af tre opgørelser over madspild der gælder. Hver af dem holdes på en erklæret værdi, og alternativerne vises som scenarier (afsnit 9).</td></tr>
+<tr><th scope="row">Importeret medicin</th><td data-l="Hvad hvidbogen bruger">Placeret mellem dansk fremstillet medicin (0) og verdensgennemsnittet for kemikalier (1). Den mest sandsynlige værdi er 0,15, trukket fra 0 til 0,45, siden 22. december 2026. Før det blev den holdt på 0 som en tredje konvention.</td></tr>
+</tbody>
+</table></div>
+<p>Exergi bruges ikke her. Exergi og nyttig energi er redskaber til at dimensionere udstyr, og ved en strømkilde giver de det samme tal som energi. Opgørelsen laves ved kilden.</p>
+<h3 class="s" id="s6">6. Aksiomer, definitioner, konsekvenser</h3>
+
+<p>Hele opgørelsen følger af tre aksiomer, og hver konsekvens nedenfor nævner det aksiom eller den definition, den hviler på.</p>
+<p><strong>Aksiomer</strong></p>
+<ul>
+<li><strong>A1.</strong> Hver vare leveret til et menneske krævede energi gennem sin forsyningskæde, og den energi vender ikke tilbage. (Termodynamikkens første og anden lov.)</li>
+<li><strong>A2.</strong> En forsyningskæde kan skrives som n processer, der hver laver ét output og bruger faste mængder af de andres output pr. enhed af sit eget. (Leontief 1936.)</li>
+<li><strong>A3.</strong> Primærenergi kommer ind i systemet udefra, ved kendte processer, i kendte mængder pr. enhed af deres output.</li>
+</ul>
+<p><strong>Definitioner</strong></p>
+<ul>
+<li><strong>D1.</strong> A er den n × n-matrix, hvor a_ij er mængden af output i brugt pr. enhed af output j. Hver søjle er en opskrift.</li>
+<li><strong>D2.</strong> e_d(i) er den primærenergi i kWh ved nedre brændværdi, der kommer ind udefra pr. enhed af output i.</li>
+<li><strong>D3.</strong> f er den endelige efterspørgsel: kurven i fysiske enheder.</li>
+<li><strong>D4.</strong> L = (I − A)⁻¹, matricen for det samlede behov.</li>
+<li><strong>D5.</strong> ε = e_d L, den samlede energiintensitet: primære kWh pr. enhed af hvert output over alle led.</li>
+<li><strong>D6.</strong> CED(f) = ε f.</li>
+</ul>
+<p class="eq" role="img" aria-label="CED af f er lig med e d gange den inverse af I minus A gange f, som er lig med e d gange I plus A plus A i anden plus A i tredje og så videre, gange f">CED(<i>f</i>) = <i>e</i><sub>d</sub> (<i>I</i> − <i>A</i>)<sup>−1</sup> <i>f</i> = <i>e</i><sub>d</sub> (<i>I</i> + <i>A</i> + <i>A</i><sup>2</sup> + <i>A</i><sup>3</sup> + …) <i>f</i></p>
+<p><strong>Konsekvenser</strong></p>
+<ul>
+<li><strong>C1</strong> (af A2, D4). L = I + A + A² + …, når spektralradius for A er under 1. Det k-te led er det k-te trin tilbage i kæden. Kæden talt baglæns og ringen, der aldrig lukker sig, er altså én og samme beregning.</li>
+<li><strong>C2</strong> (af D5). For en enkelt proces, der bruger en andel a af sit eget output, er ε = e_d / (1 − a), den geometriske række.</li>
+<li><strong>C3</strong> (af D5, D6). CED er lineær i f. En kurvs samlede tal er summen af dens poster uden led for samspil. Overlevelsesgulvet og et anstændigt liv er delsummer af de samme 59 linjer.</li>
+<li><strong>C4</strong> (af D5). Det samlede tal kan deles nøjagtigt efter led og efter branche. Begge opdelinger giver det samlede tal igen.</li>
+<li><strong>C5</strong> (af C1). Ændres én koefficient, opdateres hver tilbagekobling med én inversion. Et scenarie er en ændring i A eller e_d og intet andet.</li>
+<li><strong>C6</strong> (af A3, D2). Elektricitet fra nettet og fjernvarme kommer ind gennem faktorer, som den samme beregning giver for selve nettet. Et andet net er et andet e_d, så tilfældene med andre net i afsnit 9 er beregnet, aldrig antaget.</li>
+</ul>
+<h3 class="s" id="s7">7. To tal: overlevelsesgulvet og et anstændigt liv</h3>
+
+<p>Ét menneske i Danmark har brug for 8.141 til 9.900 kWh primærenergi om året for at overleve og 11.255 til 13.426 kWh til et anstændigt liv, talt over hver forsyningskæde. Et anstændigt liv er 27,5 til 32,7 % af det, gennemsnitsdanskerens forbrug kræver i dag, 40.534 kWh efter samme metode (central værdi).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">
+<tr>
+<th>Behov</th>
+<th scope="col">Central værdi, kWh om året</th>
+<th scope="col">5–95 %</th>
+<th scope="col">Hvad det rummer</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row"><strong>Overlevelsesgulv</strong></th><td></td><td></td><td></td></tr>
+<tr><th scope="row">Mad</th><td data-l="Central værdi, kWh om året">2.757</td><td data-l="5–95 %">2.589–3.165</td><td data-l="Hvad det rummer">24 madlinjer efter de danske kostråd for hver aldersgruppe, tab gennem kæden og de butikker og den engroshandel, der bringer maden frem</td></tr>
+<tr><th scope="row">Sundhed (første skøn)</th><td data-l="Central værdi, kWh om året">2.027</td><td data-l="5–95 %">1.692–2.582</td><td data-l="Hvad det rummer">Hospitaler, læger og klinikker; medicin, hjælpemidler og briller</td></tr>
+<tr><th scope="row">Varme og varmt vand</th><td data-l="Central værdi, kWh om året">1.185</td><td data-l="5–95 %">998–1.498</td><td data-l="Hvad det rummer">En varmebalance måned for måned på boliger bygget efter det gældende danske bygningsreglement, 20 liter varmt vand om dagen, ekstra varme til sårbare mennesker</td></tr>
+<tr><th scope="row">Selve boligen</th><td data-l="Central værdi, kWh om året">1.113</td><td data-l="5–95 %">885–1.438</td><td data-l="Hvad det rummer">Bygningen, dens vedligehold og indretning, ventilation; omkring 23 m² pr. person</td></tr>
+<tr><th scope="row">Tøj og sengetøj</th><td data-l="Central værdi, kWh om året">522</td><td data-l="5–95 %">431–696</td><td data-l="Hvad det rummer">Tøj og sengetøj</td></tr>
+<tr><th scope="row">Køkken, lys og vask</th><td data-l="Central værdi, kWh om året">414</td><td data-l="5–95 %">387–503</td><td data-l="Hvad det rummer">Madlavning, belysning, køleskab og fryser, vask</td></tr>
+<tr><th scope="row">Hygiejne og affald</th><td data-l="Central værdi, kWh om året">398</td><td data-l="5–95 %">303–537</td><td data-l="Hvad det rummer">Toiletpapir, sæbe og tandpasta, vaskemidler, affaldsindsamling</td></tr>
+<tr><th scope="row">Vand</th><td data-l="Central værdi, kWh om året">218</td><td data-l="5–95 %">167–292</td><td data-l="Hvad det rummer">Vand fra hanen, kloakker og rensning</td></tr>
+<tr><th scope="row"><strong>Overlevelsesgulv, 49 linjer</strong></th><td data-l="Central værdi, kWh om året"><strong>8.635</strong></td><td data-l="5–95 %"><strong>8.141–9.900</strong></td><td></td></tr>
+<tr><th scope="row"><strong>Et anstændigt liv føjer til</strong></th><td></td><td></td><td></td></tr>
+<tr><th scope="row">Transport</th><td data-l="Central værdi, kWh om året">2.595</td><td data-l="5–95 %">2.346–2.919</td><td data-l="Hvad det rummer">5.000 km om året, 80 % med bus og tog, 15 % i bil, 5 % på cykel: brændstof og strøm, fremstilling af køretøjerne</td></tr>
+<tr><th scope="row">Telefon og internet</th><td data-l="Central værdi, kWh om året">658</td><td data-l="5–95 %">587–808</td><td data-l="Hvad det rummer">Nettet, en router, en telefon og en bærbar computer</td></tr>
+<tr><th scope="row"><strong>Et anstændigt liv føjer til, 10 linjer</strong></th><td data-l="Central værdi, kWh om året"><strong>3.253</strong></td><td data-l="5–95 %"><strong>2.985–3.667</strong></td><td></td></tr>
+<tr><th scope="row"><strong>Et anstændigt liv, 59 linjer</strong></th><td data-l="Central værdi, kWh om året"><strong>11.888</strong></td><td data-l="5–95 %"><strong>11.255–13.426</strong></td><td data-l="Hvad det rummer">Danmark 2023</td></tr>
+</tbody>
+</table></div>
+<p>Delenes intervaller kan ikke lægges sammen til helhedens interval, fordi behovene ikke alle ligger højt eller lavt på samme tid. Hver delsum er afrundet for sig, så behovene kan afvige fra den med op til 2 kWh.</p>
+<p>Hvidbogen giver to tal, fordi de svarer på forskellige spørgsmål. Overlevelsesgulvet er det, der holder et menneske i live og rask i et dansk hjem. Et anstændigt liv føjer det til, der skal til for at nå en læge, et jobcenter eller statens obligatoriske Digital Post, og en energiandel under UBE er lagt an på det. Uden sundhed ville gulvet være 6.608 kWh ved den centrale værdi. Sundhed bliver alligevel i gulvet, for et menneske kan ikke overleve uden, selv om tallet er et første skøn.</p>
+<p>Mængderne kommer fra offentliggjorte regler, hvor der findes sådanne regler. Boligarealet følger en regel på 10 m² til hver person plus 20 m² fælles, netto, talt brutto med vægge. Maden følger de officielle danske kostråd for hver aldersgruppe. Varmt vand er 20 liter om dagen og transport 5.000 km, begge i bunden af intervallerne for et anstændigt liv. Det, danskerne faktisk bruger, 41 liter og 8.540 km, tilbydes i beregneren som en gennemregnet kurv. Anden elektronik, som et fjernsyn, en elkedel eller en støvsuger, ligger uden for begge tal som et tillæg.</p>
+<p>Det er tal for den gennemsnitlige beboer, og et enkelt menneskes tal vil være anderledes. Beregneren lader en besøgende ændre hver af de 59 poster. En voksen, der bor alene, spiser en voksens kost og har en bolig på omkring 35 m², når 13.450 kWh til et anstændigt liv.</p>
+<h3 class="s" id="s8">8. Hvordan tallet er bygget</h3>
+
+<p>Opgørelsen kører i to lag. Det første er en fysisk opskrift for hver af de 59 poster, og det andet er hele forsyningskæden bag hvert trin i hver opskrift. Opskrifterne giver 7.452 kWh, og kæderne bag dem bringer et anstændigt liv op på 11.888 ved den centrale værdi.</p>
+<p><strong>Lag 1, opskrifter.</strong> Hver post er en kort kæde af trin i fysiske enheder, for eksempel dyrke, pakke, fragte, lagre og sælge for en madvare eller bygge, opvarme og drive for en bolig. Hvert trin har en mængde og en energi pr. enhed, og hvert tal er mærket med sit grundlag.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">
+<tr>
+<th>Hvad opskrifternes energi hviler på</th>
+<th scope="col">kWh</th>
+<th scope="col">Andel</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Dansk statistik eller standardværdi</th><td data-l="kWh">2.667</td><td data-l="Andel">36 %</td></tr>
+<tr><th scope="row">Antaget mængde, andel eller udbytte undervejs</th><td data-l="kWh">2.501</td><td data-l="Andel">34 %</td></tr>
+<tr><th scope="row">Offentliggjort værdi</th><td data-l="kWh">1.069</td><td data-l="Andel">14 %</td></tr>
+<tr><th scope="row">Offentliggjort livscyklusstudie</th><td data-l="kWh">529</td><td data-l="Andel">7 %</td></tr>
+<tr><th scope="row">Antaget energiværdi</th><td data-l="kWh">436</td><td data-l="Andel">6 %</td></tr>
+<tr><th scope="row">Overført fra den tidligere model (v5)</th><td data-l="kWh">251</td><td data-l="Andel">3 %</td></tr>
+</tbody>
+</table></div>
+<p><strong>Lag 2, hele kæden.</strong> Hvert trin køber af brancher, der køber af andre brancher, uden ende. Modellen lukker den ring med input-output-tabeller.</p>
+<ul>
+<li><strong>Trin i Danmark</strong> bruger Danmarks Statistiks input-output-tabel for 2023 (NAIO1F) sammen med de danske energiregnskaber for 69 brancher.</li>
+<li><strong>Trin i udlandet</strong> bruger verdenstabellen EXIOBASE 3.8.2 for 2011 med mange regioner, produkt for produkt (49 regioner, 200 produkter), knyttet til den danske tabel produkt for produkt.</li>
+<li><strong>Energi tælles én gang, fysisk.</strong> Køb fra raffinaderier og energiforsyning tages ud af pengetabellerne. Hver branches brændsel, elektricitet og fjernvarme kommer ind som leveret energi gange en primærfaktor.</li>
+<li><strong>Hvordan de to lag mødes.</strong> For 55 af de 59 linjer (8.763 kWh ved den centrale værdi) kommer hele kæden ind som en faktor på opskriften, beregnet for den linje ud fra Leontief-beregningen for de brancher, dens trin køber af. For fire linjer (3.124 kWh) bærer ingen fysisk opskrift kæden, og tallet er Leontief-energien pr. krone eller pr. m³ gange det, der bruges: sundhed (2.027), fødevarebutikker (706), telenettet (336) og drikkevand (56).</li>
+<li><strong>Dobbelttælling</strong> fjernes, hvor en offentliggjort kilde allerede rummer et stykke af kæden, for eksempel væksthusets konstruktion i et livscyklusstudie eller den mad, hospitalerne køber, som kosten allerede dækker.</li>
+</ul>
+<p><strong>Varme, elektricitet og affald.</strong> Elektricitet og fjernvarme når hver kæde gennem de to faktorer i afsnit 5. Modellen beregner dem ud fra Energistyrelsens Energistatistik 2024 for året 2023.</p>
+<ul>
+<li>Elektricitet: 1,512 kWh primærenergi pr. kWh i stikkontakten med brændselsforsyning og 7,05 % tab i nettet. Vind og sol tæller én til én.</li>
+<li>Fjernvarme: 1,230 pr. kWh ved radiatoren. Brændslet til kraftvarme deles efter styrelsens 125 %-regel, som erstattede dens 200 %-regel i udgaven for 2024. På et tidligere trin af modellen flyttede den ældre regel enkelte linjer med op til 11 % og kurven med 0,5 %.</li>
+<li>Varmepumper: den omgivelsesvarme, de løfter, tælles ikke. Industriel overskudsvarme bærer intet brændsel.</li>
+<li>Affald: omkring 20 % af brændslet til dansk fjernvarme i 2023 var affald, fossilt og biologisk. Faktorerne tæller ikke-vedvarende affald som brændsel, sådan som statistikken gør: 0,0725 kWh pr. kWh elektricitet og 0,1321 pr. kWh fjernvarme. For at den samme olie ikke tælles to gange, bærer emballagepolyethylen ingen råstofenergi i opskrifterne, 11,9 kWh pr. kg i stedet for 23,1. Alternativet, den afskæringsregel, de fleste livscyklusdatabaser bruger, giver brændt affald intet brændsel; det ville sænke faktorerne til 1,440 og 1,098, og når plasten så beholder sit råstof, sænker det et anstændigt liv med 126 kWh.</li>
+<li>I hjemmet er fjernvarme 791 af de 1.210 kWh, et menneske får gennem sine egne målere, 65 %.</li>
+</ul>
+<p><strong>Kapital og levetider.</strong> Kapital tælles som den kapital, der slides op i året, og investeringer er udeladt.</p>
+<ul>
+<li>I Danmark fordeles hver branches forbrug af fast realkapital fra de nationale kapitalregnskaber (NABK69) over dens output. Levetiderne er nationalregnskabets.</li>
+<li>I udlandet lægges den matrix for kapitalforbrug, som Södersten, Wood og Hertwich (2018) har bygget til EXIOBASE 3.8.2, til inputkoefficienterne, A + K x̂⁻¹. I verdenstabellen lægger kapital 15 % til energien i alt forbrug.</li>
+<li>Hvor en opskrift selv bygger noget, er levetiden angivet i modellen. Den mest omstridte er boligens konstruktion og klimaskærm, fordelt over 80 år (ændret fra 50 år den 19. december 2026; skiftet fra 50 til 80 år sænkede et anstændigt liv med 281 kWh i modellen på det tidspunkt, og 120 år ville sænke det med yderligere 191 kWh). Tages kapital ud overalt, giver det 10.323 kWh til et anstændigt liv (−13,2 %).</li>
+</ul>
+<p><strong>Ændring fra den første opgørelse.</strong> Den centrale værdi steg fra 7.543 til 11.888 kWh. Projektets første opgørelse fulgte kæden til en målt dybde og standsede dér, og denne tæller det hele. Kapital alene er 13,2 % af det samlede tal, og sundhed blev mere end fordoblet, da hele dens kæde og de medicinske varer blev talt med. Hver ændring er ført i en log med tallet før og efter.</p>
+<p><strong>Kontrol ved kode.</strong> I gennemgangen den 3. december 2026 gav en ny kørsel fra gemte input hver linje igen, og en anden implementering, løst som en potensrække, stemte på ti linjer inden for 0,00002 kWh. Beregneren på webstedet er lig med modellen inden for en milliontedel kWh i 12 gennemregnede tilfælde. Den 10. december 2026 blev hele opgørelsen bygget op igen på en anden maskine ud fra de gemte modelfiler og den rå verdenstabel. Den gav de 12.151,355 kWh fra den daværende udgave og de samme 20.000 trækninger, og verdenstabellens egne balancer gik op inden for en milliardtedel. Det var en ny kørsel af den samme modelkode og de samme filer, og den viser, at opgørelsen kan gentages. Den er ikke en uafhængig replikation, og den blinde genberegning er det nærmeste, projektet har på sådan en.</p>
+<h3 class="s" id="s9">9. Hvor sikkert tallet er</h3>
+
+<p>Ni ud af ti trækninger af modellen lægger et anstændigt liv mellem 11.255 og 13.426 kWh og overlevelsesgulvet mellem 8.141 og 9.900, når de to konventioner fra afsnit 5 holdes på deres erklærede værdier. Det centrale tal, 11.888, ligger ved den 28. percentil af trækningerne, under medianen, fordi de fleste input har mere plads til at være højere end lavere.</p>
+<p><strong>Hvordan intervallet dannes.</strong> Hvert usikkert input har en lav, en sandsynlig og en høj værdi, trukket på en PERT-kurve, og modellen kører 20.000 trækninger af dem alle sammen. De to halvdele af kørslen stemmer inden for 38 kWh i begge ender. Sættes hvert input lavt på én gang, giver det 10.309 kWh, og sættes hvert input højt, giver det 15.235. Intervallet behandler fejlene i de 59 linjer som uafhængige bortset fra de input, de deler. Tager linjer med samme evidensgrad fejl sammen, bliver det bredere: 10.808 til 13.900 kWh.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">
+<tr>
+<th>Hvad der flytter det samlede tal mest</th>
+<th scope="col">Andel af spredningen</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Fejl i selve metoden for hele kæden (én fælles trækning)</th><td data-l="Andel af spredningen">45 %</td></tr>
+<tr><th scope="row">Energi pr. enhed output i udlandet, 2023 mod tabellens 2011</th><td data-l="Andel af spredningen">11 %</td></tr>
+<tr><th scope="row">Hvor godt sundhedsbranchens kæde passer</th><td data-l="Andel af spredningen">6 %</td></tr>
+<tr><th scope="row">Boligens konstruktion og klimaskærm</th><td data-l="Andel af spredningen">5 %</td></tr>
+<tr><th scope="row">Dansk kapitalforbrug og dets fordeling på produkter</th><td data-l="Andel af spredningen">4 %</td></tr>
+<tr><th scope="row">Kalibrering af varmemodellen</th><td data-l="Andel af spredningen">4 %</td></tr>
+</tbody>
+</table></div>
+<p><strong>To erklærede konventioner.</strong> To input er mere valg af konvention end målinger. De er den del af købet af søfragt, der beholdes for busser, og hvilken af tre opgørelser over madspild der gælder. Siden 10. december 2026 holdes de på erklærede værdier, og hvert alternativ vises i tabellen nedenfor som et scenarie sammen med de større valg af omfang. Importeret medicin blev holdt på samme måde indtil 22. december 2026. Fem aflæsninger, fire af dem fra én Eurostat-tabel, gav så det input et interval, så det trækkes sammen med resten. Da alle tre blev trukket over deres tidligere intervaller, leverede de 18,5 % af variansen og strakte den øvre side.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">
+<tr>
+<th>Scenarie, én ændring ad gangen</th>
+<th scope="col">Et anstændigt liv, kWh</th>
+<th scope="col">Ændring</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Al importeret medicin på verdenstallet for kemikalier (central værdi: 0,15 af vejen)</th><td data-l="Et anstændigt liv, kWh">12.863</td><td data-l="Ændring">+976 (+8,2 %)</td></tr>
+<tr><th scope="row">Importeret medicin fremstillet på dansk vis</th><td data-l="Et anstændigt liv, kWh">11.707</td><td data-l="Ændring">−181 (−1,5 %)</td></tr>
+<tr><th scope="row">Bus og tog beholder hele landtransportens køb af søfragt (konvention: intet)</th><td data-l="Et anstændigt liv, kWh">12.748</td><td data-l="Ændring">+860 (+7,2 %)</td></tr>
+<tr><th scope="row">Bus og tog beholder 30 % af det</th><td data-l="Et anstændigt liv, kWh">12.146</td><td data-l="Ændring">+258 (+2,2 %)</td></tr>
+<tr><th scope="row">Kun mad tabt i husstandene (konvention: tab gennem hele kæden, centralt tilfælde)</th><td data-l="Et anstændigt liv, kWh">11.471</td><td data-l="Ændring">−417 (−3,5 %)</td></tr>
+<tr><th scope="row">Mad tabt gennem hele kæden, højt tilfælde</th><td data-l="Et anstændigt liv, kWh">12.111</td><td data-l="Ændring">+223 (+1,9 %)</td></tr>
+<tr><th scope="row">Sundhed med plejehjem og socialt arbejde</th><td data-l="Et anstændigt liv, kWh">13.311</td><td data-l="Ændring">+1.423 (+12,0 %)</td></tr>
+<tr><th scope="row">Kapital udeladt overalt</th><td data-l="Et anstændigt liv, kWh">10.323</td><td data-l="Ændring">−1.564 (−13,2 %)</td></tr>
+<tr><th scope="row">Import fremstillet på dansk vis</th><td data-l="Et anstændigt liv, kWh">10.321</td><td data-l="Ændring">−1.567 (−13,2 %)</td></tr>
+<tr><th scope="row">Affald brændt i værker bærer intet brændsel; plast beholder sit råstof</th><td data-l="Et anstændigt liv, kWh">11.762</td><td data-l="Ændring">−126 (−1,1 %)</td></tr>
+<tr><th scope="row">Nettilfælde: dansk elektricitet fra fossile værker ved 40 %, fjernvarmens brændsler og alt andet uændret</th><td data-l="Et anstændigt liv, kWh">13.714</td><td data-l="Ændring">+1.826 (+15,4 %)</td></tr>
+<tr><th scope="row">Nettilfælde: dansk elektricitet fra vind og sol, fjernvarmens brændsler og alt andet uændret</th><td data-l="Et anstændigt liv, kWh">11.332</td><td data-l="Ændring">−556 (−4,7 %)</td></tr>
+</tbody>
+</table></div>
+<p><strong>Hvilket tal en målestandard oplyser.</strong> 11.888 er modellen med hvert input på sin mest sandsynlige værdi. Den internationale vejledning om Monte Carlo-usikkerhed (<a target="_blank" rel="noopener" href="https://www.bipm.org/documents/20126/2071204/JCGM_101_2008_E.pdf">JCGM 101:2008</a>, punkt 5.3.1 og 7.6) tager trækningernes middelværdi som skønnet og deres standardafvigelse som standardusikkerheden og nævner blandt metodens styrker en bedre standardusikkerhed, når input er asymmetriske (5.11.6). Efter den regel er et anstændigt liv 12.300 ± 663 kWh. Efter forfatterens afgørelse af 10. december 2026 giver denne hvidbog intervallet fra 5 til 95 % som sit hovedtal, da en enkelt værdi ville overdrive, hvad modellen ved. Den centrale værdi og middelværdien står ved siden af til dem, der vil genskabe modellen. For overlevelsesgulvet er middelværdien 8.985 ± 536 kWh.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">
+<tr>
+<th>kWh pr. person pr. år, et anstændigt liv</th>
+<th scope="col">Konventioner holdt fast (oplyst)</th>
+<th scope="col">Tidligere kørsel 8. dec. 2026: konventionerne trukket med, smallere interval for varmt vand (til sammenligning)</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Trækningernes middelværdi</th><td data-l="Konventioner holdt fast (oplyst)">12.300</td><td data-l="Tidligere kørsel 8. dec. 2026: konventionerne trukket med, smallere interval for varmt vand (til sammenligning)">12.722</td></tr>
+<tr><th scope="row">Standardafvigelse</th><td data-l="Konventioner holdt fast (oplyst)">663 (5,4 %)</td><td data-l="Tidligere kørsel 8. dec. 2026: konventionerne trukket med, smallere interval for varmt vand (til sammenligning)">770 (6,0 %)</td></tr>
+<tr><th scope="row">68 % af trækningerne</th><td data-l="Konventioner holdt fast (oplyst)">11.635 til 12.965</td><td data-l="Tidligere kørsel 8. dec. 2026: konventionerne trukket med, smallere interval for varmt vand (til sammenligning)">11.942 til 13.490</td></tr>
+<tr><th scope="row">90 % af trækningerne (5 til 95 %)</th><td data-l="Konventioner holdt fast (oplyst)">11.255 til 13.426</td><td data-l="Tidligere kørsel 8. dec. 2026: konventionerne trukket med, smallere interval for varmt vand (til sammenligning)">11.507 til 14.024</td></tr>
+<tr><th scope="row">95 % af trækningerne</th><td data-l="Konventioner holdt fast (oplyst)">11.088 til 13.646</td><td data-l="Tidligere kørsel 8. dec. 2026: konventionerne trukket med, smallere interval for varmt vand (til sammenligning)">11.295 til 14.312</td></tr>
+<tr><th scope="row">Det korteste interval, der rummer 95 %</th><td data-l="Konventioner holdt fast (oplyst)">11.048 til 13.600</td><td data-l="Tidligere kørsel 8. dec. 2026: konventionerne trukket med, smallere interval for varmt vand (til sammenligning)">11.259 til 14.256</td></tr>
+<tr><th scope="row">Andel af trækningerne under den centrale værdi</th><td data-l="Konventioner holdt fast (oplyst)">28 %</td><td data-l="Tidligere kørsel 8. dec. 2026: konventionerne trukket med, smallere interval for varmt vand (til sammenligning)">24 %</td></tr>
+</tbody>
+</table></div>
+<p>Monte Carlo-fejlen på enderne af disse intervaller er 8 til 15 kWh, så 20.000 trækninger er nok. Den centrale værdi ligger lavt i sit interval, fordi mange input kan være højere med mere, end de kan være lavere.</p>
+<p><strong>Usikkerhed efter art.</strong> I kørslen den 8. december 2026, som trak hvert input, fordelte det samlede tals varians sig efter art på denne måde.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">
+<tr>
+<th>Art</th>
+<th scope="col">Input</th>
+<th scope="col">Andel af variansen</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Metode: hvor godt gennemsnit for brancher og klasser passer til kurvens egne varer og tjenester</th><td data-l="Input">28</td><td data-l="Andel af variansen">45 %</td></tr>
+<tr><th scope="row">Mængder, der kan slås op eller måles</th><td data-l="Input">144</td><td data-l="Andel af variansen">35 %</td></tr>
+<tr><th scope="row">Valg af omfang og konvention, hvoraf de fleste nu holdes fast og vises som scenarier</th><td data-l="Input">4</td><td data-l="Andel af variansen">18 %</td></tr>
+</tbody>
+</table></div>
+<p>Metodens andel er fastsat ved vurdering, en type B-evaluering i vejledningens sprog, og den er den mindst afprøvede del af intervallet.</p>
+<p><strong>Sammenhæng mellem linjer.</strong> De 59 linjer tager ikke fejl uafhængigt af hinanden. Lagt sammen linje for linje rummer de 42 % af det samlede tals varians, og resten kommer fra input, som flere linjer deler, især metodetrækningen, energiforbruget i udlandet og det danske kapitalforbrug. Var linjerne uafhængige, ville ni ud af ti trækninger lande mellem 11.611 og 13.022, et interval, der er en tredjedel smallere end modellens. Alle, der genbruger enkelte linjer, skal tage den fælles del med.</p>
+<p><strong>Prøver af metodefejlen.</strong> Den største enkelte drivkraft er én fælles trækning på ±25 % på hvert kædetillæg. Den blev udsat for tre prøver.</p>
+<ul>
+<li>Varer. Inde i verdenstabellen spreder enkelte produkter i enkelte lande sig om deres klassegennemsnit med en standardafvigelse på 0,54 mod de antagne 0,20. Da den målte spredning blev ført ind i trækningerne, flyttede det samlede tals standardafvigelse sig fra 770 til 785 kWh i kørslen den 8. december 2026. Tillæggene for varer driver ikke intervallet.</li>
+<li>Tjenester. Den fælles trækning betyder mest på tjenestekæderne (sundhed, butikker, tele, transport, vand, byggeri), og dér kan verdenstabellen ikke prøve den. En anden tabel giver en løs grænse: for syv servicebrancher afviger den danske tabel for 2023 og verdenstabellens Danmark for 2011 med en faktor 0,62 i gennemsnit og en spredning mellem brancher på en faktor 1,4. Modellens bånd på én branche er omkring en faktor 1,18. De to tabeller ligger tolv år fra hinanden, så dette begrænser uenigheden oppefra.</li>
+<li>Modellens egne alternativer. Fire af dens regler har en anden form, der kan forsvares. Skiftes de ud, flytter det samlede tal sig med +504 (tjenester efter forholdsreglen), +22 (tøjhandel efter indlejret energi), −81 (bus og tog efter kortets pris) og −76 kWh (hvidevarer ad pengevejen). Kvadratroden af summen af deres kvadrater er 517 kWh. Den fælles trækning bidrager med 446 kWh standardafvigelse.</li>
+</ul>
+<p>Samlet støtter prøverne båndets størrelsesorden. De fastslår ikke dets størrelse på tjenester, og det største alternativ peger opad.</p>
+<p><strong>Den proportionale regel for varer.</strong> En vares manglende kæde (tjenester, kapital, handel) lægges til i forhold til dens fysiske energi. Inde i verdenstabellen er den målte hældning 0,36 (95 %-interval 0,20 til 0,52), hvor 1 ville være proportionalt og 0 et fast beløb pr. brugt euro. Reglen lægger derfor for meget til varer, der er energirige for deres klasse, og for lidt til energifattige. Den lægger 955 kWh til over 37 varelinjer. Tøj er den eneste linje, der er kontrolleret indtil videre. Dens opskrift rummer omkring 0,95 gange klassens energi pr. euro, og reglen lægger 49 kWh til, hvor den målte hældning giver 51. Lå hver vare mellem en halv og tre gange sin klasse, ville fejlen på de 955 kWh ligge mellem +533 og −483 kWh. Båndet pr. klasse på 0,6 til 1,5 dækker en enkelt vare mellem 0,53 og 2,2 gange dens klasse og behandler klasserne som uafhængige, så en kurv, der hælder til én side, er ikke dækket. Reglen er beholdt med det forbehold. Fejlen er målt op og ikke rettet, da en rettelse kræver en pris for hver af de 37 varer.</p>
+<p><strong>Opskrifternes intervaller mod en standard.</strong> Den 10. december 2026 blev hver opskrifts interval sammenlignet med standardspredningen i ecoinvents pedigree-matrix for den slags kilde. På det tidspunkt var 38 af 57 linjer (4.808 kWh) bredere end standarden og 19 (1.533 kWh) smallere. Varmt vand var klart smallere (0,94 til 1,18 af dets centrale værdi). Siden 10. december 2026 er dets interval standardens værdi for en antaget mængde, 0,79 til 1,27. Kølelager og routeren har stadig ensidige intervaller, der begynder ved den centrale værdi.</p>
+<p><strong>Tjenestekæder mod studier udefra.</strong> Fire dele af opgørelsen blev holdt op mod offentliggjort arbejde, der bruger andre data.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">
+<tr>
+<th>Del</th>
+<th scope="col">Model</th>
+<th scope="col">Studie udefra</th>
+<th scope="col">Læsning</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Sundhed som andel af landets samlede tal</th><td data-l="Model">5,0 % af energien i alt dansk forbrug; 8,5 % med plejehjem og socialt arbejde</td><td data-l="Studie udefra">6,4 % af Danmarks CO2-aftryk i 2014 med plejeinstitutioner medregnet, fra verdenstabellen Eora (<a target="_blank" rel="noopener" href="https://doi.org/10.1088/1748-9326/ab19e1">Pichler m.fl. 2019</a>)</td><td data-l="Læsning">Studiets omfang ligger mellem modellens to. Foreneligt og løst: CO2 mod energi</td></tr>
+<tr><th scope="row">Kort til bus og tog: hele kæden over energien ved køretøjet</th><td data-l="Model">1,86 til 1,96</td><td data-l="Studie udefra">1,73 for kortets egen blanding af bus og tog, fra +63 % for vej (biler og busser samlet) og +155 % for tog i amerikanske systemer (<a target="_blank" rel="noopener" href="https://doi.org/10.1088/1748-9326/4/2/024008">Chester og Horvath 2009</a>)</td><td data-l="Læsning">Modellen ligger 8 til 13 % over studiet</td></tr>
+<tr><th scope="row">Telenettet</th><td data-l="Model">30 kWh elektricitet til drift; 336 kWh primært med hele kæden</td><td data-l="Studie udefra">Omkring 59 kWh elektricitet til drift, fra 28 pr. mobilabonnement og 65 pr. fastnetlinje for operatørernes europæiske net i 2018 (tabel 8, med faste omkostninger), én fastnetlinje delt af 2,13 personer (antaget) (<a target="_blank" rel="noopener" href="https://doi.org/10.3390/su14052637">Lundén m.fl. 2022</a>)</td><td data-l="Læsning">Driftsopskriften er omkring halvdelen af operatørernes tal. Hele kæden er 3,8 gange operatørernes tal omregnet til primærenergi (58,5 kWh × 1,512 = 88,5 kWh). Operatørernes tal rummer deres kontorer, butikker og datacentre og udelader fremstillingen af udstyr, routere i hjemmet og elektricitetens forsyningskæde. Ikke bekræftet</td></tr>
+<tr><th scope="row">Alt dansk forbrug over Danmarks eget energiforbrug</th><td data-l="Model">1,24 (2023)</td><td data-l="Studie udefra">Danmark i 2011: 1,20 i gennemsnit over fem input-output-databaser for verden, 1,17 med EXIOBASE, spredning 1,12 til 1,35 (tabel D.1); 1,185 i gennemsnit for de ti mest udviklede af 44 lande (<a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jclepro.2020.123827">Akizu-Gardoki m.fl. 2021</a>)</td><td data-l="Læsning">Foreneligt. Modellens 1,24 for 2023 ligger inden for databasernes spredning</td></tr>
+</tbody>
+</table></div>
+<p>Ingen af de fire modsiger opgørelsen, og ingen bekræfter den tæt. Telenettet (336 kWh, 2,8 % af et anstændigt liv) er den tjenestelinje, der har det svageste grundlag. Den er beholdt, som den er talt, fra den danske telebranches egen hele kæde, og markeret, hvor end den optræder.</p>
+<p><strong>Niveau mod forskningen om et anstændigt liv.</strong> Omregnet til endelig energi med Danmarks forhold mellem primær og endelig energi i 2023 er et anstændigt liv her omkring 10.100 kWh. Millward-Hopkins m.fl. (2020) finder omkring 4.250 kWh endelig energi pr. person til et anstændigt liv med den bedste teknologi, der ventes i 2050 (3.600 til 5.100 efter land), og omkring 11.100 kWh med højere efterspørgsel og mindre avanceret teknologi. Opgørelsen er 2,4 gange det første tal og tæt på det andet, og det er den retning, man venter for nutidens bygninger i et koldt klima. Mad er omkring 23 % her mod omkring 20 % dér og transport 22 % mod omkring 20 %. Boligen afviger mere, 23 % her mod omkring 10 % dér.</p>
+<p><strong>Blind genberegning.</strong> En særskilt gennemgang byggede et anstændigt liv op igen fra offentlige kilder uden at se modellens tal og nåede 11.885 kWh, 2,2 % under modellen på det tidspunkt (12.151 kWh med den samme periode på 50 år for boligen). Dens tal for tøj kom fra det samme livscyklusstudie, som modellen brugte dengang, så det gav ikke den linje nogen uafhængig støtte. En forældet projektnote med nogle tidligere værdier blev automatisk indlæst i dens kontekst; den oplyste, at den ikke brugte dem. Behovene afveg med 5 til 60 % og ophævede til dels hinanden, så enigheden om det samlede tal er tættere end enigheden om delene.</p>
+<p><strong>Red team.</strong> En anden særskilt gennemgang ledte efter fejl. Den fandt ti, alle rettet før udgivelsen. Blandt dem var gas i bagerier talt ved dens øvre brændværdi, plast ved dens øvre brændværdi, et forkert energital for aluminium lavet af skrot og en regel for skift af net, der flyttede transportens kæde mellem linjer; de fleste af resten var forkerte henvisninger og tekst, der ikke stemte med koden. Tilsammen var rettelserne 14,8 kWh værd. Den nævnte også to huller i dokumentationen og syv valg, der kan diskuteres. Fem er afgjort eller står i afsnit 19. To små er stadig åbne: de hvidevarer, der tælles, rummer en kogeplade, men ingen ovn, og vasketøj tælles med 80 kg om året til hver person, et tal, red teamet læste som en hel husstands. Dets skriftlige rapport blev genskabt fra noter, efter at det oprindelige svar gik tabt.</p>
+<p><strong>Hvordan kilderne blev læst.</strong> Studierne udefra og vejledningen blev først læst gennem automatiske sammendrag af deres fulde tekst, og alle er siden læst i fuld længde: de fire studier til sammenligning, Monte Carlo-vejledningen (JCGM 101) og Berndt (afsnit 16). At læse Lundén i fuld længde ændrede den række, for de tal, der først blev brugt, var operatørernes gennemsnit for hele verden, og rækken bruger nu deres europæiske. Chester og Horvath giver kun værdier for busser alene i en figur, så deres samlede tal for vej, der slår biler og busser sammen, blev brugt.</p>
+<p><strong>Kontrol udefra.</strong> Ingen uden for projektet har kontrolleret opgørelsen, og indtil nogen gør det, er hvert tal her projektets eget.</p>
+<h3 class="s" id="s10">10. Et kilo tomater</h3>
+
+<p>Et kilo friske tomater i den danske kurv kræver omkring 10,4 kWh over hele sin forsyningskæde (8,6 til 12,4). Kurven rummer 7,9 kg om året, så tomater kræver 82,6 kWh, under 1 % af overlevelsesgulvet. Butikkens del tælles én gang for al mad i linjen for fødevarebutikker.</p>
+<p>Det meste af det afhænger af, hvor kiloet er dyrket. Det kræver omkring 3,4 kWh fra et uopvarmet drivhus i Almería og omkring 15,3 kWh fra et opvarmet væksthus, hele kæden i begge tilfælde. Kurvens 10,4 er den blanding, Danmark køber, og den er 59 % opvarmet: danske avlere og omkring halvdelen af importen.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">
+<tr>
+<th>Hvor kiloet kommer fra</th>
+<th scope="col">kWh pr. kilo, hele kæden</th>
+<th scope="col">Interval</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Uopvarmet drivhus i Almería, 2.900 km med lastbil</th><td data-l="kWh pr. kilo, hele kæden">3,4</td><td data-l="Interval">2,9–3,9</td></tr>
+<tr><th scope="row">Opvarmet væksthus i Danmark eller Holland</th><td data-l="kWh pr. kilo, hele kæden">15,3</td><td data-l="Interval">6,4–23,7</td></tr>
+<tr><th scope="row">Danmarks blanding, 59 % opvarmet</th><td data-l="kWh pr. kilo, hele kæden">10,4</td><td data-l="Interval">8,6–12,4</td></tr>
+</tbody>
+</table></div>
+<p>Ruternes intervaller kommer fra den offentliggjorte spredning i drivhusets egen energi, ét input ad gangen. For det opvarmede væksthus er den lave ende en avler, der sælger elektriciteten fra sin gasmotor, og den høje ende er det højeste tal i González m.fl. (2011). Blandingens interval kommer fra den fulde usikkerhedskørsel.</p>
+<p>Kæden kan følges baglæns fra hylden i København, ét led ad gangen. Butikken kører på elektricitet fra et kraftværk, der er bygget af stål og fyret med gas, og selve butikken er beton og glas lavet i ovne. Lastbilen, der leverer, brænder diesel fra et raffinaderi, og både lastbil og raffinaderi er stål. Lageret trækker elektricitet fra vindmøller bygget af stål og glasfiber. Før det kommer 2.900 km vej fra Almería, pakkeriets bakker, folie og kasser og drivhuset, som er uopvarmet i Almería og opvarmet i Holland eller Danmark. Det opvarmede kræver omkring fire en halv gang så meget over hele kæden.</p>
+<p>Følges den langt nok, når hver gren stål og elektricitet, og stål laves med elektricitet, mens kraftværker laves af stål. Et trædiagram kan ikke vise det, for dets grene skulle vokse tilbage ind i hinanden.</p>
+<p>Leontiefs matrix for det samlede behov lægger alle omgange i den ring sammen på én gang (konsekvens C1). Den k-te potens af A er det k-te led tilbage i kæden, og rækken konvergerer, fordi hvert led kræver mindre end det foregående. De 10,4 kWh er den sum for den blanding af oprindelser, Danmark faktisk køber.</p>
+<p>Tallet er en måling af en proces. Det flytter sig, når processen ændrer sig, for eksempel med et andet drivhus, en kortere rute eller et renere net, og det reagerer ikke på efterspørgslen. Det er ikke en pris, og det siger intet om, hvad en tomat er værd for det menneske, der spiser den.</p>
+<h3 class="s" id="s11">11. Hvordan de to tal ser ud</h3>
+
+<p>Et anstændigt liv, 11.255 til 13.426 kWh om året, er 30,8 til 36,8 kWh om dagen. Overlevelsesgulvet er 22,3 til 27,1 kWh om dagen.</p>
+<p>Kun omkring en tiendedel af det, 1.210 kWh, går gennem et menneskes egne målere, som 791 kWh fjernvarme og 420 kWh elektricitet. Resten bruges på dets vegne i landbrug, fabrikker, butikker, busser og hospitaler, i Danmark og i udlandet.</p>
+<p>Målt i vindandele producerede vindmøllelauget Middelgrundens andele omkring 898 kWh om året hver i gennemsnit fra 2016 til 2024, så et anstændigt liv er 12,5 til 15,0 af den slags vindandele. Kom dansk elektricitet fra vind og sol med alt andet uændret, ville den centrale værdi for et anstændigt liv være 11.332 kWh eller omkring 12,6 vindandele. Vindandele tæller produceret elektricitet, mens opgørelsen er primærenergi gennem hele kæder, og meget af den er brændsel og produktion i udlandet, så sammenligningen giver størrelsesordenen, ikke en ombytning kWh for kWh.</p>
+<p>Målt i solceller laver et almindeligt tagpanel i Danmark omkring 405 kWh om året (<a target="_blank" rel="noopener" href="https://re.jrc.ec.europa.eu/pvg_tools/en/">PVGIS 5.2</a>, 2005 til 2020), så 28 til 33 af den slags paneler svarer til et anstændigt liv over et år. I december laver hvert panel omkring 7,4 kWh, under 2 % af dets årlige produktion, mens et anstændigt liv kræver 938 til 1.119 kWh i en gennemsnitlig måned.</p>
+<p>Derfor er det vinteren, der afgør udformningen. November til februar bringer 11,5 % af årets sollys i Danmark og det meste af behovet for varme. Vinden blæser kraftigere om vinteren, og lagret varme kan bære sommeren ind i efteråret, så en virkelig energiandel er mest vind med varmelager og varmepumper, holdt i et lokalsamfunds størrelse (del III).</p>
+<h2 class="part" id="part-iii">Del III. Vejen dertil</h2>
+
+<h3 class="s" id="s12">12. Hvad et menneske ejer</h3>
+
+<p>Hvert menneske ejer en lige og udelt energiandel i det anlæg, der holder dets lokalsamfund i live vinteren igennem, og gennem den nok produktion til at dække hele sin garanti. Del III fremlægger sytten positioner, P1 til P17, som blev valgt den 9. december 2026, efter at det vigtigste alternativ til hver af dem var vejet. Tabellen viser begge. P10 er valgt og er ikke prissat. De juridiske detaljer står i bilag A, som sammenligner syv juridiske former, opregner de rettigheder, en energiandel rummer, og gennemgår styringen.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">
+<tr>
+<th>#</th>
+<th scope="col">Position</th>
+<th scope="col">Det vigtigste alternativ, lagt til side</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">P1</th><td data-l="Position">Anlægget holdes af et forbrugerejet andelsselskab med begrænset ansvar (a.m.b.a.), medlemskab efter bopæl, forsyning efter behov, ingen indkomst</td><td data-l="Det vigtigste alternativ, lagt til side">Et vindmøllelaug som interessentskab (I/S), hvor medlemmerne hæfter personligt</td></tr>
+<tr><th scope="row">P2</th><td data-l="Position">En lige energiandel på 1/N til afstemningen; en lige ret til forsyning op til garantien, holdt adskilt</td><td data-l="Det vigtigste alternativ, lagt til side">Forsyning i forhold til energiandelen, som gør den til en kvote</td></tr>
+<tr><th scope="row">P3</th><td data-l="Position">Ejet produktion lagt an på garantien, 11.255 til 13.426 kWh om året, omtrent 13 til 15 vindandele i Middelgrunden</td><td data-l="Det vigtigste alternativ, lagt til side">Kun lagt an på hjemmets varme og strøm (omkring 1.210 leverede kWh)</td></tr>
+<tr><th scope="row">P4</th><td data-l="Position">Intet salg, pant, udlæg eller arv</td><td data-l="Det vigtigste alternativ, lagt til side">En pris ved videresalg med et loft efter en formel, som i andelsboliger</td></tr>
+<tr><th scope="row">P5</th><td data-l="Position">Flytning afslutter ét medlemskab og begynder det næste uden omkostning; fødsel giver en fuld energiandel; død afslutter den</td><td data-l="Det vigtigste alternativ, lagt til side">En energiandel, der følger med og værdisættes ved hver flytning</td></tr>
+<tr><th scope="row">P6</th><td data-l="Position">En leverance, der udebliver, betales tilbage i energi fra regionen og derefter landet; mangler hele systemet energi, deles det forholdsmæssigt</td><td data-l="Det vigtigste alternativ, lagt til side">Erstatning i penge</td></tr>
+<tr><th scope="row">P7</th><td data-l="Position">Overskud går til lager, anlæg og lokalsamfund med underskud; aldrig udbetalt i kontanter</td><td data-l="Det vigtigste alternativ, lagt til side">Et kontant udbytte, som vindmøllelaug betalte</td></tr>
+<tr><th scope="row">P8</th><td data-l="Position">Overlevelsens kWh godskrives leverandøren af hver vare i kurven og slettes</td><td data-l="Det vigtigste alternativ, lagt til side">Overlevelsens kWh holdt på en saldo, mennesket kan spare op</td></tr>
+<tr><th scope="row">P9</th><td data-l="Position">Kurvens mængder afregnes i energi; alt ud over dem købes for penge</td><td data-l="Det vigtigste alternativ, lagt til side">En pris i kWh på varer</td></tr>
+<tr><th scope="row">P10</th><td data-l="Position">I overgangen betales lønninger, leje og vedligehold inde i kurvens varer til kostpris af de velfærdspenge, garantien erstatter (endnu ikke prissat)</td><td data-l="Det vigtigste alternativ, lagt til side">Dæk kun energien og overlad resten til kontanter</td></tr>
+<tr><th scope="row">P11</th><td data-l="Position">Offentlige og private penge sammen; ingen betaler ejer garantien</td><td data-l="Det vigtigste alternativ, lagt til side">Kun offentlige penge</td></tr>
+<tr><th scope="row">P12</th><td data-l="Position">Opførelsen finansieres med tilskud og lån, aldrig ved at sælge egenkapital i lokalsamfundets selskab</td><td data-l="Det vigtigste alternativ, lagt til side">Investorers egenkapital</td></tr>
+<tr><th scope="row">P13</th><td data-l="Position">Første pilotprojekt: ét forbrugerejet fjernvarmeselskab sammen med et vindmøllelaug; først hjemmets varme og strøm, derefter kreditter til leverandører</td><td data-l="Det vigtigste alternativ, lagt til side">Et kredsløb med solceller på tage betalt af butikskæder</td></tr>
+<tr><th scope="row">P14</th><td data-l="Position">UBE overtager kurvens del af velfærdsydelserne til overlevelse; andre kontante ydelser, også en basisindkomst, fortsætter</td><td data-l="Det vigtigste alternativ, lagt til side">Et tillæg oven i dem</td></tr>
+<tr><th scope="row">P15</th><td data-l="Position">Leverancer under garantien og energiandelen fritages ved lov for indkomstskat</td><td data-l="Det vigtigste alternativ, lagt til side">Beskattes som naturalydelser</td></tr>
+<tr><th scope="row">P16</th><td data-l="Position">Strømme til overlevelse bogføres kun i fysiske enheder; anlægget bogføres til kostpris</td><td data-l="Det vigtigste alternativ, lagt til side">En pengeværdi for hver kWh til overlevelse</td></tr>
+<tr><th scope="row">P17</th><td data-l="Position">Kurven er en national standard fastsat af et uafhængigt organ; lokalsamfund kan lægge til, aldrig trække fra</td><td data-l="Det vigtigste alternativ, lagt til side">Hvert lokalsamfund fastsætter sin egen kurv</td></tr>
+</tbody>
+</table></div>
+<p>Enheden for ejerskab er lokalsamfundet, af fysiske grunde. Et damvarmelager i jorden holder på varmen fra august til februar kun over en vis størrelse, så lagring over en sæson virker for et fællesskab og slår fejl for en enkelt husstand. Den danske vinter er også et vindproblem, og vind deles i en bys størrelse. De fællesskaber om fælles goder, der har holdt, har gerne mellem nogle få hundrede og nogle titusinder medlemmer, og det er den samme størrelse. Af Danmarks 354 fjernvarmeselskaber er 286 andelsselskaber ejet af deres brugere, 58 er kommunale, og omkring ti er private (<a target="_blank" rel="noopener" href="https://fjernvarmenshus.dk/dansk-fjernvarme">Fjernvarmens Hus</a>, juni 2026). Middelgrunden gjorde omkring 8.650 mennesker til medejere af en havvindmøllepark, da den blev bygget.</p>
+<p><strong>P1. Den juridiske form.</strong> Anlægget holdes af et forbrugerejet andelsselskab, det danske <em>andelsselskab med begrænset ansvar</em> (a.m.b.a.), ændret på tre punkter. Medlemskabet følger personens bopæl, hvor et almindeligt andelsselskab binder det til en tilslutning eller et køb. Forsyningen måles efter behov, hvor den almindelige regel er omsætning. Og energiandelen giver ingen ret til indkomst af nogen art. Interessentskabet, som de fleste vindmøllelaug bruger (<em>I/S</em>), er udelukket, fordi det gør hvert medlem personligt ansvarligt for anlægget.</p>
+<p><strong>P2. To størrelser.</strong> Hvert medlem har en udelt 1/N af selskabets aktiver, hvor N er antallet af medlemmer. Den brøk bestemmer over stemmen og over det, der er tilbage ved en opløsning. For sig selv har hvert medlem en ret til forsyning op til garantien, lige for alle og uden betingelser. De to holdes adskilt, så energiandelen ikke kan blive til en omsættelig kvote.</p>
+<p><strong>P3. Hvor meget produktion.</strong> Hvert menneskes ejede produktion er lagt an på dets garanti, 11.255 til 13.426 kWh om året i Danmark i dag eller omtrent 13 til 15 vindandele af Middelgrundens type. Lokalsamfundets eget anlæg leverer den varme og strøm, der bruges i hjemmet. Resten sendes ud på nettet og godskrives de forsyningskæder, der kører andre steder (afsnit 13). En teknisk skitse for varme og strøm i hjemmet til 10.000 mennesker giver tre landvindmøller, et damvarmelager på 14.200 m³, én stor varmepumpe og et batteri på omkring 22 kWh pr. person. Kørt igen på den nuværende opgørelse og 37 års vejr time for time dækker det næsten hver uge. I en grov prøve for ét enkelt sted krævede den værste uge stadig 2 til 9 kWh pr. person udefra.</p>
+<p><strong>P4. Intet salg, intet lån, intet testamente.</strong> Energiandelen kan ikke sælges, belånes, beslaglægges af kreditorer eller arves. Danmark har prøvet alternativet. Fra 2009 pålagde lov om fremme af vedvarende energi opstillere af vindmøller at udbyde 20 % af nye møller til de lokale beboere, og hver andel blev prissat efter 1.000 kWh årlig produktion. Andelene kunne sælges videre, og gevinster ved videresalg var skattefri for ejere på den forenklede skatteordning i ligningsloven § 8 P (<a target="_blank" rel="noopener" href="https://info.skat.dk/data.aspx?oID=2062840">SKAT</a>). Ordningen blev ophævet i 2020 og erstattet af kontante betalinger til naboer (<a target="_blank" rel="noopener" href="https://www.ft.dk/samling/20191/lovforslag/l114/index.htm">L 114, 2019–20</a>; <a target="_blank" rel="noopener" href="https://www.retsinformation.dk/eli/lta/2020/738">LOV nr 738 af 30/05/2020</a>).</p>
+<p><strong>P5. Flytning, fødsel og død.</strong> Flytning afslutter medlemskabet i ét lokalsamfund og begynder det i det næste uden betaling den ene eller den anden vej. Fordi energiandelen er en brøk af antallet af hoveder, regulerer den sin egen værdi. Fødsel giver en fuld energiandel fra den første dag. Død afslutter den, og intet går til boet. Det, der følger et menneske, er en ret til at blive optaget, hvor det end lovligt bor. Det har intet krav på en national fond.</p>
+<p><strong>P6. En leverance, der udebliver, betales tilbage i energi.</strong> Et lokalsamfund, der ikke kan levere garantien i en hård vinter, trækker på sin region og derefter på landet gennem en fysisk ret til import. Afhjælpningen er altid energi. Mangler hele systemet energi, rammer begrænsningen alle forholdsmæssigt, og betalingsevne køber ingen plads i køen.</p>
+<p><strong>P7. Overskud udbetales aldrig i kontanter.</strong> Anlægget er lagt an på februar, så i august laver det mere, end garantien kræver. Det overskud går først til lager, så til anlægget og derefter til lokalsamfund med underskud. Energi over garantien sælges for penge som enhver anden vare, også til medlemmerne.</p>
+<h3 class="s" id="s13">13. Hvordan energien når frem til varer til overlevelse</h3>
+
+<p>I hjemmet når garantien frem som varme og elektricitet gennem lokalsamfundets eget net. Alle andre steder godskrives menneskets ejede kWh én gang de leverandører, der laver dets kurv, og slettes derefter.</p>
+<p><strong>P8. Overlevelsens kWh mærkes og bruges én gang.</strong> Et menneskes produktion måles som energi til overlevelse. Når købmanden, busselskabet eller hospitalet leverer en vare fra kurven, godskrives de tilsvarende kWh til overlevelse den leverandør og slettes. Leverandøren får ingen saldo, der kan bruges, udlånes eller spares op. Hver kredit kontrolleres mod kurvens standard og modellens opgørelse for den vare. Kreditten afregner kun den indenlandske side. En købmand, der sælger importerede varer, betaler stadig producenten i udlandet med penge, og en kWh godskrevet i Danmark driver ikke fabrikken dér. Import bliver i pengelaget, og ved et forsyningsstød er den lige så udsat som i dag.</p>
+<p><strong>P9. Det første kilo og det andet.</strong> Inden for kurvens mængder afregnes en vare i energi til overlevelse. Ud over dem købes den samme vare for penge til den pris, markedet nu sætter, så et menneske, der vil have flere tomater, end kurven rummer, køber det ekstra kilo som alle andre. Ingen vare bærer nogensinde et prisskilt i kWh. En pris flytter sig med efterspørgslen, mens opgørelsen kun flytter sig, når processen ændrer sig.</p>
+<p><strong>P10. Hvad energi til overlevelse ikke dækker i dag.</strong> Indtil produktionen er fuldt automatiseret, bærer en vare i kurven også lønninger, leje og vedligehold af butikker og lagre. Den valgte position, som endnu ikke er prissat, er, at disse omkostninger i overgangen betales af de offentlige penge, der i dag betaler for overlevelsesdelen af de kontante velfærdsydelser. De betales til kostpris uden avance, og mennesket får varen, aldrig pengene. Alternativet er kun at dække energien og overlade resten til kontanter, og det ville holde en del af garantien i pengelaget, hvor der kan skæres i den. Det gør den valgte position også, i mindre grad. I overgangen afhænger lønninger, leje og vedligehold inde i kurvens varer stadig af et offentligt budget, så der kan skæres i dem, eller de kan udhules af inflation som enhver kontant ydelse, og at betale dem til kostpris betyder revision af leverandørernes omkostninger, og den koster selv noget. Den beskyttelse, del I argumenterer for, gælder kun fuldt ud for energien og for den varme og strøm, der leveres i hjemmet. Resten er lige så udsat som en basisindkomst, indtil automatiseringen gør den mindre.</p>
+<p><strong>Data.</strong> Et energiregnskab pr. person bliver til overvågning, medmindre det udformes mod den brug. Måledataene tilhører lokalsamfundets medlemmer i fællesskab. Ingen leverandør, platform eller noget ministerium ejer dem, og det nationale niveau ser kun samlede tal. En kWh leveret til et menneske kan ikke gøres betinget af, hvordan det stemmer, hvad det læser, eller hvor det går hen, og udformningen skal holde det sådan.</p>
+<h3 class="s" id="s14">14. Hvem bygger det, og hvem betaler</h3>
+
+<p>For Danmarks 5,9 millioner mennesker med 11.255 til 13.426 kWh hver bliver garantien omkring 67 til 80 milliarder kWh om året. Det er omfanget af den ejede vind og sol, der skal bygges, plus varmelagre, varmepumper og net. Denne hvidbog sætter ikke en pris på at bygge det. Skønnet over omkostningen er det næste stykke arbejde, og det offentliggøres før ethvert pilotprojekt.</p>
+<p><strong>P11. Offentlige og private penge sammen.</strong> Ingen enkelt betaler bygger det. Staten, kommuner, pensionskasser og private långivere bærer hver en del, og ingen af dem ender med at eje garantien.</p>
+<p><strong>P12. Gæld og tilskud, aldrig egenkapital.</strong> En energiandel på 1/N pr. person kan ikke fyldes op ved at sælge nye energiandele, for det ville gøre brøkerne ulige. Lokalsamfundets selskab bygges derfor med tilskud og lån, der betales tilbage med energi solgt over garantien og med de velfærdspenge, garantien erstatter (P14). Investorer kan låne det penge, men kan ikke eje en del af det. Efter opførelsen fornyes anlægget fra en obligatorisk reserve og derefter fra en regional og national pulje.</p>
+<p><strong>P13. Begynd med ét lokalsamfund i to faser.</strong> Det første pilotprojekt samler et eksisterende forbrugerejet fjernvarmeselskab og et vindmøllelaug for nogle få tusinde mennesker. Fase 1 leverer hjemmets varme og strøm, omkring 1.210 kWh pr. person om året, direkte fra lokalsamfundets eget anlæg. Den kræver ingen kreditter til leverandører og ingen revision af deres omkostninger, og den afprøver ejerskabets udformning: medlemskab efter bopæl, forbuddet mod salg, styringen og vinteren. Fase 2 føjer kreditterne til leverandørerne til for resten af kurven (P8, P10), når fase 1 har kørt, og dens omkostninger er kendt. Fase 1 dækker omkring en tiendedel af garantien, så den efterlader hovedopgørelsen uafprøvet. Begge faser måler alt og offentliggør deres omkostninger og deres fejl.</p>
+<p>Omkostningerne skal offentliggøres først. Lader projektet omkostningen stå uoplyst, leverer modstanderne et tal selv. Projektet vil derfor offentliggøre sit eget skøn over opførelsen med metoden, før det beder nogen om at finansiere den.</p>
+<h3 class="s" id="s15">15. Jura: velfærd, skat og en enhed uden marked</h3>
+
+<p>Dansk ret betaler velfærdens overlevelsesdel i penge, kan beskatte naturalydelser og forventer, at hver strøm i regnskaberne har en pris. Hver af dem kræver en beslutning før et pilotprojekt.</p>
+<p><strong>P14. UBE overtager kurvens del af velfærdsydelserne til overlevelse.</strong> Den del af dagens kontante ydelser, der betaler for kurven, erstattes af den leverede garanti, og kontanter til behov uden for kurven fortsætter, også en basisindkomst, hvor et land har en. Kurvens del overtages, fordi kun det ændrer, hvem der har magten over overlevelsen. Et tillæg oven i de kontante ydelser ville lade overlevelsen blive, hvor den er i dag, i en budgetlinje.</p>
+<p><strong>P15. Garantien er ikke skattepligtig indkomst.</strong> Dansk skattelovgivning værdisætter de fleste naturalydelser til markedsværdi, og for personalegoder fastsætter <em>ligningsloven</em> § 16 den regel (<a target="_blank" rel="noopener" href="https://tax.dk/lv-2010-2/lva/A_B_1_9_1.htm">tax.dk</a>). Blev garantien beskattet, skulle skatten betales i penge, og garantien ville være tilbage i pengelaget. Positionen er en fritagelse ved lov for leverancer under garantien og for energiandelen, som hverken har en indkomst eller en kapitalværdi at beskatte. Det kræver en skatteadvokats vurdering.</p>
+<p><strong>P16. Strømme til overlevelse holdes i fysiske enheder.</strong> Nationalregnskab, energistatistik og selskabsregnskaber skal bogføre garantien. Positionen er at bogføre leverancer til overlevelse kun i kWh og i kurvens mængder og at bogføre anlægget til det, det kostede at bygge. Intet dokument angiver en pengeværdi for en kWh til overlevelse, for en noteret værdi er en valutakurs, og en valutakurs ville gøre enheden til en valuta.</p>
+<p><strong>P17. Kurven er en offentlig standard.</strong> Kurven fastsættes nationalt af et uafhængigt organ, som kostråd og bygningsreglementer gør det, og offentliggøres med sine kilder. Lokalsamfund kan lægge til den og må ikke trække fra. Antallet af kWh beregnes igen, når kæderne ændrer sig, mens selve kurven kun ændres ved en offentlig beslutning.</p>
+<p>Ét problem ligger uden for denne udformnings rækkevidde. Et lokalsamfund, der ikke kan nægte en beboer medlemskab, kan stadig bestemme, hvem der får en bolig dér. Udelukkelse gennem boliger hører under boliglovgivningen, og intet i energistrukturen rører ved det.</p>
+<h2 class="part" id="part-iv">Del IV. Indvendinger og grænser</h2>
+
+<h3 class="s" id="s16">16. Værdiindvendingen</h3>
+
+<p>Hvert tidligere forsøg på at drive en økonomi på energi er strandet på den samme indvending, at energi ikke er et mål for værdi. UBE tager indvendingen til sig og fremsætter en snævrere påstand. Den snævrere påstand møder det meste af indvendingen, men noget af den står tilbage.</p>
+<p>De tidligere forsøg er velkendte. Teknokratibevægelsen i 1930’erne foreslog energicertifikater i stedet for penge. Frederick Soddy, nobelpristager i kemi, argumenterede i 1926 for, at virkelig rigdom er fysisk og slides op efter termodynamikkens love, mens gæld kun adlyder matematikkens love og kan vokse med renters rente uden grænse (<a target="_blank" rel="noopener" href="https://www.fadedpage.com/showbook.php?pid=20140873">Soddy 1926</a>). Howard Odums indlejrede energi og 1970’ernes nettoenergianalyse prøvede at værdisætte varer efter energien bag dem. Ernst Berndts oversigt fra 1982 giver tre grunde til, at en energiteori om værdi slår fejl (<a target="_blank" rel="noopener" href="http://hdl.handle.net/1721.1/2023">Berndt 1982, MIT</a>, s. 33–36). Meget output, først og fremmest tjenester, kan ikke måles i energi. En kWh er én enhed, men en kWh kul, en kWh olie og en kWh elektricitet er ikke lige meget værd. Og kapital kan træde i stedet for energi gennem isolering, effektive motorer og varmepumper, så energi er ét knapt input blandt flere. Med hans ord fastsættes værdi ”både af efterspørgslen og af de produktionsomkostninger, der opstår gennem den samlede kloge brug af alle knappe input, ikke kun energi” (s. 35).</p>
+<p>UBE sætter ikke pris på noget i energi og fordeler intet over garantien. Den måler, hvad en fast kurv, der kan fyldes, fysisk kræver, og den garanterer kurvens energiinput gennem ejerskab. Det gør den til en forsyningsstandard af samme slags som et minimum af vand eller en nødration, og den slags standard bærer ingen værditeori.</p>
+<p>At den ikke cirkulerer, er det, der holder den sådan. En valuta cirkulerer, gemmer værdi og måler værdi, mens overlevelsens kWh bruges én gang af det menneske, hvis garanti det er. Uden beholdning og uden videre overdragelse kan der ikke dannes en valutakurs, og derfor findes der ingen pris i energi, der kunne være forkert.</p>
+<p>Indvendingen bider stadig fire steder.</p>
+<ul>
+<li>At vælge kurven er en værdidom. Fysikken kan regne ud, hvad kurven koster, men kan ikke vælge den. Hvor meget boligareal et menneske får, eller hvor langt det rejser, flytter det samlede tal lige så meget som valget af net. Det valg er politisk og træffes i offentlighed (P17).</li>
+<li>Energi er ét knapt input blandt flere. Jord, arbejde og materialer sætter også grænser for, hvad et lokalsamfund kan levere. UBE garanterer og ejer energien og påstår ikke, at de andre input følger med.</li>
+<li>Det er fristende at sammenligne varer efter deres kWh. Så snart nogen siger, at en energiandel er så og så mange kWh værd, eller at en tomat koster så og så mange, er enheden begyndt at virke som en pris. Udformningen forbyder enhver mekanisme, der ville gøre sådan en sætning mulig at afprøve, og det offentlige materiale må aldrig skrive den.</li>
+<li>En kWh af ét brændsel er ikke en kWh af et andet. Opgørelsen lægger primære kWh fra olie, gas, biomasse, vind og sol sammen til ét tal, og Berndts pointe gælder for den sum. Det samlede tal siger, hvor meget primærenergi kæderne trækker. Det siger ikke, at en kWh gas og en kWh vindstrøm gør det samme arbejde, og flyttes dansk elektricitet over på ren strøm, ændrer tallet sig (de to nettilfælde i afsnit 9).</li>
+</ul>
+<p>Berndts indvending fælder energi som mål for værdi. Den fælder ikke et målt energigulv, der ejes og bruges én gang. Det, den lader stå, er, at kurvens indhold er et valg, og det valg må mennesker diskutere åbent.</p>
+<h3 class="s" id="s17">17. Andre indvendinger</h3>
+
+<p>Indvendingerne nedenfor er alle reelle. Hvert svar siger, hvor langt UBE møder indvendingen, og hvor den kommer til kort.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">
+<tr>
+<th>Indvending</th>
+<th scope="col">Svar</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row"><strong>Den vindstille uge.</strong> I januar kan vinden lægge sig i dagevis.</th><td data-l="Svar">Lageret bærer de dage, og lagring er den svære del. Varme lagres billigt i damvarmelagre; det gør elektricitet ikke. Et lokalsamfund med underskud har ret til at trække på sin region (P6). Omkring en fjerdedel af opgørelsen, omtrent 2.800 kWh pr. person om året, bruges inden for Danmark og skal dækkes time for time. Resten er mest energi brugt i udlandet, afstemt over året. I en model med 37 års vejr time for time manglede en slank vindmøllepark i den værste uge 55 kWh pr. person af et behov på 65 kWh før lager. En større, bygget til at producere hele energiandelen med det udbytte, der ventes af møller fra 2030, dækkede den danske del i hver time. Den krævede store varmelagre og et batteri på omkring 30 til 45 kWh pr. person eller et brintlager på omkring 90 til 120 kWh pr. person. Modellen har ingen nedbrud, og Danmark har ingen af de to lagre i den størrelse i dag.</td></tr>
+<tr><th scope="row"><strong>Hvor du bor.</strong> Nogle steder har mere vind, bedre undergrund til lagring eller tættere varmenet.</th><td data-l="Svar">Garantien er lige overalt. Anlægget bag den er det ikke, og to mennesker med den samme garanti er medejere af forskellige mængder anlæg. At udligne beholdningerne ville kræve omsættelige energiandele eller en national fond, og begge åbner igen for de fejl, UBE findes for at undgå. Det er en erklæret svaghed.</td></tr>
+<tr><th scope="row"><strong>Jordrente.</strong></th><td data-l="Svar">UBE rører den ikke. Prisen på boligens energidel kan ikke skrues op; det kan prisen på jorden under den stadig.</td></tr>
+<tr><th scope="row"><strong>Mening og status.</strong></th><td data-l="Svar">Et garanteret gulv fjerner frygten for at mangle. Det giver ingen en rolle, en struktur eller en grund til at stå op, og det gør en basisindkomst heller ikke.</td></tr>
+<tr><th scope="row"><strong>Hamstring og spekulation.</strong></th><td data-l="Svar">Overlevelsens kWh bruges én gang, og energiandelen kan ikke sælges, så der er intet at hamstre. Energi over garantien er almindelig ejendom i pengeøkonomien. Ingen, hverken indefra eller udefra, må gribe ind i et menneskes energi til overlevelse.</td></tr>
+<tr><th scope="row"><strong>Folk holder op med at arbejde.</strong></th><td data-l="Svar">Evidensen fra forsøg med kontanter gælder for begge: et beskedent fald i arbejdstiden, omkring 1 til 2 timer om ugen i det største nyere forsøg. Arbejde over garantien kan stadig betale sig. Det, der ophører, er arbejde, der kun udføres, fordi det at sige nej betyder at fryse.</td></tr>
+<tr><th scope="row"><strong>Udvejen er væk.</strong></th><td data-l="Svar">En energiandel, der ikke kan sælges, giver et medlem ingen vej ud af et dårligt drevet lokalsamfund. Udformningen læner sig i stedet op ad medlemmets stemme: ét medlem, én stemme, et mindretals ret til at indkalde til generalforsamling og en garanti, lige energiandele og et salgsforbud, der er sikret mod enhver afstemning.</td></tr>
+<tr><th scope="row"><strong>Forsyningskæderne for solceller og vindmøller er samlet på få hænder.</strong></th><td data-l="Svar">Det er de. De tre største raffineringslande har i gennemsnit 86 % af markedet for vigtige energimineraler (afsnit 1), og at eje anlægget ændrer ikke, hvor det er lavet. En garanti, der mest drives af vind med lagret varme, har brug for den forsyning til nye anlæg og reservedele, hvor en garanti, der drives af importeret brændsel, har brug for sin forsyning hver dag.</td></tr>
+<tr><th scope="row"><strong>Automatiseringen kan komme langsommere end ventet.</strong></th><td data-l="Svar">Garantien er målt på nutidens forsyningskæder med nutidens arbejde i dem. Den venter ikke på automatisering; automatisering gør kun argumentet skarpere.</td></tr>
+</tbody>
+</table></div>
+<h3 class="s" id="s18">18. Hvad UBE ikke påstår</h3>
+
+<ul>
+<li>At energi måler, hvad noget er værd. Antallet af kWh beskriver en proces.</li>
+<li>At nogen vare har en pris i kWh. Ingen vare bærer et mærke med kWh, og ingen energiandel har en værdi i kWh.</li>
+<li>At garantien modstår inflation på grund af termodynamikken. Den første lov siger intet om penge. Garantien holder, fordi enheden aldrig cirkulerer.</li>
+<li>At alle får lige mange kWh. Overlevelsen gøres lige, og antallet af kWh er forskelligt efter sted, husstand og udstyr.</li>
+<li>At energi er det eneste knappe input. Jord, arbejde og materialer er der stadig.</li>
+<li>At markederne ophører. Over garantien tjener, køber og sælger mennesker som før.</li>
+<li>At kurven er en naturlov. Fysikken tæller den, og mennesker vælger den i offentlighed.</li>
+<li>At garantien ligger fast. Den beregnes igen, når forsyningskæderne ændrer sig, og kurven kan vokse, når teknologien tillader det.</li>
+<li>At ejerskabet er lige på tværs af lokalsamfund. Garantien er lige, og anlægget bag den er forskelligt.</li>
+<li>At tallet for sundhed er afgjort. Det er et første skøn.</li>
+<li>At UBE løser klimakrisen. Den bygger rene anlæg til et anstændigt liv, som er 27,5 til 32,7 % af det, danskerne forbruger i dag efter den samme opgørelse, og overlader import og resten af økonomien til klimapolitikken.</li>
+<li>At et ejet anlæg er sikret mod geopolitik. Det giver modstandskraft mod brændselsstød. Mineraler, vindmøller og den importerede del af kurven er stadig udsat.</li>
+<li>At UBE skaber job eller bremser automatisering. Den kobler overlevelsen fra lønnen og overlader arbejdet til arbejdsmarkedet.</li>
+<li>At en basisindkomst er unødvendig. Kontanter kan bruges på alt og afhænger ikke af vinden eller af, hvor et menneske bor, og det kan en energiandel ikke måle sig med. UBE er bygget til at stå ved siden af den.</li>
+<li>At tallene er kontrolleret uden for projektet. Det er de ikke endnu.</li>
+</ul>
+<h3 class="s" id="s19">19. Grænser og åbne spørgsmål</h3>
+
+<p>Opgørelsen er projektets egen og er ikke kontrolleret udefra. Flere af dens dele kræver, så vidt vi ved, mere arbejde, og de står her.</p>
+<p><strong>Kendte punkter, der stadig er åbne i opgørelsen</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">
+<tr>
+<th>Punkt</th>
+<th scope="col">Hvorfor</th>
+<th scope="col">Sandsynlig virkning</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Sundhed (2.027 kWh)</th><td data-l="Hvorfor">Omfang, importeret medicin og sundhedsbranchens kæde er alle første skøn</td><td data-l="Sandsynlig virkning">Dets eget interval er 1.692–2.582 kWh; med plejehjem er et anstændigt liv 13.311</td></tr>
+<tr><th scope="row">Fælles metodefejl på tjenestekæder</th><td data-l="Hvorfor">Fastsat ved vurdering til ±25 %; den største drivkraft i spredningen; verdenstabellen kan ikke prøve den på tjenester</td><td data-l="Sandsynlig virkning">Ukendt. Modellens egne alternative regler afviger med omkring 520 kWh</td></tr>
+<tr><th scope="row">Proportional regel for varer (955 kWh lagt til)</th><td data-l="Hvorfor">Beholdt med et forbehold: målt hældning 0,36, hvor reglen antager 1</td><td data-l="Sandsynlig virkning">Mellem omkring −480 og +530 kWh i yderpunkterne; en rettelse kræver en pris for hver vare</td></tr>
+<tr><th scope="row">Telenettet (336 kWh)</th><td data-l="Hvorfor">Den tjenestelinje, der har det svageste grundlag: hele kæden er 7,4 gange driftsopskriften, og operatørernes data kan ikke bekræfte den</td><td data-l="Sandsynlig virkning">Ukendt</td></tr>
+<tr><th scope="row">Hvilket tal der står først</th><td data-l="Hvorfor">Afgjort af forfatteren den 10. december 2026: denne hvidbog sætter intervallet fra 5 til 95 % først med den centrale værdi og middelværdien ved siden af. Målevejledningen oplyser trækningernes middelværdi</td><td data-l="Sandsynlig virkning">Ingen på intervallet; middelværdi 12.300 med konventionerne holdt fast</td></tr>
+<tr><th scope="row">Indsamling og behandling af affald (216 kWh)</th><td data-l="Hvorfor">Red teamet og den blinde genberegning peger begge på omkring 50</td><td data-l="Sandsynlig virkning">Ned med op til omkring 166 kWh</td></tr>
+<tr><th scope="row">Boligens levetid (80 år)</th><td data-l="Hvorfor">Den nedre ende af det danske anbefalede interval på 80 til 120 år (ændret fra 50 år den 19. december 2026)</td><td data-l="Sandsynlig virkning">Ved 120 år ned med omkring 191 kWh til 11.697; ved 50 år op med omkring 282 kWh til 12.170</td></tr>
+<tr><th scope="row">Tøj (391 kWh)</th><td data-l="Hvorfor">60 kWh pr. kilogram tøj siden 22. december 2026 fra fem veje, der giver 44 til 75. De tidligere 114 er nu toppen af intervallet. Hvorfor studierne er uenige, er stadig åbent</td><td data-l="Sandsynlig virkning">Dets eget interval er 303–545 kWh</td></tr>
+<tr><th scope="row">Sengetøj (132 kWh)</th><td data-l="Hvorfor">1,5 kg om året, en mængde antaget uden kilde</td><td data-l="Sandsynlig virkning">Dets eget interval er 99–188 kWh</td></tr>
+<tr><th scope="row">Mængden af korn (90 kg om året)</th><td data-l="Hvorfor">Talt på et vægtgrundlag, som kostrådene måske ikke bruger</td><td data-l="Sandsynlig virkning">Ned med op til omkring 60 kWh</td></tr>
+<tr><th scope="row">Opskriftsenergi overført fra en tidligere model (251 kWh over 15 linjer)</th><td data-l="Hvorfor">Endnu ikke bygget op igen som opskrifter</td><td data-l="Sandsynlig virkning">Ukendt, lille</td></tr>
+<tr><th scope="row">Emballagens vægt, udbytte af kød, blandingen af skaldyr, energi i bagerier</th><td data-l="Hvorfor">Antaget eller skønnet</td><td data-l="Sandsynlig virkning">Små hver for sig</td></tr>
+<tr><th scope="row">Verdenstabel for 2011</th><td data-l="Hvorfor">Energien pr. enhed i udlandet er faldet siden; justeret med en målt effektivisering</td><td data-l="Sandsynlig virkning">Ingen effektivisering siden 2011: +631 kWh; dobbelt så stor: −509 kWh</td></tr>
+<tr><th scope="row">Intervaller for kølelager og routeren</th><td data-l="Hvorfor">Ensidige: de begynder ved den centrale værdi</td><td data-l="Sandsynlig virkning">Bredere intervaller, samme centrale værdier</td></tr>
+</tbody>
+</table></div>
+<p><strong>Åbent for projektet</strong></p>
+<ul>
+<li>En kontrol udefra af metoden og de største linjer.</li>
+<li>Omkostningen ved opførelsen og lokalsamfundets anlæg afprøvet på vejret ét virkeligt sted.</li>
+<li>Exergi, som er udeladt her, til at dimensionere varmepumper og andet udstyr.</li>
+<li>Omkostningen ved P10: lønninger, leje og vedligehold inde i kurvens varer, betalt af de velfærdspenge, garantien erstatter, og omkostningen ved at revidere leverandørernes omkostninger.</li>
+<li>Ulige anlæg mellem lokalsamfund og udelukkelse gennem boliger, som udformningen ikke kan fjerne.</li>
+<li>Hvor meget af energien i kurvens kæder der hviler på importeret brændsel, der passerer en flaskehals, og hvor meget på importeret udstyr. Verdenstabellen registrerer den region, hvor hvert input er lavet, så fordelingen kan beregnes, og det er den ikke blevet endnu.</li>
+</ul>
+<h3 class="s" id="s20">20. Kontrollér det selv</h3>
+
+<p>Modellen for hele kæden bag begge tal er offentlig: kode, opskrifter, kilder, de 20.000 trækninger og kørselsscripts på <a target="_blank" rel="noopener" href="https://github.com/djboy26/ube-ced">github.com/djboy26/ube-ced</a> (mappen model/fullchain, udgave v0.3.3), arkiveret på Zenodo under DOI <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.25518884">10.5281/zenodo.25518884</a>. Den DOI er bundet til den version, denne hvidbog bygger på; <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.23651855">10.5281/zenodo.23651855</a> fører altid til den nyeste. Koden er under MIT-licensen. Resultater afledt af EXIOBASE er under CC BY-SA 4.0, som EXIOBASE kræver (LICENSE-DATA.md i arkivet). En ren kørsel fra den rå verdenstabel giver 11.887,776 kWh igen. Hver linje bærer sit grundlag og sit interval. Beregneren på <a target="_blank" rel="noopener" href="https://ube-calculator.vercel.app">ube-calculator.vercel.app</a> kører de samme tal for enhver kurv. Kontrollér tallet, og diskutér så kurven med os.</p>
+<h2 class="part" id="appendix-a">Bilag A. Ejerskab i juraen, i detaljer</h2>
+
+<p>Dette bilag rummer den juridiske begrundelse bag positionerne P1 til P17 i del III. Det bygger på projektets juridiske notat fra september 2026, og fakta med et link blev kontrolleret igen mod den kilde den 9. december 2026. Bilaget er en udformning, som en dansk advokat skal afprøve før ethvert pilotprojekt, og skal ikke læses som en juridisk vurdering.</p>
+<h3 class="s" id="a1">A1. Hvad en energiandel er</h3>
+
+<p>En energiandel består af tre juridiske ting, der hører sammen: et medlemskab, en lige brøkdel af anlægget og en ret til forsyning op til garantien. Brøkdelen og retten til forsyning holdes bevidst adskilt.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">
+<tr>
+<th>Del</th>
+<th scope="col">Hvad det er</th>
+<th scope="col">Hvad den afgør</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Medlemskab</th><td data-l="Hvad det er">Personligt medlemskab af lokalsamfundets selskab, et andelsselskab med begrænset ansvar. Det begynder med lovlig bopæl og med intet andet.</td><td data-l="Hvad den afgør">Hvem der hører til</td></tr>
+<tr><th scope="row">Brøkdel</th><td data-l="Hvad det er">En udelt 1/N af selskabets nettoaktiver, hvor N er antallet af medlemmer. Den er knyttet til hele anlægget og ikke til nogen enkelt vindmølle. Intet medlem kan kræve deling eller salg.</td><td data-l="Hvad den afgør">Stemme, indflydelse og delen af det, der er tilbage, hvis selskabet nogensinde opløses</td></tr>
+<tr><th scope="row">Ret til forsyning</th><td data-l="Hvad det er">Leveret varme, strøm og varmt vand op til garantien. Ens for hvert medlem, uden betingelser og uafhængig af anlæggets størrelse.</td><td data-l="Hvad den afgør">Hvad et menneske modtager</td></tr>
+</tbody>
+</table></div>
+<p>Der er to grunde til at holde brøkdelen og forsyningen adskilt.</p>
+<ul>
+<li>Forsyning bundet til brøkdelen ville gøre energiandelen til en kvote, et krav på en fast mængde af et knapt gode. Der opstår markeder omkring den slags krav, som omsættelige fiskekvoter viser.</li>
+<li>Ejerskab bundet til forbrug, den almindelige andelsregel, giver mest til den, der trækker mest. En lige garanti kræver det omvendte.</li>
+</ul>
+<p>Det, der ejes, står på en liste, som hvert lokalsamfund offentliggør med de samme kategorier overalt.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">
+<tr>
+<th>Kategori</th>
+<th scope="col">Indhold</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Produktion</th><td data-l="Indhold">Lokalsamfundets vindmøller eller dets udelte del i en vindmøllepark, der deles med naboer; et eventuelt solvarmeanlæg; varmepumper og elkedler</td></tr>
+<tr><th scope="row">Lager</th><td data-l="Indhold">Damvarmelageret med dets anlæg til opladning og afladning; eventuel lagring af elektricitet</td></tr>
+<tr><th scope="row">Net</th><td data-l="Indhold">Hovedledninger til varme, rør, vekslerstationer og måleren i hver bolig; lavspændingsledninger, hvor lokalsamfundet ejer dem</td></tr>
+<tr><th scope="row">Tilslutning</th><td data-l="Indhold">Tilslutningspunktet til elnettet og dets transformer. Det punkt er fælledens kant.</td></tr>
+<tr><th scope="row">Uden for energiandelen</th><td data-l="Indhold">Det nationale transmissionsnet, udlandsforbindelserne og balanceringen. Lokalsamfund når dem med en ret til adgang gennem niveauerne over dem.</td></tr>
+</tbody>
+</table></div>
+<p>Udformningen har én prøve på, om den er slået fejl. Kan nogen sige, hvad en energiandel er værd, er den slået fejl, for en værdi forudsætter et bytteforhold mellem energiandele, og et bytteforhold er en pris. Salg, indkomst, pant, betaling ved udtræden og deling er alle lukket af den grund, da hver af dem er en vej, ad hvilken en værdi kunne opstå.</p>
+<h3 class="s" id="a2">A2. Hvilke ejerrettigheder en energiandel rummer</h3>
+
+<p>Honorés elleve bestanddele af fuldt ejerskab (1961) er tjeklisten. En energiandel har fire af dem fuldt ud og to kun sammen med de andre medlemmer. Den holder de fire tilbage, der ville lade en pris opstå, og den ellevte er en pligt.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">
+<tr>
+<th>Bestanddel</th>
+<th scope="col">I en energiandel under UBE</th>
+<th scope="col">Begrundelse</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Brug</th><td data-l="I en energiandel under UBE">Haves fuldt ud</td><td data-l="Begrundelse">Retten til forsyning op til garantien uden betingelser om opførsel, arbejde, boform eller betaling</td></tr>
+<tr><th scope="row">Sikkerhed</th><td data-l="I en energiandel under UBE">Haves, forstærket</td><td data-l="Begrundelse">Ingen ekspropriation, ingen udvanding under 1/N, ingen fortabelse. Alaskas udbytte manglede det, og derfor kunne en guvernør halvere det (afsnit 4).</td></tr>
+<tr><th scope="row">Ingen slutdato</th><td data-l="I en energiandel under UBE">Haves</td><td data-l="Begrundelse">Energiandelen varer, så længe mennesket bor i lokalsamfundet</td></tr>
+<tr><th scope="row">Rest ved opløsning</th><td data-l="I en energiandel under UBE">Haves blandt medlemmerne</td><td data-l="Begrundelse">Medlemmerne tager lige dele; der er ingen ejer udefra</td></tr>
+<tr><th scope="row">Rådighed</th><td data-l="I en energiandel under UBE">Haves i fællesskab</td><td data-l="Begrundelse">Intet medlem har en del af anlægget for sig selv</td></tr>
+<tr><th scope="row">Forvaltning</th><td data-l="I en energiandel under UBE">Haves i fællesskab</td><td data-l="Begrundelse">Ét medlem, én stemme på generalforsamlingen (A5)</td></tr>
+<tr><th scope="row">Indkomst</th><td data-l="I en energiandel under UBE">Holdt tilbage</td><td data-l="Begrundelse">Intet udbytte og ingen kontanter af nogen art. En energiandel, der udbetaler kontanter, er et værdipapir, og værdipapirer bliver handlet.</td></tr>
+<tr><th scope="row">Kapital</th><td data-l="I en energiandel under UBE">Holdt tilbage</td><td data-l="Begrundelse">Intet salg, ingen gave, intet pant og ingen deling</td></tr>
+<tr><th scope="row">Overgang ved død</th><td data-l="I en energiandel under UBE">Holdt tilbage</td><td data-l="Begrundelse">Energiandelen ophører ved død og indgår ikke i boet</td></tr>
+<tr><th scope="row">Udlæg til kreditorer</th><td data-l="I en energiandel under UBE">Holdt tilbage</td><td data-l="Begrundelse">En energiandel, som kreditorer kan beslaglægge, har en markedsværdi</td></tr>
+<tr><th scope="row">Skadelig brug</th><td data-l="I en energiandel under UBE">En pligt</td><td data-l="Begrundelse">Medlemmerne forbruger energien; de må ikke beskadige eller ødsle med anlægget</td></tr>
+</tbody>
+</table></div>
+<p>Tilbage står en virkelig, nutidig og sikker ret i et fysisk anlæg, der ingen pris har. Den ligner en brugsret i en norsk almenning (A3) mere end en aktie i et selskab.</p>
+<h3 class="s" id="a3">A3. Syv juridiske former sammenlignet</h3>
+
+<p>Ingen eksisterende juridisk form passer, som den er. Den nærmeste er det danske forbrugerejede andelsselskab, a.m.b.a., som UBE har brug for med tre ændringer (P1).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">
+<tr>
+<th>Form</th>
+<th scope="col">Hvor</th>
+<th scope="col">Hvad UBE tager med</th>
+<th scope="col">Hvad der udelukker den, som den er</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row"><em>Andelsboligforening</em></th><td data-l="Hvor">Danmark</td><td data-l="Hvad UBE tager med">En andel i en forening, der ejer aktivet, plus en brugsret; bestyrelsens samtykke til overdragelse</td><td data-l="Hvad der udelukker den, som den er">Andele sælges til en pris med loft, og loftet slog fejl</td></tr>
+<tr><th scope="row"><em>Vindmøllelaug</em> og køberetsordningen 2009–2020</th><td data-l="Hvor">Danmark</td><td data-l="Hvad UBE tager med">En andel målt i årlige kWh; berettigelse efter, hvor et menneske bor</td><td data-l="Hvad der udelukker den, som den er">Andele solgt videre; kontant afkast; hæftelse som i et interessentskab; ordningen ophævet</td></tr>
+<tr><th scope="row">Community land trust (jordfond i fælleseje)</th><td data-l="Hvor">USA, Storbritannien</td><td data-l="Hvad UBE tager med">Et varigt fælles lag under et personligt lag; en bestyrelse i tre dele</td><td data-l="Hvad der udelukker den, som den er">Beboerens del prissættes ved videresalg</td></tr>
+<tr><th scope="row">Alaska Permanent Fund</th><td data-l="Hvor">Alaska</td><td data-l="Hvad UBE tager med">Universel, lige udbetaling uden betingelser; lige dele uanset antallet af år som beboer</td><td data-l="Hvad der udelukker den, som den er">Borgerne ejer intet; de har et krav, delstaten kan skære i</td></tr>
+<tr><th scope="row">Landsbyens almenning (<em>bygdeallmenning</em>)</th><td data-l="Hvor">Norge</td><td data-l="Hvad UBE tager med">En ret, der ikke kan sælges adskilt fra det, den er knyttet til; brug begrænset af behovet</td><td data-l="Hvad der udelukker den, som den er">Retten tilhører gårde, så den arves og er lukket for dem uden jord</td></tr>
+<tr><th scope="row">Ostroms principper for udformning</th><td data-l="Hvor">Fælleder med lang levetid over hele verden</td><td data-l="Hvad UBE tager med">Reglerne for styring (A5)</td><td data-l="Hvad der udelukker den, som den er">Udledt af fælleder, hvor risikoen er overforbrug; to principper kan ikke overføres</td></tr>
+<tr><th scope="row">Forbrugerejet forsyningsselskab (<em>a.m.b.a.</em>, amerikanske elandelsselskaber på landet, EU’s energifællesskaber)</th><td data-l="Hvor">Danmark, USA, EU</td><td data-l="Hvad UBE tager med">Grundformen: personligt medlemskab, begrænset ansvar, overskud beholdes, takster til kostpris</td><td data-l="Hvad der udelukker den, som den er">Medlemskab følger en tilslutning; fordelen følger køb; manglende betaling betyder afbrydelse</td></tr>
+</tbody>
+</table></div>
+<p>Den form, UBE har brug for, er derfor a.m.b.a. med tre ændringer: medlemskabet følger personens bopæl, forsyningen følger behovet målt mod garantien, og der findes ingen ret til indkomst. Historien bag hver række i tabellen er denne.</p>
+<ul>
+<li><strong>Andelsboliger.</strong> Andelsboliglovens § 5 sætter et loft over prisen på en andel og tillader tre måder at værdisætte ejendommen på, en af dem en valuarvurdering (<a target="_blank" rel="noopener" href="https://admin.sm.dk/media/24551/renteswapaftaler-i-andelsboligforeninger-final-a.pdf">Social- og Boligministeriet</a>). Vurderingerne steg med markedet, og andelspriserne steg med dem. Mange foreninger omlagde til lån bundet til renteswaps, og da priserne faldt, skyldte nogle mere, end de ejede. A/B Duegården, stiftet i 2007, bad om at gå konkurs, og et flertal i Højesteret tillod det (<a target="_blank" rel="noopener" href="https://www.altinget.dk/by/artikel/andelsboligforening-vinder-over-nykredit-faar-lov-at-gaa-konkurs">Altinget</a>). En pris med loft er stadig en pris.</li>
+<li><strong>Vindmøllelaug.</strong> Fra 2009 skulle en opstiller af nye landvindmøller udbyde mindst 20 % af andelene, prissat efter 1.000 kWh årlig produktion pr. andel. Voksne, der boede inden for 4,5 km, havde fortrinsret og derefter resten af kommunen (<a target="_blank" rel="noopener" href="https://info.skat.dk/data.aspx?oid=2062840">SKAT</a>). Ordningen ophørte i 2020 (P4). Middelgrunden, bygget i 2000, lod 8.650 mennesker rejse 23 millioner euro til halvdelen af en havvindmøllepark med 20 møller (<a target="_blank" rel="noopener" href="https://www.iea.org/policies/17800-denmark-community-ownership-of-renewables">IEA</a>). Det er et interessentskab, et I/S (<a target="_blank" rel="noopener" href="https://www.middelgrunden.dk/middelgrunden-windmill-cooperative/">Middelgrunden</a>), og interessenter hæfter personligt for hele gælden. For en universel energiandel udelukker det alene I/S.</li>
+<li><strong>Community land trusts.</strong> Fonden ejer jorden for altid. Beboeren ejer huset på en 99-årig lejekontrakt for grunden, der kan fornyes, og beholder ved videresalg typisk 25–30 % af værdistigningen (<a target="_blank" rel="noopener" href="https://burlingtonassociates.com/wp-content/uploads/2024/11/a-CLT_Overview_for_Lender.pdf">Burlington Associates</a>). Den klassiske bestyrelse er en tredjedel beboere, en tredjedel naboer og en tredjedel offentlig interesse (<a target="_blank" rel="noopener" href="https://www.nyc.gov/site/hpd/services-and-information/community-land-trusts.page">NYC HPD</a>).</li>
+<li><strong>Alaska.</strong> <em>Zobel v. Williams</em> (1982) underkendte et udbytte, der var gradueret efter antal år som beboer, som et brud på lighed for loven (<a target="_blank" rel="noopener" href="https://www.law.cornell.edu/supremecourt/text/457/55">Cornell LII</a>). Det støtter en fuld energiandel ved fødslen og ved ankomsten (P5). <em>Wielechowski</em> (2017) stadfæstede et veto, der skar i udbyttet (afsnit 4).</li>
+<li><strong>Norske bygdeallmenninger.</strong> Brugsretten tilhører landsbyens gårde, kan ikke skilles fra gården og sælges og er begrænset til gårdens behov. Når almenningen ikke slår til, accepterer hver rettighedshaver nedskæringer (<a target="_blank" rel="noopener" href="https://snl.no/allmenning">Store norske leksikon</a>). UBE beholder, at retten ikke kan skilles fra, og knytter den til mennesket, og det fjerner arven og lukker alle ind.</li>
+<li><strong>Forbrugerejede andelsselskaber.</strong> Efter den danske lov om visse erhvervsdrivende virksomheder tjener et andelsselskab sine medlemmer gennem deres handel med det som købere eller leverandører, og det beholder enten sit overskud eller deler det efter omsætning. Medlemmerne hæfter ikke personligt, og medlemsbeviset kan som udgangspunkt ikke overdrages (<a target="_blank" rel="noopener" href="https://erhvervsstyrelsen.dk/vejledning-virksomheder-med-begraenset-ansvar-amba-og-fmba">Erhvervsstyrelsen</a>). Amerikanske elandelsselskaber på landet godskriver medlemmerne overskuddet som patronage capital og betaler det tilbage år senere uden renter, så det aldrig får en markedspris (<a target="_blank" rel="noopener" href="https://codes.findlaw.com/ny/rural-electric-cooperative-law/rel-sect-60/">New York Rural Electric Cooperative Law § 60</a>). EU-retten definerer fællesskaber for vedvarende energi (direktiv 2018/2001, art. 2, nr. 16, og art. 22) og borgerenergifællesskaber (direktiv 2019/944, art. 2, nr. 11, og art. 16) som åbne og frivillige, kontrolleret af medlemmer eller lokale aktører og med fællesskabets gavn før overskud (<a target="_blank" rel="noopener" href="https://www.rescoop.eu/uploads/rescoop/downloads/QA-What-are-citizens-energy-communities-renewable-energy-communities-in-the-CEP.pdf">REScoop</a>).</li>
+</ul>
+<h3 class="s" id="a4">A4. Hvorfor en energiandel ikke kan sælges</h3>
+
+<p>En energiandel, der kan sælges, får en pris, og et prissat krav på energi kan cirkulere, selv om energien selv ikke kan. Tre grunde udelukker et salg.</p>
+<ol>
+<li>Det lokale ejerskab siver væk. Danmarks ordning fra 2009 lod lokale andele blive solgt videre, og i 2020 blev den erstattet af kontante betalinger til naboer (P4).</li>
+<li>Energiandelen bliver det, der cirkulerer. Et prissat krav på en strøm af energi kan holdes, belånes, pakkes sammen og handles, og det bringer gennem energiandelen det tilbage, som enhedens udformning holder ude: ophobning, videre overdragelse og en saldo, der består. Forbuddet mod salg er reglen om, at intet cirkulerer, brugt på energiandelen.</li>
+<li>En prissat energiandel gør selskabet til udsteder. At værdisætte energiandelen er at værdisætte selskabets løfte om at levere. Medlemmet bliver kreditor og selskabet en udsteder, hvis løfte kan skrumpe, og det er strukturen i Alaska (afsnit 4).</li>
+</ol>
+<p>Loven tilbyder fem måder at hindre, at en ret bliver solgt. UBE bruger én af dem fuldt ud og en reduceret form af en anden.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">
+<tr>
+<th>Mekanisme</th>
+<th scope="col">Hvor den bruges</th>
+<th scope="col">Dom for UBE</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Rent forbud</th><td data-l="Hvor den bruges">Mange love</td><td data-l="Dom for UBE">Beholdt. Det giver medlemmet ingen udvej, så al disciplin hviler på medlemmets stemme (Hirschman 1970), og A5 gør den stemme stærk.</td></tr>
+<tr><th scope="row">Loft over prisen ved videresalg</th><td data-l="Hvor den bruges">Andelsboliger, jordfonde</td><td data-l="Dom for UBE">Forkastet. Et loft er kun så godt som dets vurdering, og en pris med loft er stadig en pris.</td></tr>
+<tr><th scope="row">Fællesskabets forkøbsret</th><td data-l="Hvor den bruges">Jordfonde</td><td data-l="Dom for UBE">Forkastet som hovedredskab. Den kræver et salg og en vurdering.</td></tr>
+<tr><th scope="row">Tilknytning til noget, der ikke kan sælges</th><td data-l="Hvor den bruges">Norske almenninger (gården); andelsselskaber (medlemmets egen handel)</td><td data-l="Dom for UBE">Brugt. Energiandelen er knyttet til menneskets bopæl, som ingen anden kan købe.</td></tr>
+<tr><th scope="row">Tilbagebetaling til bogført værdi ved udtræden</th><td data-l="Hvor den bruges">Amerikanske elandelsselskaber</td><td data-l="Dom for UBE">Brugt i reduceret form. Med en energiandel på 1/N er tilbagebetalingen nul, fordi de tilbageværende brøkdele vokser af sig selv.</td></tr>
+</tbody>
+</table></div>
+<p>En energiandel, der ikke kan sælges, har ingen bytteværdi, og den har en stor brugsværdi, for den gør varmen i februar til medlemmets egen med rette. Danmark viser forskellen mellem de to. En VE-bonus til naboer betaler kontanter, og modtageren ejer intet, mens medlemmet af et vindmøllelaug ejede en del af en vindmølle. Forbuddets omkostning er reel. At andelen ikke kan afhændes, sikrer varighed på bekostning af udvejen, og styringen i A5 er måden, den pris betales på.</p>
+<h3 class="s" id="a5">A5. Styring</h3>
+
+<p>UBE følger de fleste af Ostroms principper for udformning og afviger bevidst fra to af dem: fordele i forhold til omkostninger (2B) og udelukkelse som den sidste sanktion (5). Hver afvigelse har en erstatning, og erstatningerne koster mere end det, der er normen i en fælled.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">
+<tr>
+<th>Princip</th>
+<th scope="col">UBE’s udformning</th>
+<th scope="col">Overensstemmelse</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">1A Grænser for brugerne</th><td data-l="UBE’s udformning">Et medlemsregister fastsat ved lovlig bopæl. Selskabet registrerer bopæl og afgør intet.</td><td data-l="Overensstemmelse">Holder</td></tr>
+<tr><th scope="row">1B Grænser for ressourcen</th><td data-l="UBE’s udformning">Listen over anlæg (A1) og tilslutningspunktet til elnettet. Den varme, der er tilbage på lager, offentliggøres løbende uge for uge vinteren igennem som et tidligt varsel om en leverance, der udebliver.</td><td data-l="Overensstemmelse">Holder</td></tr>
+<tr><th scope="row">2A Tilpasning til de lokale forhold</th><td data-l="UBE’s udformning">Anlægget lagt an på hvert lokalsamfunds klima, forbrug og undergrund. Kun garantien og den juridiske form er nationale.</td><td data-l="Overensstemmelse">Holder</td></tr>
+<tr><th scope="row">2B Fordele i forhold til omkostninger</th><td data-l="UBE’s udformning">Fordelen er lige og skylder ikke bidraget noget. Garantien er også et loft, så der er ingen margen at overtrække.</td><td data-l="Overensstemmelse">Afviger</td></tr>
+<tr><th scope="row">3 Fælles valg</th><td data-l="UBE’s udformning">En generalforsamling, ét medlem én stemme, aldrig vægtet efter forbrug. Kvalificeret flertal til at ændre listen over anlæg; et mindretal kan indkalde til generalforsamling.</td><td data-l="Overensstemmelse">Holder, forstærket</td></tr>
+<tr><th scope="row">4 Overvågning af ressourcen</th><td data-l="UBE’s udformning">Målere følger både anlægget og hvert medlems træk. Dataene tilhører medlemmerne i fællesskab; det nationale niveau ser samlede tal.</td><td data-l="Overensstemmelse">Holder</td></tr>
+<tr><th scope="row">5 Graduerede sanktioner</th><td data-l="UBE’s udformning">Sanktioner rammer opførsel (skade, obstruktion, falsk bopæl): advarsel, betaling for reparation, tab af hverv, tab af stemme, retskendelser. Forsyningen afbrydes aldrig.</td><td data-l="Overensstemmelse">Afviger</td></tr>
+<tr><th scope="row">6 Løsning af konflikter</th><td data-l="UBE’s udformning">Et nævn af medlemmer i lokalsamfundet, hurtigt og gratis, med anke til regionen</td><td data-l="Overensstemmelse">Holder</td></tr>
+<tr><th scope="row">7 Ret til at organisere sig</th><td data-l="UBE’s udformning">De øvre niveauer fastsætter garantien, håndhæver, at forsyningen er tilstrækkelig, og deler import ved mangel. De driver ikke lokalsamfundet og vælger ikke dets anlæg.</td><td data-l="Overensstemmelse">Holder</td></tr>
+<tr><th scope="row">8 Indlejrede niveauer</th><td data-l="UBE’s udformning">Lokalsamfund, region, land. Fornyelse af kapital, reserve om vinteren og pligten til tilstrækkelig forsyning løber alle gennem det.</td><td data-l="Overensstemmelse">Holder og bærer den største vægt</td></tr>
+</tbody>
+</table></div>
+<p>Om evidensen: en metaanalyse fra 2009 af 112 studier af Cox, Arnold og Villamayor-Tomás fandt, at løsning af konflikter (6) og forholdsmæssige omkostninger og fordele (2B) havde den bedste støtte, og at indlejrede niveauer (8) havde den ringeste, med 34 tilfælde for og 16 imod (<a target="_blank" rel="noopener" href="https://www.lincolninst.edu/app/uploads/legacy-files/pubfiles/1707_925_Cox%20Final.pdf">Lincoln Institute</a>). Deres gennemgang fra 2010 af 91 studier fandt, at principperne samlet set var godt understøttet (<a target="_blank" rel="noopener" href="https://doi.org/10.5751/es-03704-150438">Ecology and Society 15(4): 38</a>). To af de fund taler imod UBE. Den afviger fra 2B, et af de bedst understøttede principper, og den læner sig tungest op ad 8, det svageste. Principperne er udledt af fælleder som græsgange og fiskeri, hvor risikoen er, at medlemmerne tager for meget. En fælled, hvor trækket har et loft i selve udformningen, kan opføre sig anderledes, og det er ikke afprøvet.</p>
+<p>Beslutninger er fordelt på denne måde.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">
+<tr>
+<th>Beslutning</th>
+<th scope="col">Hvem</th>
+<th scope="col">Regel</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Vedligehold inden for planen</th><td data-l="Hvem">Bestyrelsen</td><td data-l="Regel">Budgetteret og rapporteret</td></tr>
+<tr><th scope="row">Udskiftning af anlæg, der er udtjent</th><td data-l="Hvem">Bestyrelsen</td><td data-l="Regel">Betalt af den obligatoriske reserve; rapporteret til generalforsamlingen</td></tr>
+<tr><th scope="row">Ændring af listen over anlæg: nyt anlæg, udvidelse, udfasning, afhændelse af en del</th><td data-l="Hvem">Generalforsamlingen</td><td data-l="Regel">Kvalificeret flertal</td></tr>
+<tr><th scope="row">At sælge det hele, omdanne selskabet eller ændre garantien, de lige energiandele eller forbuddet mod salg</th><td data-l="Hvem">Ingen</td><td data-l="Regel">Sikret mod enhver afstemning</td></tr>
+</tbody>
+</table></div>
+<p>En fælled, der kan stemme om at indhegne sig selv, gør det en dag, sandsynligvis i et dårligt år og af en grund, der ser god ud på det tidspunkt. Sikringen gør det arbejde, som bestyrelsen i tre dele gør i en jordfond, med én regel i stedet for en balance af pladser.</p>
+<h3 class="s" id="a6">A6. Kapital, overskud og en leverance, der udebliver</h3>
+
+<p>Lige energiandele udelukker finansiering med egenkapital. Nye energiandele solgt til medlemmer, der kan betale, ville gøre brøkdelene ulige, og en kapitalindkaldelse ville gøre garantien afhængig af evnen til at betale. Hver strøm af kapital og energi løber derfor gennem en fast rækkefølge af veje (P6, P7, P12).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">
+<tr>
+<th>Hændelse</th>
+<th scope="col">Veje i rækkefølge</th>
+<th scope="col">Aldrig</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Anlægget slides op</th><td data-l="Veje i rækkefølge">1. Lokalsamfundets egen reserve, bygget op af afskrivninger, som danske varmeselskaber allerede gør. 2. Den regionale, derefter den nationale pulje. 3. Mindre anlæg, hvor garantien opretholdes med import.</td><td data-l="Aldrig">Nye energiandele; kapitalindkaldelser</td></tr>
+<tr><th scope="row">Overskud, mest om sommeren</th><td data-l="Veje i rækkefølge">1. Lager. 2. Anlæg og reserve. 3. Lokalsamfund med underskud. 4. Salg over garantien, for penge, til medlemmer eller hvem som helst.</td><td data-l="Aldrig">Kontanter til medlemmerne</td></tr>
+<tr><th scope="row">En hård vinter når ikke garantien</th><td data-l="Veje i rækkefølge">1. Import fra regionen, derefter landet, som en ret. 2. En plan fra lokalsamfundet for at genskabe tilstrækkelig forsyning, som niveauet over kan finansiere. 3. Mangler hele systemet energi, den samme forholdsmæssige nedskæring for alle.</td><td data-l="Aldrig">Erstatning i penge; bøder; en kø efter betalingsevne</td></tr>
+</tbody>
+</table></div>
+<p>Tre punkter i denne tabel bærer udformningen.</p>
+<ul>
+<li>Fornyelse ændrer aldrig en brøkdel. Nyt anlæg føjes til aktiverne, og hver 1/N bliver en brøkdel af noget større. Ingens energiandel bliver udvandet, da ingen energiandel nogensinde var en fast mængde.</li>
+<li>Afhjælpningen af en leverance, der udebliver, er energi. Erstatning i penge ville gøre en pligt til at holde nogen varm til en gæld med en pris.</li>
+<li>Nedskæringer falder jævnt. I norsk ret om almenninger accepterer hver rettighedshaver allerede en nedskæring, når almenningen ikke kan dække alles behov (A3).</li>
+</ul>
+<h3 class="s" id="a7">A7. Flytning, fødsel, død og eksklusion</h3>
+
+<p>Medlemskab følger lovlig bopæl og intet andet. Tre måder at håndtere en flytning på blev overvejet, og to af dem slår fejl.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">
+<tr>
+<th>Mulighed</th>
+<th scope="col">Hvordan den virker</th>
+<th scope="col">Dom</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">En energiandel, der følger med</th><td data-l="Hvordan den virker">Medlemmet tager en brøkdel af det gamle lokalsamfunds anlæg med til det nye</td><td data-l="Dom">Forkastet. Hver flytning kræver en vurdering, og medlemmerne ville tømme de lokalsamfund, de forlader.</td></tr>
+<tr><th scope="row">Afslut og begynd igen</th><td data-l="Hvordan den virker">Medlemskabet ophører ved fraflytning og begynder ved ankomst uden betaling den ene eller den anden vej</td><td data-l="Dom">Valgt. Med en energiandel på 1/N tilpasser begge lokalsamfunds brøkdele sig af sig selv.</td></tr>
+<tr><th scope="row">Nationalt eje</th><td data-l="Hvordan den virker">Landet ejer alt anlæg, og lokalsamfundene driver det</td><td data-l="Dom">Forkastet. Energiandelen bliver et krav på en national udsteder, den svaghed, Alaskas udbytte viste i 2016.</td></tr>
+</tbody>
+</table></div>
+<p>De regler, der følger af den valgte mulighed, er disse.</p>
+<ul>
+<li><strong>Indtræden.</strong> Et menneske træder ind ved at registrere lovlig bopæl, uden afstemning, ventetid, indkomstprøve eller gebyr. Et lokalsamfund kan ikke afvise en beboer på grund af manglende kapacitet, for kapacitet er systemets problem at løse.</li>
+<li><strong>Hvad der følger med.</strong> Mennesket har en ret til at blive optaget, hvor det end lovligt bor. Systemet har en pligt til, at intet lokalsamfunds anlæg kommer under det, garantien kræver pr. hoved, og den pligt opfyldes i anlæg. Det nationale niveau skylder intet menneske energi, så det har intet løfte, som et hårdt år kunne skære i.</li>
+<li><strong>Fødsel.</strong> Et barn har en fuld energiandel fra fødslen. Hver fødsel sænker hver brøkdel en smule, og det er meningen, for brøkdelen er en stemme og en rest og var aldrig tænkt som et sted at gemme rigdom.</li>
+<li><strong>Død.</strong> Energiandelen ophører ved død, og intet går til boet eller til kreditorer.</li>
+<li><strong>Husstande.</strong> Energiandele er individuelle, så en familie på fire har fire, og der er intet overhoved for husstanden.</li>
+<li><strong>Eksklusion.</strong> Medlemskab kan ikke nægtes, og garantien kan ikke stemmes ned. Kontrollen over, hvem der får en bolig, forbliver uden for energistrukturen (afsnit 15).</li>
+</ul>
+<h3 class="s" id="a8">A8. Forkastede strukturer</h3>
+
+<p>Hver af strukturerne nedenfor ville bringe cirkulationen tilbage gennem energiandelen. Alle fem dumper prøven i A1, fordi de lader nogen sige, hvad en energiandel er værd.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">
+<tr>
+<th>Struktur</th>
+<th scope="col">Hvorfor den tiltaler</th>
+<th scope="col">Hvorfor den er forkastet</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Et gulv, der kan handles: sælg den del, du ikke bruger</th><td data-l="Hvorfor den tiltaler">Belønner sparsommelighed</td><td data-l="Hvorfor den er forkastet">Det er en kvote. Kvoter tiltrækker markeder, og handlede kvoter har det med at samle sig på få hænder.</td></tr>
+<tr><th scope="row">Energiandelen som sikkerhed for et lån</th><td data-l="Hvorfor den tiltaler">Synes at give den værdi tilbage, som et salgsforbud fjerner</td><td data-l="Hvorfor den er forkastet">Et pantsat gulv kan tabes til en kreditor</td></tr>
+<tr><th scope="row">Kontant udbytte af overskud</th><td data-l="Hvorfor den tiltaler">Kendt fra vindmøllelaug</td><td data-l="Hvorfor den er forkastet">En energiandel med et afkast er et værdipapir og bliver handlet trods ethvert forbud</td></tr>
+<tr><th scope="row">Salg til en pris med loft</th><td data-l="Hvorfor den tiltaler">Det nærliggende danske svar</td><td data-l="Hvorfor den er forkastet">Det slog fejl i andelsboliger (A3), og en pris med loft er stadig en pris</td></tr>
+<tr><th scope="row">Energiandelen som et token eller i et værdipapirregister</th><td data-l="Hvorfor den tiltaler">Let at bygge</td><td data-l="Hvorfor den er forkastet">Et register bygget til overdragelse bliver brugt til overdragelse. UBE fører en medlemsliste og beregner 1/N.</td></tr>
+</tbody>
+</table></div>
+<h3 class="s" id="a9">A9. Hvad udformningen ikke kan løse</h3>
+
+<p>Fire svagheder står tilbage, og den første af dem rører ved kernen i påstanden.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th scope="col">
+<tr>
+<th>Svaghed</th>
+<th scope="col">Hvorfor den bliver</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Ulige anlæg mellem lokalsamfund</th><td data-l="Hvorfor den bliver">Vind, undergrund til damvarmelagre og nettets tæthed er forskellige fra sted til sted, så to mennesker med den samme garanti er medejere af forskellige mængder anlæg. At udligne beholdningerne ville kræve omsættelige energiandele eller en national pulje, og begge er udelukket (A7, A8). Garantien er lige; ejerskabet bag den er det ikke.</td></tr>
+<tr><th scope="row">Ingen udvej</th><td data-l="Hvorfor den bliver">Et medlem af et dårligt drevet lokalsamfund kan ikke sælge og gå med en værdi. En stærk stemme og sikringen (A5) mindsker skaden og fjerner den ikke.</td></tr>
+<tr><th scope="row">Vægt på det svageste princip</th><td data-l="Hvorfor den bliver">Fornyelse af kapital, reserve om vinteren, pligten til tilstrækkelig forsyning og rimelighed mellem lokalsamfund løber alle gennem de indlejrede niveauer (princip 8), det ringest understøttede af Ostroms otte.</td></tr>
+<tr><th scope="row">Boliger</th><td data-l="Hvorfor den bliver">Et lokalsamfund, der ikke kan nægte medlemskab, kan stadig bestemme, hvem der får en bolig dér. Det er et problem for boliglovgivningen, og energistrukturen kan ikke nå det.</td></tr>
+</tbody>
+</table></div>
+<p>Den påstand, der står tilbage, er snævrere end lige ejerskab. Hvert menneske ejer et virkeligt anlæg uden betingelser og uden at kunne miste det, i en lige brøkdel af sit eget lokalsamfunds anlæg, og lokalsamfund er forskellige fra hinanden.</p>
+<h2 id="references">Referencer</h2>
+
+<ul>
+<li>Akizu-Gardoki, O., Wakiyama, T., Wiedmann, T., Bueno, G., Arto, I., Lenzen, M. og Lopez-Guede, J. M. (2021). Hidden Energy Flow indicator to reflect the outsourced energy requirements of countries. Journal of Cleaner Production 278, 123827. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jclepro.2020.123827">doi</a></li>
+<li>Anthropic (2026). Economic policy framework: a policy framework for AI&rsquo;s impact on work. juni 2026. <a target="_blank" rel="noopener" href="https://anthropic.com/policy-on-the-ai-exponential/epf">anthropic.com</a></li>
+<li>Berndt, E. R. (1982). From technocracy to net energy analysis: engineers, economists and recurring energy theories of value. MIT Sloan Working Paper 1353-82. <a target="_blank" rel="noopener" href="http://hdl.handle.net/1721.1/2023">hdl.handle.net/1721.1/2023</a></li>
+<li>CBC News (2018). Ontario&rsquo;s basic income pilot scrapped before results could be gleaned. <a target="_blank" rel="noopener" href="https://www.cbc.ca/news/canada/basic-income-pilot-project-ford-cancel-1.4771343">cbc.ca</a></li>
+<li>Chester, M. og Horvath, A. (2009). Environmental assessment of passenger transportation should include infrastructure and supply chains. Environmental Research Letters 4, 024008. <a target="_blank" rel="noopener" href="https://doi.org/10.1088/1748-9326/4/2/024008">doi</a></li>
+<li>Energistyrelsen (2025). Energistatistik 2024, tabel 4, 5, 7 og 8, kolonnen for 2023. <a target="_blank" rel="noopener" href="https://ens.dk/media/7426/download">ens.dk</a></li>
+<li>Energy Institute (2026). Statistical Review of World Energy 2026, kort udgave. <a target="_blank" rel="noopener" href="https://www.energyinst.org/__data/assets/pdf_file/0004/1822009/Statistical-Review-of-World-Energy-2026-Summary-version.pdf">energyinst.org</a></li>
+<li>Eurostat (2023–2025). Inability to keep home adequately warm, EU-SILC (ilc_mdes01). <a target="_blank" rel="noopener" href="https://ec.europa.eu/eurostat/statistics-explained/index.php/Living_conditions_in_Europe_-_housing">Living conditions in Europe: housing</a></li>
+<li>EXIOBASE 3.8.2, input-output-tabeller for mange regioner, åben udgave på Zenodo.</li>
+<li>Folketinget (2020). L 114, ophævelse af køberetsordningen for vindmøller; LOV nr 738 af 30/05/2020. <a target="_blank" rel="noopener" href="https://www.ft.dk/samling/20191/lovforslag/l114/index.htm">ft.dk</a>, <a target="_blank" rel="noopener" href="https://www.retsinformation.dk/eli/lta/2020/738">retsinformation.dk</a></li>
+<li>Georgieva, K. (2024). AI will transform the global economy. Let&rsquo;s make sure it benefits humanity. IMF Blog, 14. januar 2024. <a target="_blank" rel="noopener" href="https://www.imf.org/en/Blogs/Articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity">imf.org</a></li>
+<li>González, A. D., Frostell, B. og Carlsson-Kanyama, A. (2011). Protein efficiency per unit energy and per unit greenhouse gas emissions. Food Policy 36(5), 562–570.</li>
+<li>Hawkins, D. og Simon, H. A. (1949). Some conditions of macroeconomic stability. Econometrica 17(3/4), 245–248.</li>
+<li>IEA (2025). Global Critical Minerals Outlook 2025, resumé. <a target="_blank" rel="noopener" href="https://www.iea.org/reports/global-critical-minerals-outlook-2025/executive-summary">iea.org</a></li>
+<li>IEA (2026). Global Critical Minerals Outlook 2026, resumé. <a target="_blank" rel="noopener" href="https://www.iea.org/reports/global-critical-minerals-outlook-2026/executive-summary">iea.org</a></li>
+<li>ILO (2024). Global labour income share declines, putting upward pressure on inequality. 4. september 2024. <a target="_blank" rel="noopener" href="https://www.ilo.org/resource/news/global-labour-income-share-declines-putting-upward-pressure-inequality-sdg">ilo.org</a></li>
+<li>JCGM 101:2008. Evaluation of measurement data: Supplement 1 to the GUM, propagation of distributions using a Monte Carlo method. BIPM. <a target="_blank" rel="noopener" href="https://www.bipm.org/documents/20126/2071204/JCGM_101_2008_E.pdf">bipm.org</a></li>
+<li>Leontief, W. (1936). Quantitative input and output relations in the economic system of the United States. Review of Economics and Statistics 18(3), 105–125.</li>
+<li>Lundén, D., Malmodin, J., Bergmark, P. og Lövehagen, N. (2022). Electricity consumption and operational carbon emissions of European telecom network operators. Sustainability 14(5), 2637. <a target="_blank" rel="noopener" href="https://doi.org/10.3390/su14052637">doi</a></li>
+<li>Millward-Hopkins, J., Steinberger, J. K., Rao, N. D. og Oswald, Y. (2020). Providing decent living with minimum energy: a global scenario. Global Environmental Change 65, 102168.</li>
+<li>Ostrom, E. (1990). Governing the Commons. Cambridge University Press.</li>
+<li>Pichler, P.-P., Jaccard, I. S., Weisz, U. og Weisz, H. (2019). International comparison of health care carbon footprints. Environmental Research Letters 14, 064004. <a target="_blank" rel="noopener" href="https://doi.org/10.1088/1748-9326/ab19e1">doi</a></li>
+<li>Popper, K. (1945). The Open Society and Its Enemies. Routledge.</li>
+<li>PVGIS 5.2, Europa-Kommissionens Fælles Forskningscenter. <a target="_blank" rel="noopener" href="https://re.jrc.ec.europa.eu/pvg_tools/en/">re.jrc.ec.europa.eu</a></li>
+<li>Rao, N. D. og Min, J. (2018). Decent living standards: material prerequisites for human wellbeing. Social Indicators Research 138, 225–244.</li>
+<li>Soddy, F. (1926). Wealth, Virtual Wealth and Debt: The Solution of the Economic Paradox. London: George Allen &amp; Unwin. <a target="_blank" rel="noopener" href="https://www.fadedpage.com/showbook.php?pid=20140873">fadedpage.com</a></li>
+<li>Södersten, C.-J., Wood, R. og Hertwich, E. G. (2018). Endogenizing capital in MRIO models: the implications for consumption-based accounting. Environmental Science and Technology 52(22), 13250–13259. Matrix for kapitalforbrug til EXIOBASE 3.8.2 på Zenodo (post 7073276).</li>
+<li>Stadler, K. m.fl. (2018). EXIOBASE 3: developing a time series of detailed environmentally extended multi-regional input-output tables. Journal of Industrial Ecology 22(3), 502–515.</li>
+<li>Danmarks Statistik. Input-output-tabel NAIO1F, energiregnskaber ENE2HA og ENE3H, kapitalapparat NABK69. <a target="_blank" rel="noopener" href="https://www.statbank.dk">statbank.dk</a></li>
+<li>The National (2026). Oil prices edge lower as rising US supply offsets Strait of Hormuz disruption. 4. december 2026, med henvisning til Kpler. <a target="_blank" rel="noopener" href="https://www.thenationalnews.com/business/energy/2026/12/04/oil-prices-edge-lower-as-rising-us-supply-offsets-hormuz-disruption/">thenationalnews.com</a></li>
+<li>US Energy Information Administration (2025). Amid regional conflict, the Strait of Hormuz remains critical oil chokepoint. Today in Energy, 16. juni 2025. <a target="_blank" rel="noopener" href="https://www.eia.gov/todayinenergy/detail.php?id=65504">eia.gov</a></li>
+<li>VDI 4600 (2012). Cumulative energy demand: terms, definitions, methods of calculation. Verein Deutscher Ingenieure.</li>
+<li>Vivalt, E., Rhodes, E., Bartik, A. W., Broockman, D. E., Krause, P. og Miller, S. (2026). The employment effects of a guaranteed income: experimental evidence from two U.S. states. The Quarterly Journal of Economics 141(4), 2675&ndash;2734. Det første arbejdspapir (NBER Working Paper 32719, juli 2024) angav omkring $1.500 om året, 2,0 point og 1,3 til 1,4 timer om ugen. <a target="_blank" rel="noopener" href="https://doi.org/10.1093/qje/qjag042">doi.org/10.1093/qje/qjag042</a></li>
+<li>Weidema, B. P. m.fl. (2013). Overview and methodology: data quality guideline for the ecoinvent database version 3. ecoinvent report 1(v3).</li>
+<li><em>Wielechowski v. State</em>, Alaskas højesteret (2017). <a target="_blank" rel="noopener" href="https://caselaw.findlaw.com/court/ak-supreme-court/1872118.html">FindLaw</a></li>
+<li>WMO (2026). WMO confirms 2025 was one of warmest years on record. 14. januar 2026. <a target="_blank" rel="noopener" href="https://wmo.int/media/press-release/wmo-confirms-2025-was-one-of-warmest-years-record">wmo.int</a></li>
+<li>World Oil (2026). Iran strike could cut 17 % of Qatar LNG capacity for up to five years. 19. marts 2026, fra Bloomberg. <a target="_blank" rel="noopener" href="https://www.worldoil.com/news/2026/3/19/iran-strike-could-cut-17-of-qatar-lng-capacity-for-up-to-five-years/">worldoil.com</a></li>
+</ul>
+</section>
+<footer class="foot static">Universal Basic Energy · Hvidbog, december 2026 · Ingen af tallene er uafhængigt kontrolleret endnu · Model: <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.25518884">DOI 10.5281/zenodo.25518884</a> · <a href="../what-is-universal-basic-energy/">Hvad er UBE?</a> · <a href="../questions/">Spørgsmål</a> · <a href="../about/">Om</a> · <a target="_blank" rel="noopener" href="https://universalbasicenergy.substack.com/">Følg med på Substack</a> · Oversat fra engelsk. I tvivlstilfælde gælder <a href="../../paper/" hreflang="en">den engelske udgave</a>.</footer>
+</main>
+<script src="../../sky.js"></script>
+<script>
+(function () {
+  const top = document.querySelector('.top'), solid = () => top.classList.toggle('solid', scrollY > 40);
+  addEventListener('scroll', solid, { passive: true }); solid();
+  let s = null; try { s = UBESky2(document.getElementById('sky')); } catch (e) { document.documentElement.classList.add('nogl'); }
+  if (s && s.ok) { s.set({"H": -22, "cov": 0.5, "cir": 0.3, "turb": 0.95, "yaw": 0, "pitch": 10}, true); s.start(); }
+})();
+</script>
+<script src="../../bar.js"></script>
+</body>
+</html>

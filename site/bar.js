@@ -2,9 +2,10 @@
    The page is told how tall the closed bar is, so opening the menu never moves the page. */
 (() => {
   'use strict';
-  const nav = document.querySelector('nav[aria-label=Stops]'); if (!nav) return;
+  const nav = document.querySelector('nav[aria-label]'); if (!nav) return;
   const bar = nav.closest('header'), root = document.documentElement.style, narrow = matchMedia('(max-width: 599.98px)');
   if (!nav.id) nav.id = 'stops';
+  const da = document.documentElement.lang === 'da';
 
   const btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'mbtn'; btn.textContent = 'Menu';
@@ -13,13 +14,17 @@
   const setOpen = (on) => {
     bar.classList.toggle('open', on);
     btn.setAttribute('aria-expanded', String(on));
-    btn.textContent = on ? 'Close' : 'Menu';
+    btn.textContent = on ? (da ? 'Luk' : 'Close') : 'Menu';
   };
   btn.addEventListener('click', () => setOpen(!bar.classList.contains('open')));
   nav.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && bar.classList.contains('open')) { setOpen(false); btn.focus(); } });
   document.addEventListener('click', (e) => { if (bar.classList.contains('open') && !bar.contains(e.target)) setOpen(false); });
   narrow.addEventListener && narrow.addEventListener('change', () => setOpen(false));
+
+  // the language link keeps the reader at the same part of the page
+  const lang = nav.querySelector('a.lang');
+  if (lang) lang.addEventListener('click', () => { const c = nav.querySelector('a[aria-current][href^="#"]'); lang.hash = c ? c.getAttribute('href') : location.hash; });
 
   let last = '';
   const fit = () => {

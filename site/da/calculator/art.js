@@ -1,0 +1,14 @@
+// The ten photographs of the day: the people whose work is behind each hour. All from Pexels (licence: https://www.pexels.com/license/), printed here in the page's own maroon.
+// "by" is the name the photographer signed in the file; where there is none, the Pexels page names them.
+const ART = {
+  dawn: {title: "Fiskere på arbejde nær vindmøller", alt: "Fiskere arbejder med net og kurve på lavt vand med vindmøller bag sig.", w: 1800, h: 1203, at: [900, 1800, 2600], tone: "#88675b", pos: "50% 100%", src: "https://www.pexels.com/photo/photo-of-fishermen-working-near-wind-turbines-10031163/"},
+  wash: {title: "Et rør samles", alt: "To hænder samler et metalrør.", w: 1800, h: 1200, at: [900, 1800], tone: "#74564c", src: "https://www.pexels.com/photo/plumber-installs-pipe-fittings-6419128/"},
+  clothes: {title: "Der sys tøj", alt: "To kvinder ved symaskiner i et lille værksted med tøj hængende på væggen.", w: 1800, h: 1200, at: [900, 1800], tone: "#73554c", src: "https://www.pexels.com/photo/black-and-white-photo-of-women-sewing-in-workshop-13806526/"},
+  travel: {title: "Bag rattet i bussen", alt: "En buschauffør ved rattet, set bagfra.", w: 1800, h: 1202, at: [900, 1800], tone: "#6b4e46", src: "https://www.pexels.com/photo/bus-driver-in-rainy-weather-seen-through-windshield-34107472/"},
+  care: {title: "Omsorg ved sengen", by: "Ana Karotkaya Photography", alt: "En person i hospitalstøj holder en patient i sengen i hånden.", w: 1800, h: 1200, at: [900, 1800], tone: "#9f8173", src: "https://www.pexels.com/photo/person-in-blue-scrub-suit-holding-the-hand-of-a-patient-6129685/"},
+  phone: {title: "Netværkskabler forbindes", alt: "En hånd ordner kabler i et skab med netværksudstyr.", w: 1800, h: 1298, at: [900, 1800], tone: "#4f3631", src: "https://www.pexels.com/photo/hands-working-on-network-cables-in-data-center-38246354/"},
+  dinner: {title: "Tomater plukkes", alt: "To mennesker på en mark plukker en tomat fra planterne.", w: 1800, h: 1200, at: [900, 1800], tone: "#8b6d61", src: "https://www.pexels.com/photo/anonymous-local-female-farmers-picking-vegetables-during-harvesting-season-in-garden-5529604/"},
+  home: {title: "Der mures", by: "Ethan Photography", alt: "To mænd murer en væg på en byggeplads.", w: 1800, h: 1199, at: [900, 1800], tone: "#70544b", src: "https://www.pexels.com/photo/bricklayers-at-work-on-construction-site-30081237/"},
+  night: {title: "Byggeri ved solnedgang", by: "Anjan", alt: "Tre bygningsarbejdere på arbejde, mørke mod en lys himmel.", w: 1800, h: 1350, at: [900, 1800, 2600], tone: "#a08d80", pos: "50% 45%", src: "https://www.pexels.com/photo/silhouette-of-construction-workers-at-sunset-13319079/"},
+  works: {title: "Smeltet metal hældes", alt: "En arbejder med hjelm hælder glødende metal fra en støbeske i en form.", w: 1800, h: 1200, at: [900, 1800], tone: "#614942", src: "https://www.pexels.com/photo/man-pouring-hot-liquid-metal-7505186/"},
+};

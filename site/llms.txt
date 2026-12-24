@@ -27,6 +27,10 @@ One simpler count, the same for all seven, so that they can be compared: kWh of 
 - [Switzerland](https://universalbasicenergy.org/decent-living/switzerland/): 12,800 to 15,700
 - [Spain](https://universalbasicenergy.org/decent-living/spain/): 9,600 to 11,100
 
+## Danish
+
+- [Universal Basic Energy på dansk](https://universalbasicenergy.org/da/): every page above in Danish, at the same address with /da/ in front, for example https://universalbasicenergy.org/da/calculator/. Translated from the English pages, which apply in case of doubt. The PDFs are in English only.
+
 ## White paper
 
 - [White paper](https://universalbasicenergy.org/paper/): the case, the number and how it is built, how a person would own the plant, objections and limits, and an appendix on ownership in law
