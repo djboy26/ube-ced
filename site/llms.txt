@@ -15,6 +15,18 @@
 - [Basic income and energy prices](https://universalbasicenergy.org/basic-income-and-energy-prices/): what happens to cash floors, pensions and dividends when energy prices jump, and how an energy share sits beside cash
 - [Energy resilience of Denmark](https://universalbasicenergy.org/energy-resilience/): an interactive map of where Denmark’s energy comes from and how much it makes, and the Basic Energy Resilience Index (BERI) in five levels, with yearly and hourly figures for all 98 municipalities. It describes Denmark today and holds no UBE figures
 
+## Energy for a decent life in seven countries
+
+One simpler count, the same for all seven, so that they can be compared: kWh of primary energy per person and year, 5 to 95 % range, 2023 data. First version of December 2026: no one outside the project has checked it, healthcare is provisional, and about half of the total has been calculated only once.
+
+- [Denmark](https://universalbasicenergy.org/decent-living/denmark/): 11,000 to 13,000 (the published model gives 11,300 to 13,400, the figure to quote for Denmark)
+- [Sweden](https://universalbasicenergy.org/decent-living/sweden/): 12,000 to 14,300
+- [Norway](https://universalbasicenergy.org/decent-living/norway/): 10,500 to 12,800
+- [Germany](https://universalbasicenergy.org/decent-living/germany/): 11,100 to 13,000
+- [Austria](https://universalbasicenergy.org/decent-living/austria/): 10,500 to 12,400
+- [Switzerland](https://universalbasicenergy.org/decent-living/switzerland/): 12,800 to 15,700
+- [Spain](https://universalbasicenergy.org/decent-living/spain/): 9,600 to 11,100
+
 ## White paper
 
 - [White paper](https://universalbasicenergy.org/paper/): the case, the number and how it is built, how a person would own the plant, objections and limits, and an appendix on ownership in law
