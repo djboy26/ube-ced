@@ -165,6 +165,7 @@ h1{margin:0;font-family:var(--fh);font-variation-settings:"opsz" 144,"SOFT" 0,"W
 .lgm{display:inline-block;box-sizing:border-box;width:.95em;height:.95em;border-radius:50%;vertical-align:-.14em;margin-right:.4em}
 .lgm.y{background:var(--gold)}
 .lgm.p{border:1.5px solid var(--gold);background:linear-gradient(90deg,var(--gold) 50%,transparent 50%)}
+.lgm.q{border:1.5px solid var(--gold);background:conic-gradient(var(--gold) 75%,transparent 0)}
 .lgm.n{border:1.5px solid rgba(255,255,255,.6)}
 .tiers .n sup{margin-left:.15em;font-family:var(--fb);font-size:.4em;vertical-align:1.15em;letter-spacing:0;color:var(--gold)}
 .note{margin:1.7em 0 0;max-width:38em;font-size:clamp(13.5px,.98vw,15.5px);line-height:1.52;color:var(--dim);text-wrap:pretty}
@@ -477,6 +478,7 @@ h1{margin:0;font-family:var(--fh);font-variation-settings:"opsz" 144,"SOFT" 0,"W
 .mx .mk{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;font-size:1em;font-weight:700;line-height:1}
 .mx .mk.y{background:var(--gold);color:#17120A;box-shadow:0 0 10px rgba(var(--gold-rgb),.6)}
 .mx .mk.n{border:1.5px solid rgba(255,255,255,.55);color:rgba(255,255,255,.8);font-size:.85em}
+.mx .mk.q{vertical-align:middle;box-sizing:border-box;border:2px solid var(--gold);background:conic-gradient(var(--gold) 75%,transparent 0);box-shadow:0 0 10px rgba(var(--gold-rgb),.5)}
 .mx .mk.p{vertical-align:middle;box-sizing:border-box;border:2px solid var(--gold);background:linear-gradient(90deg,var(--gold) 50%,transparent 50%);box-shadow:0 0 10px rgba(var(--gold-rgb),.5)}
 .mx small{display:block;margin-top:.35em;font-size:.78em;color:rgba(255,255,255,.82)}
 .mx sup a{text-decoration:none;color:inherit}
@@ -796,11 +798,11 @@ html.sr .beat{font-variant-numeric:lining-nums proportional-nums}
         <tr><th scope="row"><div class="cr"><span class="no">2</span><span>Ejerskab af aktiver</span></div></th><td><span class="mk n" role="img" aria-label="Weak or absent">✕</span></td><td class="ube"><span class="mk y" role="img" aria-label="Strong">✓</span></td></tr>
         <tr><th scope="row"><div class="cr"><span class="no">3</span><span>Robusthed over for energimangel og geopolitik</span></div></th><td><span class="mk n" role="img" aria-label="Weak or absent">✕</span></td><td class="ube"><span class="mk p" role="img" aria-label="Partial"></span></td></tr>
         <tr><th scope="row"><div class="cr"><span class="no">4</span><span>Holdbarhed ved budgetnedskæringer<sup><a href="ube-vs-ubi/#sources" aria-label="Kilde 1, på siden med sammenligningen">1</a></sup></span></div></th><td><span class="mk p" role="img" aria-label="Partial"></span></td><td class="ube"><span class="mk y" role="img" aria-label="Strong">✓</span></td></tr>
-        <tr><th scope="row"><div class="cr"><span class="no">5</span><span>Bevaret værdi under inflation</span></div></th><td><span class="mk p" role="img" aria-label="Partial"></span></td><td class="ube"><span class="mk p" role="img" aria-label="Partial"></span></td></tr>
+        <tr><th scope="row"><div class="cr"><span class="no">5</span><span>Bevaret værdi under inflation</span></div></th><td><span class="mk p" role="img" aria-label="Partial"></span></td><td class="ube"><span class="mk q" role="img" aria-label="Overvejende stærkt"></span></td></tr>
         <tr><th scope="row"><div class="cr"><span class="no">6</span><span>Uafhængighed af vejr og sted</span></div></th><td><span class="mk y" role="img" aria-label="Strong">✓</span></td><td class="ube"><span class="mk n" role="img" aria-label="Weak or absent">✕</span></td></tr>
       </tbody>
     </table>
-    <p class="mxn tiny"><span class="lgm y" aria-hidden="true"></span>stærkt · <span class="lgm p" aria-hidden="true"></span>delvist · <span class="lgm n" aria-hidden="true"></span>svagt eller fraværende. Mærkerne bedømmer hver ordning for sig, som den er tænkt. Ingen af dem er usårlig.</p>
+    <p class="mxn tiny"><span class="lgm y" aria-hidden="true"></span>stærkt · <span class="lgm q" aria-hidden="true"></span>overvejende stærkt · <span class="lgm p" aria-hidden="true"></span>delvist · <span class="lgm n" aria-hidden="true"></span>svagt eller fraværende. Mærkerne bedømmer hver ordning for sig, som den er tænkt. Ingen af dem er usårlig.</p>
     <div class="sp">
       <details>
         <summary>Detaljer</summary>
@@ -809,7 +811,7 @@ html.sr .beat{font-variant-numeric:lining-nums proportional-nums}
           <li><b>Ejerskab.</b> UBE har en energiandel i produktionen; UBI har en udbetaling.</li>
           <li><b>Mangel.</b> Vind og sol kræver intet importeret brændsel, men vindmøller og mineraler kommer fra få leverandører. En fast udbetaling køber mindre, når priserne stiger brat.</li>
           <li><b>Nedskæringer.</b> Det kræver en lov at fjerne ejendom; en årlig bevilling kræver kun en afstemning om budgettet. En UBI kan låses fast ved lov eller med en fond, men forsøget i Ontario blev skåret væk efter ét år.</li>
-          <li><b>Inflation.</b> Energien kommer som energi, men hvad en kWh giver af varer, følger stadig priserne. Kontanter holder kun værdien, hvis de reguleres.</li>
+          <li><b>Inflation.</b> En kWh giver lige meget varme og lys, uanset prisen, mens løn, reparationer og materialer stadig betales i penge. Kontanter holder kun værdien, hvis de reguleres.</li>
           <li><b>Vejr og sted.</b> Kontanter kommer, uanset vejret og hvor du bor. Vinden kan lægge sig i dagevis, og så skal lagrene bære hullet.</li>
         </ul>
         <p class="lede hook">Hvis lønningerne falder bort, og kontanter er den eneste støtte, afhænger alle af én betaler, og de skatter, der finansierer den, fanger en stadig mindre del af økonomien.<sup>2</sup> Et ejet lag af energi under kontanterne gør, at overlevelsen læner sig mindre op ad den ene betaler.</p>
