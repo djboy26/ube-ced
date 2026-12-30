@@ -461,7 +461,8 @@ h1{margin:0;font-family:var(--fh);font-variation-settings:"opsz" 144,"SOFT" 0,"W
 #tree .loopc circle,#tree .loopa{filter:drop-shadow(0 0 3px rgba(var(--gold-rgb),.8))}
 /* What it is: a definition, then four facts across the pane's width */
 #idea .def{margin:1.1em 0 0;max-width:30em;font-family:var(--fh);font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:420;font-size:clamp(20px,1.75vw,29px);line-height:1.42;letter-spacing:0;word-spacing:.03em;color:#FFFFFF;text-wrap:pretty}
-#idea .def + .def{margin-top:.55em}
+#idea .def + .lede{margin-top:.6em}
+#idea .lede + .def{margin-top:1.1em}
 #idea .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5em clamp(24px,3.4vw,56px);margin:2.1em 0 0}
 #idea .facts div{border-top:1px solid rgba(255,255,255,.28);padding-top:.85em}
 #idea .facts dt{font-size:clamp(12px,.82vw,13.5px);font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-hi);text-shadow:var(--glow)}
@@ -709,6 +710,7 @@ html.sr .beat{font-variant-numeric:lining-nums proportional-nums}
   <section id="idea" class="pane" data-film="sea" aria-labelledby="h-idea">
     <h2 id="h-idea">Solen tilhører alle, der lever under&nbsp;den.</h2>
     <p class="def">Vores mission er at demokratisere&nbsp;energien.</p>
+    <p class="lede">På fagsprog hedder det decentralt ejerskab af distribuerede&nbsp;energiressourcer.</p>
     <p class="def">Universal Basic Energy er hvert menneskes livslange energiandel i ren energiproduktion, stor nok til at drive hver forsyningskæde bag dets grundlæggende&nbsp;behov.</p>
     <dl class="facts">
       <div><dt>Hvad du ejer</dt><dd>En energiandel i produktion fra vind og sol, med udstyret til at lagre og bruge det, den&nbsp;laver.</dd></div>
@@ -828,7 +830,6 @@ html.sr .beat{font-variant-numeric:lining-nums proportional-nums}
   <section id="owners" class="pane" data-film="wind" aria-labelledby="h-own">
     <div class="head">
       <h2 id="h-own">Universal Basic Energy gør hvert menneske til&nbsp;ejer.</h2>
-      <p class="lede">På fagsprog hedder det decentralt ejerskab af distribuerede&nbsp;energiressourcer.</p>
       <p class="lede">Omkring 7.800 mennesker ejer halvdelen af Middelgrunden, en vindmøllepark ud for København.</p>
     </div>
     <figure class="map">
