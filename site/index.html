@@ -460,6 +460,7 @@ h1{margin:0;font-family:var(--fh);font-variation-settings:"opsz" 144,"SOFT" 0,"W
 #tree .loopc circle,#tree .loopa{filter:drop-shadow(0 0 3px rgba(var(--gold-rgb),.8))}
 /* What it is: a definition, then four facts across the pane's width */
 #idea .def{margin:1.1em 0 0;max-width:30em;font-family:var(--fh);font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:420;font-size:clamp(20px,1.75vw,29px);line-height:1.42;letter-spacing:0;word-spacing:.03em;color:#FFFFFF;text-wrap:pretty}
+#idea .def + .def{margin-top:.55em}
 #idea .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5em clamp(24px,3.4vw,56px);margin:2.1em 0 0}
 #idea .facts div{border-top:1px solid rgba(255,255,255,.28);padding-top:.85em}
 #idea .facts dt{font-size:clamp(12px,.82vw,13.5px);font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-hi);text-shadow:var(--glow)}
@@ -718,6 +719,7 @@ html.sr .beat{font-variant-numeric:lining-nums proportional-nums}
 
   <section id="idea" class="pane" data-film="sea" aria-labelledby="h-idea">
     <h2 id="h-idea">The sun belongs to everyone who lives under&nbsp;it.</h2>
+    <p class="def">Our mission is to democratize&nbsp;energy.</p>
     <p class="def">Universal Basic Energy is every person’s lifelong energy share of clean generation, sized to run every supply chain behind their basic&nbsp;needs.</p>
     <dl class="facts">
       <div><dt>What you own</dt><dd>An energy share of wind and solar generation, with the equipment to store and use what it&nbsp;makes.</dd></div>
@@ -837,6 +839,7 @@ html.sr .beat{font-variant-numeric:lining-nums proportional-nums}
   <section id="owners" class="pane" data-film="wind" aria-labelledby="h-own">
     <div class="head">
       <h2 id="h-own">Universal Basic Energy makes every person an&nbsp;owner.</h2>
+      <p class="lede">In the language of the field, this is decentralized ownership of distributed energy&nbsp;resources.</p>
       <p class="lede">About 7,800 people own half of Middelgrunden, a wind farm off Copenhagen.</p>
     </div>
     <figure class="map">
