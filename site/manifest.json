@@ -62,6 +62,8 @@
   "da/tomato/index.html": "400298a40f7117984a96d2fef0f5e3c67c8e8a2a08fbc64cd7ae142785f7a8f1",
   "da/ube-vs-ubi/index.html": "7967bb0bb177e56013e0e79b4319a434637bae3e0115db9a766e90b741b0ae66",
   "da/what-is-universal-basic-energy/index.html": "874c2baa860f7f75e42a48a0ff9cf66282c2115dba78afb4c12811d3f3eb6783",
+  "da/when-the-grid-fails/index.html": "4f3ddeacf105c225f304a70621a58a9476466051d004671e17e4133c5765a016",
+  "da/when-the-grid-fails/og.jpg": "6cda80de51fac6f827d942b98cb67573726b21a41c18ff3e7724ba0aabe5e855",
   "decent-living/austria/achensee-boat-poster-s.webp": "be4100fe19aa5bf6d5907363b6968c2b990f560f13a300b1f9a79f25cb134e51",
   "decent-living/austria/achensee-boat-poster.webp": "e42fdffbe869414561f5c06f349b29c8da51aef6dba882258e02ce34599ae851",
   "decent-living/austria/achensee-boat-s.mp4": "9ad1b21f7355b357085815475f4c5b2292efb57e7316e2acf5323a1a55fb8dcb",
@@ -274,7 +276,7 @@
   "fonts/young-serif.woff2": "6ba68b9927ad2a640d32cbea050ffc2b5d0ae6cbaa785afe470da9d6bf0ef39f",
   "how-much-energy/index.html": "8860468323efbd430ff4fc661700939cab51faaa33119cf1b6e3055b038aaf4c",
   "index.html": "40e88b3a55c8c7c010a22f68d5e1d922c6b7c2ad9b926f8b81ebd584470ec19e",
-  "llms.txt": "1fd074631bab33187628b5f4da61f0090e967c9469010698c816f2927a473328",
+  "llms.txt": "74cadbe8079045efe72ac47ec947d9329b35b928fb4066366c1b62d499d7fedd",
   "og.jpg": "8ed66767e0ad12377c40695eb5736e5de7343b283cb73bc531b852521dc8bdf7",
   "paper/index.html": "2f9acb4bbd5b60c5afc8ae3103b50797d46da4531982231935aff920180bccb5",
   "paper/ube-white-paper-v1.pdf": "c431e2a18f3c5de0c42aaf691c5205cc978ab70948978c0350640ee88c2ba8c2",
@@ -283,7 +285,7 @@
   "questions/index.html": "88c78377caff55034c79e2a4ab4f99586a6698954c798c8c84ae8b7c9029bdf8",
   "robots.txt": "a6e74fb544b280d471a5a58cf9047b450a31244d3904ca64ff8d22af5e57127b",
   "site.css": "e7b21259dbdededfae02c1a3a57b77751eb325745bcaac1a71787ef0e81e4b1a",
-  "sitemap.xml": "31f7949472ab7dc62e5808e37a3f484aa27cda272f772d8a79b772553f993d62",
+  "sitemap.xml": "c84e8d89d017de6c8cbd055579b8d25cba12d6fa26ff3cdfa9f8f5ca01bb2775",
   "sky.js": "3af1f939337e4595b29b9f4dfc7f39b4e1f0405d4b4b8b67cdbb4f8930f9c7f6",
   "stars.csv": "0e86c3e45779e12ca9efc9b3196f0030b03a54f4a7fe0135da90853c111a9e5e",
   "sun/1080/index.json": "0eec427317d7635359708e3d7ba98f427bbf9dff10d520b0be948bbfda4eac36",
@@ -301,5 +303,9 @@
   "sun/sun.json": "5eeefc19ce887b3f022bfce95e2b2288efa3b31b13920c05ed8c063fb1a5a424",
   "tomato/index.html": "a0b7bac8153ce01a8d34bcf091ed64f26c87bd8edc8d0aa31ed59f4ead6cff0b",
   "ube-vs-ubi/index.html": "4ba2e249f8a75cbe5745ccc36ff8e60c5586ebaf31f73e69ef4d6910f6c2db25",
-  "what-is-universal-basic-energy/index.html": "67096348e87d0a4b0d47724d9480a9ff0e3da79c804df47da16efab091a6d72e"
+  "what-is-universal-basic-energy/index.html": "67096348e87d0a4b0d47724d9480a9ff0e3da79c804df47da16efab091a6d72e",
+  "when-the-grid-fails/index.html": "eba2b9a13d6059b412f905ca1d30d7e64b14e91e85fdb2d453a10e7a2aaa5d56",
+  "when-the-grid-fails/municipalities.csv": "91682e61959627e1f738477032306c6b7f29eb562b43c7dd5bc935fcd41afa78",
+  "when-the-grid-fails/og.jpg": "73499af8fa3a0a4ee71e97aee1841ba181d26784c484b54876ace2d6c2770c89",
+  "when-the-grid-fails/reproduce.py": "ef70f40151eaca7d2ea2484cd8afd20286253dfcdf9e71cd25710c1ecd3a9817"
 }

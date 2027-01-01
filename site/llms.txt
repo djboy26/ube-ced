@@ -15,6 +15,7 @@
 - [Alternatives to universal basic income](https://universalbasicenergy.org/alternatives-to-ubi/): seven proposals compared side by side, with sources and evidence
 - [Basic income and energy prices](https://universalbasicenergy.org/basic-income-and-energy-prices/): what happens to cash floors, pensions and dividends when energy prices jump, and how an energy share sits beside cash
 - [Energy resilience of Denmark](https://universalbasicenergy.org/energy-resilience/): an interactive map of where Denmark’s energy comes from and how much it makes, and the Basic Energy Resilience Index (BERI) in five levels, with yearly and hourly figures for all 98 municipalities. It describes Denmark today and holds no UBE figures
+- [If the grid goes down in Denmark](https://universalbasicenergy.org/when-the-grid-fails/): how long local renewable electricity and stored energy could keep health care, water, phones and food going in each of the 98 municipalities, calculated hour by hour for 2019 to 2026, as a response to DTU’s letter of 18 December 2026. Table and code to download. Checked inside the project only
 
 ## Energy for a decent life in seven countries
 
